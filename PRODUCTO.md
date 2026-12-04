@@ -507,21 +507,21 @@ Señales proactivas que reducen la necesidad de moderar a posteriori: identidad 
 
 El principio rector es fricción mínima al entrar y verificación donde de verdad importa. Registrarse, navegar y seguir no exigen verificar identidad; esa barrera se levanta justo antes del primer plan. Así no se ahuyenta al curioso en la puerta, pero se mantiene la confianza en el momento en que hay un encuentro real en juego.
 
-Paso 1 — Bienvenida sin pedir nada. La primera pantalla comunica el posicionamiento —planes y gente con quien vivirlos, no una app de ligar— y deja ver valor antes de pedir datos. Cero formularios por delante de la propuesta.
+Paso 1 — Bienvenida sin pedir nada. La primera pantalla comunica el posicionamiento —planes y gente con quien vivirlos, no una app de ligar— y deja ver valor antes de pedir datos. Cero formularios por delante de la propuesta. Ofrece crear cuenta, entrar y **ver planes sin cuenta**.
 
-Paso 2 — Registro y seguridad de acceso. Alta por email o teléfono con contraseña, o login social. Verificación de email y teléfono por código (OTP) en el alta. La verificación en dos pasos (2FA) se ofrece aquí pero no se obliga; vive en Seguridad y protege la cuenta, no a la comunidad. El detalle de cada pantalla (validaciones, códigos que caducan a los 10 minutos, bloqueo tras 5 intentos, recuperación de la contraseña sin desvelar qué cuentas existen) y lo que debe hacer el servidor está en [docs/cuentas-y-acceso.md](docs/cuentas-y-acceso.md).
+Mirar sin cuenta. Sin registrarse se ven los planes, el mapa, los perfiles públicos, las publicaciones y las chispas. La cuenta se pide en el primer gesto con otras personas —apuntarse, escribir, comentar, dar me gusta, seguir, publicar—, diciendo para qué ("Crea tu cuenta para apuntarte"), y se puede seguir mirando. En este modo no se guarda nada.
+
+Paso 2 — Registro. Alta por email o teléfono con contraseña, o login social, y código (OTP) para confirmar que es tuyo. La verificación en dos pasos (2FA) no se ofrece en el alta: vive en Ajustes ▸ Seguridad y protege la cuenta, no a la comunidad. El detalle de cada pantalla está en [docs/cuentas-y-acceso.md](docs/cuentas-y-acceso.md).
 
 Paso 3 — Edad y aceptación legal. Confirmación de edad (18+, no negociable) y aceptación en bloque de términos, política de privacidad y código de conducta. Los consentimientos sensibles —ubicación, datos de verificación de identidad, pagos— se piden separados y de forma contextual cuando se necesitan, no todos de golpe aquí.
 
-Paso 4 — Creación de perfil. Usuario y nombre, foto, biografía, idiomas y ciudad o ubicación actual (opcional). Es el perfil personal: público y sujeto a la configuración de privacidad. Aquí se explica, en una línea y sin pedir nada todavía, cómo funciona la confianza: "Para que te sientas seguro al compartir y al ir a planes, todas las personas que asisten a un plan o lo organizan han verificado su identidad. Para mirar, seguir y publicar no hace falta, y tú decides en todo momento quién ve tus publicaciones". La verificación se pide más tarde, en el primer gesto que la necesita (ver más abajo).
+Paso 4 — Perfil mínimo. Solo nombre y nombre de usuario. La foto, la biografía, la ciudad y los idiomas, cuando quiera, en Editar perfil.
 
-Paso 5 — Intereses y descubrimiento. El usuario elige sus categorías favoritas de la taxonomía y, opcionalmente, rango de edad preferido, radio geográfico e idioma de los planes. Esto alimenta el ranking por afinidad desde el primer scroll, para que el feed no arranque en frío.
+Paso 5 — Intereses. El usuario elige al menos tres categorías y el radio de los planes. Esto alimenta el ranking por afinidad desde el primer scroll, para que el feed no arranque en frío. Es el último paso.
 
-Paso 6 — Ubicación (contextual). Se pide permiso de ubicación explicando para qué: planes cerca de ti y densidad dinámica de inyección. Es un consentimiento separado y rechazable; sin él la app funciona, solo pierde la capa "cerca de mí".
+Aterrizaje. El usuario llega a Descubrir ▸ Planes, ordenados por sus intereses. La ubicación se pide cuando hace falta ("cerca de mí"), no en el alta. Las sugerencias de a quién seguir (anclas recurrentes, locales y anfitriones verificados), que antes eran un paso del alta, quedan pendientes de mostrarse en Publicaciones mientras no sigas a nadie. La verificación de identidad todavía no se ha pedido: aparece en el siguiente gesto con consecuencia presencial.
 
-Paso 7 — Siembra del grafo asimétrico. Aquí el grafo asimétrico hace un trabajo que un modelo de amistad simétrica no podría: como seguir es unidireccional y no requiere aprobación, el onboarding sugiere a quién seguir —anclas recurrentes de tu ciudad, locales y anfitriones verificados, perfiles destacados— y el usuario sale ya siguiendo cosas, con un toque y sin esperar reciprocidad. El resultado es que la pestaña Vividas aterriza poblada desde el minuto cero. La siembra de anclas recurrentes y el grafo asimétrico se combinan justo aquí para matar la pantalla vacía.
-
-Paso 8 — Aterrizaje. El usuario llega a Vividas, ya con contenido afín y gente a la que sigue. La verificación de identidad todavía no se ha pedido: puede explorar, seguir, ver stories y planes públicos. La barrera aparece en el siguiente gesto con consecuencia presencial.
+(Cambio tras la revisión de experiencia de diciembre de 2026: el alta tenía ocho pantallas antes de ver un plan; ahora son cinco, y se puede mirar antes.)
 
 ## Verificación de identidad: la barrera del primer plan
 

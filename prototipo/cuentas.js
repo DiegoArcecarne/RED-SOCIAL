@@ -117,7 +117,7 @@ function showAuth(step, data){
 }
 function hideAuth(){ const el = authEl(); if (el){ el.hidden = true; el.innerHTML = ''; } state.auth = null; }
 function authErr(msg){ state.auth.err = msg; renderAuth(); }
-const ONBOARDING = ['perfil','intereses','ubicacion','seguir'];
+const ONBOARDING = ['perfil','intereses'];   // registro corto: lo demás, cuando haga falta
 function authHead(title, back, sub){
   const i = ONBOARDING.indexOf(state.auth.step);
   return `<div class="au-top">${back ? `<button class="pb-back" onclick="${back}" aria-label="Atrás">${ico('chevL')}</button>` : '<span></span>'}
@@ -131,7 +131,7 @@ function renderAuth(){
   const s = state.auth.step, d = state.auth.data;
   const R = { bienvenida: auWelcome, registro: auRegister, codigo: auCode, '2fa': auTwoFA, edad: auAge, menor: auMinor,
     entrar: auLogin, recuperar: auRecover, 'nueva-clave': auNewPass, perfil: auProfile, intereses: auInterests,
-    ubicacion: auLocation, seguir: auFollow }[s];
+  }[s];
   el.innerHTML = `<div class="au">${R ? R(d) : ''}</div>`;
 }
 
@@ -150,13 +150,14 @@ function auWelcome(){
       </ul>
       <button class="btn-primary" onclick="showAuth('registro', {})">Crear cuenta</button>
       <button class="btn-ghost" onclick="showAuth('entrar', {})">Ya tengo cuenta</button>
+      <button class="btn-ghost" onclick="browseAsGuest()">${ico('compass')} Ver planes sin cuenta</button>
       <button class="link-btn au-demo" onclick="loginDemo()">Entrar con la cuenta de demostración</button>
       <button class="link-btn au-demo" onclick="openInstallHelp()">${ico('phone')} Instalar en el móvil</button>
     </div>`;
 }
 function auRegister(d){
   const m = d.method || 'email';
-  return `${authHead('Crea tu cuenta', "showAuth('bienvenida', {})", 'Te enviaremos un código para confirmar que es tuyo.')}
+  return `${authHead('Crea tu cuenta', "showAuth('bienvenida', {})", d.reason ? escapeHtml(d.reason) + '. Te enviaremos un código para confirmar que es tuyo.' : 'Te enviaremos un código para confirmar que es tuyo.')}
     <div class="au-form">
       <div class="iseg">${[['email','Email','doc'],['telefono','Teléfono','phone']].map(([v,l,n]) => `<button class="${m===v?'active':''}" onclick="state.auth.data.method='${v}';state.auth.err='';renderAuth()">${ico(n)}<span>${l}</span></button>`).join('')}</div>
       <div class="field"><label for="f-id">${m==='email'?'Email':'Teléfono'}</label>
@@ -165,7 +166,25 @@ function auRegister(d){
         <input id="f-pass" type="password" autocomplete="new-password" placeholder="Mínimo 8, con letras y números" /></div>
       <button class="btn-primary" onclick="submitRegister()">Continuar</button>
       <p class="au-fine">¿Ya tienes cuenta? <button class="link-btn" onclick="showAuth('entrar', {})">Entra</button></p>
+      ${state.guest ? `<p class="au-fine"><button class="link-btn" onclick="keepBrowsing()">Seguir mirando sin cuenta</button></p>` : ''}
     </div>`;
+}
+/* ---------- mirar sin cuenta ----------
+   Se pueden ver planes, el mapa, perfiles y publicaciones sin registrarse. La cuenta se pide
+   al hacer algo con otras personas: apuntarse, escribir, comentar, seguir, publicar. Nada se
+   guarda en este modo (ni pisa los datos de otra cuenta en este navegador). */
+const GUEST_ROUTES = ['feed','mapa','plan','p','u','tema','buscar','chispas','chispa','stories'];
+function browseAsGuest(){
+  state.guest = true;
+  freshWorld(); ME.name = ''; ME.handle = ''; ME.initials = '';
+  hideAuth(); state.contentTab = 'disponibles';
+  location.hash = takeDestino() || '#/feed'; router();
+}
+function askAccount(reason){ showAuth('registro', { reason: reason || 'Crea tu cuenta para seguir' }); return false; }
+function keepBrowsing(){
+  hideAuth();
+  const route = (location.hash.replace(/^#\//, '') || 'feed').split('/')[0];
+  if (!GUEST_ROUTES.includes(route)) go('feed');
 }
 function submitRegister(){
   const d = state.auth.data, m = d.method || 'email';
@@ -198,7 +217,7 @@ function submitCode(){
   const err = checkOtp(val('f-otp')); if (err) return authErr(err);
   const o = state.otp; state.otp = null; state.auth.err = '';
   hideSimNotice();   // el aviso con el código ya no hace falta: que no tape el paso siguiente
-  if (o.purpose === 'registro') return showAuth('2fa');
+  if (o.purpose === 'registro') return showAuth('edad');   // la verificación en dos pasos, en Ajustes ▸ Seguridad
   if (o.purpose === '2fa-alta'){ state.auth.data.pending.twoFA = state.auth.data.twoMethod; toast('Verificación en dos pasos activada'); return showAuth('edad'); }
   if (o.purpose === 'login2fa') return finishLogin(state.auth.data.accountId);
   if (o.purpose === 'recuperar') return showAuth('nueva-clave');
@@ -266,7 +285,7 @@ function createAccount(d){
     onboarded:false, step:'perfil', failed:0, createdAt:new Date().toISOString(),
     origin: (lsGet(DESTINO_KEY) || '').replace(/^#\//, '') || null };   // de qué enlace viene (lanzamientos: registros por plan)
   const list = accounts(); list.push(acc); saveAccounts(list);
-  lsSet(SESSION_KEY, id);
+  lsSet(SESSION_KEY, id); state.guest = false;   // si venía mirando sin cuenta, desde ahora se guarda
   freshWorld(); saveState();
   state.auth.data = {};
   showAuth('perfil');
@@ -381,26 +400,18 @@ function logout(){ lsDel(SESSION_KEY); location.hash = '#/feed'; location.reload
 
 /* ---------- onboarding ---------- */
 function auProfile(){
-  const langs = ME.languages || ['es'];
-  return `${authHead('Tu perfil', '', 'Es tu perfil personal: el que verás en los planes y en el muro.')}
+  return `${authHead('Tu perfil', '', 'Solo tu nombre y tu usuario. La foto, la descripción y la ciudad, cuando quieras, en Editar perfil.')}
     <div class="au-form">
-      <div class="ep-photo"><span class="avatar lg">${escapeHtml(ME.initials || '+')}</span><button class="pb-action" onclick="toast('Elegir foto estará disponible en la app')">Añadir foto</button></div>
       <div class="field"><label for="f-pname">Nombre ${counter('f-pname','name',ME.name)}</label><input ${lim('f-pname','name')} autocomplete="name" value="${escapeHtml(ME.name||'')}" placeholder="Cómo quieres que te llamen" /></div>
       <div class="field"><label for="f-puser">Nombre de usuario ${counter('f-puser','username',(ME.handle||'').replace(/^@/,''))}</label>
-        <div class="at-input"><span>@</span><input id="f-puser" maxlength="${LIMITS.username}" autocapitalize="none" spellcheck="false" value="${escapeHtml((ME.handle||'').replace(/^@/,''))}" oninput="this.value=this.value.toLowerCase();countChars(this,'username')" /></div></div>
-      <div class="field"><label for="f-pbio">Descripción (opcional) ${counter('f-pbio','bio',ME.bio)}</label><textarea ${lim('f-pbio','bio')} rows="2" placeholder="Qué planes te gustan">${escapeHtml(ME.bio||'')}</textarea></div>
-      <div class="field"><label for="f-pcity">Ciudad (opcional)</label><select id="f-pcity"><option value="">Prefiero no decirlo</option>${CITIES.map(c => `<option ${ME.city===c?'selected':''}>${c}</option>`).join('')}</select></div>
-      <div class="field"><label>Idiomas que hablas</label><div class="tag-chips">${LANGS.map(([v,l]) => `<button class="tag-chip ${langs.includes(v)?'active':''}" onclick="toggleLang('${v}')">${l}</button>`).join('')}</div></div>
-      <div class="vg-note">${ico('shield')}<p>${VERIFY_WHY}</p></div>
+        <div class="at-input"><span>@</span><input id="f-puser" maxlength="${LIMITS.username}" autocapitalize="none" spellcheck="false" value="${escapeHtml((ME.handle||'').replace(/^@/,''))}" oninput="this.value=this.value.toLowerCase();countChars(this,'username')" placeholder="tu_usuario" /></div></div>
       <button class="btn-primary" onclick="submitProfile()">Continuar</button>
     </div>`;
 }
-function captureProfile(){ ME.name = val('f-pname'); ME.handle = '@' + val('f-puser').trim().toLowerCase(); ME.bio = val('f-pbio'); ME.city = val('f-pcity'); }
-function toggleLang(v){ captureProfile(); const l = ME.languages = ME.languages || ['es']; const i = l.indexOf(v); if (i >= 0){ if (l.length > 1) l.splice(i, 1); } else l.push(v); renderAuth(); }
 function submitProfile(){
   const name = clip(val('f-pname'), 'name'); if (!name) return authErr('Escribe tu nombre.');
   const user = val('f-puser').trim().toLowerCase(); const err = usernameError(user, 'me'); if (err) return authErr(err);
-  Object.assign(ME, { name, handle:'@' + user, initials: initials(name), bio: clip(val('f-pbio'), 'bio'), city: val('f-pcity') });
+  Object.assign(ME, { name, handle:'@' + user, initials: initials(name) });
   stepDone('intereses');
 }
 function stepDone(next){ const a = currentAccount(); if (a) updateAccount(a.id, { step: next }); saveState(); state.auth.err = ''; showAuth(next); }
@@ -410,56 +421,14 @@ function auInterests(){
     <div class="au-form">
       <div class="au-cats">${CATEGORIES.map(c => `<button class="au-cat ${sel.includes(c.id)?'on':''}" onclick="toggleInterest('${c.id}')" aria-pressed="${sel.includes(c.id)}">${ico(ICON_FOR_CAT[c.id]||'hash')}<span>${escapeHtml(c.label)}</span></button>`).join('')}</div>
       <div class="field"><label>Distancia de los planes</label><div class="iseg">${[5,10,25,50].map(k => `<button class="${(ME.radiusKm||10)===k?'active':''}" onclick="ME.radiusKm=${k};renderAuth()"><span>${k} km</span></button>`).join('')}</div></div>
-      <button class="btn-primary" ${sel.length >= 3 ? '' : 'disabled'} onclick="stepDone('ubicacion')">Continuar${sel.length < 3 ? ` (${sel.length}/3)` : ''}</button>
+      <button class="btn-primary" ${sel.length >= 3 ? '' : 'disabled'} onclick="finishOnboarding()">Empezar${sel.length < 3 ? ` (${sel.length}/3)` : ''}</button>
     </div>`;
 }
 function toggleInterest(id){ const l = ME.interests = ME.interests || []; const i = l.indexOf(id); if (i >= 0) l.splice(i, 1); else l.push(id); renderAuth(); }
-function auLocation(){
-  return `${authHead('Planes cerca de ti', "showAuth('intereses')")}
-    <div class="au-form">
-      <span class="vg-ic au-big">${ico('pin')}</span>
-      <p class="au-sub">Usamos tu ubicación para enseñarte planes cerca y lo que está pasando ahora mismo a tu alrededor. No la compartimos con nadie y puedes quitar el permiso en Ajustes.</p>
-      <button class="btn-primary" onclick="askLocation()">Permitir ubicación</button>
-      <button class="btn-ghost" onclick="ME.locationAllowed=false;stepDone('seguir')">Ahora no</button>
-      <p class="au-fine dim">Sin ubicación la app funciona igual; solo pierdes "cerca de mí".</p>
-    </div>`;
-}
-function askLocation(){
-  const done = (ok) => { ME.locationAllowed = ok; toast(ok ? 'Ubicación permitida' : 'Sin ubicación: puedes activarla luego'); stepDone('seguir'); };
-  if (typeof navigator !== 'undefined' && navigator.geolocation && /^https?:/.test(location.protocol || '')){
-    try { navigator.geolocation.getCurrentPosition(() => done(true), () => done(false), { timeout: 8000 }); return; } catch (e) {}
-  }
-  done(true);   // en la demo sin geolocalización, se simula el permiso
-}
-// Sugerencias: locales y anfitriones verificados, y gente que encaja con tus intereses.
-function followSuggestions(){
-  const cats = new Set(ME.interests || []);
-  return USERS.filter(u => u.id !== 'me' && !u.managedBy).map(u => {
-    const hosted = PLANS.filter(p => p.host && p.host.name === u.name);
-    const posts = POSTS.filter(p => p.authorId === u.id && p.planId && cats.has((getPlan(p.planId) || {}).category));
-    const why = u.type === 'profesional' ? `Local verificado${u.business ? ' · ' + u.business.category : ''}${hosted.length ? ' · ' + hosted.length + ' planes' : ''}`
-      : (posts.length ? `Comparte planes de ${escapeHtml((getCategory((getPlan(posts[0].planId) || {}).category) || {}).label || 'tus intereses')}` : 'Perfil destacado en tu ciudad');
-    return { u, why, score: (u.type === 'profesional' ? 100 : 0) + posts.length * 10 + (u.followers || 0) / 100 };
-  }).sort((a, b) => b.score - a.score);
-}
-function auFollow(){
-  const list = followSuggestions();
-  return `${authHead('Sigue a gente y sitios', "showAuth('ubicacion')", 'Así tu muro empieza lleno. Seguir no necesita que te sigan de vuelta.')}
-    <div class="au-form">
-      <button class="link-btn au-all" onclick="followAllSuggested()">Seguir a todos</button>
-      ${list.map(({ u, why }) => { const on = follows('me', u.id);
-        return `<div class="au-person"><span class="avatar conv-av">${escapeHtml(u.initials||initials(u.name))}</span>
-          <span class="conv-main"><b>${escapeHtml(u.name)} ${u.verified?`<span class="vchk">${ico('check')}</span>`:''}${typeBadge(u)}</b><span>${why}</span></span>
-          <button class="ph-btn ${on?'':'primary'} au-fbtn" onclick="toggleSuggested('${u.id}')">${on?'Siguiendo':'Seguir'}</button></div>`; }).join('')}
-      <button class="btn-primary" onclick="finishOnboarding()">Empezar</button>
-    </div>`;
-}
-function toggleSuggested(uid){ const i = FOLLOWS.findIndex(f => f[0] === 'me' && f[1] === uid); if (i >= 0) FOLLOWS.splice(i, 1); else FOLLOWS.push(['me', uid]); renderAuth(); }
-function followAllSuggested(){ followSuggestions().forEach(({ u }) => { if (!follows('me', u.id)) FOLLOWS.push(['me', u.id]); }); renderAuth(); }
 function finishOnboarding(){
   const a = currentAccount(); if (a) updateAccount(a.id, { onboarded:true, step:null });
   saveState(); hideAuth();
-  state.contentTab = 'vividas'; location.hash = takeDestino() || '#/feed'; router();
+  state.contentTab = 'disponibles'; location.hash = takeDestino() || '#/feed'; router();   // una cuenta nueva aún no sigue a nadie: empieza por los planes
   toast(`Te damos la bienvenida, ${(ME.name || '').split(' ')[0]}`);
 }
 

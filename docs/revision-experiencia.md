@@ -9,7 +9,7 @@ bloques, cada uno con su PR.
 | 1. Errores | 1 a 12 | Hecho |
 | 2. Navegación | 13 a 17 y 29 | Hecho |
 | 3. Descubrir y ficha | 18 a 23 y 30 | Hecho |
-| 4. Crear y cuenta | 24 a 28 y 31 a 33 | Pendiente |
+| 4. Crear y cuenta | 24 a 28 y 31 a 33 | Hecho |
 
 ## Bloque 1: errores
 
@@ -82,14 +82,20 @@ bloques, cada uno con su PR.
 30. **Agenda semanal.** Los días libres seguidos van en una línea ("lun 30 a jue 3 · libres")
     que abre la vista de día.
 
-## Bloque 4: crear y cuenta (pendiente)
+## Bloque 4: crear y cuenta
 
-24. Portada al crear: quitar los colores y enseñar la foto que se pondrá, con "Cambiar".
-25. Menú Crear: Plan y Chispa arriba; Publicación y Directo debajo; Grupo y Perfil profesional fuera.
-26. Registro corto: mirar planes sin cuenta y pedirla al apuntarse; verificación en dos pasos y
-    foto en Ajustes; perfil solo con nombre y usuario.
-27. Ajustes: engranaje y un solo nombre.
-28. Perfil: un solo nivel de pestañas con nombres cortos.
-31. Avisos emergentes arriba, sin tapar el botón principal.
-32. Espaciado entre texto y controles en Chispas y Buscar.
-33. Reportar una chispa, dentro del menú "···".
+24. **Portada al crear.** Fuera los colores: se ve la foto que tendrá el plan (la del tema, con
+    la etiqueta "Foto del tema", o la de videollamada) y un botón "Subir foto" o "Cambiar".
+25. **Menú Crear.** Plan y Chispa, grandes arriba; Publicación y Directo, debajo. Grupo se crea
+    desde Grupos y el perfil profesional, desde Ajustes o el selector de perfiles.
+26. **Registro corto y mirar sin cuenta.** "Ver planes sin cuenta" en la bienvenida; la cuenta
+    se pide al apuntarse, escribir, comentar, seguir o publicar, con el motivo, y sin guardar
+    nada mientras tanto. El alta pasa de ocho pantallas a cinco: cuenta, código, edad, perfil
+    (solo nombre y usuario) e intereses. La verificación en dos pasos, en Ajustes ▸ Seguridad.
+    Pendiente: llevar las sugerencias de a quién seguir a Publicaciones.
+27. **Ajustes.** Icono de engranaje de verdad y la pantalla se llama Ajustes.
+28. **Perfil.** Una sola fila de pestañas con nombre (Publicado, Vividos, Reseñas, Etiquetas,
+    Guardado); el filtro Todo / De planes / Tu vida, en chips ligeros.
+31. **Avisos emergentes** arriba, sin tapar el botón principal.
+32. **Espaciado** entre texto y controles en Chispas y en Buscar.
+33. **Reportar una chispa**, dentro del menú "···".

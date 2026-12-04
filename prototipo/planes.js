@@ -88,12 +88,10 @@ function pickPlanPhoto(input){
   const f = input && input.files && input.files[0]; if (!f) return;
   if (!/^image\//.test(f.type)){ toast('Elige una imagen'); return; }
   resizeImage(f, 1200, 0.8).then(url => {
-    state.draft.photo = url;
-    const pv = document.getElementById('photo-prev');
-    if (pv) pv.innerHTML = `<img src="${url}" alt="Portada del plan"><button class="sv-x pv-x" onclick="clearPlanPhoto()" aria-label="Quitar foto">${ico('close')}</button>`;
+    state.draft.photo = url; refreshCoverPrev();
   }, () => toast('No se ha podido leer la foto'));
 }
-function clearPlanPhoto(){ state.draft.photo = null; const pv = document.getElementById('photo-prev'); if (pv) pv.innerHTML = ''; }
+function clearPlanPhoto(){ state.draft.photo = null; refreshCoverPrev(); }
 
 /* ---------- apuntarse, lista de espera y cancelar ---------- */
 function joinPlan(id){

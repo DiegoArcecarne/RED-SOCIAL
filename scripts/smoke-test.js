@@ -112,7 +112,8 @@ check('solicitudes: aceptar / rechazar', h.includes('ico-btn ok') && h.includes(
 a.nav('ajustes'); h = a.html('view-page'); rendered += h;
 check('ajustes: toggles y restablecer demo', h.includes('class="switch') && h.includes('Restablecer demo'));
 a.nav('crear'); h = a.html('view-page'); rendered += h;
-check('crear: selector plan / publicación / grupo', ['crear-plan', 'crear-post', 'crear-grupo'].every((r) => h.includes(r)));
+check('crear: plan y chispa arriba, publicación y directo debajo; grupo y perfil profesional, fuera', ['crear-plan', 'crear-chispa', 'crear-post', 'crear-directo'].every((r) => h.includes(r))
+  && h.indexOf('crear-chispa') < h.indexOf('crear-post') && !h.includes("go('crear-grupo')") && !h.includes("go('nuevo-perfil')"));
 a.nav('crear-plan'); h = a.html('view-page'); rendered += h;
 check('crear plan: tipo de asistencia', h.includes('Tipo de asistencia'));
 a.nav('crear-post'); h = a.html('view-page'); rendered += h;
@@ -187,7 +188,7 @@ a.run('setWallFilter("plan")'); h = a.html('feed-list');
 check('muro: filtro "Planes" muestra solo experiencias de planes', count(h, /class="post"/g) === nPlan);
 a.run('setWallFilter("todo")');
 a.nav('u/marco'); h = a.html('view-page'); rendered += h;
-check('perfil ajeno: filtro Todo / Planes / Su vida', h.includes('origin-seg') && h.includes('Su vida'));
+check('perfil ajeno: filtro en chips Todo / De planes / Su vida (un solo nivel de pestañas)', h.includes('chip-filter') && !h.includes('origin-seg') && h.includes('Su vida') && h.includes('De planes'));
 a.run('setProfileFilter("vida","marco")'); h = a.html('profile-grid');
 check('perfil ajeno: "Su vida" muestra solo sus publicaciones sin plan', count(h, /class="cell /g) === a.run('POSTS.filter(p => p.authorId === "marco" && !p.planId).length'));
 a.run('setProfileFilter("plan","marco")'); h = a.html('profile-grid');
@@ -697,11 +698,7 @@ check('registro: envía un código (notificación simulada)', step(e) === 'codig
 set(e, 'f-otp', '000000'); e.run('submitCode()');
 check('código incorrecto: cuenta los intentos', authErrTxt(e).includes('Te quedan 4'));
 set(e, 'f-otp', e.run('state.otp.code')); e.run('submitCode()'); rendered += e.html('auth');
-check('código correcto: ofrece la verificación en dos pasos (opcional)', step(e) === '2fa' && e.html('auth').includes('Ahora no'));
-e.run("state.auth.data.twoMethod = 'sms'; startTwoFA()");
-check('2FA por SMS sin teléfono: lo explica', authErrTxt(e).includes('añade un teléfono'));
-e.run("state.auth.data.twoMethod = 'app'; startTwoFA()"); set(e, 'f-otp', e.run('state.otp.code')); e.run('submitCode()');
-check('2FA con app autenticadora activada en el alta', step(e) === 'edad' && e.run('state.auth.data.pending.twoFA') === 'app');
+check('código correcto: pasa a la edad (la verificación en dos pasos está en Ajustes, no en el alta)', step(e) === 'edad' && !e.html('auth').includes('Protege tu cuenta'));
 rendered += e.html('auth');
 set(e, 'f-birth', '1999-05-20'); e.run('submitAge()');
 check('18+: sin aceptar los términos no se crea la cuenta', authErrTxt(e).includes('aceptar los Términos') && e.run('accounts().length') === 1);
@@ -715,21 +712,19 @@ e.run('submitProfile()');
 check('perfil: el nombre es obligatorio', authErrTxt(e).includes('nombre'));
 set(e, 'f-pname', 'Lucas Gil'); set(e, 'f-puser', 'lucia'); e.run('submitProfile()');
 check('perfil: usuario cogido', authErrTxt(e).includes('cogido'));
-set(e, 'f-puser', 'lucas.gil'); set(e, 'f-pcity', 'Madrid'); e.run('submitProfile()');
+check('perfil del alta: solo nombre y usuario', !e.html('auth').includes('f-pbio') && !e.html('auth').includes('f-pcity') && !e.html('auth').includes('Añadir foto'));
+set(e, 'f-puser', 'lucas.gil'); e.run('submitProfile()');
 check('perfil guardado y paso a intereses', step(e) === 'intereses' && e.run('ME.handle') === '@lucas.gil' && e.run('ME.initials') === 'LG');
 check('intereses: hacen falta 3', e.html('auth').includes('disabled') && e.html('auth').includes('(0/3)'));
 e.run('toggleInterest("outdoor"); toggleInterest("gastro"); toggleInterest("fiesta")');
 check('intereses: con 3 se puede seguir', !e.html('auth').includes('(0/3)') && e.run('ME.interests.length') === 3);
-e.run("stepDone('ubicacion')"); rendered += e.html('auth');
-e.run("ME.locationAllowed = false; stepDone('seguir')"); h = e.html('auth'); rendered += h;
-const sug = e.run('followSuggestions().map(x => x.u.id)');
-check('a quién seguir: locales verificados primero', sug[0] === 'azotea' && h.includes('Seguir a todos'));
-e.run('followAllSuggested()');
-check('seguir a todos', e.run('FOLLOWS.filter(f => f[0] === "me").length') === sug.length);
+check('intereses: es el último paso del alta', e.html('auth').includes('finishOnboarding()') && e.run('ONBOARDING.length') === 2);
 e.run('finishOnboarding()');
-check('fin del onboarding: entra al muro', e.run('document.getElementById("auth").hidden') === true && e.run('getAccount(sessionId()).onboarded') === true && e.run('state.contentTab') === 'vividas');
+check('fin del onboarding: entra a los planes', e.run('document.getElementById("auth").hidden') === true && e.run('getAccount(sessionId()).onboarded') === true && e.run('state.contentTab') === 'disponibles');
+e.run("enableTwoFA('app')"); set(e, 'f-otp', e.run('state.otp.code')); e.run("confirmTwoFA('app')");
+check('verificación en dos pasos activada desde Ajustes', e.run('getAccount(sessionId()).twoFA.method') === 'app');
 let e2 = createEnv(ast);
-check('al recargar sigue la sesión de la cuenta nueva con su perfil', e2.run('ME.name') === 'Lucas Gil' && e2.run('POSTS.filter(p => p.authorId === "me").length') === 0 && e2.run('follows("me","azotea")') && e2.run('document.getElementById("auth").hidden') !== false);
+check('al recargar sigue la sesión de la cuenta nueva con su perfil', e2.run('ME.name') === 'Lucas Gil' && e2.run('POSTS.filter(p => p.authorId === "me").length') === 0 && e2.run('document.getElementById("auth").hidden') !== false);
 e2.run('logout()');
 check('cerrar sesión', !('planes-sesion' in ast));
 let e3 = createEnv(ast, { sinSesion: true });
@@ -1737,6 +1732,43 @@ dsc.nav('plan/p4'); h = dsc.html('view-detail');
 check('ficha: "Con aprobación" con la mano, no con una marca', h.includes(dsc.run("ico('hand')") + ' Con aprobación'));
 check('ficha: "van" o "que se ven", no "visibles"', /que se ven|> ?van</.test(h) && !h.includes('</i> visibles</div>'));
 check('ficha: lo primero es el plan; presencia y SOS no salen si no vas', h.indexOf('<h4>El plan</h4>') < h.indexOf('<h4>Anfitrión</h4>') && !h.includes('class="sos-btn"'));
+
+// --- Revisión de experiencia, bloque 4: crear y cuenta ---
+// Mirar sin cuenta
+const gst = {};
+const gs = createEnv(gst, { sinSesion: true });
+check('bienvenida: "Ver planes sin cuenta"', gs.html('auth').includes('browseAsGuest()') && gs.html('auth').includes('Ver planes sin cuenta'));
+const gsKeys = Object.keys(gst).length;
+gs.run('browseAsGuest()');
+check('sin cuenta: se ven los planes, sin datos de la demo', gs.run('document.getElementById("auth").hidden') === true && gs.run('state.guest') === true && gs.run('NOTIFICATIONS.length') === 0 && gs.run('ME.name') === '');
+gs.nav('plan/p1'); check('sin cuenta: la ficha de un plan se abre', gs.html('view-detail').includes('El himno de la Victoria'));
+gs.run('joinPlan("p2")');
+check('sin cuenta: apuntarse pide crear la cuenta, con el motivo', gs.run('state.auth && state.auth.step') === 'registro' && gs.html('auth').includes('Crea tu cuenta para apuntarte') && !gs.run('state.joined.has("p2")'));
+check('sin cuenta: se puede seguir mirando', gs.html('auth').includes('keepBrowsing()'));
+gs.run('keepBrowsing()');
+gs.nav('perfil'); check('sin cuenta: el perfil pide la cuenta', gs.run('state.auth && state.auth.step') === 'registro' && gs.html('auth').includes('tener tu perfil'));
+gs.run('keepBrowsing()'); gs.run('likePost(POSTS[0].id)');
+check('sin cuenta: dar me gusta pide la cuenta', gs.html('auth').includes('dar me gusta'));
+gs.run('keepBrowsing(); saveState()');
+check('sin cuenta: no se guarda nada en el navegador', Object.keys(gst).length === gsKeys && !Object.keys(gst).some(k => k.startsWith('planes-proto')));
+gs.run('joinPlan("p2")'); set(gs, 'f-id', 'invitada@plannet.app'); set(gs, 'f-pass', 'clave1234'); gs.run('submitRegister()');
+gs.run('document.getElementById("f-otp").value = state.otp.code; submitCode()'); set(gs, 'f-birth', '1998-03-03'); gs.run('document.getElementById("f-legal").checked = true; submitAge()');
+check('de mirar sin cuenta a crearla: ya se guarda', gs.run('state.guest') === false && Object.keys(gst).some(k => k.startsWith('planes-proto')));
+// Crear: portada a la vista, menú corto
+const c4 = createEnv({});
+c4.nav('crear-plan'); h = c4.html('view-page');
+check('crear plan: se ve la portada que tendrá, sin muestras de color', h.includes('class="cover-prev"') && h.includes('Foto del tema') && !h.includes('class="sw '));
+c4.run("setDraft('mode','online')"); check('crear plan: por videollamada, la portada de videollamada', c4.html('photo-prev').includes(c4.run('ONLINE_COVER')));
+c4.run('state.draft.photo = "data:image/jpeg;base64,QUJD"; refreshCoverPrev()');
+check('crear plan: con foto propia, "Cambiar" y quitarla', c4.html('photo-prev').includes('Cambiar') && c4.html('photo-prev').includes('clearPlanPhoto()') && !c4.html('photo-prev').includes('Foto del tema'));
+// Ajustes, perfil, avisos y chispas
+c4.nav('ajustes'); check('Ajustes se llama Ajustes', c4.html('view-page').includes('<span class="pb-title">Ajustes</span>') || c4.html('view-page').includes('>Ajustes<'));
+c4.nav('perfil'); h = c4.html('view-perfil');
+check('perfil: un nivel de pestañas con nombres', ['Publicado','Vividos','Reseñas','Etiquetas','Guardado'].every((x) => h.includes(`<span class="pt-l">${x}</span>`)) && !h.includes('origin-seg'));
+check('avisos emergentes arriba, sin tapar el botón principal', /\.toast\{position:absolute;left:50%;top:/.test(css));
+c4.nav('chispa/ch1'); h = c4.html('view-page');
+check('chispa ajena: reportar dentro del menú "···"', h.includes("openIdeaMenu('ch1')") && !h.includes('aria-label="Reportar la chispa"'));
+c4.run('openIdeaMenu("ch1")'); check('menú de la chispa: reportar', c4.html('overlay').includes('Reportar la chispa'));
 
 // --- Web instalable (PWA) ---
 const pdir = path.join(__dirname, '..', 'prototipo');

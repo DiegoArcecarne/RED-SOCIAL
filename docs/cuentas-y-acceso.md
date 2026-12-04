@@ -27,7 +27,7 @@ cuenta de demostración"). Las cuentas nuevas empiezan vacías, sin el contenido
 
 ## Registro
 
-1. **Bienvenida**: propuesta de valor y tres botones: crear cuenta, ya tengo cuenta y cuenta de demostración (solo en el prototipo).
+1. **Bienvenida**: propuesta de valor y los botones crear cuenta, ya tengo cuenta, **ver planes sin cuenta** y cuenta de demostración (solo en el prototipo).
 2. **Email o teléfono y contraseña.**
    - Email con formato válido.
    - Teléfono en formato internacional E.164. Los españoles de 9 cifras se completan con +34.
@@ -37,27 +37,29 @@ cuenta de demostración"). Las cuentas nuevas empiezan vacías, sin el contenido
    - Caduca a los 10 minutos y admite 5 intentos.
    - Se puede pedir otro a los 30 segundos.
    - El campo usa `autocomplete="one-time-code"` para que el móvil lo rellene solo.
-4. **Verificación en dos pasos (opcional)**: app autenticadora (recomendada), SMS o email. Si se activa, se confirma con un código. Se puede saltar y activarla después.
-5. **Edad y consentimientos.**
+4. **Edad y consentimientos.**
    - Fecha de nacimiento: si es menor de 18 años, no se crea la cuenta ni se guarda nada.
    - Aceptación en bloque de Términos, Privacidad y Código de conducta (obligatoria), con versión y fecha.
    - Novedades por email, aparte y desmarcado (opcional).
    - Ubicación, verificación de identidad y pagos se piden después, cuando hacen falta.
-6. **Se crea la cuenta** (Persona y su perfil personal) y se inicia sesión.
+5. **Se crea la cuenta** (Persona y su perfil personal) y se inicia sesión.
+
+La verificación en dos pasos (app autenticadora, SMS o email) ya no forma parte del alta: se activa en Ajustes ▸ Seguridad.
+
+## Mirar sin cuenta
+
+- Desde la bienvenida, "Ver planes sin cuenta": Descubrir, Mapa, fichas de planes, perfiles públicos, publicaciones, chispas, stories y la búsqueda.
+- Al apuntarse, escribir, comentar, dar me gusta, seguir, publicar o entrar en Perfil, Grupos, Mensajes, Notificaciones o la agenda, se abre el alta con el motivo ("Crea tu cuenta para apuntarte") y la opción "Seguir mirando sin cuenta".
+- No se guarda nada en el dispositivo ni en el servidor; en la app real, las peticiones van sin sesión y solo a lo público. Al crear la cuenta, se sigue desde ahí.
 
 ## Onboarding
 
-Cuatro pasos con indicador de progreso. Si se cierra la app, continúa en el paso donde lo dejó.
+Dos pasos con indicador de progreso. Si se cierra la app, continúa en el paso donde lo dejó.
 
-1. **Perfil.**
-   - Nombre (máx. 30) y nombre de usuario (3–30; minúsculas, números, punto y guion bajo; único).
-   - Foto, descripción (máx. 150), ciudad (opcional) e idiomas.
-   - Incluye el texto de confianza sobre la verificación.
+1. **Perfil**: nombre (máx. 30) y nombre de usuario (3–30; minúsculas, números, punto y guion bajo; único). La foto, la descripción, la ciudad y los idiomas se ponen después en Editar perfil.
 2. **Intereses**: al menos 3 categorías y la distancia de los planes (5, 10, 25 o 50 km).
-3. **Ubicación**: explicación y permiso del sistema. Rechazable: la app funciona sin ella.
-4. **A quién seguir**: primero locales y anfitriones verificados, después perfiles que comparten planes de tus intereses y perfiles destacados. Hay "Seguir a todos".
 
-Al terminar se entra al muro (Vividas) con contenido de quien sigues.
+Al terminar se entra a Descubrir ▸ Planes. La ubicación se pide en contexto. Las sugerencias de a quién seguir, que eran un paso del alta, están pendientes de llevarse a Publicaciones.
 
 ## Inicio de sesión, recuperación y seguridad
 
