@@ -11,13 +11,16 @@ const path = require('path');
 const vm = require('vm');
 
 const html = fs.readFileSync(path.join(__dirname, '..', 'prototipo', 'standalone.html'), 'utf8');
+const css = fs.readFileSync(path.join(__dirname, '..', 'prototipo', 'styles.css'), 'utf8');
 const code = (html.match(/<script>([\s\S]*?)<\/script>/) || [])[1];
 if (!code) { console.error('No se encuentra el <script> en standalone.html'); process.exit(1); }
 
 function makeEl() {
   return {
     _html: '', dataset: {}, style: {}, value: '', textContent: '', className: '', scrollTop: 0,
-    classList: { add() {}, remove() {}, toggle() {}, contains() { return false; } },
+    // Clases de verdad (sin relación con className): basta para comprobar estados como "sub".
+    classList: (() => { const c = new Set(); return { add: (...k) => k.forEach((x) => c.add(x)), remove: (...k) => k.forEach((x) => c.delete(x)),
+      toggle: (k, on) => { const v = on === undefined ? !c.has(k) : !!on; if (v) c.add(k); else c.delete(k); return v; }, contains: (k) => c.has(k) }; })(),
     set innerHTML(v) { this._html = v; }, get innerHTML() { return this._html; },
     set onclick(f) {}, querySelector() { return makeEl(); }, querySelectorAll() { return []; },
   };
@@ -1694,6 +1697,18 @@ check('registro: el aviso con el código se va al usarlo', uxr.run('document.get
 ux.nav('grupos'); h = ux.html('view-grupos');
 check('grupos: "1 plan", no "1 planes"', !/\b1 planes\b/.test(h) && /\b1 plan\b/.test(h));
 check('nombres acabados en punto no llevan otro', ux.run('endDot("Marina, Marco T.")') === 'Marina, Marco T.' && ux.run('endDot("Marina")') === 'Marina.');
+
+// --- Revisión de experiencia, bloque 2: navegación ---
+const nvg = createEnv({});
+const isSub = () => nvg.run('document.getElementById("phone").classList.contains("sub")');
+nvg.nav('feed'); const subFeed = isSub();
+nvg.nav('plan/p1'); const subPlan = isSub();
+nvg.nav('notificaciones'); const subNotif = isSub();
+nvg.nav('perfil'); const subPerfil = isSub();
+check('pantallas interiores sin cabecera de la app ni barra inferior; las secciones, con ellas', !subFeed && subPlan && subNotif && !subPerfil);
+check('la cabecera ya no lleva la etiqueta "prototipo"', !html.includes('<span class="tag">prototipo</span>'));
+nvg.nav('ajustes'); check('Ajustes dice que es una versión de prueba', nvg.html('view-page').includes('Versión de prueba'));
+check('barras fijas opacas y zonas de toque de 44 px', css.includes('.appbar{position:sticky;top:0;z-index:20;background:var(--bg);') && css.includes('width:44px;height:44px') && css.includes('.link-btn::after'));
 
 // --- Web instalable (PWA) ---
 const pdir = path.join(__dirname, '..', 'prototipo');
