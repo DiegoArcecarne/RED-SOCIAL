@@ -8,7 +8,7 @@ bloques, cada uno con su PR.
 |---|---|---|
 | 1. Errores | 1 a 12 | Hecho |
 | 2. Navegación | 13 a 17 y 29 | Hecho |
-| 3. Descubrir y ficha | 18 a 23 y 30 | Pendiente |
+| 3. Descubrir y ficha | 18 a 23 y 30 | Hecho |
 | 4. Crear y cuenta | 24 a 28 y 31 a 33 | Pendiente |
 
 ## Bloque 1: errores
@@ -61,16 +61,26 @@ bloques, cada uno con su PR.
 29. **Videollamada.** Ocupa la pantalla entera (sin las barras de la app), las caras son más
     bajas cuando hay muchas y los botones para pedir turno y salir quedan fijos abajo.
 
-## Bloque 3: Descubrir y ficha (pendiente)
+## Bloque 3: Descubrir y ficha
 
-18. Tarjetas de Descubrir con día y hora, "Gratis" o el precio en texto y "41 van".
-19. Un solo buscador en Descubrir (la barra); la lupa, en las demás secciones.
-20. Pestañas "Planes" y "Publicaciones"; historias como fila de círculos; menciones en Notificaciones.
-21. Ficha más corta y en orden: cuándo, dónde y precio; el plan; quién va; anfitrión; lugar;
-    reseñas. Presencia y seguridad al apuntarse; el SOS, compacto durante el plan.
-22. Icono de "Con aprobación": mano levantada o reloj de espera, no una marca de verificación.
-23. "3 visibles" pasa a "3 van" (y "3 que se ven" si hay pocos).
-30. Agenda semanal: juntar los días libres en una línea.
+18. **Tarjetas de Descubrir.** Cada una dice cuándo ("Ahora", "Hoy 22:00", "Mañana 20:30",
+    "sáb 21:30") y, debajo, el precio en texto y cuántos van ("Gratis · 41 van", "35 € · 6 van").
+    Sale el icono de la esquina, que confundía.
+19. **Un solo buscador.** En Descubrir ▸ Planes se queda la barra y la lupa de la cabecera se
+    esconde; en Publicaciones y en el resto de secciones vuelve la lupa.
+20. **Pestañas.** Descubrir tiene dos: Planes y Publicaciones. Las stories y los directos van
+    en la fila "Ahora mismo" arriba de Publicaciones ("Ver todo" abre su pantalla, `#/stories`).
+    Las menciones están en Notificaciones (`#/menciones`), y si hay alguna pendiente la
+    campana lleva un punto.
+21. **Ficha más corta y en orden.** Primero los avisos (cancelado, reconfirma, en revisión) y
+    el plan; luego entradas, tu plaza u organización, novedades, quién va, anfitrión y lugar.
+    "Tu presencia en el plan" solo sale si vas o lo organizas, y "Aquí ahora", a la hora del
+    plan. Seguridad: si no vas, solo "Reportar este plan"; si vas, contactos de confianza; el
+    botón SOS, durante el plan (o con una alerta activa).
+22. **"Con aprobación"** lleva una mano levantada; "Apuntarse", una entrada.
+23. **"3 visibles"** pasa a "3 van" (o "3 que se ven" en los planes pequeños).
+30. **Agenda semanal.** Los días libres seguidos van en una línea ("lun 30 a jue 3 · libres")
+    que abre la vista de día.
 
 ## Bloque 4: crear y cuenta (pendiente)
 

@@ -432,8 +432,20 @@ function arrivedSafe(planId){
   toast(trustedContacts().length ? 'Avisado: ' + contactNames().join(' y ') + ' saben que estás bien' : 'Anotado');
 }
 // Bloque "Seguridad" de la ficha del plan.
-function safetyBlock(p){
+function reportLink(p){ return `<button class="link-btn dim" onclick="reportPlan('${p.id}')">${ico('alert')} Reportar este plan</button>`; }
+// mode: 'full' (durante el plan o con un SOS activo: botón SOS), 'compact' (vas: contactos de confianza
+// y garantías, sin el SOS) o 'min' (aún no vas: solo reportar).
+function safetyBlock(p, mode){
+  mode = mode || 'full';
+  if (mode === 'min') return `<div class="block slim">${reportLink(p)}</div>`;
   const sos = activeSos(p.id), list = trustedContacts();
+  if (mode === 'compact') return `<div class="block" id="safety-${p.id}"><h4>Seguridad</h4>
+    ${list.length ? (planShared(p.id) ? `<div class="safe-row">${ico('check')}<span>Compartido con ${escapeHtml(contactNames().join(' y '))}</span></div>`
+        : `<button class="sh-row" onclick="shareWithContacts('${p.id}')">${ico('send')}<span>Compartir el plan con mis contactos de confianza</span>${ico('chevR')}</button>`)
+      : `<button class="sh-row" onclick="go('contactos-confianza')">${ico('user')}<span>Añade un contacto de confianza</span>${ico('chevR')}</button>`}
+    <p class="hint">${ico('alert')} Durante el plan tendrás aquí el botón SOS.</p>
+    ${reportLink(p)}
+  </div>`;
   return `<div class="block" id="safety-${p.id}"><h4>Seguridad</h4>
     ${sos ? `<div class="pl-banner bad">${ico('alert')}<div><b>Alerta SOS enviada</b><p>El equipo de seguridad la está atendiendo${sos.contacts.length ? (sos.contacts.length === 1 ? ' y lo sabe ' : ' y lo saben ') + escapeHtml(sos.contacts.join(' y ')) : ''}. Si estás en peligro, llama al 112.</p>
       <div class="pl-banner-b"><a class="ph-btn primary" href="tel:112">Llamar al 112</a><button class="ph-btn" onclick="closeSos('${sos.id}','usuario')">Estoy bien</button></div></div></div>` : ''}
@@ -443,7 +455,7 @@ function safetyBlock(p){
         : `<button class="sh-row" onclick="shareWithContacts('${p.id}')">${ico('send')}<span>Compartir el plan con mis contactos de confianza</span>${ico('chevR')}</button>`)
       : `<button class="sh-row" onclick="go('contactos-confianza')">${ico('user')}<span>Añade un contacto de confianza</span>${ico('chevR')}</button>`}
     <div class="trust-row"><span class="trust">${ico('pin')} Punto de encuentro en la app</span><span class="trust">${ico('chat')} Sin dar tu teléfono</span></div>
-    <button class="link-btn dim" onclick="reportPlan('${p.id}')">${ico('alert')} Reportar este plan</button>
+    ${reportLink(p)}
   </div>`;
 }
 function rerenderSafety(planId){ if (location.hash === '#/plan/' + planId) renderDetail(planId); }

@@ -540,6 +540,12 @@ function askNotifPermission(){
   if (typeof Notification === 'undefined'){ toast('Este navegador no permite avisos. Instala la app en el móvil.'); return; }
   Notification.requestPermission().then(r => { toast(r === 'granted' ? 'Avisos activados en este dispositivo' : 'Sin permiso para avisos'); renderNotifications(); });
 }
+// Entrada a las menciones (antes, una pestaña de Descubrir): cuántas esperan respuesta.
+function mentionsEntry(){
+  const pend = pendingMentions().length, all = myMentions().length;
+  return `<button class="ag-entry" onclick="go('menciones')"><span class="notif-ic">${ico('at')}</span>
+    <span class="notif-t"><b>Menciones</b>${pend ? `${pend} ${pend === 1 ? 'espera' : 'esperan'} tu respuesta` : (all ? 'Todas respondidas' : 'Aún nadie te ha mencionado')}<span>Quién te menciona o te etiqueta</span></span>${pend ? '<i class="conv-dot sm"></i>' : ''}${ico('chevR')}</button>`;
+}
 function renderNotifications(){
   const view = document.getElementById('view-page');
   const perm = typeof Notification === 'undefined' ? 'no' : Notification.permission;
@@ -552,6 +558,7 @@ function renderNotifications(){
       <span class="pb-title">Notificaciones</span><span class="pb-btns"><button class="pb-back" onclick="go('agenda')" aria-label="Agenda">${ico('calendar')}</button><button class="pb-back" onclick="openNotifPrefs()" aria-label="Preferencias">${ico('gear')}</button></span></div>
     <div class="page-body inbox">
       ${agendaEntry()}
+      ${mentionsEntry()}
       ${followRequestsHtml()}
       ${perm === 'default' ? `<button class="vg-inline" onclick="askNotifPermission()">${ico('bell')} Activa los avisos en este dispositivo para enterarte aunque no tengas la app abierta.</button>` : ''}
       ${fresh.length ? `<div class="notif-h"><span>Nuevas</span><button class="link-btn" onclick="markAllNotifs()">Marcar todo como leído</button></div>${fresh.map(item).join('')}` : ''}

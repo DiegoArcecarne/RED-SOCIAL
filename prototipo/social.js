@@ -438,10 +438,10 @@ const pendingMentions = () => myMentions().filter(m => mentionStatus(m.key) === 
 function answerMention(key, ok){
   ME.mentions = Object.assign({}, ME.mentions || {}, { [key]: ok ? 'aceptada' : 'rechazada' });
   if (!ok && key.startsWith('tag:')){ const po = POSTS.find(p => p.id === key.split(':')[1]); if (po) po.taggedUserIds = (po.taggedUserIds || []).filter(x => x !== 'me'); }
-  saveState(); toast(ok ? 'Aceptada: aparece en tu perfil' : 'Quitada: no se asocia a tu perfil'); updateMentionsDot(); renderContent();
+  saveState(); toast(ok ? 'Aceptada: aparece en tu perfil' : 'Quitada: no se asocia a tu perfil'); updateMentionsDot(); if (location.hash.startsWith('#/menciones')) renderMentionsPage(); else renderContent();
 }
 function updateMentionsDot(){
-  const b = document.querySelector && document.querySelector('.content-tabs button[data-tab="menciones"]');
+  const b = document.getElementById('notif-btn');   // las menciones están en Notificaciones
   if (b && b.classList) b.classList.toggle('has-dot', pendingMentions().length > 0);
 }
 function renderMentionsTab(){
