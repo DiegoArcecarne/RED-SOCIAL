@@ -202,7 +202,7 @@ Estética en modo oscuro tipo Instagram, minimalista, sin emojis (iconos SVG de 
    Tu entrada lleva un código para entrar a la zona. Pruébalo en *El himno de la Victoria*
    (gratis con Barra VIP) o *Rooftop Sunset Sessions* (18 € y Zona VIP 45 €). Al crear un
    plan: *Precio ▸ Entrada especial (zona VIP)*. Ver [`docs/pagos.md`](../docs/pagos.md).
-26. **Planes exclusivos de la app (lanzamiento)** — *Fiesta de lanzamiento de planes*: las
+26. **Planes exclusivos de la app (lanzamiento)** — *Fiesta de lanzamiento de Plannet*: las
    entradas solo se venden en la app, con cuenta verificada, a tu nombre y una por persona.
    Antes de la venta, cuenta atrás y *Avísame* (acceso anticipado si estás verificada);
    *Demo: abre la venta* para comprar. La web pública del plan dice "Entradas solo en la app"
@@ -217,6 +217,13 @@ Estética en modo oscuro tipo Instagram, minimalista, sin emojis (iconos SVG de 
    qué se tiene en cuenta y borrar el historial. Anuncios con "Patrocinado" en Vividas (uno
    cada 10 publicaciones) y en la búsqueda (busca *cine*). Ver
    [`docs/recomendacion-y-anuncios.md`](../docs/recomendacion-y-anuncios.md).
+28. **Revisión de experiencia, bloque 1: errores** — Crear plan exige título, lugar y fecha
+   futura (marca el campo y lleva a él). La ficha dice el día y la hora; un plan en curso,
+   "termina en". Un plan libre antes de la hora se guarda con *Me interesa · a mi agenda*
+   (la llegada se registra en su ventana; para probar, *Demo: registrar la llegada ya*).
+   Horas creíbles en los planes de ejemplo, nombre Plannet en todo, notificaciones en orden,
+   el aviso del código ya no tapa el registro, mapa sin pines solapados y plurales bien. Ver
+   [`docs/revision-experiencia.md`](../docs/revision-experiencia.md).
 
 **Privacidad en planes pequeños:** por debajo de 10 asistentes solo se cuentan los
 visibles, para que nadie pueda deducir quién fue en privado.

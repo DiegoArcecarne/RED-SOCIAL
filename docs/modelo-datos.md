@@ -248,7 +248,7 @@ erDiagram
         uuid id PK
         uuid plan_id FK
         uuid usuario_id FK
-        string estado "por_confirmar (desde una chispa, 24 h)|solicitada|aprobada|rechazada|confirmada|lista_espera|cancelada|cancelada_tarde|asistio|no_show"
+        string estado "por_confirmar (desde una chispa, 24 h)|interesado (plan libre: en su agenda, sin plaza)|solicitada|aprobada|rechazada|confirmada|lista_espera|cancelada|cancelada_tarde|asistio|no_show"
         int posicion_espera "si lista_espera"
         bool reconfirmado_dia
         decimal reembolsado

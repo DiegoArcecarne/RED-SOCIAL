@@ -1,0 +1,77 @@
+# Revisión de experiencia (diciembre de 2026)
+
+Recorrido completo del prototipo en un iPhone simulado (390 × 844), pantalla por pantalla.
+Salieron 33 puntos: 12 errores y 21 mejoras. Diego los validó todos y se hacen en cuatro
+bloques, cada uno con su PR.
+
+| Bloque | Puntos | Estado |
+|---|---|---|
+| 1. Errores | 1 a 12 | Hecho |
+| 2. Navegación | 13 a 17 y 29 | Pendiente |
+| 3. Descubrir y ficha | 18 a 23 y 30 | Pendiente |
+| 4. Crear y cuenta | 24 a 28 y 31 a 33 | Pendiente |
+
+## Bloque 1: errores
+
+1. **Se podía publicar un plan vacío** ("Plan sin título", "Plan creado desde el prototipo").
+   Ahora título, lugar y fecha futura son obligatorios. Si falta algo, el campo se marca en
+   rojo, se dice qué falta y se lleva hasta él. El lugar empieza sin elegir y la descripción
+   puede quedar vacía.
+2. **La ficha no decía qué día ni a qué hora era el plan.** Ahora la cabecera lleva
+   "Hoy · 22:00", "Mañana · 20:30" o "lun 7 dic · 21:30", y la cuenta atrás queda debajo.
+3. **Horas imposibles en los planes de ejemplo** (cena a las 10:30, cata a las 04:30). Cada
+   plan tiene ahora su hora fija; el día sigue siendo relativo a hoy. Los atardeceres usan la
+   hora de la puesta de sol del mes en Madrid. Las pruebas pasan a cualquier hora del día
+   (comprobado en los 25 husos de UTC−12 a UTC+12).
+4. **"En marcha · empieza en".** Un plan en curso dice "En marcha" (o "En directo") y
+   "termina en …"; uno terminado, "Terminado" con su fecha.
+5. **"Registrar mi llegada" horas antes y desde otra ciudad.** Fuera de la ventana de llegada
+   (1 h antes a 4 h después), un plan libre ofrece "Me interesa · a mi agenda" y, una vez
+   guardado, "En tu agenda · día y hora"; uno con plaza, "Tienes plaza · día y hora". Para la
+   demo queda el enlace "Demo: registrar la llegada ya".
+6. **Restos del nombre antiguo**: Pagos ("Stripe, no planes"), la cabecera y el remitente del
+   SMS del registro, y el plan "Fiesta de lanzamiento de planes". Todo dice Plannet.
+7. **Notificaciones "Anteriores" desordenadas.** Nuevas y anteriores van de la más reciente a
+   la más antigua.
+8. **El aviso con el código tapaba los pasos del registro.** Desaparece al usar el código.
+9. **El anuncio de la agenda salía antes que tu plan.** Al revisarlo no era así: el anuncio
+   ocupaba un día libre y la cata era al día siguiente. El código ya pone primero lo tuyo. Lo
+   que sí molesta, los días libres que ocupan media pantalla, es el punto 30.
+10. **Pines y nombres del mapa se pisaban** y el del plan secreto quedaba bajo el buscador.
+    Nuevas posiciones con margen y la leyenda en una sola fila.
+11. **Textos**: "1 planes" pasa a "1 plan", y los nombres acabados en punto ("Marco T.") no
+    llevan otro.
+12. **Las caras de "Quién asiste" cortaban las iniciales.** Menos solape y un borde del color
+    del bloque.
+
+## Bloque 2: navegación (pendiente)
+
+13. Doble cabecera en pantallas interiores: dejar solo flecha, título y su acción.
+14. Barra inferior solo en Descubrir, Mapa, Grupos y Perfil (no en ficha, crear, chat ni sala).
+15. Barras fijas con fondo opaco: no se debe leer el texto de debajo.
+16. Zonas de toque de 44 px (iconos de la barra superior y enlaces pequeños).
+17. Quitar la etiqueta "prototipo" de la barra superior y dejarla en Ajustes.
+29. Videollamada a pantalla completa, con los controles fijos abajo.
+
+## Bloque 3: Descubrir y ficha (pendiente)
+
+18. Tarjetas de Descubrir con día y hora, "Gratis" o el precio en texto y "41 van".
+19. Un solo buscador en Descubrir (la barra); la lupa, en las demás secciones.
+20. Pestañas "Planes" y "Publicaciones"; historias como fila de círculos; menciones en Notificaciones.
+21. Ficha más corta y en orden: cuándo, dónde y precio; el plan; quién va; anfitrión; lugar;
+    reseñas. Presencia y seguridad al apuntarse; el SOS, compacto durante el plan.
+22. Icono de "Con aprobación": mano levantada o reloj de espera, no una marca de verificación.
+23. "3 visibles" pasa a "3 van" (y "3 que se ven" si hay pocos).
+30. Agenda semanal: juntar los días libres en una línea.
+
+## Bloque 4: crear y cuenta (pendiente)
+
+24. Portada al crear: quitar los colores y enseñar la foto que se pondrá, con "Cambiar".
+25. Menú Crear: Plan y Chispa arriba; Publicación y Directo debajo; Grupo y Perfil profesional fuera.
+26. Registro corto: mirar planes sin cuenta y pedirla al apuntarse; verificación en dos pasos y
+    foto en Ajustes; perfil solo con nombre y usuario.
+27. Ajustes: engranaje y un solo nombre.
+28. Perfil: un solo nivel de pestañas con nombres cortos.
+31. Avisos emergentes arriba, sin tapar el botón principal.
+32. Espaciado entre texto y controles en Chispas y Buscar.
+33. Reportar una chispa, dentro del menú "···".

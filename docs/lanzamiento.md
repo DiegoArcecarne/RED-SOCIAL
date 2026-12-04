@@ -4,7 +4,7 @@ Mecánica para lanzar la app (y para promocionar planes después): un plan atrac
 entradas **solo se venden dentro de la app**, con **cuenta y verificación**. El plan hace de
 anuncio y cada entrada vendida trae una persona registrada y verificada, que es justo lo que
 necesita el piloto (`plan-validacion-madrid.md`, H1: registros y activación). El prototipo lo
-simula en `prototipo/lanzamiento.js` con *Fiesta de lanzamiento de planes*.
+simula en `prototipo/lanzamiento.js` con *Fiesta de lanzamiento de Plannet*.
 
 ## 1. Por qué funciona
 

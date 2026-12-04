@@ -80,7 +80,7 @@ function maskTo(to){ return to.includes('@') ? to.replace(/^(.).*(@.*)$/, '$1•
 function deliverCode(to, purpose, via){
   const code = String(Math.floor(100000 + Math.random() * 900000));
   state.otp = { code, purpose, to, via: via || (to.includes('@') ? 'email' : 'sms'), exp: Date.now() + OTP_TTL_MS, tries: 0, resendAt: Date.now() + OTP_RESEND_MS };
-  const from = state.otp.via === 'app' ? 'Autenticador' : (state.otp.via === 'email' ? 'Correo · Plannet' : 'SMS · planes');
+  const from = state.otp.via === 'app' ? 'Autenticador' : (state.otp.via === 'email' ? 'Correo · Plannet' : 'SMS · Plannet');
   showSimNotice(from, state.otp.via === 'app' ? `Código actual: ${code}` : `Tu código de Plannet es ${code}. Caduca en 10 minutos. No lo compartas con nadie.`, code);
   return code;
 }
@@ -89,6 +89,7 @@ function showSimNotice(from, text, code){
   n.innerHTML = `<button class="sim-in" onclick="fillCode('${code || ''}')"><span class="sim-app">${ico('chat')} ${escapeHtml(from)} · ahora</span><span>${escapeHtml(text)}</span>${code ? '<span class="sim-tap">Toca para rellenar</span>' : ''}</button>`;
   n.hidden = false; clearTimeout(n._t); n._t = setTimeout(() => { n.hidden = true; }, 12000);
 }
+function hideSimNotice(){ const n = document.getElementById('sim-note'); if (n){ n.hidden = true; clearTimeout(n._t); } }
 function fillCode(code){ const i = document.getElementById('f-otp'); if (i && code){ i.value = code; } const n = document.getElementById('sim-note'); if (n) n.hidden = true; }
 // Comprueba el código: caduca a los 10 min y admite 5 intentos.
 function checkOtp(input){
@@ -120,7 +121,7 @@ const ONBOARDING = ['perfil','intereses','ubicacion','seguir'];
 function authHead(title, back, sub){
   const i = ONBOARDING.indexOf(state.auth.step);
   return `<div class="au-top">${back ? `<button class="pb-back" onclick="${back}" aria-label="Atrás">${ico('chevL')}</button>` : '<span></span>'}
-    ${i >= 0 ? `<div class="au-steps" aria-label="Paso ${i+1} de ${ONBOARDING.length}">${ONBOARDING.map((_, k) => `<i class="${k <= i ? 'on' : ''}"></i>`).join('')}</div>` : '<span class="au-brand">planes</span>'}
+    ${i >= 0 ? `<div class="au-steps" aria-label="Paso ${i+1} de ${ONBOARDING.length}">${ONBOARDING.map((_, k) => `<i class="${k <= i ? 'on' : ''}"></i>`).join('')}</div>` : '<span class="au-brand">Plannet</span>'}
     <span style="width:34px"></span></div>
     <h2 class="au-h">${title}</h2>${sub ? `<p class="au-sub">${sub}</p>` : ''}
     ${state.auth.err ? `<p class="au-err" role="alert">${ico('alert')} ${escapeHtml(state.auth.err)}</p>` : ''}`;
@@ -196,6 +197,7 @@ function auCode(){
 function submitCode(){
   const err = checkOtp(val('f-otp')); if (err) return authErr(err);
   const o = state.otp; state.otp = null; state.auth.err = '';
+  hideSimNotice();   // el aviso con el código ya no hace falta: que no tape el paso siguiente
   if (o.purpose === 'registro') return showAuth('2fa');
   if (o.purpose === '2fa-alta'){ state.auth.data.pending.twoFA = state.auth.data.twoMethod; toast('Verificación en dos pasos activada'); return showAuth('edad'); }
   if (o.purpose === 'login2fa') return finishLogin(state.auth.data.accountId);
