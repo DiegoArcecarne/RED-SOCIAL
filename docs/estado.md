@@ -6,7 +6,7 @@ bloque.
 ## Dónde está todo
 
 - **Código y documentos**: este repositorio. Nada importante vive fuera.
-- **`main` tiene todo lo hecho hasta el PR #38** (se fusionó con todos los anteriores).
+- **`main` tiene todo lo hecho hasta el PR #41** (se fusionó con todos los anteriores).
   Las ramas nuevas salen de `main`; si hay PR abiertos sin fusionar, de la última rama.
 
 ## Qué está hecho (prototipo y especificación)
