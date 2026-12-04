@@ -23,6 +23,23 @@ const hoursTo = (p) => (p.when - Date.now()) / 3600000;
 function fmtHour(d){ return `${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`; }
 function dayWord(p){ const h = hoursTo(p); const d = new Date(p.when), n = new Date(); const t = new Date(n); t.setDate(n.getDate() + 1);
   if (d.toDateString() === n.toDateString()) return 'Hoy'; if (d.toDateString() === t.toDateString()) return 'Mañana'; return h < 0 ? 'Ya' : fmtWhen(d); }
+// Día y hora del plan, para la ficha: "Hoy · 22:00", "Mañana · 20:30", "sáb 13 dic · 21:30".
+function whenLabel(p){
+  const d = new Date(p.when), n = new Date(), t = new Date(n); t.setDate(n.getDate() + 1);
+  const dias = ['dom','lun','mar','mié','jue','vie','sáb'], meses = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+  const day = d.toDateString() === n.toDateString() ? 'Hoy' : d.toDateString() === t.toDateString() ? 'Mañana' : `${dias[d.getDay()]} ${d.getDate()} ${meses[d.getMonth()]}`;
+  return `${day} · ${fmtHour(d)}`;
+}
+const fmtLeft = (ms) => { const m = Math.max(1, Math.round(ms / 60000)); return m < 60 ? `${m} min` : `${Math.floor(m / 60)} h${m % 60 ? ' ' + (m % 60) + ' min' : ''}`; };
+// Dato de la ficha: cuánto falta, cuánto le queda si está en marcha, o que ya terminó.
+function whenKpi(p){
+  const start = new Date(p.when).getTime(), end = start + (p.durationMin || 180) * 60000, now = Date.now();
+  if (now < start) return `<div class="v">${fmtCountdown(new Date(start))}</div><div class="k">${ico('clock')} empieza en</div>`;
+  if (now <= end) return `<div class="v">${isOnline(p) ? 'En directo' : 'En marcha'}</div><div class="k">${ico('clock')} termina en ${fmtLeft(end - now)}</div>`;
+  return `<div class="v">Terminado</div><div class="k">${ico('clock')} ${whenLabel(p)}</div>`;
+}
+// Ventana real para registrar la llegada (desde 1 h antes hasta 4 h después), sin el atajo de la demo.
+function arrivalWindow(p){ const m = (Date.now() - new Date(p.when)) / 60000; return m >= -CHECKIN_BEFORE_MIN && m <= CHECKIN_AFTER_MIN; }
 function isHost(p){ return p.hostId === 'me'; }
 function canRunPlan(p){ return isHost(p) || canManage(p); }   // anfitrión, o admin del grupo organizador
 function isFull(p){ return p.joinType !== 'libre' && (p.joined || 0) >= p.groupMax; }
@@ -86,7 +103,7 @@ function joinPlan(id){
   const pay = p.paid && myPayment(id);
   if (isFull(p) && !(pay && pay.status === 'pendiente')) return joinWaitlist(id);
   if (p.paid && !(pay && pay.status === 'retenido')) return openCheckout(id);   // de pago: primero se paga (pagos.js)
-  completeJoin(id, 'Apuntado · te esperamos');
+  completeJoin(id, p.joinType === 'libre' ? 'En tu agenda · te avisamos antes' : 'Apuntado · te esperamos');
 }
 function completeJoin(id, msg){
   const p = getPlan(id); if (!p) return;
@@ -529,7 +546,8 @@ function renderNotifications(){
   const item = (n) => { const [icon] = NOTIF_TYPES[n.type] || [n.type === 'seguridad' ? 'shield' : 'bell'];
     return `<button class="notif ${n.read ? '' : 'unread'}" onclick="openNotif('${n.id}')"><span class="notif-ic">${ico(icon)}</span>
       <span class="notif-t">${escapeHtml(n.text)}<span>${minLabel(notifAge(n))}</span></span>${n.read ? '' : '<i class="conv-dot sm"></i>'}</button>`; };
-  const fresh = NOTIFICATIONS.filter(n => !n.read), old = NOTIFICATIONS.filter(n => n.read);
+  const byAge = (a, b) => notifAge(a) - notifAge(b);   // de la más reciente a la más antigua
+  const fresh = NOTIFICATIONS.filter(n => !n.read).sort(byAge), old = NOTIFICATIONS.filter(n => n.read).sort(byAge);
   view.innerHTML = `<div class="page-bar"><button class="pb-back" onclick="history.back()" aria-label="Atrás">${ico('chevL')}</button>
       <span class="pb-title">Notificaciones</span><span class="pb-btns"><button class="pb-back" onclick="go('agenda')" aria-label="Agenda">${ico('calendar')}</button><button class="pb-back" onclick="openNotifPrefs()" aria-label="Preferencias">${ico('gear')}</button></span></div>
     <div class="page-body inbox">

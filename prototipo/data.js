@@ -16,19 +16,33 @@ const CATEGORIES = [
 
 // Lugares (entidad persistente). x/y = posición % sobre el mapa estilizado.
 const PLACES = [
-  { id: 'victoria',  name: 'Vermutería Victoria', kind: 'negocio', verified: true,  city: 'Burgos', category: 'gastro',  hashtag: '#himnovictoria',     x: 22, y: 30, rating: 4.8 },
-  { id: 'azotea',    name: 'Azotea Círculo',      kind: 'negocio', verified: true,  city: 'Madrid', category: 'fiesta',  hashtag: '#rooftopmadrid',     x: 54, y: 44, rating: 4.6 },
-  { id: 'debod',     name: 'Templo de Debod',     kind: 'publico', verified: false, city: 'Madrid', category: 'outdoor', hashtag: '#atardecerdebod',    x: 40, y: 52, rating: 4.9 },
-  { id: 'retiro',    name: 'Parque del Retiro',   kind: 'publico', verified: false, city: 'Madrid', category: 'outdoor', hashtag: '#retiromorning',     x: 66, y: 60, rating: 4.7 },
-  { id: 'clamores',  name: 'Sala Clamores',       kind: 'negocio', verified: false, city: 'Madrid', category: 'cultura', hashtag: '#clamoresjazz',      x: 60, y: 30, rating: 4.5 },
-  { id: 'sierra',    name: 'Mirador de la Sierra', kind: 'publico', verified: false, city: 'Madrid', category: 'deporte', hashtag: '#trailamanecer',     x: 30, y: 68, rating: 4.8 },
-  { id: 'secreto',   name: 'Lugar por desvelar',  kind: 'publico', verified: false, city: 'Madrid', category: 'gastro',  hashtag: '#cenasecretamadrid', x: 48, y: 22, rating: 4.9, secret: true },
-  { id: 'lavapies',  name: 'Plaza de Lavapiés',   kind: 'publico', verified: false, city: 'Madrid', category: 'viajeros', hashtag: '#tapasviajeros',    x: 72, y: 46, rating: 4.6 },
+  { id: 'victoria',  name: 'Vermutería Victoria', kind: 'negocio', verified: true,  city: 'Burgos', category: 'gastro',  hashtag: '#himnovictoria',     x: 22, y: 32, rating: 4.8 },
+  { id: 'azotea',    name: 'Azotea Círculo',      kind: 'negocio', verified: true,  city: 'Madrid', category: 'fiesta',  hashtag: '#rooftopmadrid',     x: 42, y: 47, rating: 4.6 },
+  { id: 'debod',     name: 'Templo de Debod',     kind: 'publico', verified: false, city: 'Madrid', category: 'outdoor', hashtag: '#atardecerdebod',    x: 22, y: 62, rating: 4.9 },
+  { id: 'retiro',    name: 'Parque del Retiro',   kind: 'publico', verified: false, city: 'Madrid', category: 'outdoor', hashtag: '#retiromorning',     x: 64, y: 72, rating: 4.7 },
+  { id: 'clamores',  name: 'Sala Clamores',       kind: 'negocio', verified: false, city: 'Madrid', category: 'cultura', hashtag: '#clamoresjazz',      x: 76, y: 28, rating: 4.5 },
+  { id: 'sierra',    name: 'Mirador de la Sierra', kind: 'publico', verified: false, city: 'Madrid', category: 'deporte', hashtag: '#trailamanecer',     x: 32, y: 84, rating: 4.8 },
+  { id: 'secreto',   name: 'Lugar por desvelar',  kind: 'publico', verified: false, city: 'Madrid', category: 'gastro',  hashtag: '#cenasecretamadrid', x: 52, y: 30, rating: 4.9, secret: true },
+  { id: 'lavapies',  name: 'Plaza de Lavapiés',   kind: 'publico', verified: false, city: 'Madrid', category: 'viajeros', hashtag: '#tapasviajeros',    x: 76, y: 52, rating: 4.6 },
 ];
 
 // Helper: fecha futura a partir de ahora
 // Redondeado al cuarto de hora, como las horas reales de un plan.
 const hoursFromNow = (h) => new Date(Math.round((Date.now() + h * 3600 * 1000) / 900000) * 900000);
+// Planes de ejemplo a una hora del día creíble: el día sale de "dentro de unas h horas" y la hora
+// es fija (una cena a las 21:30, no a las 10:30). Si esa hora ya ha pasado, pasa al día siguiente.
+const atClock = (h, hhmm, gapMin = 30) => {
+  // hhmm puede ser una lista de horas posibles: se toma la primera que llegue después del margen.
+  const opts = [].concat(hhmm).map(t => {
+    const [hh, mm] = t.split(':').map(Number), d = new Date(Date.now() + h * 3600 * 1000);
+    d.setHours(hh, mm, 0, 0);
+    while (d.getTime() < Date.now() + gapMin * 60000) d.setDate(d.getDate() + 1);
+    return d;
+  });
+  return opts.sort((a, b) => a - b)[0];
+};
+// Hora de la puesta de sol aproximada en Madrid según el mes (para atardeceres).
+const SUNSET = ['17:45','18:15','19:30','20:45','21:15','21:30','21:30','21:00','20:15','19:30','18:00','17:30'][new Date().getMonth()];
 
 // Planes (unidad atómica). level: 1 ancla recurrente, 2 usuario gratuito, 3 pago curado.
 const PLANS = [
@@ -36,7 +50,7 @@ const PLANS = [
     id: 'p1', title: 'El himno de la Victoria', placeId: 'victoria', category: 'gastro',
     level: 1, paid: false, price: 0, recurring: true,
     host: { name: 'Vermutería Victoria', business: true, verified: true, rating: 4.8, reliability: 99 },
-    when: hoursFromNow(5), groupMin: 10, groupMax: 60, joined: 41,
+    when: atClock(5, '22:00'), groupMin: 10, groupMax: 60, joined: 41,
     gradient: 'g-wine',
     summary: 'Cada noche a las 22:00, todo el bar canta. El ritual de Burgos que ya tiene gente: solo súmate.',
     secret: false,
@@ -45,7 +59,7 @@ const PLANS = [
     id: 'p2', title: 'Atardecer en el Templo de Debod', placeId: 'debod', category: 'outdoor',
     level: 2, paid: false, price: 0, recurring: false,
     host: { name: 'Lucía R.', business: false, verified: true, rating: 4.9, reliability: 96 },
-    when: hoursFromNow(28), groupMin: 4, groupMax: 15, joined: 9,
+    when: atClock(28, SUNSET), groupMin: 4, groupMax: 15, joined: 9,
     gradient: 'g-sunset',
     summary: 'Quedada para ver el mejor atardecer de Madrid. Traed manta y algo para picar.',
     updates: [
@@ -57,7 +71,7 @@ const PLANS = [
     id: 'p3', title: 'Rooftop Sunset Sessions', placeId: 'azotea', category: 'fiesta',
     level: 3, paid: true, price: 18, recurring: false,
     host: { name: 'Azotea Círculo', business: true, verified: true, rating: 4.6, reliability: 98 },
-    when: hoursFromNow(52), groupMin: 20, groupMax: 80, joined: 63,
+    when: atClock(52, SUNSET), groupMin: 20, groupMax: 80, joined: 63,
     gradient: 'g-grape',
     summary: 'DJ set al atardecer en una de las mejores azoteas del centro. Primera consumición incluida.',
     updates: [
@@ -69,7 +83,7 @@ const PLANS = [
     id: 'p4', title: 'Cena secreta · lugar por desvelar', placeId: 'secreto', category: 'gastro',
     level: 3, paid: true, price: 35, recurring: false,
     host: { name: 'Mesa 0 · Originals', business: true, verified: true, rating: 4.9, reliability: 100 },
-    when: hoursFromNow(74), groupMin: 6, groupMax: 8, joined: 6,
+    when: atClock(74, '21:30'), groupMin: 6, groupMax: 8, joined: 6,
     gradient: 'g-dark',
     summary: 'Ocho desconocidos, un menú de autor y una ubicación que se revela 2 horas antes. El secreto es parte del plan.',
     secret: true,
@@ -78,7 +92,7 @@ const PLANS = [
     id: 'p5', title: 'Trail al amanecer en la Sierra', placeId: 'sierra', category: 'deporte',
     level: 1, paid: false, price: 0, recurring: true,
     host: { name: 'Club Amanecer Trail', business: false, verified: true, rating: 4.8, reliability: 97 },
-    when: hoursFromNow(20), groupMin: 5, groupMax: 20, joined: 12,
+    when: atClock(20, '08:00'), groupMin: 5, groupMax: 20, joined: 12,
     gradient: 'g-forest',
     summary: 'Ruta suave de 8 km para ver salir el sol. Ritmo de grupo, nadie se queda atrás.',
     secret: false,
@@ -87,7 +101,7 @@ const PLANS = [
     id: 'p6', title: 'Ruta de tapas para viajeros', placeId: 'lavapies', category: 'viajeros',
     level: 2, paid: false, price: 0, recurring: false,
     host: { name: 'Marco T.', business: false, verified: true, rating: 4.7, reliability: 92 },
-    when: hoursFromNow(31), groupMin: 4, groupMax: 12, joined: 7,
+    when: atClock(31, '20:30'), groupMin: 4, groupMax: 12, joined: 7,
     gradient: 'g-sunset',
     summary: '¿Recién llegado a Madrid? Tapeo por Lavapiés con gente que también está de paso.',
     secret: false,
@@ -96,7 +110,7 @@ const PLANS = [
     id: 'p7', title: 'Jazz íntimo en Clamores', placeId: 'clamores', category: 'cultura',
     level: 3, paid: true, price: 14, recurring: false,
     host: { name: 'Sala Clamores', business: true, verified: true, rating: 4.5, reliability: 96 },
-    when: hoursFromNow(46), groupMin: 10, groupMax: 40, joined: 40,
+    when: atClock(46, '21:00'), groupMin: 10, groupMax: 40, joined: 40,
     gradient: 'g-grape',
     summary: 'Directo de jazz en formato reducido. Vente solo o con quien quieras: la sala hace el resto.',
     secret: false,
@@ -105,7 +119,7 @@ const PLANS = [
     id: 'p8', title: 'Yoga al sol en el Retiro', placeId: 'retiro', category: 'bienestar',
     level: 2, paid: false, price: 0, recurring: true,
     host: { name: 'Ana P.', business: false, verified: true, rating: 4.9, reliability: 98 },
-    when: hoursFromNow(15), groupMin: 3, groupMax: 18, joined: 10,
+    when: atClock(15, '10:30'), groupMin: 3, groupMax: 18, joined: 10,
     gradient: 'g-forest',
     summary: 'Sesión de 45 min para empezar el sábado con calma. Trae esterilla.',
     secret: false,
@@ -114,7 +128,8 @@ const PLANS = [
     id: 'p9', title: 'Cata de vinos naturales', placeId: 'clamores', category: 'gastro',
     level: 3, paid: true, price: 22, recurring: false,
     host: { name: 'Vinos Vivos', business: true, verified: true, rating: 4.7, reliability: 97 },
-    when: hoursFromNow(20), groupMin: 8, groupMax: 24, joined: 15,
+    // Siempre entre 2,5 y 20 h: es el plan con la reconfirmación del día.
+    when: atClock(0, ['13:00', '19:30'], 150), groupMin: 8, groupMax: 24, joined: 15,
     gradient: 'g-wine',
     summary: 'Seis referencias de vino natural con un sumiller que te lo cuenta sin pretensiones.',
     secret: false,
@@ -129,7 +144,7 @@ const PLANS = [
     id: 'p10', title: 'Running club al anochecer', placeId: 'retiro', category: 'deporte',
     level: 1, paid: false, price: 0, recurring: true,
     host: { name: 'Madrid Night Runners', business: false, verified: true, rating: 4.8, reliability: 95 },
-    when: hoursFromNow(9), groupMin: 6, groupMax: 30, joined: 18,
+    when: atClock(9, '19:00'), groupMin: 6, groupMax: 30, joined: 18,
     gradient: 'g-dark',
     summary: '5 km a ritmo suave por el Retiro. Grupos por nivel, nadie corre solo.',
     secret: false,
@@ -138,7 +153,7 @@ const PLANS = [
     id: 'p11', title: 'Mercado de diseño independiente', placeId: 'lavapies', category: 'cultura',
     level: 2, paid: false, price: 0, recurring: false,
     host: { name: 'Carla D.', business: false, verified: true, rating: 4.6, reliability: 90 },
-    when: hoursFromNow(34), groupMin: 4, groupMax: 25, joined: 11,
+    when: atClock(34, '11:00'), groupMin: 4, groupMax: 25, joined: 11,
     gradient: 'g-grape',
     summary: 'Vuelta por los puestos de creadores locales y caña final con el grupo.',
     secret: false,
@@ -147,7 +162,7 @@ const PLANS = [
     id: 'p12', title: 'Cine de verano en azotea', placeId: 'azotea', category: 'cultura',
     level: 3, paid: true, price: 12, recurring: false,
     host: { name: 'Azotea Círculo', business: true, verified: true, rating: 4.6, reliability: 98 },
-    when: hoursFromNow(60), groupMin: 15, groupMax: 50, joined: 29,
+    when: atClock(60, '22:00'), groupMin: 15, groupMax: 50, joined: 29,
     gradient: 'g-sunset',
     summary: 'Proyección bajo las estrellas con manta y palomitas incluidas.',
     secret: false,
@@ -174,7 +189,7 @@ const PLANS = [
     id: 'p14', title: 'Iniciación al ajedrez por videollamada', placeId: null, category: 'cultura',
     level: 2, paid: false, price: 0, recurring: false, hostId: 'marco',
     host: { name: 'Marco T.', business: false, verified: true, rating: 4.9, reliability: 99 },
-    when: hoursFromNow(30), durationMin: 60, groupMin: 2, groupMax: 12, joined: 7,
+    when: atClock(30, '19:00'), durationMin: 60, groupMin: 2, groupMax: 12, joined: 7,
     joinType: 'apuntado', approval: 'automatica', online: { visibility: 'publica', comments: false, join: 'libre' },
     gradient: 'g-dark',
     summary: 'Clase para empezar desde cero: movimientos, primeras aperturas y una partida comentada. Con cámara, hasta 12 personas; si solo quieres mirar, entra sin apuntarte.',
@@ -184,7 +199,7 @@ const PLANS = [
     id: 'p15', title: 'Club de lectura: Panza de burro', placeId: null, category: 'cultura',
     level: 2, paid: false, price: 0, recurring: false, hostId: 'sara',
     host: { name: 'Sara M.', business: false, verified: true, rating: 4.7, reliability: 97 },
-    when: hoursFromNow(50), durationMin: 90, groupMin: 2, groupMax: 6, joined: 4,
+    when: atClock(50, '20:00'), durationMin: 90, groupMin: 2, groupMax: 6, joined: 4,
     joinType: 'apuntado', approval: 'manual', online: { visibility: 'privada', comments: false, join: 'aprobacion' },
     gradient: 'g-sunset',
     summary: 'Comentamos la novela de Andrea Abreu. Grupo pequeño y privado: solo entra quien está apuntado.',
@@ -193,10 +208,10 @@ const PLANS = [
   /* Exclusivo de la app (lanzamiento.js): la venta abre a una hora anunciada y solo aquí, con
      cuenta verificada. waiting: lista de aviso; signups: registros llegados por su enlace. */
   {
-    id: 'p16', title: 'Fiesta de lanzamiento de planes', placeId: 'azotea', category: 'fiesta',
+    id: 'p16', title: 'Fiesta de lanzamiento de Plannet', placeId: 'azotea', category: 'fiesta',
     level: 3, paid: true, price: 12, recurring: false, hostId: 'azotea',
     host: { name: 'Azotea Círculo', business: true, verified: true, rating: 4.6, reliability: 98 },
-    when: hoursFromNow(24 * 9), durationMin: 300, groupMin: 40, groupMax: 150, joined: 0,
+    when: atClock(24 * 9, '20:00'), durationMin: 300, groupMin: 40, groupMax: 150, joined: 0,
     joinType: 'apuntado', approval: 'automatica',
     exclusive: { salesAt: hoursFromNow(50).getTime(), earlyHours: 24, waiting: 1240, signups: 312, sold: 0 },
     gradient: 'g-grape',

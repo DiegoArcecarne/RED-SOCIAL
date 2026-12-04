@@ -113,6 +113,8 @@ function fmtWhen(date){
 }
 function sizeBucket(p){ if (p.groupMax<=8) return 'intimo'; if (p.groupMax<=20) return 'mediano'; return 'grande'; }
 function sizeLabel(p){ return {intimo:'Íntimo',mediano:'Mediano',grande:'Grande'}[sizeBucket(p)]; }
+const endDot = (t) => /\.$/.test(t) ? t : t + '.';   // "Marco T." no lleva otro punto
+const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 function initials(name){ return name.split(' ').slice(0,2).map(w=>w[0]).join('').toUpperCase(); }
 function rating(n){ return `<span class="rate">${ico('star')} ${n}</span>`; }
 function freeIcon(p){ return p.secret ? ico('lock') : (p.paid ? ico('euro') : ico('ticket')); }
@@ -1499,7 +1501,10 @@ function renderDetail(id){
   else if (isHost(p)) cta = `<button class="btn-join" onclick="openHostQr('${p.id}')">${ico('grid')} Mostrar QR de llegada</button>`;
   else if (!isVerified() && !attended && !joined) cta = `<button class="btn-join" onclick="requireVerified('Verifica tu identidad para ir a este plan', () => renderDetail('${p.id}'))">${ico('shield')} Verifícate para ir</button>`;
   else if (attended) cta = `<button class="btn-join done" disabled>${ico('check')} Asististe · verificado</button>`;
-  else if (libre || joined) cta = `<button class="btn-join" onclick="openCheckin('${p.id}')">${ico('geo')} Registrar mi llegada</button>`;
+  else if ((libre || joined) && arrivalWindow(p)) cta = `<button class="btn-join" onclick="openCheckin('${p.id}')">${ico('geo')} Registrar mi llegada</button>`;
+  // Antes de la hora no se registra la llegada: en un plan libre, se guarda en la agenda.
+  else if (joined) cta = `<button class="btn-join done" onclick="go('agenda')">${ico('calendar')} ${libre ? 'En tu agenda' : 'Tienes plaza'} · ${whenLabel(p)}</button>`;
+  else if (libre) cta = `<button class="btn-join" onclick="joinPlan('${p.id}')">${ico('calendar')} Me interesa · a mi agenda</button>`;
   else if (((p.ideaInvites || []).find(v => v.userId === 'me') || {}).status === 'pendiente') cta = `<button class="btn-join" onclick="answerPlanInvite('${p.id}','me',true)">${ico('check')} Sí, voy</button>`;
   else if (toPay) cta = `<button class="btn-join" onclick="openCheckout('${p.id}')">${ico('card')} Pagar ${money(p.price)} y confirmar</button>`;
   else if (waiting) cta = `<button class="btn-join done" disabled>${ico('clock')} Lista de espera · puesto ${waiting}</button>`;
@@ -1579,19 +1584,21 @@ function renderDetail(id){
           ${isExclusive(p)?`<span class="tag tag-line">${ico('lock')} Solo en la app</span>`:''}
         </div>
         <h2>${escapeHtml(p.title)}</h2>
+        <div class="hero-when">${ico('calendar')} ${whenLabel(p)}</div>
         <div class="hero-loc">${isOnline(p) ? `${ico('video')} Videollamada · ${escapeHtml(onlineSummary(p))}` : `${ico('pin')} ${p.secret||hideExact?'Zona aprox. · Madrid':(place?place.name+' · '+place.city:escapeHtml(p.meetPoint||'Madrid'))}`}</div>
       </div>
     </div>
     <div class="detail-body">
       <div class="kpis">
-        <div class="kpi"><div class="v">${fmtCountdown(p.when)}</div><div class="k">${ico('clock')} empieza en</div></div>
+        <div class="kpi">${whenKpi(p)}</div>
         <div class="kpi"><div class="v">${libre?'Libre':(full?'Completo':sizeLabel(p))}</div><div class="k">${ico('users')} ${libre?'sin aforo':(full?(p.waitlist.length+' en espera'):(p.joined||0)+' de '+p.groupMax)}</div></div>
         <div class="kpi"><div class="v">${av.n}</div><div class="k">${ico('geo')} ${av.below?'visibles':'asistentes'}</div></div>
       </div>
       ${p.secret?`<div class="secret-note"><span class="sn-ic">${ico('lock')}</span><p>La ubicación exacta se revela 2 horas antes del plan. El secreto es parte de la experiencia.</p></div>`:''}
-      <div class="block"><h4>El plan</h4><p>${escapeHtml(p.summary)}</p>
+      <div class="block"><h4>El plan</h4>${p.summary ? `<p>${escapeHtml(p.summary)}</p>` : ""}
         ${p.meetPoint ? `<p class="hint">${ico('pin')} Punto de encuentro: <b>${escapeHtml(p.meetPoint)}</b></p>` : ''}
-        <p class="hint">${isOnline(p)?(manual?'Por videollamada, con aprobación: pide tu plaza en la llamada y decide el anfitrión. ':'Por videollamada: apúntate para entrar con cámara y micro. ')+'Cuentas como asistente al pasar 10 minutos en la llamada.':manual?'Plan con aprobación: envía una solicitud; el creador o los admins la aceptan o rechazan.':(libre?'Plan libre: no hace falta apuntarse. Al llegar, registras tu asistencia con el QR del anfitrión.':'Plan apuntado: hay que apuntarse. Al llegar, registras tu asistencia con el QR del anfitrión.')}</p>
+        <p class="hint">${isOnline(p)?(manual?'Por videollamada, con aprobación: pide tu plaza en la llamada y decide el anfitrión. ':'Por videollamada: apúntate para entrar con cámara y micro. ')+'Cuentas como asistente al pasar 10 minutos en la llamada.':manual?'Plan con aprobación: envía una solicitud; el creador o los admins la aceptan o rechazan.':(libre?'Plan libre: no hace falta reservar. Guárdalo en tu agenda y te avisamos antes; al llegar, registras tu asistencia con el QR del anfitrión.':'Plan apuntado: hay que apuntarse. Al llegar, registras tu asistencia con el QR del anfitrión.')}</p>
+        ${DEMO_CHECKIN_ANYTIME && !isOnline(p) && (libre || joined) && !attended && !isHost(p) && !arrivalWindow(p) && !isCancelled(p) ? `<button class="link-btn" onclick="openCheckin('${p.id}')">${ico('geo')} Demo: registrar la llegada ya</button>` : ''}
       </div>
       ${exclusiveBlock(p)}
       ${ticketsBlock(p)}
@@ -1662,7 +1669,7 @@ function renderRequests(planId){
   view.innerHTML = pageHead('Solicitudes de asistencia') + `
     <div class="page-body">
       <div class="block"><h4>${escapeHtml(p.title)}</h4>
-        ${group?`<p class="hint">Aprueban los admins del grupo <b>${escapeHtml(group.name)}</b>: ${admins.map(a=>escapeHtml(a.name)).join(', ')}.</p>`
+        ${group?`<p class="hint">Aprueban los admins del grupo <b>${escapeHtml(group.name)}</b>: ${endDot(admins.map(a=>escapeHtml(a.name)).join(', '))}</p>`
                 :'<p class="hint">Las aprueba el creador del plan.</p>'}
       </div>
       <div class="block"><h4>Solicitudes (${reqs.filter(r=>r.status==='pendiente').length} pendientes)</h4>${rowsHtml}</div>
@@ -2105,7 +2112,7 @@ function renderGroups(){
     return `<button class="group-card" onclick="go('grupo/${g.id}')">
       <span class="group-cover ${g.gradient}">${ico('group')}</span>
       <span class="gc-info"><span class="gc-n">${escapeHtml(g.name)}</span>
-        <span class="gc-m">${g.members.length} miembros · ${g.planIds.length} planes</span></span>
+        <span class="gc-m">${plural(g.members.length, 'miembro', 'miembros')} · ${plural(g.planIds.length, 'plan', 'planes')}</span></span>
       ${mine?roleBadge(mine.role):''}<span class="pl-arrow">${ico('chevR')}</span></button>`;
   }).join('');
   view.innerHTML = `
@@ -2127,7 +2134,7 @@ function renderGroupDetail(id){
       <div class="group-hero ${g.gradient}">${ico('group')}</div>
       <p class="bio">${escapeHtml(g.about)}</p>
       <div class="block"><h4>Miembros (${g.members.length})</h4>${members}
-        <p class="hint">Las solicitudes de asistencia a los planes del grupo las aprueban los admins: <b>${admins.map(escapeHtml).join(', ')}</b>.</p></div>
+        <p class="hint">Las solicitudes de asistencia a los planes del grupo las aprueban los admins: <b>${admins.map(escapeHtml).join(', ')}</b>${/\.$/.test(admins[admins.length - 1] || '') ? '' : '.'}</p></div>
       <div class="block"><h4>Planes del grupo</h4>${plans}
         <button class="btn-ghost" onclick="state.pendingGroup='${g.id}';go('crear-plan')">${ico('plus')} Crear plan en el grupo</button></div>
     </div>`;
@@ -2204,7 +2211,7 @@ function renderCreatePlan(){
       ${onlineFormFields(d)}
       <div class="field" id="place-field" ${d.mode==='online'?'hidden':''}><label>Lugar</label>
         <div class="mini-map">${ico('map')} Selecciona en el mapa</div>
-        <select id="f-place">${PLACES.map(pl=>`<option value="${pl.id}" ${pf.placeId===pl.id?'selected':''}>${pl.name} · ${pl.city}</option>`).join('')}</select></div>
+        <select id="f-place"><option value="" ${pf.placeId?'':'selected'} disabled>Elige un lugar</option>${PLACES.map(pl=>`<option value="${pl.id}" ${pf.placeId===pl.id?'selected':''}>${pl.name} · ${pl.city}</option>`).join('')}</select></div>
       <div class="field"><label>Fecha y hora</label><input id="f-date" type="datetime-local" value="${escapeHtml(pf.date || '')}" /></div>
       <div class="field" id="size-field" ${d.mode==='online'?'hidden':''}><label>Tamaño de grupo</label>
         <div class="iseg" id="d-size">${sizes.map(([v,l,n])=>`<button data-v="${v}" class="${d.size===v?'active':''}" onclick="setDraft('size','${v}')">${ico(n)}<span>${l}</span></button>`).join('')}</div></div>
@@ -2262,16 +2269,37 @@ function publishPlan(){
   const vipErr = vipDraftError(); if (vipErr){ toast(vipErr); return; }   // entrada especial (entradas.js)
   if (state.draft.vip && !payoutsReady()){ state.draft.priceValue = val('f-price'); toast('Para vender entradas, configura antes tus cobros'); go('cobros'); return; }
   if (!userMod('me').canHost){ toast('Moderación te ha retirado la opción de organizar planes. Mira Ajustes ▸ Estado de tu cuenta'); return; }
+  const bad = planFormError(); if (bad){ markInvalid(bad.id, bad.msg); return; }
   const pf = state.draft.prefill || {};   // si viene de una chispa y el campo llega vacío
-  const title = clip(val('f-title') || pf.title, 'planTitle') || 'Plan sin título';
-  const desc = clip(val('f-desc') || pf.desc, 'planDesc') || 'Plan creado desde el prototipo.';
+  const title = clip(val('f-title') || pf.title, 'planTitle');
+  const desc = clip(val('f-desc') || pf.desc, 'planDesc') || '';
   guardText(title + '\n' + desc, { kind:'plan' }, flag => commitPlan(title, desc, flag));
+}
+// Lo mínimo para publicar: título, lugar (si es en persona) y una fecha futura.
+// Si falta algo, se dice qué y se lleva al campo; nunca se rellena por su cuenta.
+function planFormError(){
+  const d = state.draft, pf = d.prefill || {};
+  if (String(val('f-title') || pf.title || '').trim().length < 3) return { id:'f-title', msg:'Ponle un título al plan' };
+  if (d.mode !== 'online' && !val('f-place')) return { id:'f-place', msg:'Elige dónde es el plan' };
+  const raw = val('f-date') || pf.date || '';
+  if (!raw) return { id:'f-date', msg:'Elige el día y la hora del plan' };
+  if (!(new Date(raw).getTime() > Date.now())) return { id:'f-date', msg:'La fecha del plan tiene que ser futura' };
+  return null;
+}
+function markInvalid(id, msg){
+  toast(msg);
+  const el = document.getElementById(id); if (!el) return;
+  const f = el.closest ? el.closest('.field') : null;
+  if (f && f.classList) f.classList.add('invalid');
+  if (el.setAttribute) el.setAttribute('aria-invalid', 'true');
+  if (el.addEventListener) el.addEventListener('input', () => { if (f && f.classList) f.classList.remove('invalid'); el.removeAttribute && el.removeAttribute('aria-invalid'); }, { once:true });
+  if (el.scrollIntoView) el.scrollIntoView({ block:'center', behavior:'smooth' });
+  if (el.focus) el.focus();
 }
 function commitPlan(title, desc, flag){
   const d = state.draft;
   const placeId = val('f-place') || PLACES[0].id;
-  const dateRaw = val('f-date');
-  const when = dateRaw ? new Date(dateRaw) : new Date(Date.now()+24*3600*1000);
+  const when = new Date(val('f-date') || (d.prefill || {}).date);
   const paid = d.price==='pago';
   const price = paid ? round2(parseFloat(String(val('f-price')).replace(',', '.')) || 10) : 0;
   const ranges = { intimo:[2,8], mediano:[6,20], grande:[15,60] }[d.size];

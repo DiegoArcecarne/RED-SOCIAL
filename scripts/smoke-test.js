@@ -62,6 +62,10 @@ function createEnv(store, opts = {}) {
   ctx.window = ctx;
   vm.createContext(ctx);
   vm.runInContext(code, ctx, { filename: 'standalone.html' });
+  // Para publicar un plan hacen falta lugar y fecha futura: las pruebas los rellenan con esto.
+  vm.runInContext(`function setFutureDate(){ const d = new Date(Date.now() + 3*864e5), p = (n) => String(n).padStart(2, '0');
+    document.getElementById('f-date').value = d.getFullYear() + '-' + p(d.getMonth()+1) + '-' + p(d.getDate()) + 'T20:30';
+    const pl = document.getElementById('f-place'); if (!pl.value) pl.value = PLACES[0].id; }`, ctx);
   return {
     run: (expr) => vm.runInContext(expr, ctx),
     nav: (hash) => { ctx.location.hash = '#/' + hash; ctx.router(); },
@@ -409,7 +413,7 @@ check('sin verificar: hablar con quien ya te conoce funciona', a.html('view-page
 a.run('closeOverlay(); openDm("ana")');
 check('sin verificar: escribir a un desconocido pide verificarse', a.html('overlay').includes('escribir a quien no te conoce'));
 a.run('closeOverlay()');
-a.nav('crear-plan'); a.run('document.getElementById("f-title").value = "Plan sin verificar"; publishPlan()');
+a.nav('crear-plan'); a.run('document.getElementById("f-title").value = "Plan sin verificar"; setFutureDate(); publishPlan()');
 check('sin verificar: organizar un plan pide verificarse', a.run('PLANS[0].title') !== 'Plan sin verificar' && a.html('overlay').includes('organizar un plan'));
 a.run('closeOverlay()');
 a.nav('perfil'); h = a.html('view-perfil');
@@ -455,12 +459,12 @@ a.nav('crear-post'); h = a.html('view-page');
 check('crear publicación: pie y texto alternativo con límite', h.includes('maxlength="2200"') && h.includes('id="f-alt" maxlength="250"'));
 a.nav('crear-grupo'); h = a.html('view-page');
 check('crear grupo: nombre y descripción con límite', h.includes('id="f-gname" maxlength="50"') && h.includes('id="f-gabout" maxlength="300"'));
-a.nav('crear-plan'); a.run('document.getElementById("f-title").value = "t".repeat(100); publishPlan()');
+a.nav('crear-plan'); a.run('document.getElementById("f-title").value = "t".repeat(100); setFutureDate(); publishPlan()');
 check('publicar plan: el título se recorta a 60', a.run('PLANS[0].title.length') === 60);
 
 // --- Creación + persistencia tras "recargar" ---
 const nPlans = a.run('PLANS.length');
-a.run('publishPlan()');
+a.run('setFutureDate(); publishPlan()');
 const newId = a.run('PLANS[0].id');
 check('publicar plan añade un plan', a.run('PLANS.length') === nPlans + 1);
 a.run('publishPost(); publishGroup(); registerArrival("p2")');
@@ -534,7 +538,7 @@ check('llegada con el código del anfitrión', pl.run('state.attended.has("p12")
 check('el código cambia cada 10 min y vale el anterior', pl.run('validCheckinCode("p12", checkinCode("p12", Date.now() - 10*60*1000))') && !pl.run('validCheckinCode("p12", checkinCode("p12", Date.now() - 30*60*1000)) && checkinCode("p12", Date.now() - 30*60*1000) !== checkinCode("p12")'));
 pl.nav('crear-plan'); h = pl.html('view-page');
 check('crear plan: subir foto', h.includes('type="file"') && h.includes('accept="image/*"'));
-pl.run('state.draft.photo = "data:image/jpeg;base64,QUJD"; state.draft.access = "aprobacion"; document.getElementById("f-title").value = "Picnic en Madrid Río"; publishPlan()');
+pl.run('state.draft.photo = "data:image/jpeg;base64,QUJD"; state.draft.access = "aprobacion"; document.getElementById("f-title").value = "Picnic en Madrid Río"; setFutureDate(); publishPlan()');
 const npId = pl.run('PLANS[0].id');
 check('plan publicado con su foto, como anfitrión y con chat', pl.run('PLANS[0].photo').startsWith('data:image') && pl.run('PLANS[0].hostId') === 'me' && !!pl.run(`planChat("${npId}")`));
 pl.nav('plan/' + npId); h = pl.html('view-detail'); rendered += h;
@@ -872,9 +876,9 @@ t.run('renderModeration("historial")'); check('panel: historial de decisiones', 
 // Bio y planes
 t.nav('editar-perfil'); set(t, 'f-pbio', 'Te voy a matar'); const bio0 = t.run('ME.bio'); t.run('saveProfile()');
 check('descripción con amenaza: no se guarda', t.run('ME.bio') === bio0);
-t.nav('crear-plan'); set(t, 'f-title', 'Quedada'); set(t, 'f-desc', 'Os mato a todos'); t.run('publishPlan()');
+t.nav('crear-plan'); set(t, 'f-title', 'Quedada'); set(t, 'f-desc', 'Os mato a todos'); t.run('setFutureDate(); publishPlan()');
 check('plan con amenaza: retenido, fuera del feed, con aviso en la ficha', t.run('PLANS[0].held') === true && !t.run('filteredPlans().some(p => p.id === PLANS[0].id)') && (t.run('renderDetail(PLANS[0].id)'), t.html('view-detail').includes('En revisión')));
-t.run('setUserMod("me", { canHost:false })'); const nPl = t.run('PLANS.length'); t.nav('crear-plan'); set(t, 'f-title', 'Paseo'); t.run('publishPlan()');
+t.run('setUserMod("me", { canHost:false })'); const nPl = t.run('PLANS.length'); t.nav('crear-plan'); set(t, 'f-title', 'Paseo'); t.run('setFutureDate(); publishPlan()');
 check('sin permiso para organizar: no se publica', t.run('PLANS.length') === nPl);
 t.run('setUserMod("me", { canHost:true })');
 // Contactos de confianza y SOS
@@ -959,7 +963,7 @@ check('panel: la reclamación con su pago y "Reembolsar"', h.includes('Reclamaci
 py.run(`applyModAction("${claimRep.id}", "reembolsar")`);
 check('reclamación aceptada: reembolso completo y aviso', py.run('PAYMENTS.find(x => x.id === "pay1").status') === 'reembolsado' && py.run('NOTIFICATIONS.some(n => n.text.startsWith("Reclamación aceptada"))'));
 // Cobros del anfitrión
-py.nav('crear-plan'); py.run('setDraft("price", "pago")'); set(py, 'f-price', '20'); set(py, 'f-title', 'Taller de cerámica'); py.run('publishPlan()');
+py.nav('crear-plan'); py.run('setDraft("price", "pago")'); set(py, 'f-price', '20'); set(py, 'f-title', 'Taller de cerámica'); py.run('setFutureDate(); publishPlan()');
 check('plan de pago sin cobros configurados: no se publica y lleva a configurarlos', py.run('PLANS[0].title') !== 'Taller de cerámica' && py.run('location.hash') === '#/cobros');
 py.nav('cobros'); h = py.html('view-page'); rendered += h;
 check('alta de cobros: tipo, datos fiscales e IBAN', h.includes('Configura tus cobros') && h.includes('Particular') && h.includes('Autónomo o empresa') && h.includes('f-iban') && h.includes('85 %'));
@@ -970,7 +974,7 @@ check('alta de cobros: en revisión (Stripe verifica)', py.run('ME.payouts.statu
 py.run('ME.payouts.status = "activa"');
 py.nav('crear-plan'); h = py.html('view-page'); rendered += h;
 check('crear plan de pago: lo que te llega y política de cancelación', h.includes('Política de cancelación') && h.includes('d-policy') && py.run('priceHint("20")').includes('te llegan 17,00 €'));
-py.run('setDraft("price", "pago"); setDraft("policy", "estricta"); state.draft.access = "libre"'); set(py, 'f-price', '20'); set(py, 'f-title', 'Taller de cerámica'); py.run('publishPlan()');
+py.run('setDraft("price", "pago"); setDraft("policy", "estricta"); state.draft.access = "libre"'); set(py, 'f-price', '20'); set(py, 'f-title', 'Taller de cerámica'); py.run('setFutureDate(); publishPlan()');
 const tp = py.run('PLANS[0]');
 check('plan de pago publicado: precio, política elegida y con reserva', tp.title === 'Taller de cerámica' && tp.paid && tp.price === 20 && tp.cancelPolicy === 'estricta' && tp.joinType === 'apuntado');
 py.run(`demoSales("${tp.id}", 3)`); py.nav('cobros'); h = py.html('view-page'); rendered += h;
@@ -1089,7 +1093,7 @@ ch.run(`getIdea("${myIdea.id}").people.push({ userId:"nora", status:"si" }, { us
 check('quien la lanza: llega al mínimo y puede confirmar el plan', h.includes('Ya sois 3') && h.includes('Confirmar el plan') && h.includes('Descartar'));
 ch.run(`convertIdea("${myIdea.id}")`); ch.nav('crear-plan'); h = ch.html('view-page');
 check('convertir: el plan sale relleno con la chispa', h.includes('Convirtiendo tu chispa en plan') && h.includes('value="Ir a pescar al pantano"'));
-ch.run('publishPlan()');
+ch.run('setFutureDate(); publishPlan()');
 const fromIdea = ch.run('PLANS[0]');
 check('plan publicado (más opciones): con reserva; los apuntados, pendientes de confirmar', fromIdea.title === 'Ir a pescar al pantano' && fromIdea.joinType === 'apuntado' && fromIdea.joined === 0
   && ch.run(`getPlan("${fromIdea.id}").ideaInvites.filter(v => v.status === "pendiente").length`) === 2);
@@ -1292,7 +1296,7 @@ check('novedades: se muestran 3 y "Ver todas"', count(h, /class="upd /g) === 3 &
 nv.run('state.updAll = "p9"; renderDetail("p9")');
 check('ver todas', count(nv.html('view-detail'), /class="upd /g) === nv.run('planUpdates(getPlan("p9")).length'));
 // El anfitrión publica una novedad
-nv.nav('crear'); nv.run("setDraft('access','libre')"); set(nv, 'f-title', 'Paseo nocturno por el Retiro'); set(nv, 'f-desc', 'Ruta tranquila.'); nv.run('publishPlan()');
+nv.nav('crear'); nv.run("setDraft('access','libre')"); set(nv, 'f-title', 'Paseo nocturno por el Retiro'); set(nv, 'f-desc', 'Ruta tranquila.'); nv.run('setFutureDate(); publishPlan()');
 const hp = nv.run('PLANS[0].id');
 nv.nav('plan/' + hp); h = nv.html('view-detail');
 check('anfitrión: Novedades vacía con "Publicar una novedad"', h.includes('Aún no hay novedades') && h.includes('Publicar una novedad'));
@@ -1386,7 +1390,7 @@ check('recordatorios y agenda de una videollamada', vc.run('reminderText(getPlan
 vc.run("state.draft = Object.assign(state.draft, { mode:'presencial', ovis:'publica', ocom:'si', ojoin:'libre' })"); vc.nav('crear-plan'); h = vc.html('view-page');
 check('crear: "Dónde" (en persona o videollamada) y sus opciones', h.includes('En persona') && h.includes('Videollamada') && h.includes('Quién la ve') && h.includes('Comentarios de quien mira') && h.includes('Quién se une a la llamada') && h.includes('Límite de personas en la llamada'));
 vc.run("setDraft('mode','online'); setDraft('ovis','privada'); setDraft('ojoin','aprobacion')"); set(vc, 'f-olimit', '5'); set(vc, 'f-odur', '45'); set(vc, 'f-title', 'Tertulia de cine'); set(vc, 'f-desc', 'Hablamos de pelis.');
-vc.run('publishPlan()'); const vp = vc.run('PLANS[0]');
+vc.run('setFutureDate(); publishPlan()'); const vp = vc.run('PLANS[0]');
 check('publicar: privada, sin comentarios, con aprobación, límite y duración', vp.title === 'Tertulia de cine' && vp.placeId === null && vp.online.visibility === 'privada' && vp.online.comments === false && vp.online.join === 'aprobacion' && vp.groupMax === 5 && vp.approval === 'manual' && vp.durationMin === 45);
 check('portada: las videollamadas de ejemplo tienen foto; sin foto, una de videollamada o del tema', vc.run('["p13","p14","p15"].every(id => !!getPlan(id).photo)') && vc.run(`planCover(getPlan("${vp.id}"))`) === vc.run('ONLINE_COVER')
   && vc.run('planCover({ category:"gastro" })') === vc.run('getPlan("p1").photo') && vc.run('planCover({ category:"nueva" })') === vc.run('DEFAULT_COVER'));
@@ -1475,9 +1479,9 @@ check('agotada', tk.html('view-detail').includes('Agotada') && (tk.run('closeOve
 tk.run('ME.payouts = { status:"activa", iban:"ES9121000418450200051332" }; state.draft.price = "gratis"; state.draft.vip = false'); tk.nav('crear-plan'); h = tk.html('view-page');
 check('crear plan: "Entrada especial (zona VIP)" opcional', h.includes('Entrada especial (zona VIP)') && h.includes('El plan sigue gratis'));
 tk.run('toggleVipDraft()'); set(tk, 'f-title', 'Concierto en el parque'); set(tk, 'f-desc', 'Música en directo.');
-const nTk = tk.run('PLANS.length'); tk.run('publishPlan()');
+const nTk = tk.run('PLANS.length'); tk.run('setFutureDate(); publishPlan()');
 check('sin precio para la VIP no se publica', tk.run('PLANS.length') === nTk);
-set(tk, 'f-vipname', 'Primera fila'); set(tk, 'f-vipprice', '20'); set(tk, 'f-vipcap', '10'); set(tk, 'f-vipperks', 'Primera fila\nUna consumición'); tk.run('publishPlan()');
+set(tk, 'f-vipname', 'Primera fila'); set(tk, 'f-vipprice', '20'); set(tk, 'f-vipcap', '10'); set(tk, 'f-vipperks', 'Primera fila\nUna consumición'); tk.run('setFutureDate(); publishPlan()');
 const tkp = tk.run('PLANS[0]');
 check('publicado: gratis con su entrada especial', tkp.title === 'Concierto en el parque' && !tkp.paid && tkp.tickets.length === 1 && tkp.tickets[0].name === 'Primera fila' && tkp.tickets[0].price === 20 && tkp.tickets[0].cap === 10 && tkp.tickets[0].perks.length === 2);
 tk.run(`demoSales("${tkp.id}", 3)`);
@@ -1641,6 +1645,55 @@ check('persisten tus intereses, lo descartado y el registro', rc2.run('recoPrefs
 // Promoción: sale en las tres superficies
 rc.run('getPlan("p10").hostId = "me"; state.promo = { planId:"p10", budget:10, days:3 }; confirmPromote("p10"); myCampaign("p10").status = "activa"; demoAdTraffic(myCampaign("p10").id)');
 check('promocionar: agenda, Vividas y búsqueda, con lo visto en cada sitio', rc.run('myCampaign("p10").surfaces.join()') === 'agenda,muro,busqueda' && rc.html('view-detail').includes('Dónde la han visto'));
+
+// --- Revisión de experiencia, bloque 1: errores ---
+const uxs = {};
+const ux = createEnv(uxs);
+const uxToast = () => ux.run('document.getElementById("toast").textContent');
+// Crear un plan: título, lugar y fecha futura obligatorios; nada se rellena solo.
+const uxN = ux.run('PLANS.length');
+ux.nav('crear-plan'); ux.run('["f-title","f-desc","f-date","f-place"].forEach(i => document.getElementById(i).value = ""); publishPlan()');
+check('crear plan vacío: no se publica y pide el título', ux.run('PLANS.length') === uxN && uxToast().includes('título'));
+set(ux, 'f-title', 'Paseo por Madrid Río'); ux.run('publishPlan()');
+check('crear plan sin lugar: lo pide', ux.run('PLANS.length') === uxN && uxToast().includes('dónde'));
+ux.run('document.getElementById("f-place").value = PLACES[1].id; publishPlan()');
+check('crear plan sin fecha: la pide', ux.run('PLANS.length') === uxN && uxToast().includes('día y la hora'));
+set(ux, 'f-date', '2020-01-01T20:00'); ux.run('publishPlan()');
+check('crear plan con fecha pasada: no se publica', ux.run('PLANS.length') === uxN && uxToast().includes('futura'));
+ux.run('setFutureDate(); publishPlan()');
+check('crear plan completo: se publica sin textos de relleno', ux.run('PLANS.length') === uxN + 1 && ux.run('PLANS[0].title') === 'Paseo por Madrid Río' && ux.run('PLANS[0].summary') === '' && ux.run('PLANS[0].when.getHours()') === 20);
+check('crear plan: el lugar empieza sin elegir', ux.html('view-page').includes('<option value="" selected disabled>Elige un lugar</option>') || (ux.nav('crear-plan'), ux.html('view-page').includes('Elige un lugar')));
+// Ficha: día y hora a la vista; un plan en marcha no "empieza".
+ux.nav('plan/p4'); h = ux.html('view-detail'); rendered += h;
+check('ficha: día y hora del plan en la cabecera', h.includes('class="hero-when"') && h.includes(ux.run('whenLabel(getPlan("p4"))')) && /· 21:30/.test(ux.run('whenLabel(getPlan("p4"))')));
+ux.nav('plan/p13'); h = ux.html('view-detail');
+check('ficha de un plan en directo: "termina en", no "empieza en"', h.includes('termina en') && !h.includes('empieza en'));
+// Planes de ejemplo a horas creíbles.
+check('planes de ejemplo: cena 21:30, himno 22:00 y ninguno de madrugada', ux.run('getPlan("p4").when.getHours()') === 21 && ux.run('getPlan("p1").when.getHours()') === 22
+  && ux.run('PLANS.filter(p => !p.callEnded && p.id !== "p13").every(p => { const h = new Date(p.when).getHours(); return h >= 7 && h <= 22; })'));
+// Plan libre antes de la hora: a la agenda, no "registrar la llegada".
+ux.run('getPlan("p2").when = new Date(Date.now() + 30 * 3600000)'); ux.nav('plan/p2'); h = ux.html('view-detail');
+check('plan libre antes de la hora: "Me interesa · a mi agenda"', h.includes('Me interesa · a mi agenda') && !h.includes('btn-join" onclick="openCheckin'));
+ux.run('joinPlan("p2")'); h = ux.html('view-detail');
+check('plan libre guardado: "En tu agenda" con su día y hora', uxToast().includes('En tu agenda') && h.includes('En tu agenda ·') && h.includes('Demo: registrar la llegada ya'));
+ux.run('getPlan("p2").when = new Date(Date.now() + 20 * 60000)'); ux.nav('plan/p2');
+check('plan libre a la hora: "Registrar mi llegada"', ux.html('view-detail').includes('Registrar mi llegada'));
+// Marca: sin restos del nombre antiguo.
+ux.nav('pagos');
+check('marca: Pagos y el plan de lanzamiento dicen Plannet', ux.html('view-page').includes('Stripe, no Plannet') && ux.run('getPlan("p16").title') === 'Fiesta de lanzamiento de Plannet');
+// Notificaciones de la más reciente a la más antigua.
+ux.nav('notificaciones'); h = ux.html('view-page');
+check('notificaciones: "Anteriores" por orden de tiempo', h.indexOf('El jueves repetimos') < h.indexOf('Lucía y Ana quieren ir'));
+// Registro: el aviso con el código desaparece al usarlo.
+const uxr = createEnv({}, { sinSesion: true });
+uxr.run('showAuth("registro", {})'); set(uxr, 'f-id', 'nueva@plannet.app'); set(uxr, 'f-pass', 'clave1234'); uxr.run('submitRegister()');
+check('registro: el aviso con el código se ve mientras hace falta', uxr.run('document.getElementById("sim-note").hidden') === false);
+uxr.run('document.getElementById("f-otp").value = state.otp.code; submitCode()');
+check('registro: el aviso con el código se va al usarlo', uxr.run('document.getElementById("sim-note").hidden') === true && uxr.html('auth').includes('Plannet') === true);
+// Textos: plurales y puntos.
+ux.nav('grupos'); h = ux.html('view-grupos');
+check('grupos: "1 plan", no "1 planes"', !/\b1 planes\b/.test(h) && /\b1 plan\b/.test(h));
+check('nombres acabados en punto no llevan otro', ux.run('endDot("Marina, Marco T.")') === 'Marina, Marco T.' && ux.run('endDot("Marina")') === 'Marina.');
 
 // --- Web instalable (PWA) ---
 const pdir = path.join(__dirname, '..', 'prototipo');

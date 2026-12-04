@@ -276,7 +276,7 @@ El funcionamiento detallado del bucle (lista de espera, reconfirmación, cancela
 
 Apuntarse y asistir son cosas distintas. Apuntarse es reservar plaza —solo en planes apuntados—; asistir es estar físicamente en el plan. La app verifica la asistencia real por geolocalización: cuando el usuario está en el lugar y la hora del plan, su presencia se detecta y se registra como asistencia real. Funciona igual en planes libres y apuntados, gratuitos o de pago.
 
-Planes apuntados y planes libres. Un plan apuntado requiere apuntarse —aforo limitado o de pago— y mantiene su lista de apuntados, lista de espera y reconfirmación. Un plan libre no requiere apuntarse (un atardecer abierto, una quedada de ancla recurrente): no hay inscripción previa, solo asistencia real al llegar. En ambos casos, la asistencia verificada por ubicación es lo que cuenta como "estuvo allí".
+Planes apuntados y planes libres. Un plan apuntado requiere apuntarse —aforo limitado o de pago— y mantiene su lista de apuntados, lista de espera y reconfirmación. Un plan libre no requiere apuntarse (un atardecer abierto, una quedada de ancla recurrente): no hay inscripción previa, solo asistencia real al llegar. Quien quiera puede pulsar "Me interesa" para guardarlo en su agenda y recibir los recordatorios y las novedades, sin ocupar plaza. En ambos casos, la asistencia verificada por ubicación es lo que cuenta como "estuvo allí".
 
 Dónde se refleja la asistencia. En dos sitios: como número de asistentes reales del plan (recuento honesto, no estimado), y en el perfil del usuario, como historial de planes a los que ha asistido, que alimenta sus Vividas.
 
