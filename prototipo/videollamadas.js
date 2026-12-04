@@ -66,7 +66,7 @@ function enterCall(id, watch){
   const p = getPlan(id); if (!p) return;
   if (!callLive(p)){ toast(`La sala se abre ${CALL_OPEN_MIN} min antes de empezar`); return; }
   const role = !watch && inCall(p) ? 'participante' : 'espectador';
-  if (role === 'participante' && !requireVerified('Verifica tu identidad para entrar con cámara y micro', () => enterCall(id))) return;
+  if (role === 'participante' && !requireForPlan(p, 'Verifica tu identidad para entrar con cámara y micro', () => enterCall(id))) return;
   if (role === 'espectador' && isPrivateCall(p)){ toast('Es una videollamada privada: solo entra quien está apuntado'); return; }
   state.call = { planId: id, role, mic: true, cam: true, hand: false, asked: false, tick: 0, joinedAt: Date.now(), muted: [], kicked: [], admitted: [], lobby: [] };
   go('sala/' + id);
@@ -149,7 +149,7 @@ function toggleCall(k){
 // Quien mira pide unirse (o se une, si es libre y hay sitio). En la demo, el anfitrión acepta a los pocos segundos.
 function askJoinCall(id){
   const p = getPlan(id), c = state.call; if (!p || !c) return;
-  if (!requireVerified('Verifica tu identidad para entrar con cámara y micro', () => askJoinCall(id))) return;
+  if (!requireForPlan(p, 'Verifica tu identidad para entrar con cámara y micro', () => askJoinCall(id))) return;
   if ((p.joined || 0) >= p.groupMax){ toast('La llamada está completa'); return; }
   if (p.online.join === 'libre'){ admitMe(p); toast('Ya estás en la llamada'); return; }
   c.asked = true; renderCall(id); toast('Le hemos pedido al anfitrión que te deje entrar');

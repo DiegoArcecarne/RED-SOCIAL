@@ -139,7 +139,7 @@ body{background:#000;color:var(--ink);display:flex;justify-content:center;-webki
 
 /* ===================== DETALLE ===================== */
 #view-detail{padding-bottom:0}
-.detail-hero{height:240px;position:relative;display:flex;align-items:flex-end;padding:18px}
+.detail-hero{min-height:240px;position:relative;display:flex;align-items:flex-end;padding:66px 18px 18px}   /* arriba, sitio para la flecha y compartir: el texto nunca los pisa */
 .hero-scrim{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.85),rgba(0,0,0,.15) 60%,rgba(0,0,0,.35))}
 .hero-content{position:relative;z-index:2}
 .back-btn{position:absolute;top:14px;left:14px;z-index:3;width:38px;height:38px;border-radius:50%;background:rgba(0,0,0,.5);backdrop-filter:blur(4px);border:1px solid rgba(255,255,255,.15);color:#fff;cursor:pointer;display:grid;place-items:center;font-size:16px}
@@ -1402,6 +1402,7 @@ a.ph-btn{text-decoration:none;display:flex;align-items:center;justify-content:ce
 .phone.sub .back-btn{top:calc(14px + env(safe-area-inset-top,0px))}
 .phone.sub .action-bar,.phone.sub .chat-foot{padding-bottom:calc(13px + env(safe-area-inset-bottom,0px))}
 .dm-btn[hidden]{display:none}
+.phone.sub .detail-hero{padding-top:calc(66px + env(safe-area-inset-top,0px))}
 
   </style>
 </head>
@@ -2845,7 +2846,7 @@ function clearPlanPhoto(){ state.draft.photo = null; refreshCoverPrev(); }
 /* ---------- apuntarse, lista de espera y cancelar ---------- */
 function joinPlan(id){
   const p = getPlan(id); if (!p || isCancelled(p)) return;
-  if (!requireVerified('Verifica tu identidad para apuntarte', () => joinPlan(id))) return;
+  if (!requireForPlan(p, 'Verifica tu identidad para apuntarte', () => joinPlan(id))) return;
   if (!canBuyNow(p)){ toast('La venta aún no está abierta: pulsa "Avísame"'); return; }   // plan exclusivo de la app (lanzamiento.js)
   const pay = p.paid && myPayment(id);
   if (isFull(p) && !(pay && pay.status === 'pendiente')) return joinWaitlist(id);
@@ -2902,7 +2903,7 @@ function checkReminders(){
 function demoReminder(id){ const p = getPlan(id); if (!p) return; sendReminder(p, 'horas', 2 * 3600000); toast('Te llega el recordatorio de 2 h antes'); }
 function joinWaitlist(id){
   const p = getPlan(id); if (!p) return;
-  if (!requireVerified('Verifica tu identidad para apuntarte a la lista de espera', () => joinWaitlist(id))) return;
+  if (!requireForPlan(p, 'Verifica tu identidad para apuntarte a la lista de espera', () => joinWaitlist(id))) return;
   if (!p.waitlist.includes('me')) p.waitlist.push('me');
   saveState();
   toast(`Estás en la lista de espera (puesto ${waitPos(p)}). Te avisamos si queda una plaza.`);
@@ -5957,7 +5958,7 @@ function enterCall(id, watch){
   const p = getPlan(id); if (!p) return;
   if (!callLive(p)){ toast(`La sala se abre ${CALL_OPEN_MIN} min antes de empezar`); return; }
   const role = !watch && inCall(p) ? 'participante' : 'espectador';
-  if (role === 'participante' && !requireVerified('Verifica tu identidad para entrar con cámara y micro', () => enterCall(id))) return;
+  if (role === 'participante' && !requireForPlan(p, 'Verifica tu identidad para entrar con cámara y micro', () => enterCall(id))) return;
   if (role === 'espectador' && isPrivateCall(p)){ toast('Es una videollamada privada: solo entra quien está apuntado'); return; }
   state.call = { planId: id, role, mic: true, cam: true, hand: false, asked: false, tick: 0, joinedAt: Date.now(), muted: [], kicked: [], admitted: [], lobby: [] };
   go('sala/' + id);
@@ -6040,7 +6041,7 @@ function toggleCall(k){
 // Quien mira pide unirse (o se une, si es libre y hay sitio). En la demo, el anfitrión acepta a los pocos segundos.
 function askJoinCall(id){
   const p = getPlan(id), c = state.call; if (!p || !c) return;
-  if (!requireVerified('Verifica tu identidad para entrar con cámara y micro', () => askJoinCall(id))) return;
+  if (!requireForPlan(p, 'Verifica tu identidad para entrar con cámara y micro', () => askJoinCall(id))) return;
   if ((p.joined || 0) >= p.groupMax){ toast('La llamada está completa'); return; }
   if (p.online.join === 'libre'){ admitMe(p); toast('Ya estás en la llamada'); return; }
   c.asked = true; renderCall(id); toast('Le hemos pedido al anfitrión que te deje entrar');
@@ -7517,7 +7518,7 @@ function msgShareCard(key){
 }
 function renderChat(id){
   const c = getConversation(id), view = document.getElementById('view-page');
-  if (c && c.type === 'plan' && !isVerified()){
+  if (c && c.type === 'plan' && !isVerified() && !isOnline(getPlan(c.planId))){   // el chat de una videollamada, con cuenta basta
     view.innerHTML = pageHead('Chat del plan') + `<div class="empty-tab"><span class="empty-ic">${ico('shield')}</span><h3>Chat solo para personas verificadas</h3><p>${VERIFY_WHY}</p>
       <button class="btn-primary" style="margin-top:14px" onclick="requireVerified('Verifica tu identidad para entrar al chat del plan', () => renderChat('${id}'))">Verificar ahora</button></div>`;
     return;
@@ -8220,7 +8221,7 @@ function registerArrival(id){
 }
 function requestAttendance(id){
   if (state.requested.has(id)) return;
-  if (!requireVerified('Verifica tu identidad para solicitar ir a este plan', () => requestAttendance(id))) return;
+  if (!requireForPlan(getPlan(id), 'Verifica tu identidad para solicitar ir a este plan', () => requestAttendance(id))) return;
   state.requested.add(id);
   REQUESTS.push({ id:'r'+Date.now(), planId:id, userId:'me', status:'pendiente', message:'Solicitud enviada desde el prototipo.' });
   saveState();
@@ -8261,7 +8262,7 @@ function renderDetail(id){
   else if (callCta(p)) cta = callCta(p);   // videollamada: entrar o ver en directo (videollamadas.js)
   else if (exclusiveCta(p)) cta = exclusiveCta(p);   // exclusivo de la app: aún no se puede comprar (lanzamiento.js)
   else if (isHost(p)) cta = `<button class="btn-join" onclick="openHostQr('${p.id}')">${ico('grid')} Mostrar QR de llegada</button>`;
-  else if (!isVerified() && !attended && !joined) cta = `<button class="btn-join" onclick="requireVerified('Verifica tu identidad para ir a este plan', () => renderDetail('${p.id}'))">${ico('shield')} Verifícate para ir</button>`;
+  else if (!isVerified() && !attended && !joined && !isOnline(p)) cta = `<button class="btn-join" onclick="requireVerified('Verifica tu identidad para ir a este plan', () => renderDetail('${p.id}'))">${ico('shield')} Verifícate para ir</button>`;
   else if (attended) cta = `<button class="btn-join done" disabled>${ico('check')} Asististe · verificado</button>`;
   else if ((libre || joined) && arrivalWindow(p)) cta = `<button class="btn-join" onclick="openCheckin('${p.id}')">${ico('geo')} Registrar mi llegada</button>`;
   // Antes de la hora no se registra la llegada: en un plan libre, se guarda en la agenda.
@@ -8310,7 +8311,7 @@ function renderDetail(id){
 
   const pubList = p.publicAttendees.slice(0,6);
   const av = attendanceView(p);
-  const ver = isVerified();
+  const ver = isVerified() || isOnline(p);   // en una videollamada, quien va se ve en la llamada
   // Planes íntimos fuera de un negocio: la ubicación exacta solo para verificados.
   const hideExact = !ver && sizeBucket(p) === 'intimo' && !p.secret && !(place && place.kind === 'negocio');
   const whoBlock = !ver ? `
@@ -8659,6 +8660,13 @@ function followButton(u){
 const MAX_PROFILES = 5;   // en total, contando el personal
 const VERIFY_WHY = 'Para que te sientas seguro al compartir y al ir a planes, todas las personas que asisten a un plan o lo organizan han verificado su identidad. Para mirar, seguir y publicar no hace falta, y tú decides en todo momento quién ve tus publicaciones.';
 function isVerified(){ return !!ME.verified; }
+// Planes por videollamada: no hay encuentro en persona, así que para unirse basta con tener
+// cuenta (sin documento ni selfie). Protegen el anfitrión (silencia, saca, cierra los
+// comentarios), los reportes y los bloqueos. Organizar uno sí pide la verificación.
+function requireForPlan(p, reason, after){
+  if (!isOnline(p)) return requireVerified(reason, after);
+  return state.guest ? askAccount('Crea tu cuenta para ' + verbFor(reason)) : true;
+}
 // Si no está verificado, abre la explicación y guarda la acción para hacerla al verificar.
 // "Verifica tu identidad para apuntarte" → "apuntarte": el mismo motivo sirve para pedir la cuenta.
 function verbFor(reason){ const m = /para (.+)$/.exec(reason || ''); return m ? m[1] : 'seguir'; }

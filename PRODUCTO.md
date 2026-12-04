@@ -544,6 +544,8 @@ Hace falta estar verificado para:
 - Escribir a quien no te conoce (solicitud de mensaje), que es el principal canal de acoso.
 - Crear perfiles profesionales.
 
+Excepción: los planes por videollamada. No hay encuentro en persona, así que para apuntarse, solicitar ir, entrar en la llamada con cámara y micro, ver quién va y usar su chat basta con tener cuenta. Protegen el anfitrión (deja entrar, silencia, saca, cierra los comentarios), los reportes y los bloqueos. Organizar una videollamada sí exige estar verificado, como cualquier plan.
+
 Cuando alguien sin verificar toca una de esas acciones, aparece una explicación breve, no un muro: el porqué (el texto del paso 4), qué se pide (documento y selfie, unos 2 minutos), que el documento no se enseña nunca (solo el distintivo) y que se hace una vez para siempre. Tiene dos botones, "Verificar ahora" y "Ahora no", y al verificarse se completa la acción que quería hacer.
 
 Sobre el texto: conviene no decir que "todos los perfiles que ven las publicaciones están verificados", porque para mirar no hace falta verificarse y sería falso. La garantía es que quien asiste a un plan o lo organiza está verificado; sobre las publicaciones, lo que se promete es control (quién las ve) y que se puede cambiar en cualquier momento. En ese momento se lanza el flujo de verificación, que otorga el distintivo de verificado y queda ya hecho para siempre. Esto separa con claridad las dos capas: el 2FA protege el acceso a la cuenta; la verificación de identidad protege a la comunidad y condiciona la participación en encuentros reales. La exigencia se gradúa luego por tamaño de grupo: más rigor de verificación y reputación en planes pequeños e íntimos, más holgura en los grandes.

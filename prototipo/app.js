@@ -774,7 +774,7 @@ function msgShareCard(key){
 }
 function renderChat(id){
   const c = getConversation(id), view = document.getElementById('view-page');
-  if (c && c.type === 'plan' && !isVerified()){
+  if (c && c.type === 'plan' && !isVerified() && !isOnline(getPlan(c.planId))){   // el chat de una videollamada, con cuenta basta
     view.innerHTML = pageHead('Chat del plan') + `<div class="empty-tab"><span class="empty-ic">${ico('shield')}</span><h3>Chat solo para personas verificadas</h3><p>${VERIFY_WHY}</p>
       <button class="btn-primary" style="margin-top:14px" onclick="requireVerified('Verifica tu identidad para entrar al chat del plan', () => renderChat('${id}'))">Verificar ahora</button></div>`;
     return;
@@ -1477,7 +1477,7 @@ function registerArrival(id){
 }
 function requestAttendance(id){
   if (state.requested.has(id)) return;
-  if (!requireVerified('Verifica tu identidad para solicitar ir a este plan', () => requestAttendance(id))) return;
+  if (!requireForPlan(getPlan(id), 'Verifica tu identidad para solicitar ir a este plan', () => requestAttendance(id))) return;
   state.requested.add(id);
   REQUESTS.push({ id:'r'+Date.now(), planId:id, userId:'me', status:'pendiente', message:'Solicitud enviada desde el prototipo.' });
   saveState();
@@ -1518,7 +1518,7 @@ function renderDetail(id){
   else if (callCta(p)) cta = callCta(p);   // videollamada: entrar o ver en directo (videollamadas.js)
   else if (exclusiveCta(p)) cta = exclusiveCta(p);   // exclusivo de la app: aún no se puede comprar (lanzamiento.js)
   else if (isHost(p)) cta = `<button class="btn-join" onclick="openHostQr('${p.id}')">${ico('grid')} Mostrar QR de llegada</button>`;
-  else if (!isVerified() && !attended && !joined) cta = `<button class="btn-join" onclick="requireVerified('Verifica tu identidad para ir a este plan', () => renderDetail('${p.id}'))">${ico('shield')} Verifícate para ir</button>`;
+  else if (!isVerified() && !attended && !joined && !isOnline(p)) cta = `<button class="btn-join" onclick="requireVerified('Verifica tu identidad para ir a este plan', () => renderDetail('${p.id}'))">${ico('shield')} Verifícate para ir</button>`;
   else if (attended) cta = `<button class="btn-join done" disabled>${ico('check')} Asististe · verificado</button>`;
   else if ((libre || joined) && arrivalWindow(p)) cta = `<button class="btn-join" onclick="openCheckin('${p.id}')">${ico('geo')} Registrar mi llegada</button>`;
   // Antes de la hora no se registra la llegada: en un plan libre, se guarda en la agenda.
@@ -1567,7 +1567,7 @@ function renderDetail(id){
 
   const pubList = p.publicAttendees.slice(0,6);
   const av = attendanceView(p);
-  const ver = isVerified();
+  const ver = isVerified() || isOnline(p);   // en una videollamada, quien va se ve en la llamada
   // Planes íntimos fuera de un negocio: la ubicación exacta solo para verificados.
   const hideExact = !ver && sizeBucket(p) === 'intimo' && !p.secret && !(place && place.kind === 'negocio');
   const whoBlock = !ver ? `
@@ -1916,6 +1916,13 @@ function followButton(u){
 const MAX_PROFILES = 5;   // en total, contando el personal
 const VERIFY_WHY = 'Para que te sientas seguro al compartir y al ir a planes, todas las personas que asisten a un plan o lo organizan han verificado su identidad. Para mirar, seguir y publicar no hace falta, y tú decides en todo momento quién ve tus publicaciones.';
 function isVerified(){ return !!ME.verified; }
+// Planes por videollamada: no hay encuentro en persona, así que para unirse basta con tener
+// cuenta (sin documento ni selfie). Protegen el anfitrión (silencia, saca, cierra los
+// comentarios), los reportes y los bloqueos. Organizar uno sí pide la verificación.
+function requireForPlan(p, reason, after){
+  if (!isOnline(p)) return requireVerified(reason, after);
+  return state.guest ? askAccount('Crea tu cuenta para ' + verbFor(reason)) : true;
+}
 // Si no está verificado, abre la explicación y guarda la acción para hacerla al verificar.
 // "Verifica tu identidad para apuntarte" → "apuntarte": el mismo motivo sirve para pedir la cuenta.
 function verbFor(reason){ const m = /para (.+)$/.exec(reason || ''); return m ? m[1] : 'seguir'; }
