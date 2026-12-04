@@ -138,9 +138,22 @@ function agDayView(items){
 function agWeekView(items){
   const a = startOfWeek(state.agDate), days = Array.from({ length: 7 }, (_, k) => addDays(a, k));
   const ad = pickAgendaAd(days, items);   // como mucho un anuncio por semana (publicidad.js)
-  return `<div class="ag-week">${days.map(d => { const list = itemsOn(items, d), adHere = ad && dayKey(ad.day) === dayKey(d) ? adCard(ad) : '';
-    return `<div class="ag-wd ${isToday(d) ? 'today' : ''}"><button class="ag-wd-h" onclick="agSet('dia','${dayKey(d)}')" aria-label="Ver el ${escapeHtml(dayTitle(d))}"><b>${d.getDate()}</b><span>${DIAS_LARGOS[d.getDay()].slice(0, 3)}</span></button>
-      <div class="ag-wd-items">${list.map(agRow).join('') || (adHere ? '' : '<span class="ag-free">Libre</span>')}${adHere}</div></div>`; }).join('')}</div>`;
+  // Los días libres seguidos (sin planes, sin anuncio y que no son hoy) van juntos en una línea.
+  const free = (d) => !itemsOn(items, d).length && !(ad && dayKey(ad.day) === dayKey(d)) && !isToday(d);
+  const short = (d) => `${DIAS_LARGOS[d.getDay()].slice(0, 3)} ${d.getDate()}`;
+  const out = [];
+  for (let k = 0; k < days.length; k++){
+    const d = days[k];
+    if (free(d)){
+      let e = k; while (e + 1 < days.length && free(days[e + 1])) e++;
+      out.push(`<button class="ag-wd ag-free-run" onclick="agSet('dia','${dayKey(d)}')">${e > k ? `${short(d)} a ${short(days[e])}` : short(d)} · ${e > k ? 'libres' : 'libre'}</button>`);
+      k = e; continue;
+    }
+    const list = itemsOn(items, d), adHere = ad && dayKey(ad.day) === dayKey(d) ? adCard(ad) : '';
+    out.push(`<div class="ag-wd ${isToday(d) ? 'today' : ''}"><button class="ag-wd-h" onclick="agSet('dia','${dayKey(d)}')" aria-label="Ver el ${escapeHtml(dayTitle(d))}"><b>${d.getDate()}</b><span>${DIAS_LARGOS[d.getDay()].slice(0, 3)}</span></button>
+      <div class="ag-wd-items">${list.map(agRow).join('') || (adHere ? '' : '<span class="ag-free">Libre</span>')}${adHere}</div></div>`);
+  }
+  return `<div class="ag-week">${out.join('')}</div>`;
 }
 /* Mes: cuadrícula con un punto por plan; al tocar un día, sus planes debajo. */
 function agMonthView(items){

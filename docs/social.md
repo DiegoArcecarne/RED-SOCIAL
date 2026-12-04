@@ -62,7 +62,7 @@ Valoraciones de planes, Compartir), [`bucle-de-planes.md`](bucle-de-planes.md)
 
 ## Menciones y etiquetas
 
-- Llegan a la pestaña **Menciones**:
+- Llegan a **Notificaciones ▸ Menciones** (antes, una pestaña de Descubrir); si hay alguna pendiente, la campana lleva un punto:
   - etiquetas en publicaciones;
   - @menciones en el pie;
   - @menciones en comentarios.

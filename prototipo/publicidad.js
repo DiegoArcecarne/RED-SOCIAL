@@ -83,7 +83,7 @@ function openAdWhy(id){
     <div class="sheet-list">
       <p class="hint">${escapeHtml(c.advertiser)} paga para que su ${c.planId ? 'plan' : 'anuncio'} salga en ${AD_SURFACE_LABEL[surf] || 'tu agenda'}. Te sale por esto:</p>
       <ul class="ad-why">${why.map(w => `<li>${ico('check')}<span>${escapeHtml(w)}</span></li>`).join('')}</ul>
-      <p class="hint">No usamos lo que haces fuera de la app, ni píxeles de seguimiento, ni lo que hablas en los chats. ${{ agenda: 'Como mucho, un anuncio en cada vista de tu agenda.', muro: 'En Vividas, como mucho uno cada 10 publicaciones.', busqueda: 'En la búsqueda, como mucho uno, y solo si tiene que ver con lo que buscas.' }[surf]}</p>
+      <p class="hint">No usamos lo que haces fuera de la app, ni píxeles de seguimiento, ni lo que hablas en los chats. ${{ agenda: 'Como mucho, un anuncio en cada vista de tu agenda.', muro: 'En Publicaciones, como mucho uno cada 10 publicaciones.', busqueda: 'En la búsqueda, como mucho uno, y solo si tiene que ver con lo que buscas.' }[surf]}</p>
       <button class="sh-row" onclick="hideAd('${id}')">${ico('eye')}<span>No me interesa este anuncio</span>${ico('chevR')}</button>
       <button class="sh-row" onclick="hideAdvertiser('${c.advertiserId}')">${ico('close')}<span>No ver anuncios de ${escapeHtml(c.advertiser)}</span>${ico('chevR')}</button>
       <div class="opt-row" onclick="setAdPrefs({ interests: !adPrefs().interests });openAdWhy('${id}')"><span class="or-ic">${ico('heartO')}</span><span class="or-l">Usar mis temas para elegir anuncios<span class="or-s">Si lo quitas, solo cuentan tu ciudad y tus días libres</span></span><span class="switch ${pr.interests ? 'on' : ''}"><span class="knob"></span></span></div>
@@ -101,11 +101,11 @@ const adReach = (budget) => { const imp = Math.round(budget / AD_CPM * 1000); re
 function promoBlock(p){
   if (!isHost(p) || isCancelled(p) || isPrivateCall(p)) return '';
   const c = myCampaign(p.id);
-  if (!c) return `<button class="sh-row" onclick="openPromote('${p.id}')">${ico('spark')}<span>Promocionar este plan<span class="or-s">Que salga en la agenda, en Vividas y en la búsqueda de quien le gusta el tema</span></span>${ico('chevR')}</button>`;
+  if (!c) return `<button class="sh-row" onclick="openPromote('${p.id}')">${ico('spark')}<span>Promocionar este plan<span class="or-s">Que salga en la agenda, en Publicaciones y en la búsqueda de quien le gusta el tema</span></span>${ico('chevR')}</button>`;
   const st = { en_revision: 'En revisión por el equipo', activa: 'Activa', pausada: 'Pausada' }[c.status] || c.status;
   return `<div class="promo-box"><div class="promo-h">${ico('spark')}<b>Promoción · ${st}</b></div>
     <div class="promo-k"><span><b>${(c.impressions || 0).toLocaleString('es-ES')}</b>veces vista</span><span><b>${c.clicks || 0}</b>toques</span><span><b>${money2(c.spent || 0)}</b>de ${money(c.budget)}</span></div>
-    ${c.impressions ? `<p class="hint">Dónde la han visto: ${(c.surfaces || ['agenda']).map(sf => `${{ agenda: 'Agenda', muro: 'Vividas', busqueda: 'Búsqueda' }[sf]} ${((c.bySurface || {})[sf] || 0).toLocaleString('es-ES')}`).join(' · ')}. Sin saber quién: solo los totales.</p>` : ''}
+    ${c.impressions ? `<p class="hint">Dónde la han visto: ${(c.surfaces || ['agenda']).map(sf => `${{ agenda: 'Agenda', muro: 'Publicaciones', busqueda: 'Búsqueda' }[sf]} ${((c.bySurface || {})[sf] || 0).toLocaleString('es-ES')}`).join(' · ')}. Sin saber quién: solo los totales.</p>` : ''}
     <div class="pl-actions">${c.status === 'activa' ? `<button class="link-btn" onclick="setCampaign('${c.id}','pausada')">Pausar</button>` : (c.status === 'pausada' ? `<button class="link-btn" onclick="setCampaign('${c.id}','activa')">Reanudar</button>` : '')}
       <button class="link-btn" onclick="setCampaign('${c.id}','terminada')">Terminar (se devuelve lo no gastado)</button>${c.status === 'activa' ? `<button class="link-btn dim" onclick="demoAdTraffic('${c.id}')">Demo: pasa un día</button>` : ''}</div></div>`;
 }
@@ -116,7 +116,7 @@ function openPromote(id){
   showOverlay('ov-sheet', `<div class="sheet-bg" onclick="closeOverlay()"></div><div class="sheet" role="dialog" aria-label="Promocionar el plan">
     <div class="sheet-h"><span>Promocionar el plan</span><button class="sv-x" onclick="closeOverlay()" aria-label="Cerrar">${ico('close')}</button></div>
     <div class="sheet-list form">
-      <p class="hint">Sale con la etiqueta "Patrocinado" a quien le interesa ${escapeHtml(cat ? cat.label : 'el tema')} en Madrid: en su agenda si tiene libre el día del plan, en Vividas y en la búsqueda cuando busca algo relacionado. Nunca en notificaciones.</p>
+      <p class="hint">Sale con la etiqueta "Patrocinado" a quien le interesa ${escapeHtml(cat ? cat.label : 'el tema')} en Madrid: en su agenda si tiene libre el día del plan, en Publicaciones y en la búsqueda cuando busca algo relacionado. Nunca en notificaciones.</p>
       <div class="field"><label>Presupuesto</label><div class="iseg">${AD_BUDGETS.map(b => `<button class="${d.budget === b ? 'active' : ''}" onclick="state.promo.budget=${b};openPromote('${id}')"><span>${b} €</span></button>`).join('')}</div></div>
       <div class="field"><label>Durante</label><div class="iseg">${AD_DAYS.map(n => `<button class="${d.days === n ? 'active' : ''}" onclick="state.promo.days=${n};openPromote('${id}')"><span>${n} días</span></button>`).join('')}</div>
         <p class="hint">Termina antes si llega el día del plan o se acaba el presupuesto.</p></div>

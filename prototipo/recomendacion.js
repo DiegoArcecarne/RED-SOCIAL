@@ -165,7 +165,7 @@ function renderInterests(){
   view.innerHTML = pageHead('Tus intereses') + `<div class="page-body">
     <div class="set-group"><div class="set-title">Recomendaciones</div>
       <div class="toggle-row set" onclick="toggleRecoConsent()"><span class="tg-ic">${ico('spark')}</span>
-        <span class="tg-info"><span class="tg-n">Recomendaciones según tu actividad</span><span class="tg-s">${on ? 'Descubrir se ordena por lo que te interesa' : 'Desactivadas: Disponibles y Vividas se ordenan por fecha'}</span></span>
+        <span class="tg-info"><span class="tg-n">Recomendaciones según tu actividad</span><span class="tg-s">${on ? 'Descubrir se ordena por lo que te interesa' : 'Desactivadas: Planes y Publicaciones se ordenan por fecha'}</span></span>
         <span class="switch ${on ? 'on' : ''}"><span class="knob"></span></span></div></div>
     <div class="set-group"><div class="set-title">Tus temas</div>
       <div class="set-box"><p class="hint">Los que elegiste al registrarte. Toca para añadir o quitar.</p><div class="tag-chips">${activeCategories().map(chip).join('')}</div>
@@ -194,7 +194,7 @@ function toggleRecoConsent(){
 function clearRecoLog(){ ME.recoLog = []; saveState(); toast('Historial de recomendación borrado'); renderInterests(); }
 
 /* ---------- anuncios en Descubrir (Vividas y búsqueda) ---------- */
-const AD_SURFACE_LABEL = { agenda: 'tu agenda', muro: 'Vividas', busqueda: 'la búsqueda' };
+const AD_SURFACE_LABEL = { agenda: 'tu agenda', muro: 'Publicaciones', busqueda: 'la búsqueda' };
 // Cuenta una impresión una vez por vista (volver a pintar la misma pantalla no suma).
 function countAdView(c, viewKey, surface, why){
   state.adWhy = Object.assign({}, state.adWhy, { [c.id]: why });

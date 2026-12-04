@@ -40,11 +40,12 @@ bloque.
 | Nombre: Plannet (plan + net) en la app, la web y los documentos | #41 | `PRODUCTO.md` |
 | Recomendación por intereses y anuncios en Vividas y en la búsqueda (issue #28) | #42 | `docs/recomendacion-y-anuncios.md` |
 | Revisión de experiencia, bloque 1: errores | #44 | `docs/revision-experiencia.md` |
-| Revisión de experiencia, bloque 2: navegación (bloques 3 y 4 pendientes) | #45 | `docs/revision-experiencia.md` |
+| Revisión de experiencia, bloque 2: navegación | #45 | `docs/revision-experiencia.md` |
+| Revisión de experiencia, bloque 3: Descubrir y ficha (bloque 4 pendiente) | #46 | `docs/revision-experiencia.md` |
 
 ## Pendiente
 
-- **Revisión de experiencia**: bloques 3 (Descubrir y ficha) y 4 (crear y cuenta). Lista y estado en [`revision-experiencia.md`](revision-experiencia.md).
+- **Revisión de experiencia**: bloque 4 (crear y cuenta). Lista y estado en [`revision-experiencia.md`](revision-experiencia.md).
 
 - **Issue #28**: hecha la fase 1 (reglas a mano) y los anuncios en la agenda, Vividas y la
   búsqueda (`docs/recomendacion-y-anuncios.md`). Falta: revisión legal de la base para

@@ -145,7 +145,7 @@ check('muro: publicaciones vinculadas a su plan', h.includes('post-plan'));
 check('muro: toda imagen tiene fallback onerror', count(h, /class="cover-img"/g) === count(h, /onerror="this\.remove\(\)"/g));
 
 // --- Stories y directos ---
-a.run('setContentTab("stories")'); h = a.html('feed-list'); rendered += h;
+a.nav('stories'); h = a.html('view-page'); rendered += h;
 check('stories: directos y una tarjeta por persona', count(h, /class="live-card"/g) === a.run('LIVES.length') && count(h, /class="st-tile" /g) === a.run('storyGroups().length'));
 a.run('openStory(0)'); h = a.html('overlay'); rendered += h;
 check('visor de stories: barras de progreso y texto', h.includes('sv-bars') && h.includes('sv-text') && a.run('document.getElementById("overlay").hidden') === false);
@@ -657,7 +657,7 @@ so.run('saveRecentSearch("vino")');
 check('búsquedas recientes', so.run('ME.recentSearches[0]') === 'vino');
 so.nav('tema/atardecerdebod'); h = so.html('view-page'); rendered += h;
 check('página de un tema: publicaciones y planes', h.includes('#atardecerdebod') && h.includes("openPost('po8')") && h.includes('Planes aquí'));
-so.run('setContentTab("menciones")'); h = so.html('feed-list'); rendered += h;
+so.nav('menciones'); h = so.html('view-page'); rendered += h;
 const mm = so.run('myMentions().map(m => m.key)');
 check('menciones: etiqueta, mención en publicación y en comentario', mm.includes('tag:pv7') && mm.includes('post:po11') && mm.some(k => k.startsWith('com:po8')) && h.includes('Pendientes'));
 so.run('answerMention("tag:pv7", true)');
@@ -886,7 +886,11 @@ check('sin permiso para organizar: no se publica', t.run('PLANS.length') === nPl
 t.run('setUserMod("me", { canHost:true })');
 // Contactos de confianza y SOS
 t.nav('plan/p9'); h = t.html('view-detail'); rendered += h;
-check('ficha: botón SOS y propuesta de añadir contacto de confianza', h.includes('class="sos-btn"') && h.includes('Añade un contacto de confianza') && h.includes('Reportar este plan'));
+check('ficha antes del plan: contactos de confianza y reportar, el SOS aún no', !h.includes('class="sos-btn"') && h.includes('Añade un contacto de confianza') && h.includes('tendrás aquí el botón SOS') && h.includes('Reportar este plan'));
+t.run('getPlan("p9").when = new Date(Date.now() + 20 * 60000)'); t.nav('plan/p9'); h = t.html('view-detail');
+check('ficha durante el plan: botón SOS y propuesta de añadir contacto de confianza', h.includes('class="sos-btn"') && h.includes('Añade un contacto de confianza') && h.includes('Reportar este plan'));
+t.nav('plan/p3'); h = t.html('view-detail');
+check('ficha de un plan al que no vas: sin SOS ni presencia, solo reportar', !h.includes('class="sos-btn"') && !h.includes('Voy en grupo') && h.includes('Reportar este plan'));
 t.nav('contactos-confianza'); h = t.html('view-page'); rendered += h;
 check('contactos de confianza: explicación y formulario', h.includes('Hasta 3 personas') && h.includes('f-tphone'));
 set(t, 'f-tname', 'Luis'); set(t, 'f-tphone', '12'); t.run('addTrusted()'); check('teléfono no válido: no se añade', t.run('trustedContacts().length') === 0);
@@ -1020,6 +1024,7 @@ check('al cambiar de pantalla vuelven a verse', ui.run('chromeState.hidden') ===
 // --- Quién está en el plan: visibilidad, chinchetas en el plan y en el mapa, y saludos ---
 const prs = {};
 const pr = createEnv(prs);
+pr.run('getPlan("p2").when = new Date(Date.now() + 20 * 60000); joinPlan("p2")');   // presencia y "aquí ahora": si vas y es la hora
 pr.nav('plan/p2'); h = pr.html('view-detail'); rendered += h;
 check('antes de llegar: no ves a nadie, solo el aviso', pr.run('peopleHere("p2").length') === 0 && h.includes('Cuando registres tu llegada verás quién más está'));
 check('tu presencia: quién te ve (todos, amigos, nadie) y si vas solo o en grupo', ['Todos los del plan', 'Amigos', 'Nadie', 'Voy solo', 'Voy en grupo', 'No decirlo'].every((x) => h.includes(x)));
@@ -1233,7 +1238,12 @@ const ag = createEnv(ags);
 ag.nav('notificaciones'); h = ag.html('view-page'); rendered += h;
 check('notificaciones: acceso a la agenda (tarjeta y botón)', h.includes('Tu agenda') && h.includes("go('agenda')") && h.includes('Próximo: ') && h.includes('aria-label="Agenda"'));
 ag.nav('agenda'); h = ag.html('view-page'); rendered += h;
-check('agenda: vistas de día, semana, mes y año (semana por defecto)', ['Día','Semana','Mes','Año'].every(t => h.includes(`<span>${t}</span>`)) && h.includes('aria-selected="true" onclick="agSet(\'semana\')"') && count(h, /class="ag-wd /g) === 7 && h.includes('>Hoy<'));
+check('agenda: vistas de día, semana, mes y año (semana por defecto)', ['Día','Semana','Mes','Año'].every(t => h.includes(`<span>${t}</span>`)) && h.includes('aria-selected="true" onclick="agSet(\'semana\')"') && h.includes('>Hoy<'));
+// Semana: cada día con algo tiene su fila y los libres seguidos van juntos; entre todos, los 7 días.
+const agDays = ag.run(`(() => { const a = startOfWeek(state.agDate), its = agendaItems(); let n = 0, runs = 0, prevFree = false;
+  for (let k = 0; k < 7; k++){ const d = addDays(a, k), f = !itemsOn(its, d).length && !isToday(d); if (!f) n++; else if (!prevFree) runs++; prevFree = f; }
+  return { n, runs }; })()`);
+check('agenda semana: días libres seguidos en una línea', count(h, /class="ag-wd ag-free-run"/g) <= agDays.runs && count(h, /class="ag-wd (today)?\s*"/g) + count(h, /class="ag-wd ag-free-run"/g) >= agDays.n);
 const k9 = ag.run('dayKey(getPlan("p9").when)');
 ag.nav('agenda/dia/' + k9); h = ag.html('view-page'); rendered += h;
 check('agenda ▸ día: el plan al que vas, en su hora, con lugar y estado', h.includes('class="ag-day"') && h.includes('Cata de vinos naturales') && h.includes('<em>Vas</em>') && h.includes('class="ag-hr"'));
@@ -1351,7 +1361,7 @@ check('persiste qué recordatorios se han enviado', rm2.run('ME.remindersSent.p1
 const vcs = {};
 const vc = createEnv(vcs);
 vc.nav('feed'); vc.run("setContentTab('disponibles')"); h = vc.html('feed-list');
-check('feed: planes por videollamada, con "En directo" el que está en marcha', h.includes('Videollamada') && h.includes('En directo') && h.includes('Online'));
+check('feed: planes por videollamada, con "En directo" el que está en marcha', h.includes('En directo') && h.includes('Online'));
 check('privada: la ves porque estás apuntada', vc.run('filteredPlans().some(p => p.id === "p15")'));
 vc.run('state.joined.delete("p15")');
 check('privada: si no estás dentro, no sale en Descubrir ni en la búsqueda', !vc.run('filteredPlans().some(p => p.id === "p15")') && !vc.run('JSON.stringify(searchAll("lectura"))').includes('p15'));
@@ -1621,7 +1631,7 @@ rc.nav('feed'); rc.run('state.contentTab = "vividas"; renderContent()'); h = rc.
 const rcInj = count(h, /class="inject /g), rcAds = count(h, /class="inject sp /g);
 check('Vividas: anuncios en uno de cada dos huecos, nunca más densidad, con "Patrocinado"', rcAds >= 1 && rcAds <= Math.ceil(rcInj / 2) && rcInj === Math.floor(rc.run('wallPosts().length') / 5) && h.includes('<em>Patrocinado</em>') && h.includes('Por qué lo ves'));
 const rcAd = rc.run('Object.keys(state.adSurface).find(k => state.adSurface[k] === "muro")');
-rc.run(`openAdWhy("${rcAd}")`); check('por qué lo ves en Vividas: dice dónde y la densidad', rc.html('overlay').includes('salga en Vividas') && rc.html('overlay').includes('uno cada 10 publicaciones'));
+rc.run(`openAdWhy("${rcAd}")`); check('por qué lo ves en Vividas: dice dónde y la densidad', rc.html('overlay').includes('salga en Publicaciones') && rc.html('overlay').includes('uno cada 10 publicaciones'));
 check('Vividas: lo que sigues y te interesa sube; el orden no es solo por fecha', rc.run('postScore(wallPosts().find(p => follows("me", p.authorId))).why').some(w => w.startsWith('Sigues a')));
 const rcPost = rc.run('wallPosts().find(p => p.authorId !== "me").id');
 rc.run(`openPostMenu("${rcPost}")`); h = rc.html('overlay');
@@ -1709,6 +1719,24 @@ check('pantallas interiores sin cabecera de la app ni barra inferior; las seccio
 check('la cabecera ya no lleva la etiqueta "prototipo"', !html.includes('<span class="tag">prototipo</span>'));
 nvg.nav('ajustes'); check('Ajustes dice que es una versión de prueba', nvg.html('view-page').includes('Versión de prueba'));
 check('barras fijas opacas y zonas de toque de 44 px', css.includes('.appbar{position:sticky;top:0;z-index:20;background:var(--bg);') && css.includes('width:44px;height:44px') && css.includes('.link-btn::after'));
+
+// --- Revisión de experiencia, bloque 3: Descubrir y ficha ---
+const dsc = createEnv({});
+check('Descubrir: dos pestañas, Planes y Publicaciones', count(html, /<button data-tab="/g) === 2 && html.includes('<span>Planes</span>') && html.includes('<span>Publicaciones</span>') && !html.includes('<span>Vividas</span>'));
+dsc.nav('feed'); dsc.run("setContentTab('disponibles')"); h = dsc.html('feed-list');
+check('tarjetas: día y hora, precio en texto y cuántos van', h.includes('class="cell-when"') && h.includes('>' + dsc.run('tileWhen(getPlan("p4"))') + '<') && h.includes('>35 € · 6 van<') && h.includes('>Gratis · ') && !h.includes('cell-corner'));
+check('tarjetas: "Hoy", "Mañana" o el día, con la hora', /^(Hoy|Mañana|lun|mar|mié|jue|vie|sáb|dom|\d+ [a-z]{3}) \d\d:\d\d$/.test(dsc.run('tileWhen(getPlan("p4"))')));
+check('un solo buscador en Planes: la lupa se esconde', dsc.run('document.getElementById("search-btn").hidden') === true);
+dsc.run("setContentTab('vividas')");
+check('en Publicaciones vuelve la lupa y arriba salen stories y directos', dsc.run('document.getElementById("search-btn").hidden') === false && dsc.html('feed-list').indexOf('class="strip"') < dsc.html('feed-list').indexOf('class="wall-filter"'));
+dsc.nav('notificaciones'); h = dsc.html('view-page');
+check('las menciones están en Notificaciones', h.includes("go('menciones')") && h.includes('Menciones'));
+dsc.nav('menciones'); check('pantalla de menciones con su flecha', dsc.html('view-page').includes('Menciones') && dsc.html('view-page').includes('pb-back'));
+dsc.nav('stories'); check('pantalla de stories', dsc.html('view-page').includes('class="st-tile'));
+dsc.nav('plan/p4'); h = dsc.html('view-detail');
+check('ficha: "Con aprobación" con la mano, no con una marca', h.includes(dsc.run("ico('hand')") + ' Con aprobación'));
+check('ficha: "van" o "que se ven", no "visibles"', /que se ven|> ?van</.test(h) && !h.includes('</i> visibles</div>'));
+check('ficha: lo primero es el plan; presencia y SOS no salen si no vas', h.indexOf('<h4>El plan</h4>') < h.indexOf('<h4>Anfitrión</h4>') && !h.includes('class="sos-btn"'));
 
 // --- Web instalable (PWA) ---
 const pdir = path.join(__dirname, '..', 'prototipo');
