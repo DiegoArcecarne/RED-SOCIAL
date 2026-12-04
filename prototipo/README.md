@@ -234,6 +234,11 @@ Estética en modo oscuro tipo Instagram, minimalista, sin emojis (iconos SVG de 
    Notificaciones). Tarjetas con día y hora, precio en texto y cuántos van; un solo buscador.
    Ficha en orden, con presencia y seguridad solo si vas (el SOS, durante el plan). "Con
    aprobación" con una mano, "van" en vez de "visibles" y la agenda junta los días libres.
+31. **Revisión de experiencia, bloque 4: crear y cuenta** — *Ver planes sin cuenta* desde la
+   bienvenida (la cuenta se pide al apuntarse, escribir, seguir o publicar). Alta corta:
+   cuenta, código, edad, nombre y usuario, e intereses; la verificación en dos pasos, en
+   Ajustes. Crear con Plan y Chispa arriba, portada a la vista al crear un plan, Ajustes con
+   engranaje, perfil con una fila de pestañas, avisos arriba y reportar chispas desde "···".
 
 **Privacidad en planes pequeños:** por debajo de 10 asistentes solo se cuentan los
 visibles, para que nadie pueda deducir quién fue en privado.

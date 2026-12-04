@@ -67,8 +67,8 @@ function renderIdeas(){
   const view = document.getElementById('view-page');
   const list = visibleIdeas(), mine = IDEAS.filter(x => x.authorId === 'me' && ideaState(x) !== 'abierta');
   view.innerHTML = pageHead('Chispas') + `<div class="page-body">
-    <p class="hint">Planes que alguien está pensando hacer. Si se anima suficiente gente, se convierten en plan.</p>
-    <button class="btn-primary" onclick="go('crear-chispa')">${ico('spark')} Lanzar una chispa</button>
+    <p class="hint ideas-intro">Planes que alguien está pensando hacer. Si se anima suficiente gente, se convierten en plan.</p>
+    <button class="btn-primary ideas-cta" onclick="go('crear-chispa')">${ico('spark')} Lanzar una chispa</button>
     <div class="ideas-list">${list.map(ideaCard).join('') || `<div class="empty-tab"><span class="empty-ic">${ico('spark')}</span><p>No hay chispas ahora mismo. Lanza la primera.</p></div>`}</div>
     ${mine.length ? `<div class="set-title" style="margin-top:16px">Tus chispas anteriores</div><div class="ideas-list">${mine.map(ideaCard).join('')}</div>` : ''}
   </div>`;
@@ -102,7 +102,7 @@ function renderIdea(id){
       ${x.auto ? `<p class="hint">${ico('check')} Se hace plan en cuanto lleguen al mínimo.</p>` : ''}</div>`;
   }
   view.innerHTML = `<div class="page-bar"><button class="pb-back" onclick="history.back()" aria-label="Atrás">${ico('chevL')}</button><span class="pb-title">Chispa</span>
-      ${mine ? '<span style="width:34px"></span>' : `<button class="pb-back" onclick="openReport('${x.authorId}', null, { objectType:'chispa', ideaId:'${x.id}' })" aria-label="Reportar la chispa">${ico('alert')}</button>`}</div>
+      ${mine ? '<span style="width:34px"></span>' : `<button class="pb-back" onclick="openIdeaMenu('${x.id}')" aria-label="Más opciones">${ico('dots')}</button>`}</div>
     <div class="page-body idea-page">
       ${banner}
       <div class="idea-who big"><button class="avatar" onclick="go('${mine ? 'perfil' : 'u/' + x.authorId}')">${escapeHtml(u.initials || initials(u.name))}</button>
@@ -397,4 +397,15 @@ function inviteHostBlock(p){
     ${p.ideaInvites.map(v => { const u = getUser(v.userId) || { name:'' };
       return `<div class="here-row"><span class="avatar conv-av">${escapeHtml(u.initials || initials(u.name))}</span><span class="conv-main"><b>${escapeHtml(u.name)}</b><span>${lab[v.status]}</span></span></div>`; }).join('')}
     ${pend ? `<p class="hint">Tienen ${INVITE_HOURS} h para confirmar.</p><button class="link-btn dim" onclick="expirePlanInvites('${p.id}')">Demo: pasan 24 h</button>` : ''}</div>`;
+}
+
+// Menú "···" de una chispa ajena: reportar, sin un aviso rojo a la vista de todos.
+function openIdeaMenu(id){
+  const x = getIdea(id); if (!x) return;
+  showOverlay('ov-sheet', `<div class="sheet-bg" onclick="closeOverlay()"></div><div class="sheet" role="dialog" aria-label="Opciones de la chispa">
+    <div class="sheet-h"><span>Chispa</span><button class="sv-x" onclick="closeOverlay()" aria-label="Cerrar">${ico('close')}</button></div>
+    <div class="sheet-list">
+      <button class="sh-row" onclick="closeOverlay();go('u/${x.authorId}')">${ico('user')}<span>Ver el perfil de quien la lanza</span>${ico('chevR')}</button>
+      <button class="sh-row danger" onclick="closeOverlay();openReport('${x.authorId}', null, { objectType:'chispa', ideaId:'${x.id}' })">${ico('alert')}<span>Reportar la chispa</span>${ico('chevR')}</button>
+    </div></div>`);
 }

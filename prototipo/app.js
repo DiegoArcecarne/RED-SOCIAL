@@ -54,7 +54,7 @@ const SVG = {
   image:'<svg viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M5 18.5l5-5 4 4 2.5-2.5 3 3"/></svg>',
   video:'<svg viewBox="0 0 24 24"><rect x="3" y="6.5" width="13" height="11" rx="2.5"/><path d="M16 10.5l5-2.8v8.6l-5-2.8z"/></svg>',
   stack:'<svg viewBox="0 0 24 24"><rect x="8" y="4" width="12" height="12" rx="2.5"/><path d="M4 8v9.5A2.5 2.5 0 0 0 6.5 20H16"/></svg>',
-  gear:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3.5v2.2M12 18.3v2.2M4.7 7.5l1.9 1.1M17.4 15.4l1.9 1.1M19.3 7.5l-1.9 1.1M6.6 15.4l-1.9 1.1"/></svg>',
+  gear:'<svg viewBox="0 0 24 24"><path d="M18.41 10.43 L20.87 10.48 L20.87 13.52 L18.41 13.57 L17.64 15.42 L19.35 17.20 L17.20 19.35 L15.42 17.64 L13.57 18.41 L13.52 20.87 L10.48 20.87 L10.43 18.41 L8.58 17.64 L6.80 19.35 L4.65 17.20 L6.36 15.42 L5.59 13.57 L3.13 13.52 L3.13 10.48 L5.59 10.43 L6.36 8.58 L4.65 6.80 L6.80 4.65 L8.58 6.36 L10.43 5.59 L10.48 3.13 L13.52 3.13 L13.57 5.59 L15.42 6.36 L17.20 4.65 L19.35 6.80 L17.64 8.58Z"/><circle cx="12" cy="12" r="2.8"/></svg>',
   briefcase:'<svg viewBox="0 0 24 24"><rect x="3.5" y="7.5" width="17" height="11" rx="2"/><path d="M8.5 7.5V6a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v1.5M3.5 12h17"/></svg>',
   close:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>',
   bell:'<svg viewBox="0 0 24 24"><path d="M6.5 10a5.5 5.5 0 0 1 11 0c0 4 1.5 5.5 1.5 5.5H5s1.5-1.5 1.5-5.5z"/><path d="M10 18.5a2 2 0 0 0 4 0"/></svg>',
@@ -192,6 +192,7 @@ const STORE_KEY = 'planes-proto-v6';
 // Cada cuenta guarda lo suyo por separado (la de demostración es Marina).
 function storeKey(){ return STORE_KEY + ':' + ((typeof sessionId === 'function' && sessionId()) || 'demo'); }
 function saveState(){
+  if (state.guest) return;   // mirando sin cuenta: no se guarda nada
   try {
     localStorage.setItem(storeKey(), JSON.stringify({
       plans: PLANS.map(p => ({ ...p, when: p.when instanceof Date ? p.when.toISOString() : p.when })),
@@ -320,6 +321,10 @@ function originFilter(posts, cur, call, vidaLabel){
   const opts = [['todo','Todo','layers'],['plan','Planes','ticket'],['vida',vidaLabel,'heartO']];
   return `<div class="iseg origin-seg" role="tablist">${opts.map(([v,l,n]) =>
     `<button class="${cur===v?'active':''}" role="tab" aria-selected="${cur===v}" onclick="${call(v)}">${ico(n)}<span>${l}</span><em>${byOrigin(posts, v).length}</em></button>`).join('')}</div>`;
+}
+function originChips(posts, cur, call, vidaLabel){
+  return `<div class="chip-filter" role="group" aria-label="Filtrar publicaciones">${[['todo','Todo'],['plan','De planes'],['vida',vidaLabel]].map(([v,l]) =>
+    `<button class="${cur===v?'active':''}" aria-pressed="${cur===v}" onclick="${call(v)}">${l} <em>${byOrigin(posts, v).length}</em></button>`).join('')}</div>`;
 }
 function setWallFilter(f){ stopMusic(); state.wallFilter = f; renderContent(); scrollTop('feed'); }
 
@@ -1712,7 +1717,8 @@ function profileGridPosts(uid){
   const all = postsByUser(uid).slice().sort((a,b)=>(a.ago||0)-(b.ago||0));
   const f = state.profileFilter;
   const posts = byOrigin(all, f);
-  const filter = all.length ? `<div class="prof-filter">${originFilter(all, f, v => `setProfileFilter('${v}','${uid}')`, me ? 'Tu vida' : 'Su vida')}</div>` : '';
+  // Dentro de Publicaciones, un filtro ligero (chips), no otra fila de pestañas.
+  const filter = all.length ? `<div class="prof-filter">${originChips(all, f, v => `setProfileFilter('${v}','${uid}')`, me ? 'Tu vida' : 'Su vida')}</div>` : '';
   const emptyText = { todo:'Aún no hay publicaciones.', plan:'Aún no hay publicaciones de planes.', vida: me ? 'Aún no has compartido nada de tu vida.' : 'Aún no ha compartido nada de su vida.' }[f];
   if (!posts.length) return `${filter}<div class="empty-tab"><span class="empty-ic">${ico('image')}</span><p>${emptyText}</p></div>`;
   return `${filter}<div class="grid">${posts.map(po=>{ const plan = po.planId && getPlan(po.planId);
@@ -1778,7 +1784,7 @@ function renderProfile(uid){
         : `<div class="ph-actions">${followButton(u)}<button class="ph-btn" onclick="openDm('${u.id}')">Mensaje</button><button class="ph-btn ph-more" onclick="openUserMenu('${u.id}')" aria-label="Más opciones">${ico('dots')}</button></div>`)}
     ${(me && !u.profilePublic)?`<div class="priv-banner">${ico('lock')} Perfil privado: solo tus seguidores aprobados ven tu actividad.</div>`:''}
     ${!canSeeProfile(u) ? `<div class="empty-tab priv-block"><span class="empty-ic">${ico('lock')}</span><h3>Esta cuenta es privada</h3><p>Sigue a ${escapeHtml(u.name)} para ver sus publicaciones, planes y valoraciones.</p></div>` : `
-    <div class="prof-tabs" role="tablist">${[['posts','grid','Publicaciones'],['vividas','play','Vividas'],['valoraciones','star','Valoraciones'],['etiquetadas','tag','Etiquetadas']].concat(me ? [['guardados','bookmark','Guardados']] : []).map(([t,i,l])=>
+    <div class="prof-tabs" role="tablist">${[['posts','grid','Publicado'],['vividas','play','Vividos'],['valoraciones','star','Reseñas'],['etiquetadas','tag','Etiquetas']].concat(me ? [['guardados','bookmark','Guardado']] : []).map(([t,i,l])=>
       `<button class="${tab===t?'active':''}" role="tab" aria-selected="${tab===t}" aria-label="${l}" title="${l}" onclick="setProfileTab('${t}','${u.id}')">${ico(i)}<span class="pt-l">${l}</span></button>`).join('')}
     </div>
     <div id="profile-grid">${tab==='posts'?profileGridPosts(me?'me':u.id):(tab==='vividas'?profileGridVividas(u):(tab==='etiquetadas'?postGrid(taggedPosts(me?'me':u.id), me?'Aquí salen las publicaciones en las que te etiquetan y aceptas.':'Nadie le ha etiquetado todavía.'):(tab==='guardados'&&me?`<p class="hint saved-note">${ico('lock')} Solo tú ves lo que guardas.</p>`+postGrid(POSTS.filter(p=>p.savedByMe&&canSeePost(p)), 'Guarda publicaciones con el marcador para verlas aquí.'):profileRatings(u, me))))}</div>`}`;
@@ -1911,7 +1917,10 @@ const MAX_PROFILES = 5;   // en total, contando el personal
 const VERIFY_WHY = 'Para que te sientas seguro al compartir y al ir a planes, todas las personas que asisten a un plan o lo organizan han verificado su identidad. Para mirar, seguir y publicar no hace falta, y tú decides en todo momento quién ve tus publicaciones.';
 function isVerified(){ return !!ME.verified; }
 // Si no está verificado, abre la explicación y guarda la acción para hacerla al verificar.
+// "Verifica tu identidad para apuntarte" → "apuntarte": el mismo motivo sirve para pedir la cuenta.
+function verbFor(reason){ const m = /para (.+)$/.exec(reason || ''); return m ? m[1] : 'seguir'; }
 function requireVerified(reason, after){
+  if (state.guest) return askAccount('Crea tu cuenta para ' + verbFor(reason));
   if (isVerified()) return true;
   state.afterVerify = after || null;
   openVerifyGate(reason);
@@ -2042,7 +2051,7 @@ function saveProfile(){
 function renderSettings(){
   const view = document.getElementById('view-page');
   const row = (icon,label,extra='')=>`<button class="set-row" onclick="toast('Pendiente en el prototipo')"><span class="sr-ic">${ico(icon)}</span><span class="sr-l">${label}</span>${extra}<span class="pl-arrow">${ico('chevR')}</span></button>`;
-  view.innerHTML = pageHead('Configuración') + `
+  view.innerHTML = pageHead('Ajustes') + `
     <div class="page-body">
       <div class="set-group"><div class="set-title">Cuenta</div>
         <button class="set-row" onclick="go('editar-perfil')"><span class="sr-ic">${ico('user')}</span><span class="sr-l">Editar perfil</span><span class="pl-arrow">${ico('chevR')}</span></button>
@@ -2196,19 +2205,21 @@ function renderCreateChooser(){
   const view = document.getElementById('view-page');
   const opt=(icon,t,s,route)=>`<button class="choose" onclick="go('${route}')"><span class="ch-ic">${ico(icon)}</span>
     <span class="ch-tx"><span class="ch-t">${t}</span><span class="ch-s">${s}</span></span><span class="pl-arrow">${ico('chevR')}</span></button>`;
+  // Lo principal de la app, grande y arriba; lo demás, debajo. Grupo y perfil profesional se crean
+  // desde Grupos y desde Ajustes (o el selector de perfiles), donde se buscan.
+  const big=(icon,t,s,route)=>`<button class="choose-big" onclick="go('${route}')"><span class="ch-ic">${ico(icon)}</span><span class="ch-t">${t}</span><span class="ch-s">${s}</span></button>`;
   view.innerHTML = pageHead('Crear') + `<div class="page-body">
-    ${opt('pin','Plan','Organiza una quedada: libre o con aprobación','crear-plan')}
-    ${opt('spark','Chispa','Un posible plan: "Estoy pensando… ¿alguien se anima?"','crear-chispa')}
+    <div class="choose-row">
+      ${big('pin','Plan','En persona o por videollamada: libre o con aprobación','crear-plan')}
+      ${big('spark','Chispa','"Estoy pensando… ¿alguien se anima?"','crear-chispa')}
+    </div>
     ${opt('image','Publicación','Foto, vídeo o carrusel para tu perfil','crear-post')}
-    ${opt('group','Grupo','Reúne gente con varios admins','crear-grupo')}
     ${opt('cast','Directo','Emite en vivo desde un plan en marcha','crear-directo')}
-    ${opt('briefcase','Perfil profesional','Para tu local, negocio o marca, gestionado desde tu cuenta','nuevo-perfil')}
   </div>`;
 }
 function renderCreatePlan(){
   const view = document.getElementById('view-page');
   const d = state.draft;
-  const covers = ['g-grape','g-wine','g-sunset','g-forest','g-dark'];
   const sizes=[['intimo','Íntimo','user'],['mediano','Mediano','users'],['grande','Grande','group']];
   const adminGroups = GROUPS.filter(g=>g.members.some(m=>m.userId==='me'&&m.role==='admin'));
   if (state.pendingGroup) d.group = state.pendingGroup;
@@ -2216,10 +2227,8 @@ function renderCreatePlan(){
   view.innerHTML = pageHead('Crear plan') + `
     <div class="page-body form">
       <div class="field"><label>Portada</label>
-        <div class="cover-pick" id="cover-pick">${covers.map(c=>`<button class="sw ${c} ${d.cover===c?'active':''}" data-v="${c}" onclick="setDraft('cover','${c}')"></button>`).join('')}
-          <label class="add-media">${ico('image')} ${d.photo ? 'Cambiar foto' : 'Subir foto'}<input type="file" accept="image/*" hidden onchange="pickPlanPhoto(this)"></label></div>
-        <div class="photo-prev" id="photo-prev">${d.photo ? `<img src="${d.photo}" alt="Portada del plan"><button class="sv-x pv-x" onclick="clearPlanPhoto()" aria-label="Quitar foto">${ico('close')}</button>` : ''}</div>
-        <p class="hint">Haz una foto o elígela de la galería. Si no subes ninguna, ponemos una del tema (o de videollamada).</p></div>
+        <div class="cover-prev" id="photo-prev">${coverPrevHtml(d)}</div>
+        <p class="hint">Haz una foto o elígela de la galería. Mientras no subas ninguna, va esta, la del tema del plan.</p></div>
       ${d.fromIdea ? `<div class="pl-banner">${ico('spark')}<div><b>Convirtiendo tu chispa en plan</b><p>Al publicarlo entran los que se animaron y su chat del plan.</p></div></div>` : ''}
       <div class="field"><label for="f-title">Título ${counter('f-title','planTitle',pf.title)}</label><input ${lim('f-title','planTitle')} placeholder="Ej. Atardecer en el mirador" value="${escapeHtml(pf.title || '')}" /></div>
       <div class="field"><label for="f-desc">Descripción ${counter('f-desc','planDesc',pf.desc)}</label><textarea ${lim('f-desc','planDesc')} rows="3" placeholder="¿En qué consiste el plan?">${escapeHtml(pf.desc || '')}</textarea></div>
@@ -2259,11 +2268,20 @@ function renderCreatePlan(){
       <div class="form-actions"><button class="btn-primary" onclick="publishPlan()">${ico('check')} Publicar plan</button></div>
     </div>`;
 }
+// Portada al crear: se ve siempre la foto que tendrá el plan (la tuya o la del tema) y se cambia con un toque.
+function coverPrevHtml(d){
+  const own = !!d.photo, src = own ? d.photo : planCover({ category: d.cat, online: d.mode === 'online' ? {} : null });
+  return `${coverImg(src, 820)}${own ? '' : '<span class="cover-badge">Foto del tema</span>'}
+    <label class="cover-change">${ico('image')} ${own ? 'Cambiar' : 'Subir foto'}<input type="file" accept="image/*" hidden onchange="pickPlanPhoto(this)"></label>
+    ${own ? `<button class="sv-x pv-x" onclick="clearPlanPhoto()" aria-label="Quitar foto">${ico('close')}</button>` : ''}`;
+}
+function refreshCoverPrev(){ const pv = document.getElementById('photo-prev'); if (pv) pv.innerHTML = coverPrevHtml(state.draft); }
 function setDraft(key,v){
   state.draft[key]=v;
   const id={cover:'cover-pick',size:'d-size',cat:'d-cat',price:'d-price',access:'d-access',policy:'d-policy',mode:'d-mode',ovis:'d-ovis',ocom:'d-ocom',ojoin:'d-ojoin'}[key];
   const c=id&&document.getElementById(id);
   if(c) c.querySelectorAll('button').forEach(b=>b.classList.toggle('active', b.dataset.v===v));
+  if(key==='cat' || key==='mode') refreshCoverPrev();
   if(key==='price'){ const o=document.getElementById('paid-opts'); if(o) o.hidden = v!=='pago'; }
   if(key==='mode'){ ['place-field','size-field','access-field'].forEach(f=>{ const e=document.getElementById(f); if(e) e.hidden = v==='online'; }); const o=document.getElementById('online-opts'); if(o) o.hidden = v!=='online'; }
   if(key==='ovis'){ const e=document.getElementById('ocom-field'); if(e) e.hidden = v==='privada'; const h=document.getElementById('ovis-hint'); if(h) h.textContent = v==='privada' ? 'Solo quien está en la llamada. No sale en Descubrir: invita con el enlace.' : 'Cualquiera puede verla en directo, aunque no participe.'; }
@@ -2571,10 +2589,13 @@ function syncSearchBtn(view){
   b.hidden = onFeed && state.contentTab === 'disponibles';
 }
 function scrollTop(v){ const el=document.getElementById('view-'+v); if(el) el.scrollTop=0; }
+const GUEST_ASK = { perfil:'Crea tu cuenta para tener tu perfil', mensajes:'Crea tu cuenta para escribir a otras personas', notificaciones:'Crea tu cuenta para recibir avisos de tus planes',
+  crear:'Crea tu cuenta para crear planes y publicaciones', grupos:'Crea tu cuenta para unirte a grupos', agenda:'Crea tu cuenta para tener tu agenda' };
 function router(){
   stopMusic(); checkReminders(); checkSalesAlerts(); updateDmBadge(); updateNotifBadge(); updateMentionsDot(); setChromeHidden(false);
   const hash = location.hash.replace(/^#\//,'') || 'feed';
   const [route,arg] = hash.split('/');
+  if (state.guest && !GUEST_ROUTES.includes(route)){ askAccount(GUEST_ASK[route] || GUEST_ASK[route.split('-')[0]] || 'Crea tu cuenta para seguir'); return; }
   if (route !== 'plan'){ state.updVisit = null; state.updAll = null; }
   if (route !== 'sala' && state.call){ stopMyCamera(); clearInterval(callTimer); state.call = null; }   // al salir de la sala, se cuelga   // al volver a la ficha, se recalculan las novedades sin ver
   switch(route){
@@ -2637,7 +2658,17 @@ function openLinkedPost(id){
 }
 
 /* ---------- init ---------- */
+// Mirando sin cuenta: estas acciones con otras personas piden antes crear la cuenta.
+const GUEST_GATED = { likePost:'dar me gusta', savePost:'guardar publicaciones', toggleFollow:'seguir a gente y sitios', openComments:'comentar',
+  openDm:'escribir a otras personas', answerIdea:'apuntarte a una chispa', newStory:'subir stories' };
+function gateGuestActions(){
+  const g = typeof globalThis !== 'undefined' ? globalThis : window;
+  Object.keys(GUEST_GATED).forEach(fn => { const f = g[fn]; if (typeof f !== 'function' || f._gated) return;
+    const w = function(){ return state.guest ? askAccount('Crea tu cuenta para ' + GUEST_GATED[fn]) : f.apply(this, arguments); };
+    w._gated = true; g[fn] = w; });
+}
 function init(){
+  gateGuestActions();
   // Sin sesión: pantalla de bienvenida. Cuenta nueva: empieza sin el contenido de demostración.
   const acc = currentAccount();
   if (acc && acc.id !== 'demo') freshWorld();
