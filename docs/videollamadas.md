@@ -32,7 +32,9 @@ aprobación). Si se llena, lista de espera.
 - Se abre **10 minutos antes** y se cierra al acabar la duración (con 15 min de cortesía) o
   cuando el anfitrión pulsa *Finalizar para todos*.
 - **Participantes** (los apuntados y el anfitrión): micro, cámara, levantar la mano y salir.
-  Hay que tener la identidad verificada, como para ir a cualquier plan.
+  Basta con tener cuenta: como no hay encuentro en persona, no se pide verificar la identidad
+  (documento y selfie). Sí se pide para organizar la videollamada. El servidor acepta la
+  inscripción a un plan `online` sin `verificado`; en los presenciales la sigue exigiendo.
 - **Espectadores** (solo en públicas): ven y oyen, comentan si hay comentarios, y pueden
   *Unirse* (libre, si hay sitio) o *Pedir unirse* (con aprobación) sin salir de la sala.
   Para mirar basta con tener cuenta.

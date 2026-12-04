@@ -239,6 +239,10 @@ Estética en modo oscuro tipo Instagram, minimalista, sin emojis (iconos SVG de 
    cuenta, código, edad, nombre y usuario, e intereses; la verificación en dos pasos, en
    Ajustes. Crear con Plan y Chispa arriba, portada a la vista al crear un plan, Ajustes con
    engranaje, perfil con una fila de pestañas, avisos arriba y reportar chispas desde "···".
+32. **Videollamadas sin verificar la identidad** — Para apuntarse, entrar con cámara y micro,
+   ver quién va y usar el chat de un plan por videollamada basta con tener cuenta; organizarlo
+   sí pide verificarse. Prueba con *Ajustes ▸ Prototipo ▸ Simular cuenta sin verificar* y
+   el plan de ajedrez.
 
 **Privacidad en planes pequeños:** por debajo de 10 asistentes solo se cuentan los
 visibles, para que nadie pueda deducir quién fue en privado.

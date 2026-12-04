@@ -96,7 +96,7 @@ function clearPlanPhoto(){ state.draft.photo = null; refreshCoverPrev(); }
 /* ---------- apuntarse, lista de espera y cancelar ---------- */
 function joinPlan(id){
   const p = getPlan(id); if (!p || isCancelled(p)) return;
-  if (!requireVerified('Verifica tu identidad para apuntarte', () => joinPlan(id))) return;
+  if (!requireForPlan(p, 'Verifica tu identidad para apuntarte', () => joinPlan(id))) return;
   if (!canBuyNow(p)){ toast('La venta aún no está abierta: pulsa "Avísame"'); return; }   // plan exclusivo de la app (lanzamiento.js)
   const pay = p.paid && myPayment(id);
   if (isFull(p) && !(pay && pay.status === 'pendiente')) return joinWaitlist(id);
@@ -153,7 +153,7 @@ function checkReminders(){
 function demoReminder(id){ const p = getPlan(id); if (!p) return; sendReminder(p, 'horas', 2 * 3600000); toast('Te llega el recordatorio de 2 h antes'); }
 function joinWaitlist(id){
   const p = getPlan(id); if (!p) return;
-  if (!requireVerified('Verifica tu identidad para apuntarte a la lista de espera', () => joinWaitlist(id))) return;
+  if (!requireForPlan(p, 'Verifica tu identidad para apuntarte a la lista de espera', () => joinWaitlist(id))) return;
   if (!p.waitlist.includes('me')) p.waitlist.push('me');
   saveState();
   toast(`Estás en la lista de espera (puesto ${waitPos(p)}). Te avisamos si queda una plaza.`);

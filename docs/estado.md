@@ -43,6 +43,7 @@ bloque.
 | Revisión de experiencia, bloque 2: navegación | #45 | `docs/revision-experiencia.md` |
 | Revisión de experiencia, bloque 3: Descubrir y ficha | #46 | `docs/revision-experiencia.md` |
 | Revisión de experiencia, bloque 4: crear y cuenta (mirar sin cuenta, alta corta) | #47 | `docs/revision-experiencia.md` |
+| Videollamadas: con cuenta basta, sin verificar la identidad | #48 | `docs/videollamadas.md` |
 
 ## Pendiente
 

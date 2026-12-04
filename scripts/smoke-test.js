@@ -1770,6 +1770,19 @@ c4.nav('chispa/ch1'); h = c4.html('view-page');
 check('chispa ajena: reportar dentro del menú "···"', h.includes("openIdeaMenu('ch1')") && !h.includes('aria-label="Reportar la chispa"'));
 c4.run('openIdeaMenu("ch1")'); check('menú de la chispa: reportar', c4.html('overlay').includes('Reportar la chispa'));
 
+// --- Videollamadas: con cuenta basta (sin verificar la identidad) ---
+const vsv = createEnv({});
+vsv.run('setVerifiedSim(false)');
+vsv.nav('plan/p14'); h = vsv.html('view-detail');
+check('videollamada sin verificar: no pide verificarse para ir', !h.includes('Verifícate para ir') && !h.includes('Verifícate para ver quién va'));
+vsv.run('joinPlan("p14")');
+check('videollamada sin verificar: se apunta con su cuenta', vsv.run('state.joined.has("p14")') && !vsv.html('overlay').includes('Verifica tu identidad'));
+check('videollamada sin verificar: entra al chat del plan', (vsv.nav('chat/' + vsv.run('planChat("p14").id')), !vsv.html('view-page').includes('Chat solo para personas verificadas')));
+vsv.nav('plan/p2'); check('plan en persona sin verificar: sigue pidiendo verificarse', vsv.html('view-detail').includes('Verifícate para ir'));
+vsv.run('closeOverlay(); joinPlan("p6")'); check('plan en persona: apuntarse pide la verificación', !vsv.run('state.joined.has("p6")'));
+const vgs = createEnv({}, { sinSesion: true }); vgs.run('browseAsGuest(); joinPlan("p14")');
+check('videollamada sin cuenta: pide crear la cuenta', vgs.html('auth').includes('Crea tu cuenta para apuntarte') && !vgs.run('state.joined.has("p14")'));
+
 // --- Web instalable (PWA) ---
 const pdir = path.join(__dirname, '..', 'prototipo');
 let man = null; try { man = JSON.parse(fs.readFileSync(path.join(pdir, 'manifest.webmanifest'), 'utf8')); } catch (err) {}
