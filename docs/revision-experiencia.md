@@ -7,7 +7,7 @@ bloques, cada uno con su PR.
 | Bloque | Puntos | Estado |
 |---|---|---|
 | 1. Errores | 1 a 12 | Hecho |
-| 2. Navegación | 13 a 17 y 29 | Pendiente |
+| 2. Navegación | 13 a 17 y 29 | Hecho |
 | 3. Descubrir y ficha | 18 a 23 y 30 | Pendiente |
 | 4. Crear y cuenta | 24 a 28 y 31 a 33 | Pendiente |
 
@@ -44,14 +44,22 @@ bloques, cada uno con su PR.
 12. **Las caras de "Quién asiste" cortaban las iniciales.** Menos solape y un borde del color
     del bloque.
 
-## Bloque 2: navegación (pendiente)
+## Bloque 2: navegación
 
-13. Doble cabecera en pantallas interiores: dejar solo flecha, título y su acción.
-14. Barra inferior solo en Descubrir, Mapa, Grupos y Perfil (no en ficha, crear, chat ni sala).
-15. Barras fijas con fondo opaco: no se debe leer el texto de debajo.
-16. Zonas de toque de 44 px (iconos de la barra superior y enlaces pequeños).
-17. Quitar la etiqueta "prototipo" de la barra superior y dejarla en Ajustes.
-29. Videollamada a pantalla completa, con los controles fijos abajo.
+13. **Doble cabecera en pantallas interiores.** La cabecera de la app (logo, lupa, campana y
+    mensajes) solo sale en las cuatro secciones; el resto de pantallas llevan solo su barra
+    con flecha, título y acción.
+14. **Barra inferior siempre visible.** Ya solo sale en Descubrir, Mapa, Grupos y Perfil. En
+    la ficha, el botón de apuntarse queda abajo del todo, sin otra barra debajo; en el chat,
+    la caja del mensaje.
+15. **Barras fijas transparentes.** Todas son opacas: no se lee el texto de debajo.
+16. **Botones pequeños.** Lupa, campana y mensajes tienen 44 × 44 px de zona de toque, y los
+    enlaces de texto ("Ver todas", "Marcar todo como leído", "Reportar este plan", "Por qué lo
+    ves") 44 px de alto sin cambiar cómo se ven.
+17. **Etiqueta "prototipo".** Sale de la cabecera; en Ajustes ▸ Prototipo pone "Versión de
+    prueba".
+29. **Videollamada.** Ocupa la pantalla entera (sin las barras de la app), las caras son más
+    bajas cuando hay muchas y los botones para pedir turno y salir quedan fijos abajo.
 
 ## Bloque 3: Descubrir y ficha (pendiente)
 

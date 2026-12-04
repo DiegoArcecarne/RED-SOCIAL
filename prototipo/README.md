@@ -224,6 +224,11 @@ Estética en modo oscuro tipo Instagram, minimalista, sin emojis (iconos SVG de 
    Horas creíbles en los planes de ejemplo, nombre Plannet en todo, notificaciones en orden,
    el aviso del código ya no tapa el registro, mapa sin pines solapados y plurales bien. Ver
    [`docs/revision-experiencia.md`](../docs/revision-experiencia.md).
+29. **Revisión de experiencia, bloque 2: navegación** — Las pantallas interiores (ficha, chat,
+   crear, notificaciones, ajustes, videollamada…) van sin la cabecera de la app ni la barra
+   inferior, solo con su barra con flecha; las cuatro secciones las conservan. Barras fijas
+   opacas, zonas de toque de 44 px, sin la etiqueta "prototipo" en la cabecera y la
+   videollamada a pantalla completa con los botones fijos abajo.
 
 **Privacidad en planes pequeños:** por debajo de 10 asistentes solo se cuentan los
 visibles, para que nadie pueda deducir quién fue en privado.

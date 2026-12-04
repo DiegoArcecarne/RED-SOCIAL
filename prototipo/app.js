@@ -2080,6 +2080,7 @@ function renderSettings(){
         <button class="set-row" onclick="go('cobros')"><span class="sr-ic">${ico('euro')}</span><span class="sr-l">Cobros<span class="or-s">si organizas planes de pago</span></span><span class="soon">${payoutsReady() ? 'Activos' : (ME.payouts ? 'En revisión' : 'Sin configurar')}</span><span class="pl-arrow">${ico('chevR')}</span></button>
       </div>
       <div class="set-group"><div class="set-title">Prototipo</div>
+        <div class="set-row static"><span class="sr-ic">${ico('alert')}</span><span class="sr-l">Versión de prueba<span class="or-s">las personas, los planes y los pagos son de ejemplo</span></span></div>
         <div class="set-row static"><span class="sr-ic">${ico('image')}</span><span class="sr-l">Fotos de Unsplash (licencia Unsplash)</span></div>
         <div class="toggle-row set" onclick="setVerifiedSim(!ME.verified)">
           <span class="tg-ic">${ico('shield')}</span>
@@ -2537,6 +2538,9 @@ function go(path){ location.hash = '#/'+path; }
 const VIEWS = ['feed','mapa','grupos','perfil','detail','page'];
 function showView(name){
   VIEWS.forEach(v=> document.getElementById('view-'+v).classList.toggle('hidden', v!==name));
+  // Las pantallas interiores (ficha, chat, crear, ajustes…) llevan su propia barra con flecha:
+  // sin la cabecera de la app ni la barra inferior, que solo están en las cuatro secciones.
+  const ph = document.getElementById('phone'); if (ph && ph.classList) ph.classList.toggle('sub', name === 'page' || name === 'detail');
   document.getElementById('appbar-tabs').style.display = (name==='feed')?'block':'none';
   const navFor = { feed:'feed', mapa:'mapa', grupos:'grupos', perfil:'perfil' };
   const active = navFor[name] || state.navTab;
