@@ -1852,8 +1852,10 @@ check('paso 3: la hoja explica cada opción y marca la elegida', h.includes('¿C
 ox.run('pickChoice("size", "grande")'); check('paso 3: un toque elige y cierra', ox.run('state.draft.size') === 'grande' && ox.run('document.getElementById("overlay").hidden') === true);
 ox.run('pickChoice("price", "pago")'); check('paso 3: "De pago" abre debajo el precio y la cancelación, también en fila', ox.run('state.draft.price') === 'pago' && ox.run('document.getElementById("paid-opts").hidden') === false && ox.html('view-page').includes('id="policy-row"'));
 ox.run('openChoiceSheet("policy")'); check('cancelación: cada política con lo que significa', ox.html('overlay').includes('Moderada') && ox.html('overlay').includes('Reembolso completo hasta 7 días antes'));
+check('zona VIP: con plan de pago, el texto ya no dice que el plan es gratis', ox.run('document.getElementById("vip-sub").textContent') === 'Una entrada más cara, con extras, además de la plaza general');
 ox.run('pickChoice("policy", "estricta"); pickChoice("access", "aprobacion"); pickChoice("price", "gratis")'); check('cancelación y asistencia se guardan', ox.run('state.draft.policy') === 'estricta' && ox.run('state.draft.access') === 'aprobacion');
 ox.run('pickChoice("access", "libre"); pickChoice("size", "mediano")');
+check('zona VIP: al volver a gratis, vuelve su texto', ox.run('document.getElementById("vip-sub").textContent') === 'El plan sigue gratis; quien quiera, paga la zona VIP');
 ox.run('setUxOpt("crear", "b")'); ox.nav('crear-plan'); h = ox.html('view-page'); rendered += h;
 check('crear plan B: lo esencial arriba y el resto en "Más opciones" con lo que lleva puesto', h.includes('Más opciones') && h.includes('Gratis · Mediano · Libre') && h.indexOf('id="f-title"') < h.indexOf('Más opciones') && h.indexOf('id="price-row"') > h.indexOf('Más opciones') && !h.includes('cstep'));
 ox.nav('ajustes'); h = ox.html('view-page'); rendered += h;
