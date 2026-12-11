@@ -3,12 +3,12 @@
 La primera revisión (`revision-experiencia.md`, PR #44 a #47) arregló errores y navegación.
 La app seguía sin sentirse fácil. Este recorrido mira, pantalla por pantalla (iPhone simulado,
 390 × 844), los controles que se tocan: selectores, chips, pestañas, filtros, formularios y
-menús. Para cada zona con problema hay opciones montadas **dentro de la app**, para elegir
-probándolas: Ajustes ▸ Prototipo ▸ Opciones de diseño (`#/opciones`), o el botón flotante
-"Opciones" en Descubrir, Mapa, Grupos y Perfil.
+menús. Para cada zona con problema se montaron opciones dentro de la app para elegir
+probándolas.
 
-Cuando Diego elija, la opción elegida se queda como única, se borran las demás y el selector
-de opciones sale de la app.
+**Decidido: se quedan las recomendadas en todas las zonas.** Son la única versión de la app;
+las alternativas y el selector de opciones (la pantalla `#/opciones` y el botón flotante) se
+han quitado. El código está en `prototipo/interfaz.js`.
 
 ## Lo que hacía la app difícil
 
@@ -39,12 +39,12 @@ de opciones sale de la app.
 | 23 | Videollamada | "Salir" es una X roja; Micro, Cámara y Mano no dicen si están encendidos. | Una X suele cerrar sin consecuencias; aquí te saca de la llamada. |
 | 24 | Lanzar una chispa | Temas y "Cuándo" en filas con desplazamiento lateral. | Igual que el punto 11. |
 
-## Opciones para elegir
+## Lo que se quedó en cada zona
 
-La recomendada va marcada. Sin tocar nada, la app arranca con las recomendadas; "Todo como
-ahora" vuelve a la versión anterior para comparar.
+Se eligió la recomendada en todas. La tabla deja las alternativas que se probaron, para saber
+por qué se descartaron.
 
-| Zona | Como ahora | Opción A | Opción B | Recomendada |
+| Zona | Antes | Opción A | Opción B | Elegida |
 |---|---|---|---|---|
 | Selectores, chips y textos | Gris sobre gris, 10 px | **Contraste**: lo elegido en blanco con texto negro; 13 px con el icono al lado; etiquetas y títulos sin mayúsculas | **Azul con marca**: lo elegido en el azul de la app y con un check | A (el azul se reserva para el botón principal de cada pantalla) |
 | Pestañas de Descubrir | Icono y texto de 10 px | **Texto** de 15 px con línea debajo | **Pastilla** | A |
@@ -59,12 +59,12 @@ ahora" vuelve a la versión anterior para comparar.
 | Registro y acceso | Calendario, contraseñas ocultas, rayas | **Más claro**: día, mes y año en desplegables; "Mostrar" en cada contraseña; "Paso 1 de 2" | — | A |
 | Videollamada | X roja y botones sin estado | **Botones que dicen qué hacen**: Salir con su icono; Silenciar / Activar micro, Apagar / Encender cámara, Pedir turno / Bajar la mano; el aviso de "Estás mirando", en un recuadro legible | — | A |
 
-Las pestañas del perfil siguen la opción de las pestañas de Descubrir. Los filtros son los
+Las pestañas del perfil son como las de Descubrir. Los filtros son los
 mismos en Descubrir y en el Mapa: lo que se pone en uno vale para el otro.
 
-Arreglos que van con las opciones A y B (no con "Como ahora"):
+Arreglos que van con lo elegido:
 
-- **Fecha con botones** al crear un plan (A y B): Hoy, Mañana y los cinco días siguientes
+- **Fecha con botones** al crear un plan: Hoy, Mañana y los cinco días siguientes
   ("sáb 13"), "Otro día" abre el calendario, y la hora aparte (20:00 si no se toca). Debajo se
   lee la fecha completa ("sábado 12 de diciembre · 20:00").
 - Sin "Selecciona en el mapa", que no hacía nada (punto 10).
@@ -79,7 +79,7 @@ Arreglos que van con las opciones A y B (no con "Como ahora"):
 ## Crear plan: filas en vez de paredes de botones
 
 Los ocho días y los ocho temas en botones ocupaban media pantalla y empujaban hacia abajo
-lo importante (título, descripción, lugar). Con las opciones A y B de *Crear plan*:
+lo importante (título, descripción, lugar). Ahora:
 
 - **Tema** y **Cuándo** son una fila cada uno, del alto de un campo, que dice lo elegido
   ("Cultura", "domingo 13 de diciembre · 20:00") o lo que falta ("Elige día y hora").
@@ -94,15 +94,15 @@ lo importante (título, descripción, lugar). Con las opciones A y B de *Crear p
   precio por plaza y la política de cancelación, también en fila, con lo que significa cada
   política. "Grupo organizador" solo sale si eres admin de algún grupo.
 
-## Chispas en Descubrir (zona nueva)
+## Chispas en Descubrir
 
 Las chispas salían encima de todos los planes con un título suelto y una fila de tarjetas:
-ocupaban la primera pantalla y no se entendía qué eran. Opciones:
+ocupaban la primera pantalla y no se entendía qué eran. Se probaron tres versiones:
 
-- **Como ahora**: la tira de siempre.
-- **A, una fila (recomendada)**: "3 chispas buscando gente" con sus títulos; al tocarla se
+- **Antes**: la tira de siempre.
+- **Una fila (elegida)**: "3 chispas buscando gente" con sus títulos; al tocarla se
   abren todas. Los planes empiezan justo debajo.
-- **B, entre los planes**: un bloque enmarcado con una frase que explica qué es una chispa,
+- **Entre los planes** (descartada): un bloque enmarcado con una frase que explica qué es una chispa,
   después de los cuatro primeros planes.
 
 ## Lugar del plan: buscador en vez de desplegable
@@ -110,7 +110,7 @@ ocupaban la primera pantalla y no se entendía qué eran. Opciones:
 Al crear un plan, el lugar se elegía en un desplegable con todos los sitios. Con ocho sitios
 funciona; con miles es imposible, y si el sitio no estaba no había forma de seguir.
 
-Con las opciones A y B de *Crear plan*:
+Ahora:
 
 - El campo *Lugar* es un botón "Busca un sitio o una dirección" que abre una hoja con un
   buscador. Busca por nombre, calle, ciudad o hashtag, sin importar tildes ni mayúsculas, y
@@ -131,16 +131,16 @@ contenido al nombre. Un sitio creado por alguien queda `creado_por` esa persona 
 reclamarlo después su negocio. Lugar nuevo en `docs/modelo-datos.md`: dirección, ciudad,
 `creado_por` y `estado`.
 
-## Pantallas revisadas sin opción propia
+## Pantallas revisadas sin opciones propias
 
-Recorridas una a una con las opciones recomendadas. Sus problemas eran los generales
+Recorridas una a una con las opciones elegidas. Sus problemas eran los generales
 (selectores, pestañas, títulos en mayúsculas, chips en fila lateral) y quedan resueltos con
 esas opciones; no tienen otro fallo que justifique una alternativa:
 
 | Pantalla | Veredicto |
 |---|---|
-| Perfil propio y ajeno | Pestañas con texto (opción de pestañas); filtro Todo / De planes / Tu vida, legible. |
-| Mensajes | Chats, Planes y Solicitudes con lo elegido visible (opción de selectores). |
+| Perfil propio y ajeno | Pestañas con texto (como las pestañas de Descubrir); filtro Todo / De planes / Tu vida, legible. |
+| Mensajes | Chats, Planes y Solicitudes con lo elegido visible (selectores con contraste). |
 | Chat | Burbujas, plan compartido y caja de mensaje como en cualquier app de mensajería. |
 | Grupos y grupo | Lista y ficha del grupo claras; roles con su etiqueta. |
 | Chispas y chispa | "Me apunto", "Quizás" y "Escribir" con texto; condiciones de la chispa explicadas abajo. |
@@ -149,7 +149,7 @@ esas opciones; no tienen otro fallo que justifique una alternativa:
 | Buscar | Pestañas Todo, Personas, Planes y Temas con su número. |
 | Agenda | Día, Semana, Mes y Año legibles; leyenda de colores con texto. |
 | Bienvenida y código | Botones grandes, una acción principal por pantalla. |
-| Crear grupo | Antes, tres botones diminutos (No, Miembro, Admin) por cada persona. Con la opción de selectores, se toca la fila para añadir o quitar, sale cuántas van y solo quien está dentro muestra "Hacer admin". |
+| Crear grupo | Antes, tres botones diminutos (No, Miembro, Admin) por cada persona. Ahora se toca la fila para añadir o quitar, sale cuántas van y solo quien está dentro muestra "Hacer admin". |
 | Pagos y reembolsos | Estados de cada pago (retenido, pagado, reembolsado) y fecha a 12,5 px; acciones "Recibo" y "Tengo un problema" con texto. |
 | Configura tus cobros | La nota de Stripe del final salía como texto grande pegado al botón: ahora es nota pequeña y gris, separada. Hueco entre el aviso del 85 % y "Cobras como". |
 | Administración | Cifras del resumen, tablas y documentos con sus etiquetas a 12,5 px; pestañas que se deslizan. Herramienta interna, sin otra opción. |
@@ -164,15 +164,19 @@ esas opciones; no tienen otro fallo que justifique una alternativa:
 | Solicitudes | Abierta sin plan daba un error de JavaScript y la pantalla quedaba vacía; ahora explica que se abren desde la ficha del plan. |
 | Seguidores, temas (#rooftopmadrid), Editar plan | Sin fallos: lista con acción por persona, planes y publicaciones del tema, aviso si no eres el anfitrión. |
 
-Comprobado a 390 px con las opciones recomendadas: sin scroll horizontal ni errores en
+Comprobado a 390 px con las opciones elegidas: sin scroll horizontal ni errores en
 ninguna, y sin textos de menos de 12 px salvo los contadores dentro de los círculos de las pestañas
 de Administración.
 
-## Pendiente para después de elegir
+## Cómo se dejó solo lo elegido
 
-- Dejar solo lo elegido, quitar `opciones.js` y el botón flotante.
+- Las ramas de "Como ahora" y de las opciones descartadas se borraron del código, y el CSS de
+  las opciones elegidas se aplica siempre.
+- Las pruebas automáticas ya describen la app elegida (antes fijaban "Como ahora").
+- Comparación píxel a píxel de 29 pantallas entre la app con las recomendadas y la app final:
+  idénticas, salvo la descripción de Ajustes ▸ Prototipo, que ya no habla de opciones.
 
 ## Para el servidor y las apps
 
-Nada cambia en los datos ni en el servidor: son decisiones de interfaz. El selector de
-opciones (`opciones.js`) es solo del prototipo y no pasa a las apps.
+Salvo el lugar del plan (búsqueda y alta de lugares, arriba), nada cambia en los datos ni en
+el servidor: son decisiones de interfaz que las apps tienen que copiar.

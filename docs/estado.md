@@ -45,13 +45,10 @@ bloque.
 | Revisión de experiencia, bloque 4: crear y cuenta (mirar sin cuenta, alta corta) | #47 | `docs/revision-experiencia.md` |
 | Videollamadas: con cuenta basta, sin verificar la identidad | #48 | `docs/videollamadas.md` |
 | A quién seguir, arriba de Publicaciones | #50 | `docs/social.md` |
-| Revisión de experiencia 2: opciones de selectores, filtros, tarjetas, crear plan y menús | #51 | `docs/revision-experiencia-2.md` |
+| Revisión de experiencia 2: selectores, filtros, tarjetas, crear plan por pasos, lugar con buscador, menús y chispas (se quedan las recomendadas) | #51 | `docs/revision-experiencia-2.md` |
 
 ## Pendiente
 
-- **Elegir las opciones de diseño** (`docs/revision-experiencia-2.md`): probarlas en
-  Ajustes ▸ Prototipo ▸ Opciones de diseño y decir cuál se queda en cada zona. Después se
-  dejan solo las elegidas, se quita el selector y se sigue con la ficha, Ajustes y el mapa.
 - **Revisión de experiencia**: hecha (bloques 1 a 4, PR #44 a #47, y las sugerencias de a
   quién seguir en Publicaciones, PR #50). Lista y estado en [`revision-experiencia.md`](revision-experiencia.md).
 

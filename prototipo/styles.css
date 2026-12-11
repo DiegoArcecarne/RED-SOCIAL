@@ -69,7 +69,7 @@ body{background:#000;color:var(--ink);display:flex;justify-content:center;-webki
 .chips button .ico,.iseg button .ico{font-size:18px}
 .chips button span,.iseg button span{font-size:10px;font-weight:600;white-space:nowrap}
 .chips button.active,.iseg button.active{background:var(--ink);color:#000;border-color:var(--ink)}
-.seg-row{display:flex;gap:8px}
+
 .iseg{display:flex;gap:5px;flex:1;background:var(--surface-2);border:1px solid var(--line);border-radius:13px;padding:4px}
 .iseg button{flex:1;border:none;background:none;min-width:0;border-radius:9px;padding:7px 4px}
 .iseg button.active{background:var(--surface-3);color:var(--ink);border:none}
@@ -253,7 +253,6 @@ body{background:#000;color:var(--ink);display:flex;justify-content:center;-webki
 .sw.active{border-color:var(--ink)}
 .add-media{font-size:12.5px;color:var(--ink-soft);display:inline-flex;align-items:center;gap:6px;border:1px dashed var(--line);padding:11px 13px;border-radius:11px}
 .add-media.center{justify-content:center;width:100%;margin-top:10px}
-.mini-map{display:flex;align-items:center;gap:8px;justify-content:center;height:78px;background:var(--surface);border:1px solid var(--line);border-radius:12px;color:var(--ink-soft);font-size:13px;margin-bottom:8px}
 
 /* Chooser de creación */
 .choose{display:flex;align-items:center;gap:14px;width:100%;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:15px;margin-bottom:12px;cursor:pointer;font-family:inherit;color:var(--ink);text-align:left}
@@ -286,9 +285,6 @@ body{background:#000;color:var(--ink);display:flex;justify-content:center;-webki
 .mem-n{flex:1;font-size:14px;font-weight:600}
 .pick-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
 .pick-n{flex:1;font-size:13.5px;font-weight:600;display:flex;align-items:center;gap:6px;min-width:0}
-.role-seg{display:flex;gap:3px;background:var(--surface-2);border:1px solid var(--line);border-radius:9px;padding:3px}
-.role-seg button{border:none;background:none;color:var(--ink-soft);font-size:11px;font-weight:700;padding:5px 8px;border-radius:7px;cursor:pointer;font-family:inherit}
-.role-seg button.active{background:var(--surface-3);color:var(--ink)}
 
 /* Solicitudes */
 .req{display:flex;align-items:center;gap:11px;padding:11px 0;border-bottom:1px solid var(--line)}
@@ -812,10 +808,7 @@ button.pm-mute{border:none;cursor:pointer;font:inherit}
 @media (prefers-reduced-motion: reduce){ .sim-in,.vf-spin{animation:none} }
 
 /* ======================= Bucle de planes ======================= */
-.when-seg{margin-top:8px}
-.when-seg button{flex-direction:row;justify-content:center;gap:5px;padding:7px 4px}
-.when-seg button span{font-size:11.5px}
-.when-seg button .ico{font-size:14px}
+
 .photo-prev{position:relative;margin-top:10px}
 .cover-prev{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--surface-2)}
 .cover-prev img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -1007,11 +1000,6 @@ a.ph-btn{text-decoration:none;display:flex;align-items:center;justify-content:ce
 .filter-active::-webkit-scrollbar{display:none}
 .f-chip{flex:none;display:inline-flex;align-items:center;gap:5px;background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:5px 9px 5px 11px;color:var(--ink);font:inherit;font-size:12px;font-weight:600;cursor:pointer}
 .f-chip .ico{font-size:12px;color:var(--ink-soft)}
-.filter-panel{display:flex;flex-direction:column;gap:10px;animation:fpanel .18s ease}
-.filter-panel[hidden]{display:none}
-.filter-foot{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.filter-foot .ph-btn{flex:0 0 auto;padding:8px 18px}
-@keyframes fpanel{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 
 /* Cabecera y barra inferior que se esconden al bajar y vuelven al subir. */
 .appbar{transition:margin-top .22s ease}
@@ -1019,8 +1007,7 @@ a.ph-btn{text-decoration:none;display:flex;align-items:center;justify-content:ce
 .phone.chrome-hidden{--tbo:0px}
 .phone.chrome-hidden .appbar{position:relative;margin-top:calc(-1 * var(--ah, 140px))}
 .phone.chrome-hidden .tabbar{transform:translateY(100%)}
-@media (prefers-reduced-motion: reduce){ .appbar,.tabbar,.action-bar{transition:none} .filter-panel{animation:none} }
-.filter-foot .link-btn{font-size:13px}
+@media (prefers-reduced-motion: reduce){ .appbar,.tabbar,.action-bar{transition:none}  }
 
 /* ======================= Aquí ahora: chinchetas y saludos ======================= */
 .ping-ic{position:relative;display:inline-grid;place-items:center;width:30px;height:30px;flex:none;color:var(--accent);font-size:17px}
@@ -1065,8 +1052,7 @@ a.ph-btn{text-decoration:none;display:flex;align-items:center;justify-content:ce
 .ideas-h{display:flex;justify-content:space-between;align-items:center;padding:0 12px 8px;font-size:12px;font-weight:700;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.4px}
 .ideas-h > span{display:inline-flex;align-items:center;gap:6px}
 .ideas-h .link-btn{font-size:12.5px;text-transform:none;letter-spacing:0;text-decoration:none;color:var(--accent)}
-.ideas-row{display:flex;gap:8px;overflow-x:auto;padding:0 12px;scroll-snap-type:x mandatory;scrollbar-width:none}
-.ideas-row::-webkit-scrollbar{display:none}
+
 .idea-card{flex:0 0 200px;scroll-snap-align:start;display:flex;flex-direction:column;gap:5px;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:11px 12px;color:var(--ink);font:inherit;cursor:pointer}
 .ideas-list .idea-card{flex:none;width:100%;margin-bottom:8px}
 .idea-who{display:flex;align-items:center;gap:7px;font-size:11.5px;color:var(--ink-soft)}
@@ -1076,8 +1062,7 @@ a.ph-btn{text-decoration:none;display:flex;align-items:center;justify-content:ce
 .idea-t{font-size:14px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .idea-m{display:flex;align-items:center;gap:5px;font-size:11.5px;color:var(--ink-soft)}
 .idea-q{display:flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;color:var(--accent);margin-top:2px}
-.idea-new{border-style:dashed;justify-content:center;align-items:flex-start}
-.idea-new > .ico{font-size:20px;color:var(--ink-soft)}
+
 .idea-title{font-size:22px;line-height:1.25;margin:2px 0 6px}
 .idea-text{font-size:15px;line-height:1.5;color:var(--ink);margin-bottom:10px}
 .idea-page .trust-row{margin-bottom:14px}
@@ -1093,7 +1078,7 @@ a.ph-btn{text-decoration:none;display:flex;align-items:center;justify-content:ce
 .opt-row.off{opacity:.55}
 
 /* ---------- herramientas internas (admin.js) ---------- */
-.cell-feat{position:absolute;top:7px;left:7px;z-index:2;font-size:10.5px;font-weight:700;letter-spacing:.2px;color:#fff;background:rgba(0,0,0,.5);backdrop-filter:blur(3px);border-radius:7px;padding:4px 7px}
+
 .adm-tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px 2px}
 .adm-tabs::-webkit-scrollbar{display:none}
 .adm-tabs button{flex:none;display:flex;align-items:center;gap:6px;background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:7px 12px;color:var(--ink-soft);font:inherit;font-size:13px;font-weight:600;cursor:pointer}
@@ -1249,8 +1234,7 @@ a.ph-btn{text-decoration:none;display:flex;align-items:center;justify-content:ce
 #novedades > .btn-ghost{margin-top:6px}
 
 /* ---------- planes por videollamada (videollamadas.js) ---------- */
-.cell-feat .ico{font-size:11px;vertical-align:-1px}
-.cell-feat.live{background:var(--live)}
+
 .call-live{display:flex;align-items:center;gap:10px;background:var(--surface-2);border:1px solid var(--live);border-radius:12px;padding:9px 11px;margin-bottom:10px;font-size:13px}
 .call-live > .ico{color:var(--live);font-size:17px}
 .call-live > span{flex:1;color:var(--ink-soft)}
@@ -1395,42 +1379,35 @@ a.ph-btn{text-decoration:none;display:flex;align-items:center;justify-content:ce
 .phone.sub .detail-hero{padding-top:calc(66px + env(safe-area-inset-top,0px))}
 
 /* =========================================================================
-   Opciones de diseño (opciones.js). Clases en el body: ux-zona-opción.
+   Revisión de experiencia 2 (interfaz.js). Lo que antes eran opciones a elegir ya es fijo:
+   ":root" delante de un selector solo mantiene la prioridad que tenía cuando era una opción.
    ========================================================================= */
 
-/* --- Selectores, chips y textos: A (contraste) y B (azul con marca) --- */
-body.ux-sel-a,body.ux-sel-b{--ink-dim:#8d8d95}
-.ux-sel-a .iseg button,.ux-sel-b .iseg button{flex-direction:row;justify-content:center;gap:6px;padding:9px 6px;min-height:42px}
-.ux-sel-a .iseg button span,.ux-sel-b .iseg button span{font-size:13px;font-weight:600}
-.ux-sel-a .iseg button .ico,.ux-sel-b .iseg button .ico{font-size:16px}
+/* --- Selectores, chips y textos: lo elegido en blanco con texto negro, 13 px --- */
+:root{--ink-dim:#8d8d95}
+:root .iseg button{flex-direction:row;justify-content:center;gap:6px;padding:9px 6px;min-height:42px}
+:root .iseg button span{font-size:13px;font-weight:600}
+:root .iseg button .ico{font-size:16px}
 /* Con cuatro opciones o más, solo el texto: no caben icono y palabra. */
-.ux-sel-a .iseg button:first-child:nth-last-child(n+4) .ico,.ux-sel-a .iseg button:first-child:nth-last-child(n+4) ~ button .ico,
-.ux-sel-b .iseg button:first-child:nth-last-child(n+4) .ico,.ux-sel-b .iseg button:first-child:nth-last-child(n+4) ~ button .ico{display:none}
-.ux-sel-a .iseg button em,.ux-sel-b .iseg button em{font-style:normal;font-size:12px;opacity:.7}
-.ux-sel-a .chips button,.ux-sel-b .chips button{flex-direction:row;gap:6px;border-radius:999px;padding:8px 14px;min-height:40px;min-width:0;color:var(--ink)}
-.ux-sel-a .chips button span,.ux-sel-b .chips button span{font-size:13.5px}
-.ux-sel-a .chips button .ico,.ux-sel-b .chips button .ico{font-size:16px}
-.ux-sel-a .iseg button.active,.ux-sel-a .chips button.active,.ux-sel-a .chip-filter button.active{background:var(--ink);color:#000;border-color:var(--ink)}
-.ux-sel-b .iseg button.active,.ux-sel-b .chips button.active,.ux-sel-b .chip-filter button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
-.ux-sel-b .iseg button.active::before,.ux-sel-b .chips button.active::before,.ux-sel-b .fs-o.on::before{content:"";flex:none;width:9px;height:5px;border-left:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(-45deg)}
-.ux-sel-b .iseg button.active .ico,.ux-sel-b .chips button.active .ico{display:none}
-.ux-sel-a .chip-filter button,.ux-sel-b .chip-filter button{font-size:13.5px;min-height:38px;color:var(--ink)}
-.ux-sel-a .seg-row,.ux-sel-b .seg-row{flex-direction:column}
-.ux-sel-a .field label,.ux-sel-b .field label{text-transform:none;letter-spacing:0;font-size:14.5px;color:var(--ink)}
-.ux-sel-a .field .hint,.ux-sel-b .field .hint{font-size:13px}
-.ux-sel-a .set-box .iseg button span,.ux-sel-b .set-box .iseg button span{font-size:13px}
+:root .iseg button:first-child:nth-last-child(n+4) .ico,:root .iseg button:first-child:nth-last-child(n+4) ~ button .ico{display:none}
+:root .iseg button em{font-style:normal;font-size:12px;opacity:.7}
+:root .chips button{flex-direction:row;gap:6px;border-radius:999px;padding:8px 14px;min-height:40px;min-width:0;color:var(--ink)}
+:root .chips button span{font-size:13.5px}
+:root .chips button .ico{font-size:16px}
+:root .iseg button.active,:root .chips button.active,:root .chip-filter button.active{background:var(--ink);color:#000;border-color:var(--ink)}
 
-/* --- Pestañas de Descubrir: A (texto) y B (pastilla) --- */
-.ux-tabs-a .content-tabs button .ico,.ux-tabs-b .content-tabs button .ico{display:none}
-.ux-tabs-a .content-tabs button{padding:12px 4px 13px;color:var(--ink-soft)}
-.ux-tabs-a .content-tabs button span{font-size:15px;font-weight:700}
-.ux-tabs-a .content-tabs button.active{color:var(--ink)}
-.ux-tabs-a .content-tabs button.active::after{left:22%;right:22%;height:3px}
-.ux-tabs-b .content-tabs{gap:4px;margin:0 0 12px;padding:4px;background:var(--surface-2);border:1px solid var(--line);border-radius:12px}
-.ux-tabs-b .content-tabs button{padding:9px 4px;border-radius:9px;color:var(--ink-soft);min-height:40px}
-.ux-tabs-b .content-tabs button span{font-size:14px;font-weight:700}
-.ux-tabs-b .content-tabs button.active{background:var(--ink);color:#000}
-.ux-tabs-b .content-tabs button.active::after{display:none}
+:root .chip-filter button{font-size:13.5px;min-height:38px;color:var(--ink)}
+
+:root .field label{text-transform:none;letter-spacing:0;font-size:14.5px;color:var(--ink)}
+:root .field .hint{font-size:13px}
+:root .set-box .iseg button span{font-size:13px}
+
+/* --- Pestañas: solo la palabra, con la línea debajo de la elegida --- */
+:root .content-tabs button .ico{display:none}
+:root .content-tabs button{padding:12px 4px 13px;color:var(--ink-soft)}
+:root .content-tabs button span{font-size:15px;font-weight:700}
+:root .content-tabs button.active{color:var(--ink)}
+:root .content-tabs button.active::after{left:22%;right:22%;height:3px}
 
 /* --- Filtros: atajos y hoja --- */
 .filter-active.fq{padding-bottom:2px}
@@ -1447,16 +1424,15 @@ body.ux-sel-a,body.ux-sel-b{--ink-dim:#8d8d95}
 .fs-o{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
 .fs-o .ico{font-size:16px}
 .fs-o.on{background:var(--ink);color:#000;border-color:var(--ink)}
-.ux-sel-b .fs-o.on{background:var(--accent);color:#fff;border-color:var(--accent)}
-.ux-sel-b .fs-o.on .ico{display:none}
+
 .fs-foot{display:flex;align-items:center;gap:16px;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:var(--surface)}
 .fs-foot .link-btn{flex:none;font-size:14px}
 .fs-foot .link-btn:disabled{color:var(--ink-dim);text-decoration:none;cursor:default}
 .fs-foot .btn-primary{flex:1;padding:14px}
 
-/* --- Tarjetas de planes: A (dos columnas) y B (lista) --- */
+/* --- Tarjetas de planes en dos columnas --- */
 .pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 10px;padding:4px 12px 16px}
-.pcard,.prow{display:flex;background:none;border:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer;padding:0;min-width:0}
+.pcard{display:flex;background:none;border:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer;padding:0;min-width:0}
 .pcard{flex-direction:column}
 .pc-img{position:relative;display:block;aspect-ratio:4/5;border-radius:14px;overflow:hidden;margin-bottom:9px;background:var(--surface-2)}
 .pc-img .cover-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -1466,14 +1442,8 @@ body.ux-sel-a,body.ux-sel-b{--ink-dim:#8d8d95}
 .pc-title{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:15px;font-weight:700;line-height:1.25;margin-bottom:3px}
 .pc-meta{display:flex;align-items:center;gap:5px;font-size:13px;color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.4}
 .pc-meta .ico{flex:none;font-size:14px}
-.plist{display:flex;flex-direction:column;padding:4px 12px 16px}
-.prow{gap:13px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
-.pr-img{position:relative;flex:none;width:96px;height:96px;border-radius:12px;overflow:hidden;background:var(--surface-2)}
-.pr-img .cover-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.pr-tx{display:flex;flex-direction:column;min-width:0;flex:1}
-.pr-live{color:var(--live);font-weight:700}
 
-/* --- Crear plan: por pasos (A) y lo esencial (B) --- */
+/* --- Crear plan por pasos --- */
 .cform .wp-days{flex-wrap:nowrap}
 .wp-days button{min-width:0}
 .cform #wp-other{margin-top:10px}
@@ -1499,56 +1469,24 @@ body.ux-sel-a,body.ux-sel-b{--ink-dim:#8d8d95}
 .rv-k{flex:0 0 92px;font-size:13.5px;color:var(--ink-soft)}
 .rv-v{flex:1;min-width:0;font-size:14.5px;font-weight:600}
 .rv-e{flex:none;font-size:13px;color:#7fa6dc;font-weight:600}
-.more-opts{border:1px solid var(--line);border-radius:14px;margin:6px 0 4px;background:var(--surface)}
-.more-opts summary{list-style:none;display:flex;align-items:center;gap:10px;padding:14px;cursor:pointer;min-height:56px}
-.more-opts summary::-webkit-details-marker{display:none}
-.more-opts summary > span{flex:1;display:flex;flex-direction:column;gap:3px;min-width:0}
-.more-opts summary b{font-size:15px}
-.more-opts summary small{font-size:13px;color:var(--ink-soft)}
-.more-opts summary .ico{font-size:18px;color:var(--ink-soft);transition:transform .2s}
-.more-opts[open] summary .ico{transform:rotate(90deg)}
-.more-opts[open]{padding:0 14px 6px}
-.more-opts[open] summary{margin:0 -14px 8px;border-bottom:1px solid var(--line)}
 
-/* --- Menús de acciones: A (lista limpia) --- */
-.ux-menus-a .sheet-list:has(> .sh-row){gap:0;padding:4px 0}
-.ux-menus-a .sh-row{background:none;border:none;border-radius:0;border-bottom:1px solid var(--line);min-height:54px;padding:14px 18px;font-size:15px;gap:14px}
-.ux-menus-a .sh-row > .ico:first-child{font-size:20px}
-.ux-menus-a .sh-row > span + .ico:last-child{display:none}
-.ux-menus-a .sh-row.danger{order:10;border-top:6px solid var(--surface-2)}
-.ux-menus-a .sheet-list:has(> .sh-row)::after{content:"";order:11}
+/* --- Menús de acciones: lista limpia --- */
+:root .sheet-list:has(> .sh-row){gap:0;padding:4px 0}
+:root .sh-row{background:none;border:none;border-radius:0;border-bottom:1px solid var(--line);min-height:54px;padding:14px 18px;font-size:15px;gap:14px}
+:root .sh-row > .ico:first-child{font-size:20px}
+:root .sh-row > span + .ico:last-child{display:none}
+:root .sh-row.danger{order:10;border-top:6px solid var(--surface-2)}
+:root .sheet-list:has(> .sh-row)::after{content:"";order:11}
 
-/* --- Pantalla de opciones y botón flotante --- */
-.ux-fab{position:absolute;left:12px;bottom:calc(var(--tbo) + 12px);z-index:35;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid #3a3a40;background:rgba(22,22,24,.94);color:var(--ink);font:inherit;font-size:13px;font-weight:700;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.5);transition:bottom .22s ease}
-.ux-fab[hidden]{display:none}
-.ux-fab .ico{font-size:16px}
-.ux-lab .ux-intro{font-size:14.5px;line-height:1.5;color:var(--ink-soft);margin-bottom:12px}
-.ux-all{display:flex;gap:8px;margin-bottom:18px}
-.ux-all .ph-btn{min-height:44px}
-.ux-area{border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px;background:var(--surface)}
-.ux-area h2{font-size:18px;font-weight:800;margin-bottom:3px}
-.ux-where{font-size:13px;color:var(--ink-soft);margin-bottom:10px}
-.ux-why{font-size:13.5px;line-height:1.5;color:var(--ink);margin-bottom:12px;padding:10px 12px;border-radius:10px;background:var(--surface-2)}
-.ux-opts{display:flex;flex-direction:column;gap:8px}
-.ux-opt{display:flex;align-items:flex-start;gap:12px;width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
-.ux-opt.on{border-color:var(--accent);background:rgba(61,111,179,.14)}
-.ux-radio{flex:none;width:20px;height:20px;border-radius:50%;border:2px solid var(--ink-dim);margin-top:1px;display:grid;place-items:center}
-.ux-opt.on .ux-radio{border-color:var(--accent)}
-.ux-opt.on .ux-radio::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--accent)}
-.ux-ot{display:flex;flex-direction:column;gap:4px;min-width:0}
-.ux-ot b{font-size:14.5px}
-.ux-ot b em{font-style:normal;font-size:11.5px;font-weight:700;color:#fff;background:var(--accent);border-radius:999px;padding:2px 8px;margin-left:4px;white-space:nowrap}
-.ux-ot small{font-size:13px;color:var(--ink-soft);line-height:1.45}
-.ux-try{display:inline-flex;align-items:center;gap:4px;margin-top:12px;min-height:44px;background:none;border:none;color:#7fa6dc;font:inherit;font-size:14px;font-weight:700;cursor:pointer;padding:0}
-.ux-fabset{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:0 4px;font-size:14.5px}
-.ux-fabset input{width:22px;height:22px;accent-color:var(--accent)}
-.ux-sel-a .iseg button span,.ux-sel-b .iseg button span{white-space:normal;line-height:1.15;text-align:center}
+/* --- Ajustes de los selectores y de crear plan --- */
+
+:root .iseg button span{white-space:normal;line-height:1.15;text-align:center}
 .cform .chips{flex-wrap:wrap;overflow:visible}
 #view-page:has(.cform.steps){padding-bottom:0}
 .steps .cstep{min-height:calc(var(--app-h,100dvh) - 250px)}
 .cs-nav .ph-btn[hidden]{display:none}
 /* Títulos de sección en texto normal y legible (no en mayúsculas pequeñas). */
-:is(.ux-sel-a,.ux-sel-b) :is(.block h4,.set-title,.strip-h,.sec-h,.sh-sec,.notif-h,.ideas-h,.adv-title){text-transform:none;letter-spacing:0;font-size:15px;color:var(--ink)}
+:root :is(.block h4,.set-title,.strip-h,.sec-h,.sh-sec,.notif-h,.ideas-h,.adv-title){text-transform:none;letter-spacing:0;font-size:15px;color:var(--ink)}
 .cstep .hint{font-size:13px;color:var(--ink-soft);line-height:1.45;margin-top:4px}
 
 /* --- Ficha limpia: botón "···" junto a compartir --- */
@@ -1564,10 +1502,10 @@ body.ux-sel-a,body.ux-sel-b{--ink-dim:#8d8d95}
 .pin.dim{opacity:.28}
 .set-sec .set-title{margin-top:6px}
 .set-sec .set-group:first-child > .set-title{display:none}
-/* Pestañas del perfil: solo texto (A) o pastilla (B), como las de Descubrir. */
-:is(.ux-tabs-a,.ux-tabs-b) .prof-tabs button .ico{display:none}
-:is(.ux-tabs-a,.ux-tabs-b) .prof-tabs button{font-size:13.5px;padding:14px 2px;color:var(--ink-soft)}
-:is(.ux-tabs-a,.ux-tabs-b) .prof-tabs button.active{color:var(--ink)}
+/* Pestañas del perfil: solo texto, como las de Descubrir. */
+:root .prof-tabs button .ico{display:none}
+:root .prof-tabs button{font-size:13.5px;padding:14px 2px;color:var(--ink-soft)}
+:root .prof-tabs button.active{color:var(--ink)}
 /* --- Registro más claro --- */
 .bd-row{display:grid;grid-template-columns:.8fr 1.4fr 1fr;gap:8px}
 .pw-wrap{position:relative}
@@ -1575,21 +1513,19 @@ body.ux-sel-a,body.ux-sel-b{--ink-dim:#8d8d95}
 .pw-show{position:absolute;right:6px;top:50%;transform:translateY(-50%);min-height:38px;padding:0 12px;border:none;border-radius:9px;background:var(--surface-3);color:var(--ink);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
 .au-stepl{font-size:13px;font-weight:700;color:var(--ink-soft);margin-right:8px}
 /* --- Videollamada: textos de los botones legibles --- */
-.ux-sala-a .rb{font-size:12px;min-width:66px;text-align:center}
-.ux-sala-a .call-role{font-size:13.5px;color:var(--ink);background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:9px 11px}
-/* --- Formularios: los chips en varias filas, todos a la vista (A y B) --- */
-:is(.ux-sel-a,.ux-sel-b) .form .chips{flex-wrap:wrap;overflow:visible}
+:root .rb{font-size:12px;min-width:66px;text-align:center}
+:root .call-role{font-size:13.5px;color:var(--ink);background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:9px 11px}
+/* --- Formularios: los chips en varias filas, todos a la vista --- */
+:root .form .chips{flex-wrap:wrap;overflow:visible}
 .au-steps{align-items:center}
 
 /* Revisión de pantallas interiores: notas al pie sin estilo y textos de menos de 12 px */
 .page-body > p.hint{font-size:12.5px;color:var(--ink-soft);line-height:1.5;margin-top:12px}
 .page-body > p.hint:first-child{margin-top:0;margin-bottom:14px}
-.ux-sel-a .sev,.ux-sel-b .sev,.ux-sel-a .mod-age,.ux-sel-b .mod-age,.ux-sel-a .soon,.ux-sel-b .soon,
-.ux-sel-a .or-s,.ux-sel-b .or-s,.ux-sel-a .st,.ux-sel-b .st,.ux-sel-a .st-count,.ux-sel-b .st-count,
-.ux-sel-a .st-m,.ux-sel-b .st-m,.ux-sel-a .st-ring,.ux-sel-b .st-ring{font-size:12.5px}
-.ux-sel-a .adm-sec th,.ux-sel-b .adm-sec th,.ux-sel-a .adm-sec em,.ux-sel-b .adm-sec em{font-size:12px}
+:root .sev,:root .mod-age,:root .soon,:root .or-s,:root .st,:root .st-count,:root .st-m,:root .st-ring{font-size:12.5px}
+:root .adm-sec th,:root .adm-sec em{font-size:12px}
 
-/* Crear grupo: selector de miembros (opción de selectores A y B) */
+/* Crear grupo: selector de miembros */
 .gp-count{font-size:13px;color:var(--ink-soft);margin:10px 0 4px}
 .gp-row{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line)}
 .gp-main{flex:1;display:flex;align-items:center;gap:12px;min-height:52px;background:none;border:none;color:var(--ink);font:inherit;font-size:14.5px;text-align:left;cursor:pointer;padding:6px 0}
@@ -1601,9 +1537,9 @@ body.ux-sel-a,body.ux-sel-b{--ink-dim:#8d8d95}
 .gp-role.on{color:var(--ink);border-color:var(--ink-soft)}
 .gp-role .ico svg{width:13px;height:13px}
 .page-body.form > .pay-note{margin-bottom:16px}
-.ux-sel-a .adm-kpis span,.ux-sel-b .adm-kpis span,.ux-sel-a .adm-kpis em,.ux-sel-b .adm-kpis em,.ux-sel-a .pay-kpis span,.ux-sel-b .pay-kpis span,.ux-sel-a .adm-docs span,.ux-sel-b .adm-docs span,.ux-sel-a .adm-table th,.ux-sel-b .adm-table th{font-size:12.5px}
+:root .adm-kpis span,:root .adm-kpis em,:root .pay-kpis span,:root .adm-docs span,:root .adm-table th{font-size:12.5px}
 
-/* Lugar del plan: buscador con "Añadir" (opción de crear plan A y B) */
+/* Lugar del plan: buscador con "Añadir" */
 .pp-btn,.pp-chosen{width:100%;display:flex;align-items:center;gap:10px;min-height:52px;padding:10px 14px;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;color:var(--ink-soft);font:inherit;font-size:15px;text-align:left;cursor:pointer}
 .pp-chosen{color:var(--ink)}
 .pp-btn .ico svg,.pp-chosen .ico svg,.pp-row .ico svg{width:18px;height:18px}
@@ -1642,7 +1578,7 @@ body.ux-sel-a,body.ux-sel-b{--ink-dim:#8d8d95}
 /* Portada más baja en crear plan: que no empuje lo importante */
 .cform .cover-prev{aspect-ratio:3/1}
 
-/* Chispas en Descubrir: una fila (A) o un bloque entre los planes (B) */
+/* Chispas en Descubrir: una sola fila */
 .ideas-bar{display:flex;align-items:center;gap:12px;width:calc(100% - 24px);margin:4px 12px 12px;padding:12px 14px;background:var(--surface-2);border:1px solid var(--line);border-radius:14px;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
 .ib-ic{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--surface-3);color:var(--accent);flex:none}
 .ib-ic .ico svg{width:18px;height:18px}
@@ -1650,9 +1586,6 @@ body.ux-sel-a,body.ux-sel-b{--ink-dim:#8d8d95}
 .ib-tx b{font-size:15px;font-weight:600}
 .ib-tx span{font-size:13px;color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ideas-bar > .ico:last-child{color:var(--ink-dim)}
-.ideas-box{margin:8px 12px 14px;padding:12px 0 4px;background:var(--surface);border:1px solid var(--line);border-radius:16px}
-.ideas-box .ideas-h{padding:0 14px}
-.ideas-sub{font-size:13px;color:var(--ink-soft);line-height:1.45;padding:2px 14px 8px}
-.ideas-box .ideas-row{padding-left:14px}
+
 .wsheet .wp-days{flex-wrap:wrap;overflow:visible}
 .wsheet #wp-hour,.wsheet #wp-other{width:100%;height:48px;padding:0 12px;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;color:var(--ink);font:inherit;font-size:16px;color-scheme:dark}

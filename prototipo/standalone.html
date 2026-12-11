@@ -86,7 +86,7 @@ body{background:#000;color:var(--ink);display:flex;justify-content:center;-webki
 .chips button .ico,.iseg button .ico{font-size:18px}
 .chips button span,.iseg button span{font-size:10px;font-weight:600;white-space:nowrap}
 .chips button.active,.iseg button.active{background:var(--ink);color:#000;border-color:var(--ink)}
-.seg-row{display:flex;gap:8px}
+
 .iseg{display:flex;gap:5px;flex:1;background:var(--surface-2);border:1px solid var(--line);border-radius:13px;padding:4px}
 .iseg button{flex:1;border:none;background:none;min-width:0;border-radius:9px;padding:7px 4px}
 .iseg button.active{background:var(--surface-3);color:var(--ink);border:none}
@@ -270,7 +270,6 @@ body{background:#000;color:var(--ink);display:flex;justify-content:center;-webki
 .sw.active{border-color:var(--ink)}
 .add-media{font-size:12.5px;color:var(--ink-soft);display:inline-flex;align-items:center;gap:6px;border:1px dashed var(--line);padding:11px 13px;border-radius:11px}
 .add-media.center{justify-content:center;width:100%;margin-top:10px}
-.mini-map{display:flex;align-items:center;gap:8px;justify-content:center;height:78px;background:var(--surface);border:1px solid var(--line);border-radius:12px;color:var(--ink-soft);font-size:13px;margin-bottom:8px}
 
 /* Chooser de creación */
 .choose{display:flex;align-items:center;gap:14px;width:100%;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:15px;margin-bottom:12px;cursor:pointer;font-family:inherit;color:var(--ink);text-align:left}
@@ -303,9 +302,6 @@ body{background:#000;color:var(--ink);display:flex;justify-content:center;-webki
 .mem-n{flex:1;font-size:14px;font-weight:600}
 .pick-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
 .pick-n{flex:1;font-size:13.5px;font-weight:600;display:flex;align-items:center;gap:6px;min-width:0}
-.role-seg{display:flex;gap:3px;background:var(--surface-2);border:1px solid var(--line);border-radius:9px;padding:3px}
-.role-seg button{border:none;background:none;color:var(--ink-soft);font-size:11px;font-weight:700;padding:5px 8px;border-radius:7px;cursor:pointer;font-family:inherit}
-.role-seg button.active{background:var(--surface-3);color:var(--ink)}
 
 /* Solicitudes */
 .req{display:flex;align-items:center;gap:11px;padding:11px 0;border-bottom:1px solid var(--line)}
@@ -829,10 +825,7 @@ button.pm-mute{border:none;cursor:pointer;font:inherit}
 @media (prefers-reduced-motion: reduce){ .sim-in,.vf-spin{animation:none} }
 
 /* ======================= Bucle de planes ======================= */
-.when-seg{margin-top:8px}
-.when-seg button{flex-direction:row;justify-content:center;gap:5px;padding:7px 4px}
-.when-seg button span{font-size:11.5px}
-.when-seg button .ico{font-size:14px}
+
 .photo-prev{position:relative;margin-top:10px}
 .cover-prev{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--surface-2)}
 .cover-prev img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -1024,11 +1017,6 @@ a.ph-btn{text-decoration:none;display:flex;align-items:center;justify-content:ce
 .filter-active::-webkit-scrollbar{display:none}
 .f-chip{flex:none;display:inline-flex;align-items:center;gap:5px;background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:5px 9px 5px 11px;color:var(--ink);font:inherit;font-size:12px;font-weight:600;cursor:pointer}
 .f-chip .ico{font-size:12px;color:var(--ink-soft)}
-.filter-panel{display:flex;flex-direction:column;gap:10px;animation:fpanel .18s ease}
-.filter-panel[hidden]{display:none}
-.filter-foot{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.filter-foot .ph-btn{flex:0 0 auto;padding:8px 18px}
-@keyframes fpanel{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 
 /* Cabecera y barra inferior que se esconden al bajar y vuelven al subir. */
 .appbar{transition:margin-top .22s ease}
@@ -1036,8 +1024,7 @@ a.ph-btn{text-decoration:none;display:flex;align-items:center;justify-content:ce
 .phone.chrome-hidden{--tbo:0px}
 .phone.chrome-hidden .appbar{position:relative;margin-top:calc(-1 * var(--ah, 140px))}
 .phone.chrome-hidden .tabbar{transform:translateY(100%)}
-@media (prefers-reduced-motion: reduce){ .appbar,.tabbar,.action-bar{transition:none} .filter-panel{animation:none} }
-.filter-foot .link-btn{font-size:13px}
+@media (prefers-reduced-motion: reduce){ .appbar,.tabbar,.action-bar{transition:none}  }
 
 /* ======================= Aquí ahora: chinchetas y saludos ======================= */
 .ping-ic{position:relative;display:inline-grid;place-items:center;width:30px;height:30px;flex:none;color:var(--accent);font-size:17px}
@@ -1082,8 +1069,7 @@ a.ph-btn{text-decoration:none;display:flex;align-items:center;justify-content:ce
 .ideas-h{display:flex;justify-content:space-between;align-items:center;padding:0 12px 8px;font-size:12px;font-weight:700;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.4px}
 .ideas-h > span{display:inline-flex;align-items:center;gap:6px}
 .ideas-h .link-btn{font-size:12.5px;text-transform:none;letter-spacing:0;text-decoration:none;color:var(--accent)}
-.ideas-row{display:flex;gap:8px;overflow-x:auto;padding:0 12px;scroll-snap-type:x mandatory;scrollbar-width:none}
-.ideas-row::-webkit-scrollbar{display:none}
+
 .idea-card{flex:0 0 200px;scroll-snap-align:start;display:flex;flex-direction:column;gap:5px;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:11px 12px;color:var(--ink);font:inherit;cursor:pointer}
 .ideas-list .idea-card{flex:none;width:100%;margin-bottom:8px}
 .idea-who{display:flex;align-items:center;gap:7px;font-size:11.5px;color:var(--ink-soft)}
@@ -1093,8 +1079,7 @@ a.ph-btn{text-decoration:none;display:flex;align-items:center;justify-content:ce
 .idea-t{font-size:14px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .idea-m{display:flex;align-items:center;gap:5px;font-size:11.5px;color:var(--ink-soft)}
 .idea-q{display:flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;color:var(--accent);margin-top:2px}
-.idea-new{border-style:dashed;justify-content:center;align-items:flex-start}
-.idea-new > .ico{font-size:20px;color:var(--ink-soft)}
+
 .idea-title{font-size:22px;line-height:1.25;margin:2px 0 6px}
 .idea-text{font-size:15px;line-height:1.5;color:var(--ink);margin-bottom:10px}
 .idea-page .trust-row{margin-bottom:14px}
@@ -1110,7 +1095,7 @@ a.ph-btn{text-decoration:none;display:flex;align-items:center;justify-content:ce
 .opt-row.off{opacity:.55}
 
 /* ---------- herramientas internas (admin.js) ---------- */
-.cell-feat{position:absolute;top:7px;left:7px;z-index:2;font-size:10.5px;font-weight:700;letter-spacing:.2px;color:#fff;background:rgba(0,0,0,.5);backdrop-filter:blur(3px);border-radius:7px;padding:4px 7px}
+
 .adm-tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px 2px}
 .adm-tabs::-webkit-scrollbar{display:none}
 .adm-tabs button{flex:none;display:flex;align-items:center;gap:6px;background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:7px 12px;color:var(--ink-soft);font:inherit;font-size:13px;font-weight:600;cursor:pointer}
@@ -1266,8 +1251,7 @@ a.ph-btn{text-decoration:none;display:flex;align-items:center;justify-content:ce
 #novedades > .btn-ghost{margin-top:6px}
 
 /* ---------- planes por videollamada (videollamadas.js) ---------- */
-.cell-feat .ico{font-size:11px;vertical-align:-1px}
-.cell-feat.live{background:var(--live)}
+
 .call-live{display:flex;align-items:center;gap:10px;background:var(--surface-2);border:1px solid var(--live);border-radius:12px;padding:9px 11px;margin-bottom:10px;font-size:13px}
 .call-live > .ico{color:var(--live);font-size:17px}
 .call-live > span{flex:1;color:var(--ink-soft)}
@@ -1412,42 +1396,35 @@ a.ph-btn{text-decoration:none;display:flex;align-items:center;justify-content:ce
 .phone.sub .detail-hero{padding-top:calc(66px + env(safe-area-inset-top,0px))}
 
 /* =========================================================================
-   Opciones de diseño (opciones.js). Clases en el body: ux-zona-opción.
+   Revisión de experiencia 2 (interfaz.js). Lo que antes eran opciones a elegir ya es fijo:
+   ":root" delante de un selector solo mantiene la prioridad que tenía cuando era una opción.
    ========================================================================= */
 
-/* --- Selectores, chips y textos: A (contraste) y B (azul con marca) --- */
-body.ux-sel-a,body.ux-sel-b{--ink-dim:#8d8d95}
-.ux-sel-a .iseg button,.ux-sel-b .iseg button{flex-direction:row;justify-content:center;gap:6px;padding:9px 6px;min-height:42px}
-.ux-sel-a .iseg button span,.ux-sel-b .iseg button span{font-size:13px;font-weight:600}
-.ux-sel-a .iseg button .ico,.ux-sel-b .iseg button .ico{font-size:16px}
+/* --- Selectores, chips y textos: lo elegido en blanco con texto negro, 13 px --- */
+:root{--ink-dim:#8d8d95}
+:root .iseg button{flex-direction:row;justify-content:center;gap:6px;padding:9px 6px;min-height:42px}
+:root .iseg button span{font-size:13px;font-weight:600}
+:root .iseg button .ico{font-size:16px}
 /* Con cuatro opciones o más, solo el texto: no caben icono y palabra. */
-.ux-sel-a .iseg button:first-child:nth-last-child(n+4) .ico,.ux-sel-a .iseg button:first-child:nth-last-child(n+4) ~ button .ico,
-.ux-sel-b .iseg button:first-child:nth-last-child(n+4) .ico,.ux-sel-b .iseg button:first-child:nth-last-child(n+4) ~ button .ico{display:none}
-.ux-sel-a .iseg button em,.ux-sel-b .iseg button em{font-style:normal;font-size:12px;opacity:.7}
-.ux-sel-a .chips button,.ux-sel-b .chips button{flex-direction:row;gap:6px;border-radius:999px;padding:8px 14px;min-height:40px;min-width:0;color:var(--ink)}
-.ux-sel-a .chips button span,.ux-sel-b .chips button span{font-size:13.5px}
-.ux-sel-a .chips button .ico,.ux-sel-b .chips button .ico{font-size:16px}
-.ux-sel-a .iseg button.active,.ux-sel-a .chips button.active,.ux-sel-a .chip-filter button.active{background:var(--ink);color:#000;border-color:var(--ink)}
-.ux-sel-b .iseg button.active,.ux-sel-b .chips button.active,.ux-sel-b .chip-filter button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
-.ux-sel-b .iseg button.active::before,.ux-sel-b .chips button.active::before,.ux-sel-b .fs-o.on::before{content:"";flex:none;width:9px;height:5px;border-left:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(-45deg)}
-.ux-sel-b .iseg button.active .ico,.ux-sel-b .chips button.active .ico{display:none}
-.ux-sel-a .chip-filter button,.ux-sel-b .chip-filter button{font-size:13.5px;min-height:38px;color:var(--ink)}
-.ux-sel-a .seg-row,.ux-sel-b .seg-row{flex-direction:column}
-.ux-sel-a .field label,.ux-sel-b .field label{text-transform:none;letter-spacing:0;font-size:14.5px;color:var(--ink)}
-.ux-sel-a .field .hint,.ux-sel-b .field .hint{font-size:13px}
-.ux-sel-a .set-box .iseg button span,.ux-sel-b .set-box .iseg button span{font-size:13px}
+:root .iseg button:first-child:nth-last-child(n+4) .ico,:root .iseg button:first-child:nth-last-child(n+4) ~ button .ico{display:none}
+:root .iseg button em{font-style:normal;font-size:12px;opacity:.7}
+:root .chips button{flex-direction:row;gap:6px;border-radius:999px;padding:8px 14px;min-height:40px;min-width:0;color:var(--ink)}
+:root .chips button span{font-size:13.5px}
+:root .chips button .ico{font-size:16px}
+:root .iseg button.active,:root .chips button.active,:root .chip-filter button.active{background:var(--ink);color:#000;border-color:var(--ink)}
 
-/* --- Pestañas de Descubrir: A (texto) y B (pastilla) --- */
-.ux-tabs-a .content-tabs button .ico,.ux-tabs-b .content-tabs button .ico{display:none}
-.ux-tabs-a .content-tabs button{padding:12px 4px 13px;color:var(--ink-soft)}
-.ux-tabs-a .content-tabs button span{font-size:15px;font-weight:700}
-.ux-tabs-a .content-tabs button.active{color:var(--ink)}
-.ux-tabs-a .content-tabs button.active::after{left:22%;right:22%;height:3px}
-.ux-tabs-b .content-tabs{gap:4px;margin:0 0 12px;padding:4px;background:var(--surface-2);border:1px solid var(--line);border-radius:12px}
-.ux-tabs-b .content-tabs button{padding:9px 4px;border-radius:9px;color:var(--ink-soft);min-height:40px}
-.ux-tabs-b .content-tabs button span{font-size:14px;font-weight:700}
-.ux-tabs-b .content-tabs button.active{background:var(--ink);color:#000}
-.ux-tabs-b .content-tabs button.active::after{display:none}
+:root .chip-filter button{font-size:13.5px;min-height:38px;color:var(--ink)}
+
+:root .field label{text-transform:none;letter-spacing:0;font-size:14.5px;color:var(--ink)}
+:root .field .hint{font-size:13px}
+:root .set-box .iseg button span{font-size:13px}
+
+/* --- Pestañas: solo la palabra, con la línea debajo de la elegida --- */
+:root .content-tabs button .ico{display:none}
+:root .content-tabs button{padding:12px 4px 13px;color:var(--ink-soft)}
+:root .content-tabs button span{font-size:15px;font-weight:700}
+:root .content-tabs button.active{color:var(--ink)}
+:root .content-tabs button.active::after{left:22%;right:22%;height:3px}
 
 /* --- Filtros: atajos y hoja --- */
 .filter-active.fq{padding-bottom:2px}
@@ -1464,16 +1441,15 @@ body.ux-sel-a,body.ux-sel-b{--ink-dim:#8d8d95}
 .fs-o{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
 .fs-o .ico{font-size:16px}
 .fs-o.on{background:var(--ink);color:#000;border-color:var(--ink)}
-.ux-sel-b .fs-o.on{background:var(--accent);color:#fff;border-color:var(--accent)}
-.ux-sel-b .fs-o.on .ico{display:none}
+
 .fs-foot{display:flex;align-items:center;gap:16px;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:var(--surface)}
 .fs-foot .link-btn{flex:none;font-size:14px}
 .fs-foot .link-btn:disabled{color:var(--ink-dim);text-decoration:none;cursor:default}
 .fs-foot .btn-primary{flex:1;padding:14px}
 
-/* --- Tarjetas de planes: A (dos columnas) y B (lista) --- */
+/* --- Tarjetas de planes en dos columnas --- */
 .pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 10px;padding:4px 12px 16px}
-.pcard,.prow{display:flex;background:none;border:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer;padding:0;min-width:0}
+.pcard{display:flex;background:none;border:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer;padding:0;min-width:0}
 .pcard{flex-direction:column}
 .pc-img{position:relative;display:block;aspect-ratio:4/5;border-radius:14px;overflow:hidden;margin-bottom:9px;background:var(--surface-2)}
 .pc-img .cover-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -1483,14 +1459,8 @@ body.ux-sel-a,body.ux-sel-b{--ink-dim:#8d8d95}
 .pc-title{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:15px;font-weight:700;line-height:1.25;margin-bottom:3px}
 .pc-meta{display:flex;align-items:center;gap:5px;font-size:13px;color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.4}
 .pc-meta .ico{flex:none;font-size:14px}
-.plist{display:flex;flex-direction:column;padding:4px 12px 16px}
-.prow{gap:13px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
-.pr-img{position:relative;flex:none;width:96px;height:96px;border-radius:12px;overflow:hidden;background:var(--surface-2)}
-.pr-img .cover-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.pr-tx{display:flex;flex-direction:column;min-width:0;flex:1}
-.pr-live{color:var(--live);font-weight:700}
 
-/* --- Crear plan: por pasos (A) y lo esencial (B) --- */
+/* --- Crear plan por pasos --- */
 .cform .wp-days{flex-wrap:nowrap}
 .wp-days button{min-width:0}
 .cform #wp-other{margin-top:10px}
@@ -1516,56 +1486,24 @@ body.ux-sel-a,body.ux-sel-b{--ink-dim:#8d8d95}
 .rv-k{flex:0 0 92px;font-size:13.5px;color:var(--ink-soft)}
 .rv-v{flex:1;min-width:0;font-size:14.5px;font-weight:600}
 .rv-e{flex:none;font-size:13px;color:#7fa6dc;font-weight:600}
-.more-opts{border:1px solid var(--line);border-radius:14px;margin:6px 0 4px;background:var(--surface)}
-.more-opts summary{list-style:none;display:flex;align-items:center;gap:10px;padding:14px;cursor:pointer;min-height:56px}
-.more-opts summary::-webkit-details-marker{display:none}
-.more-opts summary > span{flex:1;display:flex;flex-direction:column;gap:3px;min-width:0}
-.more-opts summary b{font-size:15px}
-.more-opts summary small{font-size:13px;color:var(--ink-soft)}
-.more-opts summary .ico{font-size:18px;color:var(--ink-soft);transition:transform .2s}
-.more-opts[open] summary .ico{transform:rotate(90deg)}
-.more-opts[open]{padding:0 14px 6px}
-.more-opts[open] summary{margin:0 -14px 8px;border-bottom:1px solid var(--line)}
 
-/* --- Menús de acciones: A (lista limpia) --- */
-.ux-menus-a .sheet-list:has(> .sh-row){gap:0;padding:4px 0}
-.ux-menus-a .sh-row{background:none;border:none;border-radius:0;border-bottom:1px solid var(--line);min-height:54px;padding:14px 18px;font-size:15px;gap:14px}
-.ux-menus-a .sh-row > .ico:first-child{font-size:20px}
-.ux-menus-a .sh-row > span + .ico:last-child{display:none}
-.ux-menus-a .sh-row.danger{order:10;border-top:6px solid var(--surface-2)}
-.ux-menus-a .sheet-list:has(> .sh-row)::after{content:"";order:11}
+/* --- Menús de acciones: lista limpia --- */
+:root .sheet-list:has(> .sh-row){gap:0;padding:4px 0}
+:root .sh-row{background:none;border:none;border-radius:0;border-bottom:1px solid var(--line);min-height:54px;padding:14px 18px;font-size:15px;gap:14px}
+:root .sh-row > .ico:first-child{font-size:20px}
+:root .sh-row > span + .ico:last-child{display:none}
+:root .sh-row.danger{order:10;border-top:6px solid var(--surface-2)}
+:root .sheet-list:has(> .sh-row)::after{content:"";order:11}
 
-/* --- Pantalla de opciones y botón flotante --- */
-.ux-fab{position:absolute;left:12px;bottom:calc(var(--tbo) + 12px);z-index:35;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid #3a3a40;background:rgba(22,22,24,.94);color:var(--ink);font:inherit;font-size:13px;font-weight:700;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.5);transition:bottom .22s ease}
-.ux-fab[hidden]{display:none}
-.ux-fab .ico{font-size:16px}
-.ux-lab .ux-intro{font-size:14.5px;line-height:1.5;color:var(--ink-soft);margin-bottom:12px}
-.ux-all{display:flex;gap:8px;margin-bottom:18px}
-.ux-all .ph-btn{min-height:44px}
-.ux-area{border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px;background:var(--surface)}
-.ux-area h2{font-size:18px;font-weight:800;margin-bottom:3px}
-.ux-where{font-size:13px;color:var(--ink-soft);margin-bottom:10px}
-.ux-why{font-size:13.5px;line-height:1.5;color:var(--ink);margin-bottom:12px;padding:10px 12px;border-radius:10px;background:var(--surface-2)}
-.ux-opts{display:flex;flex-direction:column;gap:8px}
-.ux-opt{display:flex;align-items:flex-start;gap:12px;width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
-.ux-opt.on{border-color:var(--accent);background:rgba(61,111,179,.14)}
-.ux-radio{flex:none;width:20px;height:20px;border-radius:50%;border:2px solid var(--ink-dim);margin-top:1px;display:grid;place-items:center}
-.ux-opt.on .ux-radio{border-color:var(--accent)}
-.ux-opt.on .ux-radio::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--accent)}
-.ux-ot{display:flex;flex-direction:column;gap:4px;min-width:0}
-.ux-ot b{font-size:14.5px}
-.ux-ot b em{font-style:normal;font-size:11.5px;font-weight:700;color:#fff;background:var(--accent);border-radius:999px;padding:2px 8px;margin-left:4px;white-space:nowrap}
-.ux-ot small{font-size:13px;color:var(--ink-soft);line-height:1.45}
-.ux-try{display:inline-flex;align-items:center;gap:4px;margin-top:12px;min-height:44px;background:none;border:none;color:#7fa6dc;font:inherit;font-size:14px;font-weight:700;cursor:pointer;padding:0}
-.ux-fabset{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:0 4px;font-size:14.5px}
-.ux-fabset input{width:22px;height:22px;accent-color:var(--accent)}
-.ux-sel-a .iseg button span,.ux-sel-b .iseg button span{white-space:normal;line-height:1.15;text-align:center}
+/* --- Ajustes de los selectores y de crear plan --- */
+
+:root .iseg button span{white-space:normal;line-height:1.15;text-align:center}
 .cform .chips{flex-wrap:wrap;overflow:visible}
 #view-page:has(.cform.steps){padding-bottom:0}
 .steps .cstep{min-height:calc(var(--app-h,100dvh) - 250px)}
 .cs-nav .ph-btn[hidden]{display:none}
 /* Títulos de sección en texto normal y legible (no en mayúsculas pequeñas). */
-:is(.ux-sel-a,.ux-sel-b) :is(.block h4,.set-title,.strip-h,.sec-h,.sh-sec,.notif-h,.ideas-h,.adv-title){text-transform:none;letter-spacing:0;font-size:15px;color:var(--ink)}
+:root :is(.block h4,.set-title,.strip-h,.sec-h,.sh-sec,.notif-h,.ideas-h,.adv-title){text-transform:none;letter-spacing:0;font-size:15px;color:var(--ink)}
 .cstep .hint{font-size:13px;color:var(--ink-soft);line-height:1.45;margin-top:4px}
 
 /* --- Ficha limpia: botón "···" junto a compartir --- */
@@ -1581,10 +1519,10 @@ body.ux-sel-a,body.ux-sel-b{--ink-dim:#8d8d95}
 .pin.dim{opacity:.28}
 .set-sec .set-title{margin-top:6px}
 .set-sec .set-group:first-child > .set-title{display:none}
-/* Pestañas del perfil: solo texto (A) o pastilla (B), como las de Descubrir. */
-:is(.ux-tabs-a,.ux-tabs-b) .prof-tabs button .ico{display:none}
-:is(.ux-tabs-a,.ux-tabs-b) .prof-tabs button{font-size:13.5px;padding:14px 2px;color:var(--ink-soft)}
-:is(.ux-tabs-a,.ux-tabs-b) .prof-tabs button.active{color:var(--ink)}
+/* Pestañas del perfil: solo texto, como las de Descubrir. */
+:root .prof-tabs button .ico{display:none}
+:root .prof-tabs button{font-size:13.5px;padding:14px 2px;color:var(--ink-soft)}
+:root .prof-tabs button.active{color:var(--ink)}
 /* --- Registro más claro --- */
 .bd-row{display:grid;grid-template-columns:.8fr 1.4fr 1fr;gap:8px}
 .pw-wrap{position:relative}
@@ -1592,21 +1530,19 @@ body.ux-sel-a,body.ux-sel-b{--ink-dim:#8d8d95}
 .pw-show{position:absolute;right:6px;top:50%;transform:translateY(-50%);min-height:38px;padding:0 12px;border:none;border-radius:9px;background:var(--surface-3);color:var(--ink);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
 .au-stepl{font-size:13px;font-weight:700;color:var(--ink-soft);margin-right:8px}
 /* --- Videollamada: textos de los botones legibles --- */
-.ux-sala-a .rb{font-size:12px;min-width:66px;text-align:center}
-.ux-sala-a .call-role{font-size:13.5px;color:var(--ink);background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:9px 11px}
-/* --- Formularios: los chips en varias filas, todos a la vista (A y B) --- */
-:is(.ux-sel-a,.ux-sel-b) .form .chips{flex-wrap:wrap;overflow:visible}
+:root .rb{font-size:12px;min-width:66px;text-align:center}
+:root .call-role{font-size:13.5px;color:var(--ink);background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:9px 11px}
+/* --- Formularios: los chips en varias filas, todos a la vista --- */
+:root .form .chips{flex-wrap:wrap;overflow:visible}
 .au-steps{align-items:center}
 
 /* Revisión de pantallas interiores: notas al pie sin estilo y textos de menos de 12 px */
 .page-body > p.hint{font-size:12.5px;color:var(--ink-soft);line-height:1.5;margin-top:12px}
 .page-body > p.hint:first-child{margin-top:0;margin-bottom:14px}
-.ux-sel-a .sev,.ux-sel-b .sev,.ux-sel-a .mod-age,.ux-sel-b .mod-age,.ux-sel-a .soon,.ux-sel-b .soon,
-.ux-sel-a .or-s,.ux-sel-b .or-s,.ux-sel-a .st,.ux-sel-b .st,.ux-sel-a .st-count,.ux-sel-b .st-count,
-.ux-sel-a .st-m,.ux-sel-b .st-m,.ux-sel-a .st-ring,.ux-sel-b .st-ring{font-size:12.5px}
-.ux-sel-a .adm-sec th,.ux-sel-b .adm-sec th,.ux-sel-a .adm-sec em,.ux-sel-b .adm-sec em{font-size:12px}
+:root .sev,:root .mod-age,:root .soon,:root .or-s,:root .st,:root .st-count,:root .st-m,:root .st-ring{font-size:12.5px}
+:root .adm-sec th,:root .adm-sec em{font-size:12px}
 
-/* Crear grupo: selector de miembros (opción de selectores A y B) */
+/* Crear grupo: selector de miembros */
 .gp-count{font-size:13px;color:var(--ink-soft);margin:10px 0 4px}
 .gp-row{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line)}
 .gp-main{flex:1;display:flex;align-items:center;gap:12px;min-height:52px;background:none;border:none;color:var(--ink);font:inherit;font-size:14.5px;text-align:left;cursor:pointer;padding:6px 0}
@@ -1618,9 +1554,9 @@ body.ux-sel-a,body.ux-sel-b{--ink-dim:#8d8d95}
 .gp-role.on{color:var(--ink);border-color:var(--ink-soft)}
 .gp-role .ico svg{width:13px;height:13px}
 .page-body.form > .pay-note{margin-bottom:16px}
-.ux-sel-a .adm-kpis span,.ux-sel-b .adm-kpis span,.ux-sel-a .adm-kpis em,.ux-sel-b .adm-kpis em,.ux-sel-a .pay-kpis span,.ux-sel-b .pay-kpis span,.ux-sel-a .adm-docs span,.ux-sel-b .adm-docs span,.ux-sel-a .adm-table th,.ux-sel-b .adm-table th{font-size:12.5px}
+:root .adm-kpis span,:root .adm-kpis em,:root .pay-kpis span,:root .adm-docs span,:root .adm-table th{font-size:12.5px}
 
-/* Lugar del plan: buscador con "Añadir" (opción de crear plan A y B) */
+/* Lugar del plan: buscador con "Añadir" */
 .pp-btn,.pp-chosen{width:100%;display:flex;align-items:center;gap:10px;min-height:52px;padding:10px 14px;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;color:var(--ink-soft);font:inherit;font-size:15px;text-align:left;cursor:pointer}
 .pp-chosen{color:var(--ink)}
 .pp-btn .ico svg,.pp-chosen .ico svg,.pp-row .ico svg{width:18px;height:18px}
@@ -1659,7 +1595,7 @@ body.ux-sel-a,body.ux-sel-b{--ink-dim:#8d8d95}
 /* Portada más baja en crear plan: que no empuje lo importante */
 .cform .cover-prev{aspect-ratio:3/1}
 
-/* Chispas en Descubrir: una fila (A) o un bloque entre los planes (B) */
+/* Chispas en Descubrir: una sola fila */
 .ideas-bar{display:flex;align-items:center;gap:12px;width:calc(100% - 24px);margin:4px 12px 12px;padding:12px 14px;background:var(--surface-2);border:1px solid var(--line);border-radius:14px;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
 .ib-ic{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--surface-3);color:var(--accent);flex:none}
 .ib-ic .ico svg{width:18px;height:18px}
@@ -1667,10 +1603,7 @@ body.ux-sel-a,body.ux-sel-b{--ink-dim:#8d8d95}
 .ib-tx b{font-size:15px;font-weight:600}
 .ib-tx span{font-size:13px;color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ideas-bar > .ico:last-child{color:var(--ink-dim)}
-.ideas-box{margin:8px 12px 14px;padding:12px 0 4px;background:var(--surface);border:1px solid var(--line);border-radius:16px}
-.ideas-box .ideas-h{padding:0 14px}
-.ideas-sub{font-size:13px;color:var(--ink-soft);line-height:1.45;padding:2px 14px 8px}
-.ideas-box .ideas-row{padding-left:14px}
+
 .wsheet .wp-days{flex-wrap:wrap;overflow:visible}
 .wsheet #wp-hour,.wsheet #wp-other{width:100%;height:48px;padding:0 12px;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;color:var(--ink);font:inherit;font-size:16px;color-scheme:dark}
 
@@ -2573,7 +2506,7 @@ const ONBOARDING = ['perfil','intereses'];   // registro corto: lo demás, cuand
 function authHead(title, back, sub){
   const i = ONBOARDING.indexOf(state.auth.step);
   return `<div class="au-top">${back ? `<button class="pb-back" onclick="${back}" aria-label="Atrás">${ico('chevL')}</button>` : '<span></span>'}
-    ${i >= 0 ? `<div class="au-steps" aria-label="Paso ${i+1} de ${ONBOARDING.length}">${uxOpt('registro') === 'a' ? `<span class="au-stepl">Paso ${i+1} de ${ONBOARDING.length}</span>` : ''}${ONBOARDING.map((_, k) => `<i class="${k <= i ? 'on' : ''}"></i>`).join('')}</div>` : '<span class="au-brand">Plannet</span>'}
+    ${i >= 0 ? `<div class="au-steps" aria-label="Paso ${i+1} de ${ONBOARDING.length}"><span class="au-stepl">Paso ${i+1} de ${ONBOARDING.length}</span>${ONBOARDING.map((_, k) => `<i class="${k <= i ? 'on' : ''}"></i>`).join('')}</div>` : '<span class="au-brand">Plannet</span>'}
     <span style="width:34px"></span></div>
     <h2 class="au-h">${title}</h2>${sub ? `<p class="au-sub">${sub}</p>` : ''}
     ${state.auth.err ? `<p class="au-err" role="alert">${ico('alert')} ${escapeHtml(state.auth.err)}</p>` : ''}`;
@@ -2585,7 +2518,7 @@ function renderAuth(){
     entrar: auLogin, recuperar: auRecover, 'nueva-clave': auNewPass, perfil: auProfile, intereses: auInterests,
   }[s];
   el.innerHTML = `<div class="au">${R ? R(d) : ''}</div>`;
-  if (uxOpt('registro') === 'a') addShowPassword(el);   // botón "Mostrar" en las contraseñas (opciones.js)
+  addShowPassword(el);   // botón "Mostrar" en las contraseñas (interfaz.js)
 }
 
 /* ---------- pantallas ---------- */
@@ -2697,7 +2630,7 @@ function startTwoFA(){
 function auAge(d){
   return `${authHead('Antes de empezar', '', 'Plannet es solo para mayores de 18 años.')}
     <div class="au-form">
-      ${uxOpt('registro') === 'a' ? birthPicker(d.birth) : `<div class="field"><label for="f-birth">Fecha de nacimiento</label><input id="f-birth" type="date" value="${escapeHtml(d.birth||'')}" max="${new Date().toISOString().slice(0,10)}" /></div>`}
+      ${birthPicker(d.birth)}
       <label class="au-check"><input id="f-legal" type="checkbox" ${d.legal?'checked':''} />
         <span>He leído y acepto los <button class="link-btn" onclick="event.preventDefault();openLegal('terminos')">Términos</button>, la <button class="link-btn" onclick="event.preventDefault();openLegal('privacidad')">Política de privacidad</button> y el <button class="link-btn" onclick="event.preventDefault();openLegal('conducta')">Código de conducta</button>.</span></label>
       <label class="au-check"><input id="f-mkt" type="checkbox" ${d.marketing?'checked':''} /><span>Quiero recibir novedades y planes destacados por email (opcional).</span></label>
@@ -3574,7 +3507,7 @@ function renderNotifications(){
   const byAge = (a, b) => notifAge(a) - notifAge(b);   // de la más reciente a la más antigua
   const fresh = NOTIFICATIONS.filter(n => !n.read).sort(byAge), old = NOTIFICATIONS.filter(n => n.read).sort(byAge);
   view.innerHTML = `<div class="page-bar"><button class="pb-back" onclick="history.back()" aria-label="Atrás">${ico('chevL')}</button>
-      <span class="pb-title">Notificaciones</span>${uxOpt('notif') === 'a' ? `<span class="pb-btns"><button class="pb-txt" onclick="go('agenda')">${ico('calendar')} Agenda</button><button class="pb-txt" onclick="openNotifPrefs()">${ico('gear')} Avisos</button></span>` : `<span class="pb-btns"><button class="pb-back" onclick="go('agenda')" aria-label="Agenda">${ico('calendar')}</button><button class="pb-back" onclick="openNotifPrefs()" aria-label="Preferencias">${ico('gear')}</button></span>`}</div>
+      <span class="pb-title">Notificaciones</span><span class="pb-btns"><button class="pb-txt" onclick="go('agenda')">${ico('calendar')} Agenda</button><button class="pb-txt" onclick="openNotifPrefs()">${ico('gear')} Avisos</button></span></div>
     <div class="page-body inbox">
       ${agendaEntry()}
       ${mentionsEntry()}
@@ -4716,7 +4649,7 @@ function reportLink(p){ return `<button class="link-btn dim" onclick="reportPlan
 // y garantías, sin el SOS) o 'min' (aún no vas: solo reportar).
 function safetyBlock(p, mode){
   mode = mode || 'full';
-  if (mode === 'min') return uxOpt('ficha') === 'a' ? '' : `<div class="block slim">${reportLink(p)}</div>`;   // ficha limpia: en el menú "···"
+  if (mode === 'min') return '';   // reportar, en el menú "···" de la ficha (interfaz.js)
 
   const sos = activeSos(p.id), list = trustedContacts();
   if (mode === 'compact') return `<div class="block" id="safety-${p.id}"><h4>Seguridad</h4>
@@ -5304,14 +5237,6 @@ function ideaCard(x){
     <span class="idea-m">${ico('clock')} ${escapeHtml(whenText(x))}</span>
     <span class="idea-m">${ico('users')} ${seatsText(x)}${reached ? '' : ` · faltan ${x.min - n}`}</span>
     <span class="idea-q">${ico('spark')} ¿Quién se anima?</span></button>`;
-}
-// Tira de chispas arriba de Disponibles.
-function ideasStrip(){
-  const list = visibleIdeas();
-  return `<div class="ideas"><div class="ideas-h"><span>${ico('spark')} Chispas · ¿quién se anima?</span>
-      <button class="link-btn" onclick="go('chispas')">Ver todas</button></div>
-    <div class="ideas-row">${list.slice(0, 8).map(ideaCard).join('')}
-      <button class="idea-card idea-new" onclick="go('crear-chispa')">${ico('plus')}<b class="idea-t">Lanza una chispa</b><span class="idea-m">"Estoy pensando… ¿alguien se anima?"</span></button></div></div>`;
 }
 function renderIdeas(){
   const view = document.getElementById('view-page');
@@ -6303,11 +6228,11 @@ function renderCall(id){
     ${c.role === 'espectador' ? `<p class="call-role">${ico('eye')} Estás mirando. ${o.join === 'aprobacion' ? 'Para hablar, pide unirte: decide el anfitrión.' : `Para hablar, únete (quedan ${Math.max(0, p.groupMax - (p.joined || 0))} plazas).`}</p>` : ''}
     ${comments}
     <div class="room-bar">${part ? `
-      <button class="rb ${c.mic ? '' : 'off'}" onclick="toggleCall('mic')" aria-pressed="${!c.mic}" aria-label="${c.mic ? 'Silenciar micro' : 'Activar micro'}">${ico(c.mic ? 'mic' : 'micOff')}<span>${uxOpt('sala') === 'a' ? (c.mic ? 'Silenciar' : 'Activar micro') : 'Micro'}</span></button>
-      <button class="rb ${c.cam ? '' : 'off'}" onclick="toggleCall('cam')" aria-pressed="${!c.cam}" aria-label="${c.cam ? 'Apagar cámara' : 'Encender cámara'}">${ico(c.cam ? 'video' : 'videoOff')}<span>${uxOpt('sala') === 'a' ? (c.cam ? 'Apagar cámara' : 'Encender cámara') : 'Cámara'}</span></button>
-      <button class="rb ${c.hand ? 'on' : ''}" onclick="toggleCall('hand')" aria-pressed="${c.hand}" aria-label="Levantar la mano">${ico('hand')}<span>${uxOpt('sala') === 'a' ? (c.hand ? 'Bajar la mano' : 'Pedir turno') : 'Mano'}</span></button>
+      <button class="rb ${c.mic ? '' : 'off'}" onclick="toggleCall('mic')" aria-pressed="${!c.mic}" aria-label="${c.mic ? 'Silenciar micro' : 'Activar micro'}">${ico(c.mic ? 'mic' : 'micOff')}<span>${c.mic ? 'Silenciar' : 'Activar micro'}</span></button>
+      <button class="rb ${c.cam ? '' : 'off'}" onclick="toggleCall('cam')" aria-pressed="${!c.cam}" aria-label="${c.cam ? 'Apagar cámara' : 'Encender cámara'}">${ico(c.cam ? 'video' : 'videoOff')}<span>${c.cam ? 'Apagar cámara' : 'Encender cámara'}</span></button>
+      <button class="rb ${c.hand ? 'on' : ''}" onclick="toggleCall('hand')" aria-pressed="${c.hand}" aria-label="Levantar la mano">${ico('hand')}<span>${c.hand ? 'Bajar la mano' : 'Pedir turno'}</span></button>
       ${isHost(p) ? `<button class="rb" onclick="openCallManage('${id}')" aria-label="Gestionar">${ico('users')}<span>Gestionar${c.lobby.length ? ` (${c.lobby.length})` : ''}</span></button>` : ''}` : viewerAct}
-      <button class="rb end" onclick="leaveCall()" aria-label="Salir de la llamada">${ico(uxOpt('sala') === 'a' ? 'logout' : 'close')}<span>Salir</span></button></div>
+      <button class="rb end" onclick="leaveCall()" aria-label="Salir de la llamada">${ico('logout')}<span>Salir</span></button></div>
   </div>`;
   if (part && c.cam) startMyCamera();
   const cm = document.getElementById('call-cm'); if (cm) cm.scrollTop = 1e6;
@@ -6923,16 +6848,6 @@ function hidePost(id){
   closeOverlay(); toast('No volverás a ver esta publicación'); recoRefresh();
 }
 
-/* ---------- en la ficha del plan ---------- */
-function recoBlock(p){
-  if (isCancelled(p) || isHost(p) || (typeof planAgendaKind === 'function' && planAgendaKind(p))) return '';
-  const pr = recoPrefs(), lab = catLabel(p.category), less = pr.lessCats.includes(p.category), hidden = pr.hiddenPlans.includes(p.id);
-  return `<div class="block reco" id="reco"><h4>Por qué ves este plan</h4>
-    <ul class="ad-why">${planScore(p).why.slice(0, 3).map(w => `<li>${ico('check')}<span>${escapeHtml(w)}</span></li>`).join('')}</ul>
-    <div class="pl-actions"><button class="link-btn" onclick="notInterestedPlan('${p.id}')">${hidden ? 'Volver a enseñármelo' : 'No me interesa este plan'}</button>
-      <button class="link-btn" onclick="toggleLessCat('${p.category}','${p.id}')">${less ? `Ver otra vez planes de ${escapeHtml(lab)}` : `Ver menos planes de ${escapeHtml(lab)}`}</button>
-      <button class="link-btn dim" onclick="go('intereses')">Tus intereses</button></div></div>`;
-}
 function notInterestedPlan(id){
   const pr = recoPrefs(), on = !pr.hiddenPlans.includes(id), p = getPlan(id);
   setRecoPrefs({ hiddenPlans: on ? pr.hiddenPlans.concat(id) : pr.hiddenPlans.filter(x => x !== id) });
@@ -7057,151 +6972,16 @@ function searchAdRow(q, plans){
 
 
 /* =========================================================================
-   Opciones de diseño (revisión de experiencia 2).
-   Para cada zona de la app hay la versión de ahora y una o dos alternativas. Se cambian en
-   Ajustes ▸ Opciones de diseño (#/opciones) o con el botón flotante "Opciones", y se prueban
-   en la app real. Cuando Diego elija, la elegida se queda y las demás se borran.
+   Interfaz (revisión de experiencia 2): las piezas que hacen la app fácil de usar.
+   Tarjetas de planes en dos columnas, filtros con atajos y hoja, crear plan por pasos con
+   filas que abren hojas, lugar con buscador, menú "···" de la ficha, Ajustes por secciones,
+   mapa con filtros, registro (fecha en desplegables, "Mostrar" contraseña), chispas en una
+   fila y selector de miembros de un grupo. Detalle en docs/revision-experiencia-2.md.
    ========================================================================= */
 
-const UX_AREAS = [
-  { k:'sel', t:'Selectores, chips y textos', go:'crear-plan', where:'Todos los selectores de la app: filtros, crear plan, ajustes, agenda',
-    opts:[
-      ['ahora','Como ahora','Lo elegido en gris oscuro sobre gris; textos de 10 px con el icono encima.'],
-      ['a','Contraste','Lo elegido en blanco con texto negro; textos de 13 px con el icono al lado. Etiquetas de los campos sin mayúsculas.'],
-      ['b','Azul con marca','Lo elegido en el azul de la app y con una marca de check; mismos tamaños que la opción A.'],
-    ], rec:'a', why:'Ahora no se distingue qué está elegido (dos grises casi iguales) y los textos de 10 px no se leen en un móvil. Es lo que más hace que la app parezca difícil.' },
-  { k:'tabs', t:'Pestañas', go:'feed', where:'Planes y Publicaciones en Descubrir; Publicado, Vividos, Reseñas... en los perfiles',
-    opts:[
-      ['ahora','Como ahora','Icono encima y texto de 10 px en gris (también en las pestañas del perfil).'],
-      ['a','Texto','Solo la palabra, a 15 px, con la línea debajo de la elegida. Como Instagram o X. En el perfil, igual.'],
-      ['b','Pastilla','Dos botones juntos; el elegido, relleno.'],
-    ], rec:'a', why:'El icono de cuadrícula y el de "play" no dicen qué hay detrás. La palabra sí.' },
-  { k:'filtros', t:'Filtros de Descubrir', go:'feed', where:'El botón Filtros y lo que abre',
-    opts:[
-      ['ahora','Como ahora','El panel se abre dentro de la lista y la empuja hacia abajo; cinco filas de botones sin título.'],
-      ['a','Hoja de filtros','Se abre una hoja desde abajo, con cada grupo titulado (Cuándo, Tema, Precio...). El botón dice cuántos planes vas a ver: "Ver 12 planes".'],
-      ['b','Atajos y hoja','Debajo del buscador, los filtros más usados a un toque (Hoy, Mañana, Este finde, Gratis). El resto, en la misma hoja de la opción A.'],
-    ], rec:'b', why:'Filtrar es lo que más se repite en una app de planes. Con atajos, lo normal ("¿qué hay hoy?") se hace con un toque, y nunca se filtra a ciegas: siempre se ve cuántos planes quedan.' },
-  { k:'tarjetas', t:'Tarjetas de planes', go:'feed', where:'La lista de planes de Descubrir',
-    opts:[
-      ['ahora','Como ahora','Tres por fila; título, hora y precio encima de la foto, en letra pequeña.'],
-      ['a','Dos columnas','Foto grande y, debajo, cuándo, título, lugar y precio con letra legible.'],
-      ['b','Lista','Una por fila: foto a la izquierda y los datos a la derecha. Se compara de un vistazo.'],
-    ], rec:'a', why:'Sobre una foto con luces y colores el texto de 11 px no se lee. Para decidir si vas, hace falta ver cuándo, dónde y cuánto cuesta sin entrar.' },
-  { k:'crear', t:'Crear plan', go:'crear-plan', where:'El formulario para publicar un plan',
-    opts:[
-      ['ahora','Como ahora','Un formulario largo de 12 campos; la fecha, con el selector del sistema.'],
-      ['a','Por pasos','Cuatro pasos (Qué, Cuándo y dónde, Cómo es, Revisa) con una barra de avance. Tema, cuándo y lugar son una fila cada uno que dice lo elegido y, al tocarla, abre las opciones desde abajo.'],
-      ['b','Lo esencial','Una sola pantalla con lo que hace falta (título, tema, cuándo, dónde), con las mismas filas que se abren al tocarlas. Precio, tamaño, asistencia, grupo y portada, plegados en "Más opciones", con lo que llevan puesto.'],
-    ], rec:'a', why:'Doce campos seguidos asustan y el orden no ayuda (la portada depende del tema, que va después). Por pasos, cada pantalla pide poco y al final se revisa todo antes de publicar.' },
-  { k:'chispas', t:'Chispas en Descubrir', go:'feed', where:'Las chispas (ideas de plan que buscan gente) encima de los planes',
-    opts:[
-      ['ahora','Como ahora','Un título suelto y una fila de tarjetas que se desliza, encima de todos los planes.'],
-      ['a','Una fila','Una sola fila con el número de chispas y sus títulos; al tocarla se abren todas. Los planes empiezan justo debajo.'],
-      ['b','Entre los planes','Un bloque enmarcado, con una frase que explica qué es una chispa, después de los cuatro primeros planes.'],
-    ], rec:'a', why:'Las chispas ocupaban la primera pantalla y un título sin marco no dice qué son ni que se pueden tocar. Lo primero que se busca en Descubrir son planes.' },
-  { k:'menus', t:'Menús de acciones', go:'feed', where:'El menú "···" de publicaciones, perfiles y planes',
-    opts:[
-      ['ahora','Como ahora','Cada acción en una caja con una flecha, como si llevara a otra pantalla.'],
-      ['a','Lista limpia','Filas a todo el ancho, sin flechas (son acciones, no pantallas), y la de reportar separada al final, en rojo.'],
-    ], rec:'a', why:'La flecha hace pensar que se abre otra pantalla. En los menús de iOS y Android las acciones son filas simples y lo peligroso va aparte.' },
-  { k:'ficha', t:'Ficha del plan', go:'plan/p1', where:'La pantalla de cada plan',
-    opts:[
-      ['ahora','Como ahora','"Por qué ves este plan" con tres enlaces subrayados y "Reportar este plan" en medio de la ficha.'],
-      ['a','Ficha limpia','La ficha solo cuenta el plan. "Por qué lo ves", "No me interesa", "Ver menos de..." y "Reportar" van en el botón "···" de arriba. El botón principal de un plan libre dice "Guardar en mi agenda".'],
-    ], rec:'a', why:'Quien mira un plan quiere saber qué es, cuándo, dónde y quién va. Los enlaces de recomendación y de reporte en medio distraen; en Instagram o Airbnb están en "···".' },
-  { k:'ajustes', t:'Ajustes', go:'ajustes', where:'Ajustes, desde tu perfil',
-    opts:[
-      ['ahora','Como ahora','Una lista de más de 30 filas: cuenta, privacidad, mensajes, seguridad, pagos y herramientas de prueba seguidas.'],
-      ['a','Por secciones','Cinco secciones (Cuenta, Privacidad, Seguridad, General, Prototipo), cada una con lo que contiene. Al tocar una, solo sus ajustes.'],
-    ], rec:'a', why:'En una lista tan larga cuesta encontrar un ajuste. Con pocas secciones con nombre claro se llega en dos toques, como en los ajustes del móvil.' },
-  { k:'mapa', t:'Mapa', go:'mapa', where:'La sección Mapa',
-    opts:[
-      ['ahora','Como ahora','Sin filtros; abajo, cuatro planes cualquiera.'],
-      ['a','Mapa con filtros','Los mismos atajos que Descubrir (Hoy, Este finde, Gratis...) y el botón Filtros. Los lugares sin planes que encajen se atenúan y abajo salen todos los que encajan, con cuántos son.'],
-    ], rec:'a', why:'En el mapa se busca lo mismo que en Descubrir ("¿qué hay hoy cerca?"). Sin filtros, el mapa enseña lugares, no planes.' },
-  { k:'notif', t:'Notificaciones', go:'notificaciones', where:'Los botones de arriba de Notificaciones',
-    opts:[
-      ['ahora','Como ahora','Un calendario y un engranaje, sin texto.'],
-      ['a','Con texto','"Agenda" y "Avisos", con su icono.'],
-    ], rec:'a', why:'Un engranaje en Notificaciones puede ser Ajustes generales o de avisos. Con la palabra no hay que adivinar.' },
-  { k:'registro', t:'Registro y acceso', go:'opciones', where:'Crear cuenta, entrar y los dos pasos del alta (pruébalo cerrando sesión en Ajustes)',
-    opts:[
-      ['ahora','Como ahora','Fecha de nacimiento con el calendario del sistema; contraseñas sin poder verlas; el avance del alta, dos rayas.'],
-      ['a','Más claro','Fecha de nacimiento con tres desplegables (día, mes, año); botón "Mostrar" en cada contraseña; "Paso 1 de 2" escrito.'],
-    ], rec:'a', why:'Para una fecha de hace 30 años, el calendario obliga a retroceder mes a mes. Y sin ver la contraseña, un error al escribirla se descubre tarde.' },
-  { k:'sala', t:'Videollamada', go:'opciones', where:'La sala de un plan por videollamada (el debate o el ajedrez, desde Descubrir)',
-    opts:[
-      ['ahora','Como ahora','Salir es una X roja; los botones dicen Micro, Cámara y Mano, estén como estén.'],
-      ['a','Botones que dicen qué hacen','Salir con el icono de salir; cada botón dice lo que pasa al tocarlo: Silenciar o Activar micro, Apagar o Encender cámara, Pedir turno o Bajar la mano.'],
-    ], rec:'a', why:'Una X suele cerrar algo sin consecuencias; aquí te saca de la llamada. Y "Micro" no dice si está encendido o apagado: las apps de llamadas ponen el verbo.' },
-];
-
-const UX_KEY = 'planes-ux';
-function uxPrefs(){
-  let saved = {};
-  try { saved = JSON.parse(localStorage.getItem(UX_KEY) || '{}') || {}; } catch (e) { saved = {}; }
-  const out = {};
-  UX_AREAS.forEach(a => { out[a.k] = a.opts.some(o => o[0] === saved[a.k]) ? saved[a.k] : a.rec; });
-  out.fab = saved.fab !== false;
-  return out;
-}
-function uxOpt(k){ return uxPrefs()[k]; }
-function setUxOpt(k, v){
-  const p = uxPrefs(); p[k] = v;
-  try { localStorage.setItem(UX_KEY, JSON.stringify(p)); } catch (e) {}
-  applyUx();
-}
-function setAllUx(which){
-  const p = uxPrefs();
-  UX_AREAS.forEach(a => { p[a.k] = which === 'rec' ? a.rec : 'ahora'; });
-  try { localStorage.setItem(UX_KEY, JSON.stringify(p)); } catch (e) {}
-  applyUx(); renderUxLab();
-  toast(which === 'rec' ? 'Puestas las recomendadas' : 'Todo como ahora');
-}
-// Las opciones que son solo de aspecto van como clases en el body; las de estructura, en el render.
-function applyUx(){
-  const b = document.body, p = uxPrefs();
-  if (b && b.classList) UX_AREAS.forEach(a => a.opts.forEach(o => b.classList.toggle(`ux-${a.k}-${o[0]}`, p[a.k] === o[0])));
-  if (document.getElementById('feed-filters')) buildFilters();
-}
-
-/* ---------- pantalla de opciones (#/opciones) ---------- */
-function renderUxLab(){
-  const view = document.getElementById('view-page'); const p = uxPrefs();
-  view.innerHTML = pageHead('Opciones de diseño') + `<div class="page-body ux-lab">
-    <p class="ux-intro">Elige una opción en cada zona y pruébala en la app con "Probar". Para volver aquí, usa el botón <b>Opciones</b> de abajo a la izquierda en Descubrir, Mapa, Grupos o Perfil, o Ajustes ▸ Opciones de diseño.</p>
-    <div class="ux-all"><button class="ph-btn" onclick="setAllUx('rec')">Poner las recomendadas</button><button class="ph-btn" onclick="setAllUx('ahora')">Todo como ahora</button></div>
-    ${UX_AREAS.map(a => `<section class="ux-area" id="ux-${a.k}">
-      <h2>${escapeHtml(a.t)}</h2><p class="ux-where">${escapeHtml(a.where)}</p>
-      <p class="ux-why">${escapeHtml(a.why)}</p>
-      <div class="ux-opts" role="radiogroup" aria-label="${escapeHtml(a.t)}">${a.opts.map(([v, l, d]) => `
-        <button class="ux-opt ${p[a.k] === v ? 'on' : ''}" role="radio" aria-checked="${p[a.k] === v}" onclick="setUxOpt('${a.k}','${v}');renderUxLab()">
-          <span class="ux-radio" aria-hidden="true"></span>
-          <span class="ux-ot"><b>${v === 'ahora' ? '' : 'Opción ' + v.toUpperCase() + ' · '}${escapeHtml(l)}${v === a.rec ? ' <em>Recomendada</em>' : ''}</b><small>${escapeHtml(d)}</small></span>
-        </button>`).join('')}</div>
-      <button class="ux-try" onclick="go('${a.go}')">Probar en la app ${ico('chevR')}</button>
-    </section>`).join('')}
-    <label class="ux-fabset"><span>Botón flotante "Opciones"</span><input type="checkbox" ${p.fab ? 'checked' : ''} onchange="setUxOpt('fab', this.checked)"></label>
-  </div>`;
-}
-// Botón flotante para volver a las opciones desde cualquier pantalla (no en la propia pantalla ni en la videollamada).
-function updateUxFab(hash){
-  const ph = document.querySelector && document.querySelector('.phone'); if (!ph) return;
-  let fab = document.getElementById('ux-fab');
-  if (!fab || !fab.classList){ fab = document.createElement('button'); fab.id = 'ux-fab'; fab.className = 'ux-fab'; fab.onclick = () => go('opciones'); fab.innerHTML = `${ico('sliders')}<span>Opciones</span>`; fab.setAttribute('aria-label', 'Opciones de diseño'); ph.appendChild(fab); }
-  const h = String(hash || '');
-  // Solo en las cuatro secciones (con la barra de abajo): en las pantallas interiores taparía sus botones.
-  fab.hidden = !uxPrefs().fab || !/^(#\/?)?(feed|mapa|grupos|perfil|p\/.*)?$/.test(h);
-}
-
 /* ---------- tarjetas de planes ---------- */
-function planTiles(plans){
-  const o = uxOpt('tarjetas');
-  if (o === 'a') return `<div class="pgrid">${plans.map(planCard).join('')}</div>`;
-  if (o === 'b') return `<div class="plist">${plans.map(planRow).join('')}</div>`;
-  return `<div class="grid">${plans.map(gridCell).join('')}</div>`;
-}
+// Dos columnas: foto grande y, debajo, cuándo, título, lugar y precio con letra legible.
+function planTiles(plans){ return `<div class="pgrid">${plans.map(planCard).join('')}</div>`; }
 function planBadge(p){
   if (callLive(p)) return `<span class="pc-badge live">${ico('live')} En directo</span>`;
   if (p.featured) return '<span class="pc-badge">Destacado</span>';
@@ -7224,30 +7004,17 @@ function planCard(p){
     <span class="pc-meta">${planPrice(p)}</span>
   </button>`;
 }
-function planRow(p){
-  return `<button class="prow" onclick="go('plan/${p.id}')">
-    <span class="pr-img ${p.gradient}">${coverImg(planCover(p), 300)}</span>
-    <span class="pr-tx">
-      <span class="pc-when">${tileWhen(p)}${callLive(p) ? ' · <b class="pr-live">En directo</b>' : ''}</span>
-      <span class="pc-title">${escapeHtml(p.title)}</span>
-      <span class="pc-meta">${ico(isOnline(p) ? 'video' : 'pin')} ${escapeHtml(planWhere(p))}</span>
-      <span class="pc-meta">${ico('ticket')} ${planPrice(p)}</span>
-    </span>
-  </button>`;
-}
-
-/* ---------- filtros: hoja desde abajo (A) y atajos (B) ---------- */
+/* ---------- filtros: atajos de un toque y el resto en una hoja desde abajo ---------- */
 const FILTER_QUICK = [['when','hoy','Hoy'],['when','manana','Mañana'],['when','finde','Este finde'],['price','gratis','Gratis'],['mode','online','Videollamada']];
 const FILTER_DEF = { category:'todas', size:'todos', price:'todos', when:'todo', mode:'todos' };
 function buildFiltersUx(){
   const cont = document.getElementById('feed-filters'); if (!cont) return;
-  const quick = uxOpt('filtros') === 'b';
   cont.innerHTML = `
     <div class="filter-bar">
       <button class="search-entry" onclick="go('buscar')">${ico('search')}<span>Busca planes, personas o #temas</span></button>
       <button class="filter-btn" id="filter-btn" aria-haspopup="dialog" onclick="openFilterSheet()">${ico('sliders')}<span>Filtros</span><em id="filter-count" hidden></em></button>
     </div>
-    <div class="filter-active ${quick ? 'fq' : ''}" id="filter-active"></div>`;
+    <div class="filter-active fq" id="filter-active"></div>`;
   renderFilterStateUx();
 }
 function renderFilterStateUx(){
@@ -7256,11 +7023,10 @@ function renderFilterStateUx(){
   if (n){ n.textContent = String(act.length); n.hidden = !act.length; }
   if (btn && btn.classList) btn.classList.toggle('on', act.length > 0);
   if (box){
-    const quick = uxOpt('filtros') === 'b';
     // Los puestos que no son atajos salen primero, con su aspa para quitarlos.
-    const extra = act.filter(([k]) => !quick || !FILTER_QUICK.some(q => q[0] === k && q[1] === state[k]));
+    const extra = act.filter(([k]) => !FILTER_QUICK.some(q => q[0] === k && q[1] === state[k]));
     box.innerHTML = extra.map(([k, def, l]) => `<button class="f-chip on" onclick="clearFilter('${k}','${def}')" aria-label="Quitar el filtro ${escapeHtml(l)}">${escapeHtml(l)}${ico('close')}</button>`).join('')
-      + (quick ? FILTER_QUICK.map(([k, v, l]) => `<button class="f-chip ${state[k] === v ? 'on' : ''}" aria-pressed="${state[k] === v}" onclick="toggleQuickFilter('${k}','${v}')">${state[k] === v ? ico('check') : ''}${l}</button>`).join('') : '');
+      + FILTER_QUICK.map(([k, v, l]) => `<button class="f-chip ${state[k] === v ? 'on' : ''}" aria-pressed="${state[k] === v}" onclick="toggleQuickFilter('${k}','${v}')">${state[k] === v ? ico('check') : ''}${l}</button>`).join('');
   }
   const sb = document.getElementById('fs-apply');
   if (sb){ const c = filteredPlans().length; sb.textContent = c ? `Ver ${c} ${c === 1 ? 'plan' : 'planes'}` : 'Ningún plan con estos filtros'; sb.disabled = !c; }
@@ -7290,17 +7056,9 @@ function setSheetFilter(k, v){
   if (/^#\/mapa/.test(location.hash || '')) renderMap();
 }
 
-/* ---------- crear plan: por pasos (A) y lo esencial (B) ---------- */
+/* ---------- crear plan por pasos: Qué, Cuándo y dónde, Cómo es y Revisa ---------- */
 const CREATE_STEPS = ['Qué', 'Cuándo y dónde', 'Cómo es', 'Revisa'];
-function createPlanUx(f, d){
-  if (uxOpt('crear') === 'b'){
-    return `<div class="page-body form cform">
-      ${f.banner}${f.title}${f.cat}${f.date}${f.mode}${f.online}${f.place}${f.desc}
-      <details class="more-opts" id="more-opts"><summary><span><b>Más opciones</b><small id="more-sum">${escapeHtml(moreSummary())}</small></span>${ico('chevR')}</summary>
-        ${f.cover}${f.size}${f.price}${f.access}${f.group}</details>
-      <div class="form-actions"><button class="btn-primary" onclick="publishPlan()">${ico('check')} Publicar plan</button></div>
-    </div>`;
-  }
+function createPlanSteps(f){
   const s = state.cstep || 1;
   return `<div class="page-body form cform steps" data-step="${s}">
     <div class="cs-prog" aria-live="polite"><span id="cs-label">Paso ${s} de 4 · ${CREATE_STEPS[s - 1]}</span><div class="cs-bar">${CREATE_STEPS.map((_, i) => `<i class="${i < s ? 'on' : ''}"></i>`).join('')}</div></div>
@@ -7311,7 +7069,6 @@ function createPlanUx(f, d){
     <div class="cs-nav"><button class="ph-btn" id="cs-back" onclick="createStep(-1)">Atrás</button><button class="btn-primary" id="cs-next" onclick="createStep(1)">Siguiente</button></div>
   </div>`;
 }
-function afterCreatePlanUx(){ if (uxOpt('crear') === 'a') showCreateStep(state.cstep || 1); }
 function showCreateStep(s){
   state.cstep = s;
   if (s === 4){ const r = document.getElementById('cs-review'); if (r) r.innerHTML = planReview(); }
@@ -7335,14 +7092,9 @@ function createStep(dir){
   showCreateStep(Math.min(4, Math.max(1, s + dir)));
 }
 function stepOf(id){ const el = document.getElementById(id), sec = el && el.closest ? el.closest('.cstep') : null; return sec ? Number(sec.dataset.s) : 1; }
+// Si falta un dato al publicar, se abre el paso donde está.
 function uxRevealField(el){
-  if (uxOpt('crear') === 'a' && el && el.closest){ const sec = el.closest('.cstep'); if (sec && Number(sec.dataset.s) !== state.cstep) showCreateStep(Number(sec.dataset.s)); }
-  if (uxOpt('crear') === 'b' && el && el.closest){ const det = el.closest('details'); if (det) det.open = true; }
-}
-function moreSummary(){
-  const d = state.draft;
-  return [d.price === 'pago' ? 'De pago' : 'Gratis', { intimo:'Íntimo', mediano:'Mediano', grande:'Grande' }[d.size] || 'Mediano',
-    d.access === 'aprobacion' ? 'Con aprobación' : 'Libre', d.photo ? 'Tu foto' : 'Foto del tema'].join(' · ');
+  if (el && el.closest){ const sec = el.closest('.cstep'); if (sec && Number(sec.dataset.s) !== state.cstep) showCreateStep(Number(sec.dataset.s)); }
 }
 function planReview(){
   const d = state.draft, pl = getPlace(val('f-place')), raw = val('f-date');
@@ -7365,7 +7117,7 @@ function whenLong(d){
   return `${dias[d.getDay()]} ${d.getDate()} de ${meses[d.getMonth()]} · ${fmtHour(d)}`;
 }
 
-/* ---------- elegir el día y la hora con botones ---------- */
+/* ---------- elegir el día y la hora ---------- */
 // Escribe en #f-date (oculto) el mismo valor que el campo de fecha del sistema: AAAA-MM-DDTHH:MM.
 // Cuándo: una fila que dice lo elegido; al tocarla, los días y la hora en una hoja desde abajo.
 function whenPicker(pre){
@@ -7468,7 +7220,7 @@ const SET_SECTIONS = [
   ['privacidad', 'Privacidad', 'lock', 'Quién te ve, menciones, mensajes y valoraciones', ['Privacidad', 'Menciones y etiquetas', 'Mensajes', 'Valoraciones de planes']],
   ['seguridad', 'Seguridad', 'shield', 'Contactos de confianza, bloqueos y reportes', ['Tu seguridad']],
   ['general', 'General', 'gear', 'Notificaciones, acceso, tus datos, pagos y cobros', ['General']],
-  ['prototipo', 'Prototipo', 'sliders', 'Opciones de diseño y herramientas de prueba', ['Prototipo']],
+  ['prototipo', 'Prototipo', 'sliders', 'Herramientas de prueba de la demo', ['Prototipo']],
 ];
 function settingsBySection(view, html){
   // Los grupos de siempre, cortados por su título; cada sección enseña los suyos.
@@ -7495,7 +7247,8 @@ function mapFiltersHtml(){
     <div class="sub">${n ? 'Toca un lugar del mapa para ver solo los suyos.' : 'Quita algún filtro para ver más.'}</div>`;
 }
 function toggleMapFilter(k, v){ state[k] = state[k] === v ? FILTER_DEF[k] : v; renderMap(); }
-function mapPlaceDim(pl){ return uxOpt('mapa') === 'a' && !filteredPlans().some(p => p.placeId === pl.id); }
+// Los lugares sin planes que pasen los filtros se ven apagados en el mapa.
+function mapPlaceDim(pl){ return !filteredPlans().some(p => p.placeId === pl.id); }
 
 /* ---------- registro: fecha de nacimiento con desplegables y contraseñas visibles ---------- */
 function birthPicker(pre){
@@ -7607,24 +7360,17 @@ function saveNewPlace(){
 }
 
 
-/* ---------- Chispas en Descubrir ---------- */
-// "Como ahora": la tira de siempre arriba. A: una sola fila. B: un bloque explicado entre los planes.
+/* ---------- Chispas en Descubrir: una sola fila encima de los planes ---------- */
 function feedWithIdeas(plans){
-  const opt = uxOpt('chispas'), list = visibleIdeas();
-  if (opt === 'ahora' || !list.length) return ideasStrip() + (plans.length ? planTiles(plans) : '');
-  if (opt === 'a') return ideasBar(list) + (plans.length ? planTiles(plans) : '');
-  const block = `<section class="ideas-box"><div class="ideas-h"><span>${ico('spark')} Chispas</span><button class="link-btn" onclick="go('chispas')">Ver todas</button></div>
-    <p class="ideas-sub">Planes que alguien está pensando hacer. Si se anima suficiente gente, se hacen.</p>
-    <div class="ideas-row">${list.slice(0, 8).map(ideaCard).join('')}</div></section>`;
-  if (!plans.length) return block;
-  return planTiles(plans.slice(0, 4)) + block + (plans.length > 4 ? planTiles(plans.slice(4)) : '');
+  return ideasBar(visibleIdeas()) + (plans.length ? planTiles(plans) : '');
 }
 function ideasBar(list){
   const n = list.length;
+  if (!n) return `<button class="ideas-bar" onclick="go('crear-chispa')"><span class="ib-ic">${ico('spark')}</span>
+    <span class="ib-tx"><b>Lanza una chispa</b><span>"Estoy pensando… ¿alguien se anima?"</span></span>${ico('chevR')}</button>`;
   return `<button class="ideas-bar" onclick="go('chispas')"><span class="ib-ic">${ico('spark')}</span>
     <span class="ib-tx"><b>${n === 1 ? '1 chispa' : n + ' chispas'} buscando gente</b><span>${escapeHtml(list.slice(0, 3).map(x => x.title).join(' · '))}</span></span>${ico('chevR')}</button>`;
 }
-
 
 /* ---------- Crear plan, paso 3: tamaño, precio, cancelación, asistencia y grupo en filas ----------
    Cada campo es una fila con lo elegido; al tocarla, las opciones con su explicación en una hoja. */
@@ -7668,7 +7414,6 @@ function pickChoice(key, v){
   const r = document.getElementById(key + '-row');
   if (r){ setPickRow(key + '-row', choiceText(key)); const c = choiceDefs(key), o = c.opts.find(x => x[0] === v); const i = r.querySelector && r.querySelector('.ico'); if (i && o) i.innerHTML = SVG[o[3] || c.icon] || ''; }
   closeOverlay();
-  const ms = document.getElementById('more-sum'); if (ms) ms.textContent = moreSummary();
 }
 
 
@@ -7958,24 +7703,11 @@ function tileWhen(p){
     : (start - Date.now() < 6 * 864e5 ? dias[d.getDay()] : `${d.getDate()} ${meses[d.getMonth()]}`);
   return `${day} ${fmtHour(d)}`;
 }
-function gridCell(p){
-  return `
-  <button class="cell ${p.gradient}" onclick="go('plan/${p.id}')" aria-label="${escapeHtml(p.title)}">
-    ${coverImg(planCover(p),500)}
-    <span class="cell-scrim"></span>
-    ${callLive(p) ? `<span class="cell-feat live">${ico('live')} En directo</span>` : (p.featured ? '<span class="cell-feat">Destacado</span>' : (isExclusive(p) ? `<span class="cell-feat">${ico('lock')} Solo en la app</span>` : (isOnline(p) ? `<span class="cell-feat">${ico('video')} Online</span>` : '')))}
-    <span class="cell-info">
-      <span class="cell-title">${escapeHtml(p.title)}</span>
-      <span class="cell-when">${tileWhen(p)}</span>
-      <span class="cell-meta">${p.paid ? money(p.price) : 'Gratis'}${p.joined ? ` · ${p.joined} van` : ''}</span>
-    </span>
-  </button>`;
-}
 function renderFeed(){
   renderFilterState();
   const plans = rankPlans(filteredPlans());   // destacados por el equipo primero y luego por intereses (recomendacion.js)
   const cont = document.getElementById('feed-list');
-  cont.innerHTML = feedWithIdeas(plans)   // chispas y forma de las tarjetas, según las opciones (opciones.js)
+  cont.innerHTML = feedWithIdeas(plans)   // la fila de chispas y las tarjetas en dos columnas (interfaz.js)
     + (plans.length ? '' : emptyTab('grid','Sin planes con esos filtros','Prueba a ampliar el tamaño de grupo o el tema.'));
 }
 /* ======================= MURO (Vividas), STORIES Y DIRECTOS ======================= */
@@ -9111,7 +8843,7 @@ function renderMap(){
 }
 function renderMapSheet(){
   const sheet = document.getElementById('map-sheet');
-  if (!state.selectedPlace && uxOpt('mapa') === 'a'){ sheet.innerHTML = mapFiltersHtml() + filteredPlans().map(miniPlan).join(''); return; }
+  if (!state.selectedPlace){ sheet.innerHTML = mapFiltersHtml() + filteredPlans().map(miniPlan).join(''); return; }
   if (!state.selectedPlace){
     sheet.innerHTML = `<h3>Planes cerca de ti</h3><div class="sub">Toca un lugar en el mapa para ver sus planes y su histórico.</div>` +
       PLANS.slice(0,4).map(miniPlan).join('');
@@ -9200,7 +8932,7 @@ function renderDetail(id){
   else if ((libre || joined) && arrivalWindow(p)) cta = `<button class="btn-join" onclick="openCheckin('${p.id}')">${ico('geo')} Registrar mi llegada</button>`;
   // Antes de la hora no se registra la llegada: en un plan libre, se guarda en la agenda.
   else if (joined) cta = `<button class="btn-join done" onclick="go('agenda')">${ico('calendar')} ${libre ? 'En tu agenda' : 'Tienes plaza'} · ${whenLabel(p)}</button>`;
-  else if (libre) cta = `<button class="btn-join" onclick="joinPlan('${p.id}')">${ico('calendar')} ${uxOpt('ficha') === 'a' ? 'Guardar en mi agenda' : 'Me interesa · a mi agenda'}</button>`;
+  else if (libre) cta = `<button class="btn-join" onclick="joinPlan('${p.id}')">${ico('calendar')} Guardar en mi agenda</button>`;
   else if (((p.ideaInvites || []).find(v => v.userId === 'me') || {}).status === 'pendiente') cta = `<button class="btn-join" onclick="answerPlanInvite('${p.id}','me',true)">${ico('check')} Sí, voy</button>`;
   else if (toPay) cta = `<button class="btn-join" onclick="openCheckout('${p.id}')">${ico('card')} Pagar ${money(p.price)} y confirmar</button>`;
   else if (waiting) cta = `<button class="btn-join done" disabled>${ico('clock')} Lista de espera · puesto ${waiting}</button>`;
@@ -9273,7 +9005,7 @@ function renderDetail(id){
       <span class="hero-scrim"></span>
       <button class="back-btn" onclick="history.back()" aria-label="Atrás">${ico('chevL')}</button>
       <button class="back-btn share-btn" onclick="openShare('plan:${p.id}')" aria-label="Compartir plan">${ico('send')}</button>
-      ${uxOpt('ficha') === 'a' ? `<button class="back-btn more-btn" onclick="openPlanMenu('${p.id}')" aria-label="Más opciones del plan">${ico('dots')}</button>` : ''}
+      <button class="back-btn more-btn" onclick="openPlanMenu('${p.id}')" aria-label="Más opciones del plan">${ico('dots')}</button>
       <div class="hero-content">
         <div class="tags-row">
           ${accessTag(p)}
@@ -9329,8 +9061,7 @@ function renderDetail(id){
           <span class="pl-arrow">${ico('chevR')}</span></button>
       </div>`}
       ${isOnline(p) || !involved ? '' : presence}
-      ${isOnline(p) ? (involved || uxOpt('ficha') === 'a' ? '' : `<div class="block slim">${reportLink(p)}</div>`) : safetyBlock(p, safetyMode)}
-      ${uxOpt('ficha') === 'a' ? '' : recoBlock(p)}
+      ${isOnline(p) ? '' : safetyBlock(p, safetyMode)}
       <div class="block"><h4>Reseñas de ediciones anteriores</h4>
         ${REVIEWS.map(r=>`<div class="review"><div class="top"><span>${r.author}</span><span class="st">${Array(r.stars).fill(ico('star')).join('')}</span></div><p>${r.text}</p></div>`).join('')}
       </div>
@@ -9736,8 +9467,7 @@ function saveProfile(){
 /* ---------- ajustes ---------- */
 function renderSettings(){
   const view = document.getElementById('view-page');
-  if (uxOpt('ajustes') === 'a') return settingsBySection(view, settingsHtml());   // por secciones (opciones.js)
-  view.innerHTML = pageHead('Ajustes') + settingsHtml();
+  return settingsBySection(view, settingsHtml());   // por secciones (interfaz.js)
 }
 function settingsHtml(){
   const row = (icon,label,extra='')=>`<button class="set-row" onclick="toast('Pendiente en el prototipo')"><span class="sr-ic">${ico(icon)}</span><span class="sr-l">${label}</span>${extra}<span class="pl-arrow">${ico('chevR')}</span></button>`;
@@ -9799,7 +9529,6 @@ function settingsHtml(){
         <button class="set-row" onclick="go('cobros')"><span class="sr-ic">${ico('euro')}</span><span class="sr-l">Cobros<span class="or-s">si organizas planes de pago</span></span><span class="soon">${payoutsReady() ? 'Activos' : (ME.payouts ? 'En revisión' : 'Sin configurar')}</span><span class="pl-arrow">${ico('chevR')}</span></button>
       </div>
       <div class="set-group"><div class="set-title">Prototipo</div>
-        <button class="set-row" onclick="go('opciones')"><span class="sr-ic">${ico('sliders')}</span><span class="sr-l">Opciones de diseño<span class="or-s">compara versiones de filtros, tarjetas, crear plan y menús</span></span><span class="pl-arrow">${ico('chevR')}</span></button>
         <div class="set-row static"><span class="sr-ic">${ico('alert')}</span><span class="sr-l">Versión de prueba<span class="or-s">las personas, los planes y los pagos son de ejemplo</span></span></div>
         <div class="set-row static"><span class="sr-ic">${ico('image')}</span><span class="sr-l">Fotos de Unsplash (licencia Unsplash)</span></div>
         <div class="toggle-row set" onclick="setVerifiedSim(!ME.verified)">
@@ -9863,23 +9592,13 @@ function renderGroupDetail(id){
 function renderCreateGroup(){
   const view = document.getElementById('view-page');
   const others = USERS.filter(u=>u.id!=='me');
-  const friendly = typeof uxOpt === 'function' && uxOpt('sel') !== 'ahora';
-  const memberRows = friendly ? groupPickRows(others) : others.map(u=>{
-    const role = state.draftMembers[u.id];
-    return `<div class="pick-row">
-      <span class="avatar sm">${u.initials}</span><span class="pick-n">${escapeHtml(u.name)} ${typeBadge(u)}</span>
-      <div class="role-seg">
-        <button class="${role===undefined?'active':''}" onclick="setMember('${u.id}',undefined)">No</button>
-        <button class="${role==='miembro'?'active':''}" onclick="setMember('${u.id}','miembro')">Miembro</button>
-        <button class="${role==='admin'?'active':''}" onclick="setMember('${u.id}','admin')">Admin</button>
-      </div></div>`;
-  }).join('');
+  const memberRows = groupPickRows(others);
   view.innerHTML = pageHead('Crear grupo') + `
     <div class="page-body form">
       <div class="field"><label for="f-gname">Nombre del grupo ${counter('f-gname','groupName',state.draftGName)}</label><input ${lim('f-gname','groupName')} placeholder="Ej. Runners Madrid" value="${escapeHtml(state.draftGName||'')}" /></div>
       <div class="field"><label for="f-gabout">Descripción ${counter('f-gabout','groupAbout',state.draftGAbout)}</label><textarea ${lim('f-gabout','groupAbout')} rows="2" placeholder="¿De qué va el grupo?">${escapeHtml(state.draftGAbout||'')}</textarea></div>
       <div class="field"><label>Miembros y roles</label>
-        <p class="hint">${friendly ? 'Toca a quien quieras añadir. Tú eres admin; si quieres, nombra a más.' : 'Tú eres admin por defecto. Puedes nombrar varios admins.'}</p>
+        <p class="hint">Toca a quien quieras añadir. Tú eres admin; si quieres, nombra a más.</p>
         ${memberRows}</div>
       <div class="form-actions"><button class="btn-primary" onclick="publishGroup()">${ico('check')} Crear grupo</button></div>
     </div>`;
@@ -9931,20 +9650,17 @@ function renderCreatePlan(){
   const d = state.draft;
   if (state.pendingGroup) d.group = state.pendingGroup;
   const f = planFormParts(d);
-  // El orden y la forma del formulario dependen de la opción de diseño elegida (opciones.js).
-  if (typeof uxOpt === 'function' && uxOpt('crear') !== 'ahora'){ state.cstep = 1; state.wpDay = null; view.innerHTML = pageHead('Crear plan') + createPlanUx(f, d); afterCreatePlanUx(); return; }
-  view.innerHTML = pageHead('Crear plan') + `
-    <div class="page-body form">
-      ${f.cover}${f.banner}${f.title}${f.desc}${f.mode}${f.online}${f.place}${f.date}${f.size}${f.cat}${f.price}${f.access}${f.group}
-      <div class="form-actions"><button class="btn-primary" onclick="publishPlan()">${ico('check')} Publicar plan</button></div>
-    </div>`;
+  // Por pasos: Qué, Cuándo y dónde, Cómo es y Revisa (interfaz.js).
+  state.cstep = 1; state.wpDay = null;
+  view.innerHTML = pageHead('Crear plan') + createPlanSteps(f);
+  showCreateStep(1);
 }
 // Cada campo del formulario de crear plan, por separado (los ids son los mismos en todas las opciones).
 function planFormParts(d){
-  const sizes=[['intimo','Íntimo','user'],['mediano','Mediano','users'],['grande','Grande','group']];
   const adminGroups = GROUPS.filter(g=>g.members.some(m=>m.userId==='me'&&m.role==='admin'));
   const pf = d.prefill || {};   // al convertir una chispa en plan
-  const friendly = typeof uxOpt === 'function' && uxOpt('crear') !== 'ahora';
+  // Tema, cuándo, lugar, tamaño, precio, cancelación, asistencia y grupo son filas que dicen lo
+  // elegido y abren las opciones en una hoja desde abajo (interfaz.js).
   return {
     cover: `<div class="field"><label>Portada</label>
         <div class="cover-prev" id="photo-prev">${coverPrevHtml(d)}</div>
@@ -9956,35 +9672,22 @@ function planFormParts(d){
         <div class="iseg" id="d-mode"><button data-v="presencial" class="${d.mode!=='online'?'active':''}" onclick="setDraft('mode','presencial')">${ico('pin')}<span>En persona</span></button>
           <button data-v="online" class="${d.mode==='online'?'active':''}" onclick="setDraft('mode','online')">${ico('video')}<span>Videollamada</span></button></div></div>`,
     online: onlineFormFields(d),
-    place: `<div class="field" id="place-field" ${d.mode==='online'?'hidden':''}><label for="f-place">Lugar</label>
-        ${friendly ? placeField(pf.placeId || d.placeId) : `<div class="mini-map">${ico('map')} Selecciona en el mapa</div>
-        <select id="f-place"><option value="" ${pf.placeId?'':'selected'} disabled>Elige un lugar</option>${PLACES.map(pl=>`<option value="${pl.id}" ${pf.placeId===pl.id?'selected':''}>${pl.name} · ${pl.city}</option>`).join('')}</select>`}</div>`,
-    date: friendly ? whenPicker(pf.date) : `<div class="field"><label>Fecha y hora</label><input id="f-date" type="datetime-local" value="${escapeHtml(pf.date || '')}" /></div>`,
-    size: friendly ? choiceField('size', d) : `<div class="field" id="size-field" ${d.mode==='online'?'hidden':''}><label>Tamaño de grupo</label>
-        <div class="iseg" id="d-size">${sizes.map(([v,l,n])=>`<button data-v="${v}" class="${d.size===v?'active':''}" onclick="setDraft('size','${v}')">${ico(n)}<span>${l}</span></button>`).join('')}</div></div>`,
-    cat: friendly ? catRow(d) : `<div class="field"><label>Tema</label>
-        <div class="chips" id="d-cat">${activeCategories().map(c=>`<button data-v="${c.id}" class="${d.cat===c.id?'active':''}" onclick="setDraft('cat','${c.id}')">${ico(ICON_FOR_CAT[c.id]||'hash')}<span>${c.label}</span></button>`).join('')}</div></div>`,
+    place: `<div class="field" id="place-field" ${d.mode==='online'?'hidden':''}><label>Lugar</label>${placeField(pf.placeId || d.placeId)}</div>`,
+    date: whenPicker(pf.date),
+    size: choiceField('size', d),
+    cat: catRow(d),
     price: `<div class="field"><label>Precio</label>
-        ${friendly ? choiceRow('price', d) : `<div class="iseg" id="d-price">
-          <button data-v="gratis" class="${d.price==='gratis'?'active':''}" onclick="setDraft('price','gratis')">${ico('ticket')}<span>Gratis</span></button>
-          <button data-v="pago" class="${d.price==='pago'?'active':''}" onclick="setDraft('price','pago')">${ico('euro')}<span>De pago</span></button></div>`}
+        ${choiceRow('price')}
         <div id="paid-opts" ${d.price === 'pago' ? '' : 'hidden'}>
           <input id="f-price" type="number" min="1" max="500" step="0.5" placeholder="Precio por plaza en €" style="margin-top:8px" oninput="updatePriceHint()" value="${escapeHtml(d.priceValue || '')}" />
           <p class="hint" id="price-hint">${priceHint(d.priceValue)}</p>
           <label class="sub-l">Política de cancelación</label>
-          ${friendly ? choiceRow('policy', d) : `<div class="iseg" id="d-policy">${Object.entries(CANCEL_POLICIES).map(([k, v]) => `<button data-v="${k}" class="${(d.policy || 'flexible') === k ? 'active' : ''}" onclick="setDraft('policy','${k}')"><span>${v.label}</span></button>`).join('')}</div>
-          <p class="hint" id="policy-hint">${escapeHtml(policyHint(d.policy))}</p>`}
+          ${choiceRow('policy')}
           ${payoutsReady() ? '' : `<button class="vg-inline" onclick="state.draft.priceValue=val('f-price');go('cobros')">${ico('euro')} Para cobrar, configura antes tus cobros (datos fiscales y cuenta bancaria).</button>`}
         </div>
         ${ticketFormFields(d)}</div>`,
-    access: friendly ? choiceField('access', d) : `<div class="field" id="access-field" ${d.mode==='online'?'hidden':''}><label>Tipo de asistencia</label>
-        <div class="iseg" id="d-access">
-          <button data-v="libre" class="${d.access==='libre'?'active':''}" onclick="setDraft('access','libre')">${ico('globe')}<span>Libre</span></button>
-          <button data-v="aprobacion" class="${d.access==='aprobacion'?'active':''}" onclick="setDraft('access','aprobacion')">${ico('hand')}<span>Con aprobación</span></button></div>
-        <p class="hint" id="access-hint">${d.access==='aprobacion'?'Recibirás solicitudes de asistencia y decides a quién aceptas.':'Cualquiera puede asistir; al llegar, cada persona escanea tu QR de llegada.'}</p></div>`,
-    group: friendly ? (adminGroups.length ? choiceField('group', d) : '') : `<div class="field"><label for="f-group">Grupo organizador (opcional)</label>
-        <select id="f-group"><option value="">Ninguno</option>${adminGroups.map(g=>`<option value="${g.id}" ${d.group===g.id?'selected':''}>${g.name}</option>`).join('')}</select>
-        <p class="hint">Si eliges un grupo, sus admins aprueban las solicitudes.</p></div>`,
+    access: choiceField('access', d),
+    group: adminGroups.length ? choiceField('group', d) : '',
   };
 }
 // Portada al crear: se ve siempre la foto que tendrá el plan (la tuya o la del tema) y se cambia con un toque.
@@ -10222,50 +9925,10 @@ function activeFilters(){
   if ((state.mode || 'todos') !== 'todos') out.push(['mode', 'todos', (FILTER_MODES.find(x => x[0] === state.mode) || [])[1]]);
   return out;
 }
-function buildFilters(){
-  if (uxOpt('filtros') !== 'ahora') return buildFiltersUx();   // hoja de filtros o atajos (opciones.js)
-  const cont = document.getElementById('feed-filters');
-  const ichip=(v,l,name,act)=>`<button data-v="${v}" class="${act?'active':''}">${ico(name)}<span>${l}</span></button>`;
-  const open = !!state.filtersOpen;
-  cont.innerHTML = `
-    <div class="filter-bar">
-      <button class="search-entry" onclick="go('buscar')">${ico('search')}<span>Busca planes, personas o #temas</span></button>
-      <button class="filter-btn" id="filter-btn" aria-expanded="${open}" aria-controls="filter-panel" onclick="toggleFilters()">${ico('sliders')}<span>Filtros</span><em id="filter-count" hidden></em></button>
-    </div>
-    <div class="filter-active" id="filter-active"></div>
-    <div class="filter-panel" id="filter-panel" ${open ? '' : 'hidden'}>
-      <div class="chips" id="chips-cat">${ichip('todas','Todos','hash',state.category==='todas')}${activeCategories().map(c=>ichip(c.id,c.label,ICON_FOR_CAT[c.id]||'hash',state.category===c.id)).join('')}</div>
-      <div class="seg-row">
-        <div class="iseg" id="seg-size">${FILTER_SIZES.map(([v,l,n])=>ichip(v,l,n,state.size===v)).join('')}</div>
-        <div class="iseg" id="seg-price">${FILTER_PRICES.map(([v,l,n])=>ichip(v,l,n,state.price===v)).join('')}</div></div>
-      <div class="iseg" id="seg-mode">${FILTER_MODES.map(([v,l,n])=>ichip(v,l,n,(state.mode||'todos')===v)).join('')}</div>
-      <div class="iseg when-seg" id="seg-when">${WHEN_OPTS.map(([v,l])=>`<button data-v="${v}" class="${state.when===v?'active':''}">${v==='todo'?ico('clock'):''}<span>${l}</span></button>`).join('')}</div>
-      <div class="filter-foot"><button class="link-btn dim" onclick="clearFilters()">Quitar filtros</button><button class="ph-btn primary" onclick="toggleFilters(false)">Ver planes</button></div>
-    </div>`;
-  cont.querySelector('#seg-when').onclick = e=>{ const b=e.target.closest('button'); if(!b)return; state.when=b.dataset.v; setActive('#seg-when button',b); renderFeed(); };
-  cont.querySelector('#seg-size').onclick = e=>{ const b=e.target.closest('button'); if(!b)return; state.size=b.dataset.v; setActive('#seg-size button',b); renderFeed(); };
-  cont.querySelector('#seg-mode').onclick = e=>{ const b=e.target.closest('button'); if(!b)return; state.mode=b.dataset.v; setActive('#seg-mode button',b); renderFeed(); };
-  cont.querySelector('#seg-price').onclick = e=>{ const b=e.target.closest('button'); if(!b)return; state.price=b.dataset.v; setActive('#seg-price button',b); renderFeed(); };
-  cont.querySelector('#chips-cat').onclick = e=>{ const b=e.target.closest('button'); if(!b)return; state.category=b.dataset.v; setActive('#chips-cat button',b); renderFeed(); };
-  renderFilterState();
-}
-function toggleFilters(open){
-  if (uxOpt('filtros') !== 'ahora'){ if (open === false) closeOverlay(); else openFilterSheet(); return; }
-  state.filtersOpen = open === undefined ? !state.filtersOpen : open;
-  const panel = document.getElementById('filter-panel'), btn = document.getElementById('filter-btn');
-  if (panel) panel.hidden = !state.filtersOpen;
-  if (btn){ btn.setAttribute && btn.setAttribute('aria-expanded', String(state.filtersOpen)); btn.classList.toggle('open', state.filtersOpen); }
-  renderFilterState();
-}
-// Contador del botón y chips de los filtros puestos (solo con el panel cerrado).
-function renderFilterState(){
-  if (uxOpt('filtros') !== 'ahora') return renderFilterStateUx();
-  const act = activeFilters();
-  const n = document.getElementById('filter-count'), btn = document.getElementById('filter-btn'), box = document.getElementById('filter-active');
-  if (n){ n.textContent = String(act.length); n.hidden = !act.length; }
-  if (btn) btn.classList.toggle('on', act.length > 0);
-  if (box) box.innerHTML = state.filtersOpen ? '' : act.map(([k, def, l]) => `<button class="f-chip" onclick="clearFilter('${k}','${def}')" aria-label="Quitar el filtro ${escapeHtml(l)}">${escapeHtml(l)}${ico('close')}</button>`).join('');
-}
+// Buscador, botón Filtros (abre la hoja) y, debajo, los atajos de un toque (interfaz.js).
+function buildFilters(){ buildFiltersUx(); }
+function toggleFilters(open){ if (open === false) closeOverlay(); else openFilterSheet(); }
+function renderFilterState(){ renderFilterStateUx(); }
 function clearFilter(k, def){ state[k] = def; buildFilters(); renderFeed(); }
 function clearFilters(){ Object.assign(state, { category:'todas', size:'todos', price:'todos', when:'todo', mode:'todos' }); buildFilters(); renderFeed(); if (/^#\/mapa/.test(location.hash || '')) renderMap(); }
 
@@ -10289,7 +9952,6 @@ function onViewScroll(e){
   if (v.scrollHeight - v.clientHeight < 240) return;   // poco contenido: no merece la pena
   if (dy > 6) setChromeHidden(true); else if (dy < -6) setChromeHidden(false);
 }
-function setActive(sel,el){ document.querySelectorAll(sel).forEach(x=>x.classList.remove('active')); el.classList.add('active'); }
 
 /* ---------- router ---------- */
 function go(path){ location.hash = '#/'+path; }
@@ -10315,7 +9977,6 @@ function scrollTop(v){ const el=document.getElementById('view-'+v); if(el) el.sc
 const GUEST_ASK = { perfil:'Crea tu cuenta para tener tu perfil', mensajes:'Crea tu cuenta para escribir a otras personas', notificaciones:'Crea tu cuenta para recibir avisos de tus planes',
   crear:'Crea tu cuenta para crear planes y publicaciones', grupos:'Crea tu cuenta para unirte a grupos', agenda:'Crea tu cuenta para tener tu agenda' };
 function router(){
-  updateUxFab(location.hash);
   stopMusic(); checkReminders(); checkSalesAlerts(); updateDmBadge(); updateNotifBadge(); updateMentionsDot(); setChromeHidden(false);
   const hash = location.hash.replace(/^#\//,'') || 'feed';
   const [route,arg] = hash.split('/');
@@ -10365,7 +10026,6 @@ function router(){
     case 'crear-post':  renderCreatePost(); showView('page'); scrollTop('page'); break;
     case 'crear-grupo': renderCreateGroup(); showView('page'); scrollTop('page'); break;
     case 'crear-directo': renderCreateLive(); showView('page'); scrollTop('page'); break;
-    case 'opciones': renderUxLab(); showView('page'); scrollTop('page'); break;   // opciones de diseño (opciones.js)
     default:        state.navTab='feed'; renderContent(); showView('feed');
   }
 }
@@ -10408,7 +10068,7 @@ function init(){
   window.addEventListener('pagehide', saveState);
   document.addEventListener('visibilitychange', () => { if (document.hidden) stopMusic(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !overlayEl().hidden) (liveState.host ? endLive() : closeOverlay()); });
-  applyUx();   // clases de las opciones de diseño y filtros (opciones.js)
+  buildFilters();
   document.querySelectorAll('.content-tabs button').forEach(b=>{ b.onclick=()=>setContentTab(b.dataset.tab); });
   document.querySelectorAll('.tabbar button').forEach(b=>{ b.onclick=()=>go(b.dataset.nav==='crear'?'crear':b.dataset.nav); });
   window.addEventListener('hashchange', router);

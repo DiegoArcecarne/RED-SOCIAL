@@ -247,18 +247,16 @@ Estética en modo oscuro tipo Instagram, minimalista, sin emojis (iconos SVG de 
    cuentas: locales verificados primero, después quien comparte planes de tus temas. Seguir de
    un toque o a varios a la vez, y ocultarlo (vuelve desde Ajustes). Prueba con una cuenta
    nueva o con *Ver planes sin cuenta*.
-34. **Opciones de diseño (revisión de experiencia 2)** — *Ajustes ▸ Prototipo ▸ Opciones de
-   diseño* (o el botón *Opciones* en las cuatro secciones) cambia entre la versión de ahora y
-   una o dos alternativas en selectores y textos, pestañas de Descubrir, filtros (hoja desde
-   abajo o atajos de un toque), tarjetas (dos columnas o lista), crear plan (por pasos o lo
-   esencial, con la fecha en botones), menús "···", ficha del plan (lo secundario en "···"),
-   Ajustes por secciones, mapa con filtros, Notificaciones con texto, registro (fecha en
-   desplegables, "Mostrar" contraseña) y videollamada (botones que dicen qué hacen). Con la
-   opción de selectores, *Crear grupo* se elige tocando a cada persona y "Hacer admin" solo
-   sale en quien está dentro; en crear plan, tema, cuándo, tamaño, precio, cancelación, quién puede ir y grupo son
-   filas que se abren en una hoja; las chispas de
-   Descubrir, en una sola fila o entre los planes; y el lugar de un plan se busca (por nombre, calle o ciudad) y, si
-   no está, se añade con su dirección. Arranca con las recomendadas. Ver
+34. **Revisión de experiencia 2** (`interfaz.js`) — lo elegido es fijo: selectores con lo
+   elegido en blanco y textos de 13 px; pestañas solo con la palabra; filtros con atajos de un
+   toque (Hoy, Mañana, Este finde, Gratis, Videollamada) y el resto en una hoja que dice
+   cuántos planes quedan; tarjetas en dos columnas; las chispas en una sola fila; crear plan
+   por pasos (Qué, Cuándo y dónde, Cómo es, Revisa) con tema, cuándo, tamaño, precio,
+   cancelación, quién puede ir y grupo en filas que se abren en una hoja; el lugar se busca y,
+   si no está, se añade con su dirección; ficha con lo secundario en "···"; Ajustes por
+   secciones; mapa con filtros; Notificaciones con texto; registro con la fecha en
+   desplegables y "Mostrar" contraseña; videollamada con botones que dicen qué hacen; y crear
+   grupo tocando a cada persona. Ver
    [`docs/revision-experiencia-2.md`](../docs/revision-experiencia-2.md).
 
 **Privacidad en planes pequeños:** por debajo de 10 asistentes solo se cuentan los
@@ -269,7 +267,7 @@ condiciones de las cuentas profesionales están pendientes de decidir.
 
 ## Para desarrollar
 
-Edita **solo las fuentes** (`index.html`, `styles.css`, `data.js`, `cuentas.js`, `planes.js`, `social.js`, `confianza.js`, `pagos.js`, `chispas.js`, `admin.js`, `agenda.js`, `videollamadas.js`, `publicidad.js`, `entradas.js`, `lanzamiento.js`, `recomendacion.js`, `opciones.js`, `app.js`).
+Edita **solo las fuentes** (`index.html`, `styles.css`, `data.js`, `cuentas.js`, `planes.js`, `social.js`, `confianza.js`, `pagos.js`, `chispas.js`, `admin.js`, `agenda.js`, `videollamadas.js`, `publicidad.js`, `entradas.js`, `lanzamiento.js`, `recomendacion.js`, `interfaz.js`, `app.js`).
 `standalone.html` y `web/` se generan; no los edites a mano. Desde la raíz del repositorio:
 
 ```bash
