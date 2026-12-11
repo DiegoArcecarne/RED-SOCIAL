@@ -1783,6 +1783,25 @@ vsv.run('closeOverlay(); joinPlan("p6")'); check('plan en persona: apuntarse pid
 const vgs = createEnv({}, { sinSesion: true }); vgs.run('browseAsGuest(); joinPlan("p14")');
 check('videollamada sin cuenta: pide crear la cuenta', vgs.html('auth').includes('Crea tu cuenta para apuntarte') && !vgs.run('state.joined.has("p14")'));
 
+// --- A quién seguir (arriba de Publicaciones) ---
+const sgs = {};
+const sg = createEnv(sgs);
+sg.run('freshWorld(); ME.interests = ["fiesta","cultura","gastro"]'); sg.nav('feed'); sg.run("setContentTab('vividas')"); h = sg.html('feed-list'); rendered += h;
+check('a quién seguir: sale arriba de Publicaciones si sigues a pocas cuentas', h.includes('A quién seguir') && h.indexOf('class="suggest"') < h.indexOf('class="wall-filter"'));
+const sgList = sg.run('followSuggestions().map(x => x.u.id)');
+check('a quién seguir: primero los locales verificados', sg.run(`getUser("${sgList[0]}").type`) === 'profesional' && sgList.length > 3);
+sg.run(`followSuggested("${sgList[0]}")`);
+check('seguir desde la sugerencia: deja de sugerirse', sg.run(`follows("me","${sgList[0]}")`) && !sg.run('followSuggestions().map(x => x.u.id)').includes(sgList[0]));
+sg.run('followAllSuggested()'); h = sg.html('feed-list');
+check('seguir a varios de golpe; con 5 o más, la sugerencia se va', sg.run('myFollowCount()') >= 5 && !h.includes('A quién seguir'));
+const sg2s = {}; const sg2 = createEnv(sg2s);
+sg2.run('freshWorld(); renderContent()'); sg2.run("setContentTab('vividas'); hideSuggestions()");
+check('ocultar sugerencias: no salen y se recuerda', !sg2.html('feed-list').includes('A quién seguir') && createEnv(sg2s).run('ME.suggestHidden') === true);
+sg2.run('toggleSuggestions()'); check('Ajustes: volver a ver las sugerencias', sg2.run('ME.suggestHidden') === false);
+sg2.nav('ajustes'); check('Ajustes: interruptor de sugerencias', sg2.html('view-page').includes('Sugerencias de a quién seguir'));
+const sgg = createEnv({}, { sinSesion: true }); sgg.run("browseAsGuest(); setContentTab('vividas')");
+check('sin cuenta: se ven las sugerencias y seguir pide la cuenta', sgg.html('feed-list').includes('A quién seguir') && (sgg.run('followSuggested(followSuggestions()[0].u.id)'), sgg.html('auth').includes('Crea tu cuenta para seguir')) && sgg.run('myFollowCount()') === 0);
+
 // --- Web instalable (PWA) ---
 const pdir = path.join(__dirname, '..', 'prototipo');
 let man = null; try { man = JSON.parse(fs.readFileSync(path.join(pdir, 'manifest.webmanifest'), 'utf8')); } catch (err) {}

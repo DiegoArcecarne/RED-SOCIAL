@@ -243,6 +243,10 @@ Estética en modo oscuro tipo Instagram, minimalista, sin emojis (iconos SVG de 
    ver quién va y usar el chat de un plan por videollamada basta con tener cuenta; organizarlo
    sí pide verificarse. Prueba con *Ajustes ▸ Prototipo ▸ Simular cuenta sin verificar* y
    el plan de ajedrez.
+33. **A quién seguir** — Arriba de Descubrir ▸ Publicaciones, mientras sigues a menos de cinco
+   cuentas: locales verificados primero, después quien comparte planes de tus temas. Seguir de
+   un toque o a varios a la vez, y ocultarlo (vuelve desde Ajustes). Prueba con una cuenta
+   nueva o con *Ver planes sin cuenta*.
 
 **Privacidad en planes pequeños:** por debajo de 10 asistentes solo se cuentan los
 visibles, para que nadie pueda deducir quién fue en privado.

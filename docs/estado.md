@@ -44,11 +44,12 @@ bloque.
 | Revisión de experiencia, bloque 3: Descubrir y ficha | #46 | `docs/revision-experiencia.md` |
 | Revisión de experiencia, bloque 4: crear y cuenta (mirar sin cuenta, alta corta) | #47 | `docs/revision-experiencia.md` |
 | Videollamadas: con cuenta basta, sin verificar la identidad | #48 | `docs/videollamadas.md` |
+| A quién seguir, arriba de Publicaciones | #50 | `docs/social.md` |
 
 ## Pendiente
 
-- **Revisión de experiencia**: hecha (bloques 1 a 4, PR #44 a #47). Queda llevar las
-  sugerencias de a quién seguir a Publicaciones (antes eran un paso del alta). Lista y estado en [`revision-experiencia.md`](revision-experiencia.md).
+- **Revisión de experiencia**: hecha (bloques 1 a 4, PR #44 a #47, y las sugerencias de a
+  quién seguir en Publicaciones, PR #50). Lista y estado en [`revision-experiencia.md`](revision-experiencia.md).
 
 - **Issue #28**: hecha la fase 1 (reglas a mano) y los anuncios en la agenda, Vividas y la
   búsqueda (`docs/recomendacion-y-anuncios.md`). Falta: revisión legal de la base para

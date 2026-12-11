@@ -496,3 +496,43 @@ function applyShared(meta, blobs){
   }
   toast(blobs.length ? 'Recibido: revisa y publica' : 'Texto recibido en el pie');
 }
+
+/* ---------- a quién seguir ----------
+   Antes era un paso del alta; ahora sale arriba de Descubrir ▸ Publicaciones mientras sigas a
+   pocas cuentas (menos de SUGGEST_UNTIL), y se puede ocultar. Orden: locales y anfitriones
+   verificados, gente que comparte planes de tus temas y perfiles con más seguidores. Solo con
+   lo que pasa en la app; nada de agenda del móvil ni de otras redes. */
+const SUGGEST_UNTIL = 5, SUGGEST_SHOWN = 4;
+function myFollowCount(){ return FOLLOWS.filter(f => f[0] === 'me').length; }
+function followSuggestions(){
+  const cats = new Set(ME.interests || []);
+  return USERS.filter(u => u.id !== 'me' && !u.managedBy && !follows('me', u.id) && !(ME.blocked || []).includes(u.id)).map(u => {
+    const hosted = PLANS.filter(p => p.host && p.host.name === u.name);
+    const posts = POSTS.filter(p => p.authorId === u.id && p.planId && cats.has((getPlan(p.planId) || {}).category));
+    const why = u.type === 'profesional' ? `Local verificado${hosted.length ? ' · ' + hosted.length + (hosted.length === 1 ? ' plan' : ' planes') : ''}`
+      : (posts.length ? `Planes de ${(getCategory((getPlan(posts[0].planId) || {}).category) || {}).label || 'tus temas'}`
+      : (follows(u.id, 'me') ? 'Te sigue' : 'Popular en Madrid'));
+    return { u, why, score: (u.type === 'profesional' && u.verified ? 100 : 0) + posts.length * 10 + (follows(u.id, 'me') ? 30 : 0) + (u.followers || 0) / 100 };
+  }).sort((a, b) => b.score - a.score);
+}
+function suggestBlock(empty){
+  if (ME.suggestHidden || (!state.guest && myFollowCount() >= SUGGEST_UNTIL)) return '';
+  const list = followSuggestions().slice(0, empty ? 8 : SUGGEST_SHOWN); if (!list.length) return '';
+  return `<section class="suggest" aria-label="A quién seguir">
+    <div class="suggest-h"><b>A quién seguir</b><span>Así tus Publicaciones se llenan de planes que te gustan.</span>
+      <button class="pb-back sm" onclick="hideSuggestions()" aria-label="Ocultar sugerencias">${ico('close')}</button></div>
+    ${list.map(({ u, why }) => `<div class="au-person"><button class="avatar conv-av" onclick="go('u/${u.id}')" aria-label="Ver el perfil de ${escapeHtml(u.name)}">${escapeHtml(u.initials || initials(u.name))}</button>
+      <span class="conv-main"><b>${escapeHtml(u.name)} ${u.verified ? `<span class="vchk">${ico('check')}</span>` : ''}${typeBadge(u)}</b><span>${escapeHtml(why)}</span></span>
+      <button class="ph-btn primary au-fbtn" onclick="followSuggested('${u.id}')">${isPrivate(u) ? 'Solicitar' : 'Seguir'}</button></div>`).join('')}
+    ${list.length > 1 ? `<button class="link-btn suggest-all" onclick="followAllSuggested()">Seguir a estos ${list.length}</button>` : ''}
+  </section>`;
+}
+function followSuggested(uid){ toggleFollow(uid, true); if (!state.guest) renderContent(); }
+function followAllSuggested(){
+  if (state.guest) return askAccount('Crea tu cuenta para seguir a gente y sitios');
+  const ids = followSuggestions().slice(0, SUGGEST_SHOWN).map(x => x.u.id);
+  ids.forEach(id => { if (!follows('me', id)) toggleFollow(id, true); });
+  toast(`Sigues a ${ids.length} más`); renderContent();
+}
+function hideSuggestions(){ ME.suggestHidden = true; saveState(); renderContent(); toast('Sugerencias ocultas: puedes volver a verlas en Ajustes'); }
+function toggleSuggestions(){ ME.suggestHidden = !ME.suggestHidden; saveState(); renderSettings(); }
