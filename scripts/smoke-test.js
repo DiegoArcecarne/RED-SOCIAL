@@ -48,7 +48,7 @@ function createEnv(store, opts = {}) {
   // Por defecto se entra con la cuenta de demostración; { sinSesion: true } arranca en la bienvenida.
   if (!opts.sinSesion && !('planes-sesion' in store)) store['planes-sesion'] = 'demo';
   // Las pruebas de siempre describen la app "como ahora"; las opciones de diseño se prueban aparte ({ ux: 'rec' }).
-  if (opts.ux !== 'rec' && !('planes-ux' in store)) store['planes-ux'] = JSON.stringify({ sel:'ahora', tabs:'ahora', filtros:'ahora', tarjetas:'ahora', crear:'ahora', menus:'ahora' });
+  if (opts.ux !== 'rec' && !('planes-ux' in store)) store['planes-ux'] = JSON.stringify({ sel:'ahora', tabs:'ahora', filtros:'ahora', tarjetas:'ahora', crear:'ahora', menus:'ahora', ficha:'ahora', ajustes:'ahora', mapa:'ahora', notif:'ahora' });
   const reg = {};
   const audio = { notes: 0 };
   const ctx = {
@@ -1808,7 +1808,7 @@ check('sin cuenta: se ven las sugerencias y seguir pide la cuenta', sgg.html('fe
 const oxs = {}; const ox = createEnv(oxs, { ux: 'rec' });
 check('opciones: sin elegir nada, salen las recomendadas', ox.run('UX_AREAS.every(a => uxOpt(a.k) === a.rec)') && ox.run('uxOpt("filtros")') === 'b' && ox.run('uxOpt("crear")') === 'a');
 ox.nav('opciones'); h = ox.html('view-page'); rendered += h;
-check('opciones: pantalla con cada zona, sus opciones y la recomendada', ox.run('UX_AREAS.length') === 6 && ['Selectores, chips y textos', 'Filtros de Descubrir', 'Tarjetas de planes', 'Crear plan', 'Menús de acciones'].every(t => h.includes(t)) && count(h, /Recomendada/g) === 6 && count(h, /role="radio"/g) === 17);
+check('opciones: pantalla con cada zona, sus opciones y la recomendada', ox.run('UX_AREAS.length') === 10 && ['Selectores, chips y textos', 'Filtros de Descubrir', 'Tarjetas de planes', 'Crear plan', 'Menús de acciones', 'Ficha del plan', 'Ajustes', 'Mapa', 'Notificaciones'].every(t => h.includes(t)) && count(h, /Recomendada/g) === 10 && count(h, /role="radio"/g) === 25);
 ox.nav('feed'); h = ox.html('feed-list'); rendered += h;
 const oxFeed = ox.run('filteredPlans().length');
 check('tarjetas A: dos columnas con cuándo, título, lugar y precio debajo de la foto', h.includes('class="pgrid"') && count(h, /class="pcard"/g) === oxFeed && h.includes('Vermutería Victoria') && h.includes('>Gratis · ') && !h.includes('class="cell '));
@@ -1841,7 +1841,24 @@ const oxN = ox.run('PLANS.length'); ox.run('createStep(1)');
 check('publicar desde el último paso crea el plan', ox.run('PLANS.length') === oxN + 1 && ox.run('PLANS[0].title') === 'Paseo por el Capricho');
 ox.run('setUxOpt("crear", "b")'); ox.nav('crear-plan'); h = ox.html('view-page'); rendered += h;
 check('crear plan B: lo esencial arriba y el resto en "Más opciones" con lo que lleva puesto', h.includes('Más opciones') && h.includes('Gratis · Mediano · Libre') && h.indexOf('id="f-title"') < h.indexOf('Más opciones') && h.indexOf('id="d-price"') > h.indexOf('Más opciones') && !h.includes('cstep'));
-ox.nav('ajustes'); check('Ajustes ▸ Prototipo lleva a las opciones de diseño', ox.html('view-page').includes("go('opciones')"));
+ox.nav('ajustes'); h = ox.html('view-page'); rendered += h;
+check('Ajustes por secciones: cinco secciones con lo que contienen y cerrar sesión', ["go('ajustes/cuenta')", "go('ajustes/privacidad')", "go('ajustes/seguridad')", "go('ajustes/general')", "go('ajustes/prototipo')"].every(t => h.includes(t)) && h.includes('Cerrar sesión') && !h.includes('Restablecer demo'));
+ox.nav('ajustes/privacidad'); h = ox.html('view-page'); rendered += h;
+check('una sección enseña solo sus ajustes', h.includes('Mensajes de quien no conoces') && h.includes('Valoraciones de planes') && !h.includes('Panel de administración') && !h.includes('Cerrar sesión') && count(h, /<div/g) === count(h, /<\/div>/g));
+ox.nav('ajustes/prototipo'); check('Ajustes ▸ Prototipo lleva a las opciones de diseño', ox.html('view-page').includes("go('opciones')"));
+ox.nav('plan/p1'); h = ox.html('view-detail'); rendered += h;
+check('ficha limpia: sin "Por qué ves este plan" ni reportar en medio; botón "···"', !h.includes('Por qué ves este plan') && !h.includes('Reportar este plan') && h.includes("openPlanMenu('p1')"));
+ox.run('openPlanMenu("p1")'); h = ox.html('overlay'); rendered += h;
+check('el menú "···" de la ficha: por qué lo veo, no me interesa, ver menos y reportar', ['Por qué veo este plan', 'No me interesa este plan', 'Ver menos planes de', 'Reportar este plan'].every(t => h.includes(t)));
+ox.run('openPlanWhy("p1")'); check('"Por qué veo este plan" explica los motivos', ox.html('overlay').includes('class="ad-why"'));
+ox.nav('mapa'); h = ox.html('map-sheet') + ox.html('map'); rendered += h;
+check('mapa con filtros: atajos, botón Filtros y todos los planes que encajan', h.includes("toggleMapFilter('when','hoy')") && h.includes('openFilterSheet()') && h.includes(`${ox.run('filteredPlans().length')} planes cerca de ti`));
+ox.run('toggleMapFilter("price", "pago")'); h = ox.html('map-sheet') + ox.html('map');
+check('filtrar en el mapa atenúa los lugares sin planes que encajen', ox.run('state.price') === 'pago' && h.includes(' dim') && count(h, /class="mini-plan"/g) === ox.run('filteredPlans().length'));
+ox.run('clearFilters()');
+ox.nav('notificaciones'); h = ox.html('view-page'); rendered += h;
+check('notificaciones: botones con texto (Agenda y Avisos)', h.includes('class="pb-txt"') && h.includes('Agenda</button>') && h.includes('Avisos</button>'));
+
 ox.run('setAllUx("ahora")'); check('"Todo como ahora" vuelve a la versión de antes y se recuerda', createEnv(oxs, { ux: 'rec' }).run('UX_AREAS.every(a => uxOpt(a.k) === "ahora")'));
 
 // --- Web instalable (PWA) ---

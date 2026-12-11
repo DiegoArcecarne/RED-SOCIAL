@@ -1550,3 +1550,21 @@ body.ux-sel-a,body.ux-sel-b{--ink-dim:#8d8d95}
 /* Títulos de sección en texto normal y legible (no en mayúsculas pequeñas). */
 :is(.ux-sel-a,.ux-sel-b) :is(.block h4,.set-title,.strip-h,.sec-h,.sh-sec,.notif-h,.ideas-h,.adv-title){text-transform:none;letter-spacing:0;font-size:15px;color:var(--ink)}
 .cstep .hint{font-size:13px;color:var(--ink-soft);line-height:1.45;margin-top:4px}
+
+/* --- Ficha limpia: botón "···" junto a compartir --- */
+.back-btn.more-btn{left:auto;right:60px}
+/* --- Notificaciones con texto --- */
+.pb-txt{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
+.pb-txt .ico{font-size:16px}
+.pb-btns:has(.pb-txt){display:flex;gap:6px}
+/* --- Mapa con filtros --- */
+.map-f{display:flex;gap:8px;align-items:center;margin:0 0 12px}
+.map-f .filter-active{flex:1;min-width:0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.map-f .filter-btn{min-height:38px}
+.pin.dim{opacity:.28}
+.set-sec .set-title{margin-top:6px}
+.set-sec .set-group:first-child > .set-title{display:none}
+/* Pestañas del perfil: solo texto (A) o pastilla (B), como las de Descubrir. */
+:is(.ux-tabs-a,.ux-tabs-b) .prof-tabs button .ico{display:none}
+:is(.ux-tabs-a,.ux-tabs-b) .prof-tabs button{font-size:13.5px;padding:14px 2px;color:var(--ink-soft)}
+:is(.ux-tabs-a,.ux-tabs-b) .prof-tabs button.active{color:var(--ink)}

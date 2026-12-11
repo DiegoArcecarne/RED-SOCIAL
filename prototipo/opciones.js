@@ -12,10 +12,10 @@ const UX_AREAS = [
       ['a','Contraste','Lo elegido en blanco con texto negro; textos de 13 px con el icono al lado. Etiquetas de los campos sin mayúsculas.'],
       ['b','Azul con marca','Lo elegido en el azul de la app y con una marca de check; mismos tamaños que la opción A.'],
     ], rec:'a', why:'Ahora no se distingue qué está elegido (dos grises casi iguales) y los textos de 10 px no se leen en un móvil. Es lo que más hace que la app parezca difícil.' },
-  { k:'tabs', t:'Pestañas de Descubrir', go:'feed', where:'Planes y Publicaciones, arriba de Descubrir',
+  { k:'tabs', t:'Pestañas', go:'feed', where:'Planes y Publicaciones en Descubrir; Publicado, Vividos, Reseñas... en los perfiles',
     opts:[
-      ['ahora','Como ahora','Icono encima y texto de 10 px en gris.'],
-      ['a','Texto','Solo la palabra, a 15 px, con la línea debajo de la elegida. Como Instagram o X.'],
+      ['ahora','Como ahora','Icono encima y texto de 10 px en gris (también en las pestañas del perfil).'],
+      ['a','Texto','Solo la palabra, a 15 px, con la línea debajo de la elegida. Como Instagram o X. En el perfil, igual.'],
       ['b','Pastilla','Dos botones juntos; el elegido, relleno.'],
     ], rec:'a', why:'El icono de cuadrícula y el de "play" no dicen qué hay detrás. La palabra sí.' },
   { k:'filtros', t:'Filtros de Descubrir', go:'feed', where:'El botón Filtros y lo que abre',
@@ -41,6 +41,26 @@ const UX_AREAS = [
       ['ahora','Como ahora','Cada acción en una caja con una flecha, como si llevara a otra pantalla.'],
       ['a','Lista limpia','Filas a todo el ancho, sin flechas (son acciones, no pantallas), y la de reportar separada al final, en rojo.'],
     ], rec:'a', why:'La flecha hace pensar que se abre otra pantalla. En los menús de iOS y Android las acciones son filas simples y lo peligroso va aparte.' },
+  { k:'ficha', t:'Ficha del plan', go:'plan/p1', where:'La pantalla de cada plan',
+    opts:[
+      ['ahora','Como ahora','"Por qué ves este plan" con tres enlaces subrayados y "Reportar este plan" en medio de la ficha.'],
+      ['a','Ficha limpia','La ficha solo cuenta el plan. "Por qué lo ves", "No me interesa", "Ver menos de..." y "Reportar" van en el botón "···" de arriba. El botón principal de un plan libre dice "Guardar en mi agenda".'],
+    ], rec:'a', why:'Quien mira un plan quiere saber qué es, cuándo, dónde y quién va. Los enlaces de recomendación y de reporte en medio distraen; en Instagram o Airbnb están en "···".' },
+  { k:'ajustes', t:'Ajustes', go:'ajustes', where:'Ajustes, desde tu perfil',
+    opts:[
+      ['ahora','Como ahora','Una lista de más de 30 filas: cuenta, privacidad, mensajes, seguridad, pagos y herramientas de prueba seguidas.'],
+      ['a','Por secciones','Cinco secciones (Cuenta, Privacidad, Seguridad, General, Prototipo), cada una con lo que contiene. Al tocar una, solo sus ajustes.'],
+    ], rec:'a', why:'En una lista tan larga cuesta encontrar un ajuste. Con pocas secciones con nombre claro se llega en dos toques, como en los ajustes del móvil.' },
+  { k:'mapa', t:'Mapa', go:'mapa', where:'La sección Mapa',
+    opts:[
+      ['ahora','Como ahora','Sin filtros; abajo, cuatro planes cualquiera.'],
+      ['a','Mapa con filtros','Los mismos atajos que Descubrir (Hoy, Este finde, Gratis...) y el botón Filtros. Los lugares sin planes que encajen se atenúan y abajo salen todos los que encajan, con cuántos son.'],
+    ], rec:'a', why:'En el mapa se busca lo mismo que en Descubrir ("¿qué hay hoy cerca?"). Sin filtros, el mapa enseña lugares, no planes.' },
+  { k:'notif', t:'Notificaciones', go:'notificaciones', where:'Los botones de arriba de Notificaciones',
+    opts:[
+      ['ahora','Como ahora','Un calendario y un engranaje, sin texto.'],
+      ['a','Con texto','"Agenda" y "Avisos", con su icono.'],
+    ], rec:'a', why:'Un engranaje en Notificaciones puede ser Ajustes generales o de avisos. Con la palabra no hay que adivinar.' },
 ];
 
 const UX_KEY = 'planes-ux';
@@ -193,6 +213,7 @@ function setSheetFilter(k, v){
   state[k] = v;
   document.querySelectorAll(`.fs-o[data-k="${k}"]`).forEach(b => { const on = b.dataset.v === v; b.classList.toggle('on', on); b.setAttribute('aria-checked', String(on)); });
   renderFeed();
+  if (/^#\/mapa/.test(location.hash || '')) renderMap();
 }
 
 /* ---------- crear plan: por pasos (A) y lo esencial (B) ---------- */
@@ -301,3 +322,61 @@ function syncWhen(){
   if (f){ f.value = `${day}T${hour}`; const fl = f.closest && f.closest('.field'); if (fl && fl.classList) fl.classList.remove('invalid'); }
   const h = document.getElementById('wp-hint'); if (h) h.textContent = whenLong(new Date(`${day}T${hour}`));
 }
+
+/* ---------- ficha limpia: lo secundario, en el menú "···" ---------- */
+function openPlanMenu(id){
+  const p = getPlan(id); if (!p) return;
+  const pr = recoPrefs(), lab = catLabel(p.category), less = pr.lessCats.includes(p.category), hidden = pr.hiddenPlans.includes(p.id);
+  const reco = !(isCancelled(p) || isHost(p));
+  showOverlay('ov-sheet', `<div class="sheet-bg" onclick="closeOverlay()"></div><div class="sheet" role="dialog" aria-label="Opciones del plan">
+    <div class="sheet-h"><span>${escapeHtml(p.title)}</span><button class="sv-x" onclick="closeOverlay()" aria-label="Cerrar">${ico('close')}</button></div>
+    <div class="sheet-list">
+      ${reco ? `<button class="sh-row" onclick="openPlanWhy('${id}')">${ico('spark')}<span>Por qué veo este plan</span>${ico('chevR')}</button>
+      <button class="sh-row" onclick="closeOverlay();notInterestedPlan('${id}')">${ico('eye')}<span>${hidden ? 'Volver a enseñármelo' : 'No me interesa este plan'}</span>${ico('chevR')}</button>
+      <button class="sh-row" onclick="closeOverlay();toggleLessCat('${p.category}','${id}')">${ico('layers')}<span>${less ? 'Ver otra vez planes de ' : 'Ver menos planes de '}${escapeHtml(lab)}</span>${ico('chevR')}</button>` : ''}
+      <button class="sh-row" onclick="closeOverlay();openShare('plan:${id}')">${ico('send')}<span>Compartir</span>${ico('chevR')}</button>
+      ${isHost(p) ? '' : `<button class="sh-row danger" onclick="closeOverlay();reportPlan('${id}')">${ico('alert')}<span>Reportar este plan</span>${ico('chevR')}</button>`}
+    </div></div>`);
+}
+function openPlanWhy(id){
+  const p = getPlan(id); if (!p) return;
+  showOverlay('ov-sheet', `<div class="sheet-bg" onclick="closeOverlay()"></div><div class="sheet" role="dialog" aria-label="Por qué ves este plan">
+    <div class="sheet-h"><span>Por qué ves este plan</span><button class="sv-x" onclick="openPlanMenu('${id}')" aria-label="Volver">${ico('chevL')}</button></div>
+    <div class="sheet-list"><ul class="ad-why">${planScore(p).why.slice(0, 3).map(w => `<li>${ico('check')}<span>${escapeHtml(w)}</span></li>`).join('')}</ul>
+      <button class="ph-btn" onclick="closeOverlay();go('intereses')">Tus intereses</button></div></div>`);
+}
+
+/* ---------- Ajustes por secciones ---------- */
+const SET_SECTIONS = [
+  ['cuenta', 'Cuenta', 'user', 'Perfil, identidad, tus perfiles y tipo de cuenta', ['Cuenta']],
+  ['privacidad', 'Privacidad', 'lock', 'Quién te ve, menciones, mensajes y valoraciones', ['Privacidad', 'Menciones y etiquetas', 'Mensajes', 'Valoraciones de planes']],
+  ['seguridad', 'Seguridad', 'shield', 'Contactos de confianza, bloqueos y reportes', ['Tu seguridad']],
+  ['general', 'General', 'gear', 'Notificaciones, acceso, tus datos, pagos y cobros', ['General']],
+  ['prototipo', 'Prototipo', 'sliders', 'Opciones de diseño y herramientas de prueba', ['Prototipo']],
+];
+function settingsBySection(view, html){
+  // Los grupos de siempre, cortados por su título; cada sección enseña los suyos.
+  const raw = html.split('<div class="set-group">').slice(1);
+  const parts = raw.map((g, i) => { const m = g.match(/<div class="set-title">([^<]*)<\/div>/);
+    return [m ? m[1] : '', '<div class="set-group">' + (i === raw.length - 1 ? g.replace(/<\/div>\s*$/, '') : g)]; });   // el último lleva el cierre de la página
+  const sec = SET_SECTIONS.find(x => x[0] === String(location.hash || '').split('/')[2]);
+  if (sec){
+    view.innerHTML = pageHead(sec[1]) + `<div class="page-body set-sec">${parts.filter(([t]) => sec[4].includes(t)).map(([, g]) => g).join('')}</div>`;
+    return;
+  }
+  const logout = parts.find(([t]) => !t);
+  view.innerHTML = pageHead('Ajustes') + `<div class="page-body"><div class="set-group">${SET_SECTIONS.map(([k, t, i, d]) =>
+    `<button class="set-row" onclick="go('ajustes/${k}')"><span class="sr-ic">${ico(i)}</span><span class="sr-l">${t}<span class="or-s">${d}</span></span><span class="pl-arrow">${ico('chevR')}</span></button>`).join('')}</div>
+    ${logout ? logout[1] : ''}</div>`;
+}
+
+/* ---------- mapa con filtros ---------- */
+function mapFiltersHtml(){
+  const n = filteredPlans().length, act = activeFilters().length;
+  return `<div class="map-f"><div class="filter-active fq">${FILTER_QUICK.map(([k, v, l]) => `<button class="f-chip ${state[k] === v ? 'on' : ''}" aria-pressed="${state[k] === v}" onclick="toggleMapFilter('${k}','${v}')">${state[k] === v ? ico('check') : ''}${l}</button>`).join('')}</div>
+    <button class="filter-btn ${act ? 'on' : ''}" onclick="openFilterSheet()" aria-haspopup="dialog">${ico('sliders')}<span>Filtros</span>${act ? `<em>${act}</em>` : ''}</button></div>
+    <h3>${n ? `${n} ${n === 1 ? 'plan' : 'planes'} cerca de ti` : 'Ningún plan con estos filtros'}</h3>
+    <div class="sub">${n ? 'Toca un lugar del mapa para ver solo los suyos.' : 'Quita algún filtro para ver más.'}</div>`;
+}
+function toggleMapFilter(k, v){ state[k] = state[k] === v ? FILTER_DEF[k] : v; renderMap(); }
+function mapPlaceDim(pl){ return uxOpt('mapa') === 'a' && !filteredPlans().some(p => p.placeId === pl.id); }

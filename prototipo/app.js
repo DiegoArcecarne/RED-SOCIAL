@@ -1420,7 +1420,7 @@ function renderMap(){
     // Si estás en un plan aquí: tu chincheta y cuántos de los que ves están contigo.
     const live = PLANS.find(p => p.placeId === pl.id && amHere(p.id));
     const here = live ? `<span class="pin-here">${pingIcon('sm')}<em>${peopleHere(live.id).length + 1}</em></span>` : '';
-    return `<button class="pin ${placeKindClass(pl)} ${sel} ${live ? 'live' : ''}" style="left:${pl.x}%;top:${pl.y}%" onclick="selectPlace('${pl.id}')" aria-label="${escapeHtml(pl.name)}${live ? ' · estás aquí' : ''}">
+    return `<button class="pin ${placeKindClass(pl)} ${sel} ${live ? 'live' : ''}${mapPlaceDim(pl) ? ' dim' : ''}" style="left:${pl.x}%;top:${pl.y}%" onclick="selectPlace('${pl.id}')" aria-label="${escapeHtml(pl.name)}${live ? ' · estás aquí' : ''}">
       ${here}<span class="pin-dot">${inner}</span><span class="pin-cap">${pl.secret?'·····':escapeHtml(pl.name)}</span></button>`;
   }).join('');
   map.innerHTML = `
@@ -1435,6 +1435,7 @@ function renderMap(){
 }
 function renderMapSheet(){
   const sheet = document.getElementById('map-sheet');
+  if (!state.selectedPlace && uxOpt('mapa') === 'a'){ sheet.innerHTML = mapFiltersHtml() + filteredPlans().map(miniPlan).join(''); return; }
   if (!state.selectedPlace){
     sheet.innerHTML = `<h3>Planes cerca de ti</h3><div class="sub">Toca un lugar en el mapa para ver sus planes y su histórico.</div>` +
       PLANS.slice(0,4).map(miniPlan).join('');
@@ -1523,7 +1524,7 @@ function renderDetail(id){
   else if ((libre || joined) && arrivalWindow(p)) cta = `<button class="btn-join" onclick="openCheckin('${p.id}')">${ico('geo')} Registrar mi llegada</button>`;
   // Antes de la hora no se registra la llegada: en un plan libre, se guarda en la agenda.
   else if (joined) cta = `<button class="btn-join done" onclick="go('agenda')">${ico('calendar')} ${libre ? 'En tu agenda' : 'Tienes plaza'} · ${whenLabel(p)}</button>`;
-  else if (libre) cta = `<button class="btn-join" onclick="joinPlan('${p.id}')">${ico('calendar')} Me interesa · a mi agenda</button>`;
+  else if (libre) cta = `<button class="btn-join" onclick="joinPlan('${p.id}')">${ico('calendar')} ${uxOpt('ficha') === 'a' ? 'Guardar en mi agenda' : 'Me interesa · a mi agenda'}</button>`;
   else if (((p.ideaInvites || []).find(v => v.userId === 'me') || {}).status === 'pendiente') cta = `<button class="btn-join" onclick="answerPlanInvite('${p.id}','me',true)">${ico('check')} Sí, voy</button>`;
   else if (toPay) cta = `<button class="btn-join" onclick="openCheckout('${p.id}')">${ico('card')} Pagar ${money(p.price)} y confirmar</button>`;
   else if (waiting) cta = `<button class="btn-join done" disabled>${ico('clock')} Lista de espera · puesto ${waiting}</button>`;
@@ -1596,6 +1597,7 @@ function renderDetail(id){
       <span class="hero-scrim"></span>
       <button class="back-btn" onclick="history.back()" aria-label="Atrás">${ico('chevL')}</button>
       <button class="back-btn share-btn" onclick="openShare('plan:${p.id}')" aria-label="Compartir plan">${ico('send')}</button>
+      ${uxOpt('ficha') === 'a' ? `<button class="back-btn more-btn" onclick="openPlanMenu('${p.id}')" aria-label="Más opciones del plan">${ico('dots')}</button>` : ''}
       <div class="hero-content">
         <div class="tags-row">
           ${accessTag(p)}
@@ -1651,8 +1653,8 @@ function renderDetail(id){
           <span class="pl-arrow">${ico('chevR')}</span></button>
       </div>`}
       ${isOnline(p) || !involved ? '' : presence}
-      ${isOnline(p) ? (involved ? '' : `<div class="block slim">${reportLink(p)}</div>`) : safetyBlock(p, safetyMode)}
-      ${recoBlock(p)}
+      ${isOnline(p) ? (involved || uxOpt('ficha') === 'a' ? '' : `<div class="block slim">${reportLink(p)}</div>`) : safetyBlock(p, safetyMode)}
+      ${uxOpt('ficha') === 'a' ? '' : recoBlock(p)}
       <div class="block"><h4>Reseñas de ediciones anteriores</h4>
         ${REVIEWS.map(r=>`<div class="review"><div class="top"><span>${r.author}</span><span class="st">${Array(r.stars).fill(ico('star')).join('')}</span></div><p>${r.text}</p></div>`).join('')}
       </div>
@@ -2057,8 +2059,12 @@ function saveProfile(){
 /* ---------- ajustes ---------- */
 function renderSettings(){
   const view = document.getElementById('view-page');
+  if (uxOpt('ajustes') === 'a') return settingsBySection(view, settingsHtml());   // por secciones (opciones.js)
+  view.innerHTML = pageHead('Ajustes') + settingsHtml();
+}
+function settingsHtml(){
   const row = (icon,label,extra='')=>`<button class="set-row" onclick="toast('Pendiente en el prototipo')"><span class="sr-ic">${ico(icon)}</span><span class="sr-l">${label}</span>${extra}<span class="pl-arrow">${ico('chevR')}</span></button>`;
-  view.innerHTML = pageHead('Ajustes') + `
+  return `
     <div class="page-body">
       <div class="set-group"><div class="set-title">Cuenta</div>
         <button class="set-row" onclick="go('editar-perfil')"><span class="sr-ic">${ico('user')}</span><span class="sr-l">Editar perfil</span><span class="pl-arrow">${ico('chevR')}</span></button>
@@ -2569,7 +2575,7 @@ function renderFilterState(){
   if (box) box.innerHTML = state.filtersOpen ? '' : act.map(([k, def, l]) => `<button class="f-chip" onclick="clearFilter('${k}','${def}')" aria-label="Quitar el filtro ${escapeHtml(l)}">${escapeHtml(l)}${ico('close')}</button>`).join('');
 }
 function clearFilter(k, def){ state[k] = def; buildFilters(); renderFeed(); }
-function clearFilters(){ Object.assign(state, { category:'todas', size:'todos', price:'todos', when:'todo', mode:'todos' }); buildFilters(); renderFeed(); }
+function clearFilters(){ Object.assign(state, { category:'todas', size:'todos', price:'todos', when:'todo', mode:'todos' }); buildFilters(); renderFeed(); if (/^#\/mapa/.test(location.hash || '')) renderMap(); }
 
 /* ---------- la cabecera y la barra de abajo se esconden al bajar y vuelven al subir ----------
    Más pantalla para los planes. Al llegar arriba, al cambiar de pantalla o en el chat,

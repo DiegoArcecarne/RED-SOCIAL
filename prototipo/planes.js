@@ -553,7 +553,7 @@ function renderNotifications(){
   const byAge = (a, b) => notifAge(a) - notifAge(b);   // de la más reciente a la más antigua
   const fresh = NOTIFICATIONS.filter(n => !n.read).sort(byAge), old = NOTIFICATIONS.filter(n => n.read).sort(byAge);
   view.innerHTML = `<div class="page-bar"><button class="pb-back" onclick="history.back()" aria-label="Atrás">${ico('chevL')}</button>
-      <span class="pb-title">Notificaciones</span><span class="pb-btns"><button class="pb-back" onclick="go('agenda')" aria-label="Agenda">${ico('calendar')}</button><button class="pb-back" onclick="openNotifPrefs()" aria-label="Preferencias">${ico('gear')}</button></span></div>
+      <span class="pb-title">Notificaciones</span>${uxOpt('notif') === 'a' ? `<span class="pb-btns"><button class="pb-txt" onclick="go('agenda')">${ico('calendar')} Agenda</button><button class="pb-txt" onclick="openNotifPrefs()">${ico('gear')} Avisos</button></span>` : `<span class="pb-btns"><button class="pb-back" onclick="go('agenda')" aria-label="Agenda">${ico('calendar')}</button><button class="pb-back" onclick="openNotifPrefs()" aria-label="Preferencias">${ico('gear')}</button></span>`}</div>
     <div class="page-body inbox">
       ${agendaEntry()}
       ${mentionsEntry()}

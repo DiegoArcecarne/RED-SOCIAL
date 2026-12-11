@@ -27,6 +27,12 @@ de opciones sale de la app.
 | 11 | Temas y días en fila | Fila con desplazamiento lateral: parte de las opciones no se ve. | Lo que no se ve no se elige. |
 | 12 | Menú "···" | Cada acción en una caja con una flecha. | La flecha hace pensar que se abre otra pantalla; "Reportar" va mezclado con el resto. |
 | 13 | Ajustes ▸ Mensajes | "Como solicitud" se sale de su botón. | Texto montado sobre el botón de al lado. |
+| 14 | Ficha del plan | "Por qué ves este plan" con tres enlaces subrayados y "Reportar este plan" en medio. | Distrae de lo que importa: qué, cuándo, dónde y quién va. |
+| 15 | Ficha del plan | El botón principal dice "Me interesa · a mi agenda". | Dos ideas en un botón; no queda claro qué pasa al tocarlo. |
+| 16 | Ajustes | Una lista de más de 30 filas: cuenta, privacidad, mensajes, seguridad, pagos y herramientas de prueba. | Cuesta encontrar un ajuste. |
+| 17 | Mapa | Sin filtros; abajo, cuatro planes cualquiera. | Enseña lugares, no los planes que buscas. |
+| 18 | Notificaciones | Calendario y engranaje sin texto arriba. | El engranaje puede ser ajustes generales o de avisos. |
+| 19 | Pestañas del perfil | Icono y texto de 11 px (Publicado, Vividos, Reseñas...). | Igual que las de Descubrir (punto 4). |
 
 ## Opciones para elegir
 
@@ -41,6 +47,13 @@ ahora" vuelve a la versión anterior para comparar.
 | Tarjetas de planes | 3 por fila, texto sobre la foto | **Dos columnas**: foto y, debajo, cuándo, título, lugar y precio | **Lista**: foto a un lado y los datos al otro | A |
 | Crear plan | Formulario largo | **Por pasos**: Qué, Cuándo y dónde, Cómo es, Revisa (con "Cambiar" en cada dato) | **Lo esencial**: título, tema, cuándo y dónde; el resto en "Más opciones" con lo que lleva puesto | A |
 | Menús de acciones | Cajas con flecha | **Lista limpia**: filas a todo el ancho, sin flechas, "Reportar" separada al final | — | A |
+| Ficha del plan | Recomendación y reporte en medio | **Ficha limpia**: eso va en un botón "···" arriba; el botón principal dice "Guardar en mi agenda" | — | A |
+| Ajustes | Una lista larga | **Por secciones**: Cuenta, Privacidad, Seguridad, General y Prototipo, cada una con lo que contiene | — | A |
+| Mapa | Sin filtros | **Con filtros**: los atajos de Descubrir y el botón Filtros; lugares sin planes que encajen, atenuados; abajo, todos los que encajan y cuántos son | — | A |
+| Notificaciones | Iconos sueltos | **Con texto**: "Agenda" y "Avisos" | — | A |
+
+Las pestañas del perfil siguen la opción de las pestañas de Descubrir. Los filtros son los
+mismos en Descubrir y en el Mapa: lo que se pone en uno vale para el otro.
 
 Arreglos que van con las opciones A y B (no con "Como ahora"):
 
@@ -56,17 +69,17 @@ Arreglos que van con las opciones A y B (no con "Como ahora"):
 - Texto que no cabe en un selector pasa a dos líneas en vez de salirse (punto 13).
 - `--ink-dim` sube de `#6c6c73` a `#8d8d95` para que el texto secundario se lea sobre negro.
 
+## Pantallas revisadas sin opción propia
+
+Perfil (propio y ajeno), Mensajes, Grupos, Chispas, Buscar y Agenda: sus problemas eran los
+de los selectores, las pestañas y los títulos en mayúsculas, y se arreglan con esas opciones.
+Comprobado a 390 px con las recomendadas: sin scroll horizontal ni errores.
+
 ## Pendiente para después de elegir
 
-Lo que no tiene opciones aquí porque depende de lo elegido o es otro bloque:
-
-- **Ficha del plan**: "Por qué ves este plan" con tres enlaces subrayados en medio de la
-  ficha, y "Reportar este plan" entre el lugar y las reseñas. Mejor dentro del menú "···".
-- **Ajustes**: una sola lista muy larga que mezcla cuenta, privacidad con selectores dentro y
-  herramientas del equipo (administración, moderación). Agrupar en subpantallas con un
-  resumen de lo puesto y sacar lo interno de la vista de usuario.
-- **Mapa**: sin filtros (los de Descubrir no se aplican) y sin leyenda táctil.
-- **Notificaciones**: los botones de agenda y ajustes de la cabecera solo tienen icono.
+- Dejar solo lo elegido, quitar `opciones.js` y el botón flotante.
+- Revisar con lo elegido el registro y la bienvenida, el chat y la videollamada, que esta
+  vez solo heredan los cambios de selectores y textos.
 
 ## Para el servidor y las apps
 
