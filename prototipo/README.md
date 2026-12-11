@@ -253,8 +253,9 @@ Estética en modo oscuro tipo Instagram, minimalista, sin emojis (iconos SVG de 
    abajo o atajos de un toque), tarjetas (dos columnas o lista), crear plan (por pasos o lo
    esencial, con la fecha en botones), menús "···", ficha del plan (lo secundario en "···"),
    Ajustes por secciones, mapa con filtros, Notificaciones con texto, registro (fecha en
-   desplegables, "Mostrar" contraseña) y videollamada (botones que dicen qué hacen). Arranca con las
-   recomendadas. Ver
+   desplegables, "Mostrar" contraseña) y videollamada (botones que dicen qué hacen). Con la
+   opción de selectores, *Crear grupo* se elige tocando a cada persona y "Hacer admin" solo
+   sale en quien está dentro. Arranca con las recomendadas. Ver
    [`docs/revision-experiencia-2.md`](../docs/revision-experiencia-2.md).
 
 **Privacidad en planes pequeños:** por debajo de 10 asistentes solo se cuentan los

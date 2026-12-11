@@ -94,18 +94,28 @@ esas opciones; no tienen otro fallo que justifique una alternativa:
 | Buscar | Pestañas Todo, Personas, Planes y Temas con su número. |
 | Agenda | Día, Semana, Mes y Año legibles; leyenda de colores con texto. |
 | Bienvenida y código | Botones grandes, una acción principal por pantalla. |
+| Crear grupo | Antes, tres botones diminutos (No, Miembro, Admin) por cada persona. Con la opción de selectores, se toca la fila para añadir o quitar, sale cuántas van y solo quien está dentro muestra "Hacer admin". |
+| Pagos y reembolsos | Estados de cada pago (retenido, pagado, reembolsado) y fecha a 12,5 px; acciones "Recibo" y "Tengo un problema" con texto. |
+| Configura tus cobros | La nota de Stripe del final salía como texto grande pegado al botón: ahora es nota pequeña y gris, separada. Hueco entre el aviso del 85 % y "Cobras como". |
+| Administración | Cifras del resumen, tablas y documentos con sus etiquetas a 12,5 px; pestañas que se deslizan. Herramienta interna, sin otra opción. |
+| Moderación | Gravedad y tiempo de cada caso a 12,5 px; acciones con texto (Desestimar, Retirar, Más acciones). |
+| Seguridad | Estado de cada ajuste (Sin teléfono, Desactivada, Verificada) a 12,5 px; "Eliminar cuenta" en rojo y al final. |
+| Editar perfil, Nuevo perfil | Formulario corto con contador en cada campo y explicación del nombre de usuario. |
+| Emitir en directo | Plan desde el que se emite, título y aviso de permisos antes del botón. |
+| Stories | Número de stories, nombre y hora a 12,5 px (antes 11 px). |
+| Menciones | Aceptar y Quitar en cada mención, con el texto a la vista. |
+| Tus intereses, Tus datos | Interruptores con su explicación y temas como chips; descarga de datos con un botón. |
+| Contactos de confianza, Cuentas bloqueadas, Tus reportes, Estado de tu cuenta | La explicación del pie o de arriba salía a 16 px en blanco: ahora es nota gris de 12,5 px. |
+| Solicitudes | Abierta sin plan daba un error de JavaScript y la pantalla quedaba vacía; ahora explica que se abren desde la ficha del plan. |
+| Seguidores, temas (#rooftopmadrid), Editar plan | Sin fallos: lista con acción por persona, planes y publicaciones del tema, aviso si no eres el anfitrión. |
 
-Comprobado a 390 px: sin scroll horizontal ni errores en ninguna.
+Comprobado a 390 px con las opciones recomendadas: sin scroll horizontal ni errores en
+ninguna, y sin textos de menos de 12 px salvo los contadores dentro de los círculos de las pestañas
+de Administración.
 
 ## Pendiente para después de elegir
 
 - Dejar solo lo elegido, quitar `opciones.js` y el botón flotante.
-
-## Pendiente para después de elegir
-
-- Dejar solo lo elegido, quitar `opciones.js` y el botón flotante.
-- Revisar con lo elegido el registro y la bienvenida, el chat y la videollamada, que esta
-  vez solo heredan los cambios de selectores y textos.
 
 ## Para el servidor y las apps
 

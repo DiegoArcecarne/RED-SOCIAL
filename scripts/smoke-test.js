@@ -1867,6 +1867,14 @@ check('videollamada: salir con su icono y el texto de la sala legible', h.includ
 ox.nav('notificaciones'); h = ox.html('view-page'); rendered += h;
 check('notificaciones: botones con texto (Agenda y Avisos)', h.includes('class="pb-txt"') && h.includes('Agenda</button>') && h.includes('Avisos</button>'));
 
+const oxU = ox.run('USERS.find(u => u.id !== "me").id'); ox.nav('crear-grupo'); h = ox.html('view-page'); rendered += h;
+check('crear grupo: tocar para añadir, sin tres botones por persona', h.includes('class="gp-row') && !h.includes('class="role-seg"') && h.includes('Nadie añadido todavía'));
+ox.run(`setMember('${oxU}', "miembro")`); h = ox.html('view-page');
+check('crear grupo: quien está dentro sale marcado y con "Hacer admin"', h.includes('1 persona añadida') && h.includes('aria-pressed="true"') && h.includes('Hacer admin'));
+ox.run(`setMember('${oxU}', "admin")`); check('crear grupo: "Hacer admin" cambia el rol', ox.run(`state.draftMembers['${oxU}']`) === 'admin');
+ox.run(`setMember('${oxU}', undefined)`); check('crear grupo: tocar otra vez lo quita', ox.run(`state.draftMembers['${oxU}']`) === undefined);
+ox.nav('solicitudes'); check('solicitudes sin plan: aviso en vez de error', ox.html('view-page').includes('Abre las solicitudes desde la ficha de tu plan'));
+
 ox.run('setAllUx("ahora")'); check('"Todo como ahora" vuelve a la versión de antes y se recuerda', createEnv(oxs, { ux: 'rec' }).run('UX_AREAS.every(a => uxOpt(a.k) === "ahora")'));
 
 // --- Web instalable (PWA) ---

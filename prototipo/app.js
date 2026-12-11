@@ -1673,6 +1673,7 @@ function toggleJoin(id){
 /* ---------- solicitudes (aprobación) ---------- */
 function renderRequests(planId){
   const p = getPlan(planId);
+  if (!p){ document.getElementById('view-page').innerHTML = pageHead('Solicitudes') + `<div class="page-body"><div class="empty-tab"><span class="empty-ic">${ico('shield')}</span><p>Abre las solicitudes desde la ficha de tu plan.</p></div></div>`; return; }
   const group = p.groupId ? getGroup(p.groupId) : null;
   const admins = group ? group.members.filter(m=>m.role==='admin').map(m=>getUser(m.userId)) : [];
   const reqs = requestsForPlan(planId);
@@ -2186,7 +2187,8 @@ function renderGroupDetail(id){
 function renderCreateGroup(){
   const view = document.getElementById('view-page');
   const others = USERS.filter(u=>u.id!=='me');
-  const memberRows = others.map(u=>{
+  const friendly = typeof uxOpt === 'function' && uxOpt('sel') !== 'ahora';
+  const memberRows = friendly ? groupPickRows(others) : others.map(u=>{
     const role = state.draftMembers[u.id];
     return `<div class="pick-row">
       <span class="avatar sm">${u.initials}</span><span class="pick-n">${escapeHtml(u.name)} ${typeBadge(u)}</span>
@@ -2201,10 +2203,24 @@ function renderCreateGroup(){
       <div class="field"><label for="f-gname">Nombre del grupo ${counter('f-gname','groupName',state.draftGName)}</label><input ${lim('f-gname','groupName')} placeholder="Ej. Runners Madrid" value="${escapeHtml(state.draftGName||'')}" /></div>
       <div class="field"><label for="f-gabout">Descripción ${counter('f-gabout','groupAbout',state.draftGAbout)}</label><textarea ${lim('f-gabout','groupAbout')} rows="2" placeholder="¿De qué va el grupo?">${escapeHtml(state.draftGAbout||'')}</textarea></div>
       <div class="field"><label>Miembros y roles</label>
-        <p class="hint">Tú eres admin por defecto. Puedes nombrar varios admins.</p>
+        <p class="hint">${friendly ? 'Toca a quien quieras añadir. Tú eres admin; si quieres, nombra a más.' : 'Tú eres admin por defecto. Puedes nombrar varios admins.'}</p>
         ${memberRows}</div>
       <div class="form-actions"><button class="btn-primary" onclick="publishGroup()">${ico('check')} Crear grupo</button></div>
     </div>`;
+}
+/* Selector de miembros amigable: tocar la fila añade o quita; el rol solo aparece en quien está dentro */
+function groupPickRows(others){
+  const n = Object.keys(state.draftMembers).length;
+  return `<p class="gp-count">${n ? (n===1 ? '1 persona añadida' : n+' personas añadidas') : 'Nadie añadido todavía'}</p>` + others.map(u=>{
+    const role = state.draftMembers[u.id];
+    const inside = role !== undefined;
+    return `<div class="gp-row${inside?' on':''}">
+      <button class="gp-main" onclick="setMember('${u.id}',${inside?'undefined':"'miembro'"})" aria-pressed="${inside}">
+        <span class="avatar sm">${u.initials}</span><span class="pick-n">${escapeHtml(u.name)} ${typeBadge(u)}</span>
+        <span class="gp-ck">${inside ? ico('check') : ''}</span></button>
+      ${inside ? `<button class="gp-role${role==='admin'?' on':''}" onclick="setMember('${u.id}','${role==='admin'?'miembro':'admin'}')">${role==='admin' ? ico('shield')+' Admin' : 'Hacer admin'}</button>` : ''}
+    </div>`;
+  }).join('');
 }
 function setMember(uid, role){ state.draftGName=val('f-gname'); state.draftGAbout=val('f-gabout'); if(role===undefined) delete state.draftMembers[uid]; else state.draftMembers[uid]=role; renderCreateGroup(); }
 function publishGroup(){
