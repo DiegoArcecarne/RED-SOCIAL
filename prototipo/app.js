@@ -2286,29 +2286,29 @@ function planFormParts(d){
         ${friendly ? placeField(pf.placeId || d.placeId) : `<div class="mini-map">${ico('map')} Selecciona en el mapa</div>
         <select id="f-place"><option value="" ${pf.placeId?'':'selected'} disabled>Elige un lugar</option>${PLACES.map(pl=>`<option value="${pl.id}" ${pf.placeId===pl.id?'selected':''}>${pl.name} · ${pl.city}</option>`).join('')}</select>`}</div>`,
     date: friendly ? whenPicker(pf.date) : `<div class="field"><label>Fecha y hora</label><input id="f-date" type="datetime-local" value="${escapeHtml(pf.date || '')}" /></div>`,
-    size: `<div class="field" id="size-field" ${d.mode==='online'?'hidden':''}><label>Tamaño de grupo</label>
+    size: friendly ? choiceField('size', d) : `<div class="field" id="size-field" ${d.mode==='online'?'hidden':''}><label>Tamaño de grupo</label>
         <div class="iseg" id="d-size">${sizes.map(([v,l,n])=>`<button data-v="${v}" class="${d.size===v?'active':''}" onclick="setDraft('size','${v}')">${ico(n)}<span>${l}</span></button>`).join('')}</div></div>`,
     cat: friendly ? catRow(d) : `<div class="field"><label>Tema</label>
         <div class="chips" id="d-cat">${activeCategories().map(c=>`<button data-v="${c.id}" class="${d.cat===c.id?'active':''}" onclick="setDraft('cat','${c.id}')">${ico(ICON_FOR_CAT[c.id]||'hash')}<span>${c.label}</span></button>`).join('')}</div></div>`,
     price: `<div class="field"><label>Precio</label>
-        <div class="iseg" id="d-price">
+        ${friendly ? choiceRow('price', d) : `<div class="iseg" id="d-price">
           <button data-v="gratis" class="${d.price==='gratis'?'active':''}" onclick="setDraft('price','gratis')">${ico('ticket')}<span>Gratis</span></button>
-          <button data-v="pago" class="${d.price==='pago'?'active':''}" onclick="setDraft('price','pago')">${ico('euro')}<span>De pago</span></button></div>
+          <button data-v="pago" class="${d.price==='pago'?'active':''}" onclick="setDraft('price','pago')">${ico('euro')}<span>De pago</span></button></div>`}
         <div id="paid-opts" ${d.price === 'pago' ? '' : 'hidden'}>
           <input id="f-price" type="number" min="1" max="500" step="0.5" placeholder="Precio por plaza en €" style="margin-top:8px" oninput="updatePriceHint()" value="${escapeHtml(d.priceValue || '')}" />
           <p class="hint" id="price-hint">${priceHint(d.priceValue)}</p>
           <label class="sub-l">Política de cancelación</label>
-          <div class="iseg" id="d-policy">${Object.entries(CANCEL_POLICIES).map(([k, v]) => `<button data-v="${k}" class="${(d.policy || 'flexible') === k ? 'active' : ''}" onclick="setDraft('policy','${k}')"><span>${v.label}</span></button>`).join('')}</div>
-          <p class="hint" id="policy-hint">${escapeHtml(policyHint(d.policy))}</p>
+          ${friendly ? choiceRow('policy', d) : `<div class="iseg" id="d-policy">${Object.entries(CANCEL_POLICIES).map(([k, v]) => `<button data-v="${k}" class="${(d.policy || 'flexible') === k ? 'active' : ''}" onclick="setDraft('policy','${k}')"><span>${v.label}</span></button>`).join('')}</div>
+          <p class="hint" id="policy-hint">${escapeHtml(policyHint(d.policy))}</p>`}
           ${payoutsReady() ? '' : `<button class="vg-inline" onclick="state.draft.priceValue=val('f-price');go('cobros')">${ico('euro')} Para cobrar, configura antes tus cobros (datos fiscales y cuenta bancaria).</button>`}
         </div>
         ${ticketFormFields(d)}</div>`,
-    access: `<div class="field" id="access-field" ${d.mode==='online'?'hidden':''}><label>Tipo de asistencia</label>
+    access: friendly ? choiceField('access', d) : `<div class="field" id="access-field" ${d.mode==='online'?'hidden':''}><label>Tipo de asistencia</label>
         <div class="iseg" id="d-access">
           <button data-v="libre" class="${d.access==='libre'?'active':''}" onclick="setDraft('access','libre')">${ico('globe')}<span>Libre</span></button>
           <button data-v="aprobacion" class="${d.access==='aprobacion'?'active':''}" onclick="setDraft('access','aprobacion')">${ico('hand')}<span>Con aprobación</span></button></div>
         <p class="hint" id="access-hint">${d.access==='aprobacion'?'Recibirás solicitudes de asistencia y decides a quién aceptas.':'Cualquiera puede asistir; al llegar, cada persona escanea tu QR de llegada.'}</p></div>`,
-    group: `<div class="field"><label for="f-group">Grupo organizador (opcional)</label>
+    group: friendly ? (adminGroups.length ? choiceField('group', d) : '') : `<div class="field"><label for="f-group">Grupo organizador (opcional)</label>
         <select id="f-group"><option value="">Ninguno</option>${adminGroups.map(g=>`<option value="${g.id}" ${d.group===g.id?'selected':''}>${g.name}</option>`).join('')}</select>
         <p class="hint">Si eliges un grupo, sus admins aprueban las solicitudes.</p></div>`,
   };

@@ -566,3 +566,49 @@ function ideasBar(list){
   return `<button class="ideas-bar" onclick="go('chispas')"><span class="ib-ic">${ico('spark')}</span>
     <span class="ib-tx"><b>${n === 1 ? '1 chispa' : n + ' chispas'} buscando gente</b><span>${escapeHtml(list.slice(0, 3).map(x => x.title).join(' · '))}</span></span>${ico('chevR')}</button>`;
 }
+
+
+/* ---------- Crear plan, paso 3: tamaño, precio, cancelación, asistencia y grupo en filas ----------
+   Cada campo es una fila con lo elegido; al tocarla, las opciones con su explicación en una hoja. */
+function choiceDefs(key){
+  const d = state.draft;
+  if (key === 'size') return { label:'Tamaño del grupo', field:'size-field', title:'¿Cuánta gente?', icon:'users', cur:d.size || 'mediano',
+    opts:[['intimo','Íntimo','De 2 a 8 personas','user'],['mediano','Mediano','De 6 a 20 personas','users'],['grande','Grande','De 15 a 60 personas','group']] };
+  if (key === 'price') return { label:'Precio', title:'¿Cuesta algo?', icon:'ticket', cur:d.price || 'gratis',
+    opts:[['gratis','Gratis','No se paga nada por apuntarse','ticket'],['pago','De pago','Se paga al reservar la plaza; te llega el 85 % después del plan','euro']] };
+  if (key === 'policy') return { label:'Cancelación', title:'Si alguien cancela', icon:'shield', cur:d.policy || 'flexible',
+    opts:Object.entries(CANCEL_POLICIES).map(([k, v]) => [k, v.label, v.text[0].toUpperCase() + v.text.slice(1), 'shield']) };
+  if (key === 'access') return { label:'Quién puede ir', field:'access-field', title:'¿Quién puede ir?', icon:'globe', cur:d.access || 'libre',
+    opts:[['libre','Cualquiera','Se apunta sin esperar; al llegar escanea tu QR','globe'],['aprobacion','Con aprobación','Te piden ir y tú decides a quién aceptas','hand']] };
+  if (key === 'group'){
+    const gs = GROUPS.filter(g => g.members.some(m => m.userId === 'me' && m.role === 'admin'));
+    return { label:'Grupo organizador', title:'¿Lo organiza un grupo?', icon:'group', cur:d.group || '',
+      opts:[['', 'Ninguno', 'Lo organizas tú', 'user']].concat(gs.map(g => [g.id, g.name, 'Sus admins aprueban las solicitudes', 'group'])) };
+  }
+}
+function choiceText(key){
+  const c = choiceDefs(key), o = c.opts.find(x => x[0] === c.cur) || c.opts[0];
+  return key === 'size' ? `${o[1]} · ${o[2].replace('De ', 'de ')}` : o[1];
+}
+function choiceRow(key){
+  const c = choiceDefs(key), o = c.opts.find(x => x[0] === c.cur) || c.opts[0];
+  return (key === 'group' ? `<input type="hidden" id="f-group" value="${escapeHtml(c.cur)}" />` : '') + pickRow(key + '-row', o[3] || c.icon, choiceText(key), '', `openChoiceSheet('${key}')`);
+}
+function choiceField(key, d){
+  const c = choiceDefs(key), hide = c.field && d.mode === 'online';
+  return `<div class="field"${c.field ? ` id="${c.field}"` : ''} ${hide ? 'hidden' : ''}><label>${c.label}</label>${choiceRow(key)}</div>`;
+}
+function openChoiceSheet(key){
+  const c = choiceDefs(key);
+  showOverlay('ov-sheet', `<div class="sheet-bg" onclick="closeOverlay()"></div><div class="sheet" role="dialog" aria-label="${c.label}">
+    <div class="sheet-h"><span>${c.title}</span><button class="sv-x" onclick="closeOverlay()" aria-label="Cerrar">${ico('close')}</button></div>
+    <div class="sheet-list" role="radiogroup">${c.opts.map(([v, l, s, i]) => `<button class="pp-row${v === c.cur ? ' on' : ''}" role="radio" aria-checked="${v === c.cur}" onclick="pickChoice('${key}','${v}')">${ico(i || c.icon)}<span class="pp-tx"><b>${escapeHtml(l)}</b><span>${escapeHtml(s)}</span></span>${v === c.cur ? `<span class="pp-ok">${ico('check')}</span>` : ''}</button>`).join('')}</div></div>`);
+}
+function pickChoice(key, v){
+  if (key === 'group'){ state.draft.group = v; const g = document.getElementById('f-group'); if (g) g.value = v; }
+  else setDraft(key, v);
+  const r = document.getElementById(key + '-row');
+  if (r){ setPickRow(key + '-row', choiceText(key)); const c = choiceDefs(key), o = c.opts.find(x => x[0] === v); const i = r.querySelector && r.querySelector('.ico'); if (i && o) i.innerHTML = SVG[o[3] || c.icon] || ''; }
+  closeOverlay();
+  const ms = document.getElementById('more-sum'); if (ms) ms.textContent = moreSummary();
+}

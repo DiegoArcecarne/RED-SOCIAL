@@ -88,6 +88,11 @@ lo importante (título, descripción, lugar). Con las opciones A y B de *Crear p
 - Es el mismo patrón que el lugar: un campo cerrado que se abre al tocarlo. Así cada paso
   cabe en una pantalla.
 - La portada, más baja (3:1 en vez de 16:9).
+- **Paso 3 (Cómo es)**, igual: Tamaño del grupo ("Mediano · de 6 a 20 personas"), Precio,
+  Quién puede ir y Grupo organizador son filas. Cada hoja explica las opciones (cuánta gente
+  es cada tamaño, qué significa "Con aprobación"). Si eliges "De pago", aparecen debajo el
+  precio por plaza y la política de cancelación, también en fila, con lo que significa cada
+  política. "Grupo organizador" solo sale si eres admin de algún grupo.
 
 ## Chispas en Descubrir (zona nueva)
 

@@ -7624,6 +7624,52 @@ function ideasBar(list){
 }
 
 
+/* ---------- Crear plan, paso 3: tamaño, precio, cancelación, asistencia y grupo en filas ----------
+   Cada campo es una fila con lo elegido; al tocarla, las opciones con su explicación en una hoja. */
+function choiceDefs(key){
+  const d = state.draft;
+  if (key === 'size') return { label:'Tamaño del grupo', field:'size-field', title:'¿Cuánta gente?', icon:'users', cur:d.size || 'mediano',
+    opts:[['intimo','Íntimo','De 2 a 8 personas','user'],['mediano','Mediano','De 6 a 20 personas','users'],['grande','Grande','De 15 a 60 personas','group']] };
+  if (key === 'price') return { label:'Precio', title:'¿Cuesta algo?', icon:'ticket', cur:d.price || 'gratis',
+    opts:[['gratis','Gratis','No se paga nada por apuntarse','ticket'],['pago','De pago','Se paga al reservar la plaza; te llega el 85 % después del plan','euro']] };
+  if (key === 'policy') return { label:'Cancelación', title:'Si alguien cancela', icon:'shield', cur:d.policy || 'flexible',
+    opts:Object.entries(CANCEL_POLICIES).map(([k, v]) => [k, v.label, v.text[0].toUpperCase() + v.text.slice(1), 'shield']) };
+  if (key === 'access') return { label:'Quién puede ir', field:'access-field', title:'¿Quién puede ir?', icon:'globe', cur:d.access || 'libre',
+    opts:[['libre','Cualquiera','Se apunta sin esperar; al llegar escanea tu QR','globe'],['aprobacion','Con aprobación','Te piden ir y tú decides a quién aceptas','hand']] };
+  if (key === 'group'){
+    const gs = GROUPS.filter(g => g.members.some(m => m.userId === 'me' && m.role === 'admin'));
+    return { label:'Grupo organizador', title:'¿Lo organiza un grupo?', icon:'group', cur:d.group || '',
+      opts:[['', 'Ninguno', 'Lo organizas tú', 'user']].concat(gs.map(g => [g.id, g.name, 'Sus admins aprueban las solicitudes', 'group'])) };
+  }
+}
+function choiceText(key){
+  const c = choiceDefs(key), o = c.opts.find(x => x[0] === c.cur) || c.opts[0];
+  return key === 'size' ? `${o[1]} · ${o[2].replace('De ', 'de ')}` : o[1];
+}
+function choiceRow(key){
+  const c = choiceDefs(key), o = c.opts.find(x => x[0] === c.cur) || c.opts[0];
+  return (key === 'group' ? `<input type="hidden" id="f-group" value="${escapeHtml(c.cur)}" />` : '') + pickRow(key + '-row', o[3] || c.icon, choiceText(key), '', `openChoiceSheet('${key}')`);
+}
+function choiceField(key, d){
+  const c = choiceDefs(key), hide = c.field && d.mode === 'online';
+  return `<div class="field"${c.field ? ` id="${c.field}"` : ''} ${hide ? 'hidden' : ''}><label>${c.label}</label>${choiceRow(key)}</div>`;
+}
+function openChoiceSheet(key){
+  const c = choiceDefs(key);
+  showOverlay('ov-sheet', `<div class="sheet-bg" onclick="closeOverlay()"></div><div class="sheet" role="dialog" aria-label="${c.label}">
+    <div class="sheet-h"><span>${c.title}</span><button class="sv-x" onclick="closeOverlay()" aria-label="Cerrar">${ico('close')}</button></div>
+    <div class="sheet-list" role="radiogroup">${c.opts.map(([v, l, s, i]) => `<button class="pp-row${v === c.cur ? ' on' : ''}" role="radio" aria-checked="${v === c.cur}" onclick="pickChoice('${key}','${v}')">${ico(i || c.icon)}<span class="pp-tx"><b>${escapeHtml(l)}</b><span>${escapeHtml(s)}</span></span>${v === c.cur ? `<span class="pp-ok">${ico('check')}</span>` : ''}</button>`).join('')}</div></div>`);
+}
+function pickChoice(key, v){
+  if (key === 'group'){ state.draft.group = v; const g = document.getElementById('f-group'); if (g) g.value = v; }
+  else setDraft(key, v);
+  const r = document.getElementById(key + '-row');
+  if (r){ setPickRow(key + '-row', choiceText(key)); const c = choiceDefs(key), o = c.opts.find(x => x[0] === v); const i = r.querySelector && r.querySelector('.ico'); if (i && o) i.innerHTML = SVG[o[3] || c.icon] || ''; }
+  closeOverlay();
+  const ms = document.getElementById('more-sum'); if (ms) ms.textContent = moreSummary();
+}
+
+
 /* =========================================================================
    Prototipo visual — Plannet (plan + net), la app de planes. Modo oscuro tipo Instagram, sin emojis.
    Vistas: feed, mapa, grupos, perfil, detalle + creación (plan/post/grupo),
@@ -9912,29 +9958,29 @@ function planFormParts(d){
         ${friendly ? placeField(pf.placeId || d.placeId) : `<div class="mini-map">${ico('map')} Selecciona en el mapa</div>
         <select id="f-place"><option value="" ${pf.placeId?'':'selected'} disabled>Elige un lugar</option>${PLACES.map(pl=>`<option value="${pl.id}" ${pf.placeId===pl.id?'selected':''}>${pl.name} · ${pl.city}</option>`).join('')}</select>`}</div>`,
     date: friendly ? whenPicker(pf.date) : `<div class="field"><label>Fecha y hora</label><input id="f-date" type="datetime-local" value="${escapeHtml(pf.date || '')}" /></div>`,
-    size: `<div class="field" id="size-field" ${d.mode==='online'?'hidden':''}><label>Tamaño de grupo</label>
+    size: friendly ? choiceField('size', d) : `<div class="field" id="size-field" ${d.mode==='online'?'hidden':''}><label>Tamaño de grupo</label>
         <div class="iseg" id="d-size">${sizes.map(([v,l,n])=>`<button data-v="${v}" class="${d.size===v?'active':''}" onclick="setDraft('size','${v}')">${ico(n)}<span>${l}</span></button>`).join('')}</div></div>`,
     cat: friendly ? catRow(d) : `<div class="field"><label>Tema</label>
         <div class="chips" id="d-cat">${activeCategories().map(c=>`<button data-v="${c.id}" class="${d.cat===c.id?'active':''}" onclick="setDraft('cat','${c.id}')">${ico(ICON_FOR_CAT[c.id]||'hash')}<span>${c.label}</span></button>`).join('')}</div></div>`,
     price: `<div class="field"><label>Precio</label>
-        <div class="iseg" id="d-price">
+        ${friendly ? choiceRow('price', d) : `<div class="iseg" id="d-price">
           <button data-v="gratis" class="${d.price==='gratis'?'active':''}" onclick="setDraft('price','gratis')">${ico('ticket')}<span>Gratis</span></button>
-          <button data-v="pago" class="${d.price==='pago'?'active':''}" onclick="setDraft('price','pago')">${ico('euro')}<span>De pago</span></button></div>
+          <button data-v="pago" class="${d.price==='pago'?'active':''}" onclick="setDraft('price','pago')">${ico('euro')}<span>De pago</span></button></div>`}
         <div id="paid-opts" ${d.price === 'pago' ? '' : 'hidden'}>
           <input id="f-price" type="number" min="1" max="500" step="0.5" placeholder="Precio por plaza en €" style="margin-top:8px" oninput="updatePriceHint()" value="${escapeHtml(d.priceValue || '')}" />
           <p class="hint" id="price-hint">${priceHint(d.priceValue)}</p>
           <label class="sub-l">Política de cancelación</label>
-          <div class="iseg" id="d-policy">${Object.entries(CANCEL_POLICIES).map(([k, v]) => `<button data-v="${k}" class="${(d.policy || 'flexible') === k ? 'active' : ''}" onclick="setDraft('policy','${k}')"><span>${v.label}</span></button>`).join('')}</div>
-          <p class="hint" id="policy-hint">${escapeHtml(policyHint(d.policy))}</p>
+          ${friendly ? choiceRow('policy', d) : `<div class="iseg" id="d-policy">${Object.entries(CANCEL_POLICIES).map(([k, v]) => `<button data-v="${k}" class="${(d.policy || 'flexible') === k ? 'active' : ''}" onclick="setDraft('policy','${k}')"><span>${v.label}</span></button>`).join('')}</div>
+          <p class="hint" id="policy-hint">${escapeHtml(policyHint(d.policy))}</p>`}
           ${payoutsReady() ? '' : `<button class="vg-inline" onclick="state.draft.priceValue=val('f-price');go('cobros')">${ico('euro')} Para cobrar, configura antes tus cobros (datos fiscales y cuenta bancaria).</button>`}
         </div>
         ${ticketFormFields(d)}</div>`,
-    access: `<div class="field" id="access-field" ${d.mode==='online'?'hidden':''}><label>Tipo de asistencia</label>
+    access: friendly ? choiceField('access', d) : `<div class="field" id="access-field" ${d.mode==='online'?'hidden':''}><label>Tipo de asistencia</label>
         <div class="iseg" id="d-access">
           <button data-v="libre" class="${d.access==='libre'?'active':''}" onclick="setDraft('access','libre')">${ico('globe')}<span>Libre</span></button>
           <button data-v="aprobacion" class="${d.access==='aprobacion'?'active':''}" onclick="setDraft('access','aprobacion')">${ico('hand')}<span>Con aprobación</span></button></div>
         <p class="hint" id="access-hint">${d.access==='aprobacion'?'Recibirás solicitudes de asistencia y decides a quién aceptas.':'Cualquiera puede asistir; al llegar, cada persona escanea tu QR de llegada.'}</p></div>`,
-    group: `<div class="field"><label for="f-group">Grupo organizador (opcional)</label>
+    group: friendly ? (adminGroups.length ? choiceField('group', d) : '') : `<div class="field"><label for="f-group">Grupo organizador (opcional)</label>
         <select id="f-group"><option value="">Ninguno</option>${adminGroups.map(g=>`<option value="${g.id}" ${d.group===g.id?'selected':''}>${g.name}</option>`).join('')}</select>
         <p class="hint">Si eliges un grupo, sus admins aprueban las solicitudes.</p></div>`,
   };
