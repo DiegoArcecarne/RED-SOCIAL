@@ -1620,6 +1620,28 @@ body.ux-sel-a,body.ux-sel-b{--ink-dim:#8d8d95}
 .page-body.form > .pay-note{margin-bottom:16px}
 .ux-sel-a .adm-kpis span,.ux-sel-b .adm-kpis span,.ux-sel-a .adm-kpis em,.ux-sel-b .adm-kpis em,.ux-sel-a .pay-kpis span,.ux-sel-b .pay-kpis span,.ux-sel-a .adm-docs span,.ux-sel-b .adm-docs span,.ux-sel-a .adm-table th,.ux-sel-b .adm-table th{font-size:12.5px}
 
+/* Lugar del plan: buscador con "Añadir" (opción de crear plan A y B) */
+.pp-btn,.pp-chosen{width:100%;display:flex;align-items:center;gap:10px;min-height:52px;padding:10px 14px;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;color:var(--ink-soft);font:inherit;font-size:15px;text-align:left;cursor:pointer}
+.pp-chosen{color:var(--ink)}
+.pp-btn .ico svg,.pp-chosen .ico svg,.pp-row .ico svg{width:18px;height:18px}
+.pp-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.pp-tx b{font-size:15px;font-weight:600;color:var(--ink)}
+.pp-tx span{font-size:13px;color:var(--ink-soft);line-height:1.35}
+.pp-chg{font-size:13.5px;font-weight:600;color:var(--accent);flex:none}
+.ppsheet{height:86vh;display:flex;flex-direction:column}
+.ppsheet .sheet-list{flex:1;overflow-y:auto}
+.pp-search{display:flex;align-items:center;gap:8px;margin:4px 16px 8px;padding:0 12px;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;color:var(--ink-soft)}
+.pp-search input{flex:1;min-width:0;height:46px;background:none;border:none;outline:none;color:var(--ink);font:inherit;font-size:16px}
+.pp-h{font-size:13px;font-weight:600;color:var(--ink-soft);margin:12px 0 2px}
+.pp-row{width:100%;display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 0;background:none;border:none;border-bottom:1px solid var(--line);color:var(--ink-soft);font:inherit;text-align:left;cursor:pointer}
+.pp-add{color:var(--accent);border-bottom:none}
+.pp-add .pp-tx b{color:var(--accent)}
+.pp-note{font-size:13px;color:var(--ink-soft);line-height:1.45;margin:12px 0}
+.pp-new{padding-top:6px}
+.pp-new .btn-primary{width:100%;margin-top:6px}
+.pp-back{display:block;margin:12px auto 0}
+.pp-new .hint{font-size:13px;color:var(--ink-soft);line-height:1.45;margin:2px 0 10px}
+
   </style>
 </head>
 <body>
@@ -7421,6 +7443,88 @@ function addShowPassword(root){
 }
 
 
+/* ---------- Lugar del plan: buscador en vez de desplegable ----------
+   Un desplegable no sirve con miles de sitios ni deja añadir uno nuevo. Se busca por nombre,
+   ciudad o dirección; sin escribir salen los sitios que ya usaste; y si no está, se añade. */
+function placeField(id){
+  return `<input type="hidden" id="f-place" value="${escapeHtml(id || '')}" /><div id="place-pick">${placeChosenHtml(id)}</div>`;
+}
+function placeChosenHtml(id){
+  const pl = id ? getPlace(id) : null;
+  if (!pl) return `<button type="button" class="pp-btn" onclick="openPlacePicker()">${ico('search')}<span>Busca un sitio o una dirección</span></button>`;
+  return `<button type="button" class="pp-chosen" onclick="openPlacePicker()">${ico('pin')}<span class="pp-tx"><b>${escapeHtml(pl.name)}</b><span>${escapeHtml(placeSub(pl))}</span></span><span class="pp-chg">Cambiar</span></button>`;
+}
+function placeSub(pl){
+  return [pl.address, pl.city].filter(Boolean).join(', ') + ' · ' + (pl.createdBy === 'me' ? 'Sitio añadido por ti' : (pl.kind === 'negocio' ? 'Local verificado' : 'Lugar público'));
+}
+const normTxt = t => String(t || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+// Sitios donde ya has organizado o al que te apuntaste: los primeros que salen sin escribir.
+function myRecentPlaces(){
+  const ids = [];
+  PLACES.filter(pl => pl.createdBy === 'me').forEach(pl => ids.push(pl.id));
+  PLANS.filter(p => p.placeId && (p.hostId === 'me' || state.joined.has(p.id))).forEach(p => { if (!ids.includes(p.placeId)) ids.push(p.placeId); });
+  return ids.map(getPlace).filter(pl => pl && !pl.secret).slice(0, 5);
+}
+function searchPlaces(q){
+  const n = normTxt(q).trim(); if (!n) return [];
+  return PLACES.filter(pl => !pl.secret && [pl.name, pl.city, pl.address, pl.hashtag].some(f => normTxt(f).includes(n))).slice(0, 8);
+}
+function openPlacePicker(){
+  showOverlay('ov-sheet', `<div class="sheet-bg" onclick="closeOverlay()"></div><div class="sheet ppsheet" role="dialog" aria-label="Elegir lugar">
+    <div class="sheet-h"><span>¿Dónde es el plan?</span><button class="sv-x" onclick="closeOverlay()" aria-label="Cerrar">${ico('close')}</button></div>
+    <div class="pp-search">${ico('search')}<input id="pp-q" type="search" autocomplete="off" placeholder="Nombre del sitio, calle o ciudad" oninput="renderPlaceResults()" /></div>
+    <div class="sheet-list" id="pp-res">${placeResultsHtml('')}</div></div>`);
+  const q = document.getElementById('pp-q'); if (q && q.focus) q.focus();
+}
+function placeRow(pl){
+  return `<button class="pp-row" onclick="pickPlace('${pl.id}')">${ico('pin')}<span class="pp-tx"><b>${escapeHtml(pl.name)}</b><span>${escapeHtml(placeSub(pl))}</span></span></button>`;
+}
+function placeResultsHtml(q){
+  const t = String(q || '').trim();
+  if (!t){
+    const mine = myRecentPlaces(), rest = PLACES.filter(pl => !pl.secret && !mine.includes(pl)).slice(0, 6);
+    return (mine.length ? `<h3 class="pp-h">Usados por ti</h3>${mine.map(placeRow).join('')}` : '')
+      + `<h3 class="pp-h">Otros sitios</h3>${rest.map(placeRow).join('')}<p class="pp-note">Escribe para buscar entre todos los sitios. Si no está, lo puedes añadir.</p>`;
+  }
+  const found = searchPlaces(t), exact = found.some(pl => normTxt(pl.name) === normTxt(t));
+  return (found.length ? found.map(placeRow).join('') : `<p class="pp-note">No hay ningún sitio que coincida con «${escapeHtml(t)}».</p>`)
+    + (exact ? '' : `<button class="pp-row pp-add" onclick="newPlaceForm()">${ico('plus')}<span class="pp-tx"><b>Añadir «${escapeHtml(t)}»</b><span>Es un sitio nuevo: pon la dirección</span></span></button>`);
+}
+function renderPlaceResults(){
+  const box = document.getElementById('pp-res'); if (box) box.innerHTML = placeResultsHtml(val('pp-q'));
+}
+function pickPlace(id){
+  state.draft.placeId = id;
+  const inp = document.getElementById('f-place'); if (inp) inp.value = id;
+  const box = document.getElementById('place-pick'); if (box) box.innerHTML = placeChosenHtml(id);
+  const f = document.getElementById('place-field'); if (f && f.classList) f.classList.remove('invalid');
+  closeOverlay();
+  if (typeof showCreateStep === 'function' && state.cstep === 4) showCreateStep(4);   // el resumen, al día
+}
+function newPlaceForm(){
+  const name = String(val('pp-q') || '').trim();
+  const box = document.getElementById('pp-res'); if (!box) return;
+  box.innerHTML = `<div class="form pp-new">
+    <div class="field"><label for="np-name">Nombre del sitio</label><input id="np-name" maxlength="60" value="${escapeHtml(name)}" placeholder="Ej. Bar La Esquina" /></div>
+    <div class="field"><label for="np-addr">Dirección</label><input id="np-addr" maxlength="90" placeholder="Calle y número" /></div>
+    <div class="field"><label for="np-city">Ciudad</label><input id="np-city" maxlength="40" value="${escapeHtml(ME.city || 'Madrid')}" /></div>
+    <p class="hint">Se guarda para tus próximos planes. Quien vea el plan ve el nombre y la dirección.</p>
+    <button class="btn-primary" onclick="saveNewPlace()">${ico('check')} Usar este sitio</button>
+    <button class="link-btn pp-back" onclick="renderPlaceResults()">Volver a buscar</button></div>`;
+  const a = document.getElementById(name ? 'np-addr' : 'np-name'); if (a && a.focus) a.focus();
+}
+function saveNewPlace(){
+  const name = String(val('np-name') || '').trim(), address = String(val('np-addr') || '').trim(), city = String(val('np-city') || '').trim();
+  if (name.length < 2) return toast('Escribe el nombre del sitio');
+  if (address.length < 3) return toast('Escribe la dirección, para que la gente llegue');
+  if (!city) return toast('Escribe la ciudad');
+  const pl = { id:'lp' + Date.now(), name, address, city, kind:'publico', verified:false, category:(state.draft && state.draft.cat) || 'social',
+    hashtag:'', x: 20 + Math.round(Math.random() * 60), y: 25 + Math.round(Math.random() * 55), rating:0, createdBy:'me' };
+  PLACES.push(pl); saveState();
+  pickPlace(pl.id); toast('Sitio añadido');
+}
+
+
 /* =========================================================================
    Prototipo visual — Plannet (plan + net), la app de planes. Modo oscuro tipo Instagram, sin emojis.
    Vistas: feed, mapa, grupos, perfil, detalle + creación (plan/post/grupo),
@@ -7626,6 +7730,7 @@ function saveState(){
             trustedContacts: ME.trustedContacts, shareTrips: ME.shareTrips, safeCheck: ME.safeCheck, consents: ME.consents, consentLog: ME.consentLog, payouts: ME.payouts, planPresence: ME.planPresence, pinged: ME.pinged, calToken: ME.calToken, seenUpdates: ME.seenUpdates, remindersSent: ME.remindersSent, reminderPrefs: ME.reminderPrefs, adPrefs: ME.adPrefs, reco: ME.reco, recoLog: ME.recoLog, salesAlerts: ME.salesAlerts, salesSent: ME.salesSent },
       modActions: MOD_ACTIONS, adCampaigns: AD_CAMPAIGNS, userMod: USER_MOD, safety: SAFETY_EVENTS, payments: PAYMENTS, paymentMethods: PAYMENT_METHODS, ideas: IDEAS,
       extraProfiles: USERS.filter(u => u.managedBy === 'me'),
+      newPlaces: PLACES.filter(pl => pl.createdBy === 'me'),
       sets: { joined: [...state.joined], attended: [...state.attended], requested: [...state.requested], reconfirmed: [...state.reconfirmed] },
       notifications: NOTIFICATIONS,
     }));
@@ -7662,6 +7767,7 @@ function loadState(){
   if (Array.isArray(snap.adCampaigns)) AD_CAMPAIGNS.splice(0, AD_CAMPAIGNS.length, ...snap.adCampaigns);
   if (snap.userMod){ Object.keys(USER_MOD).forEach(k => delete USER_MOD[k]); Object.assign(USER_MOD, snap.userMod); }
   if (snap.me) Object.assign(ME, snap.me);
+  (snap.newPlaces || []).forEach(x => { if (!PLACES.some(pl => pl.id === x.id)) PLACES.push(x); });
   (snap.extraProfiles || []).forEach(x => { if (!USERS.some(u => u.id === x.id)) USERS.push(x); });
   if (snap.sets) {
     state.joined = new Set(snap.sets.joined || []);
@@ -8869,7 +8975,7 @@ function renderMapSheet(){
   const live = plans.find(p => amHere(p.id)), people = live ? peopleHere(live.id) : [];
   sheet.innerHTML = `
     <h3>${pl.secret?'Lugar por desvelar':escapeHtml(pl.name)} ${pl.verified?`<span class="vchk">${ico('check')}</span>`:''}</h3>
-    <div class="sub">${pl.kind==='negocio'?'Negocio verificado':'Lugar público'} · ${pl.city} · ${rating(pl.rating)} · ${pl.hashtag}</div>
+    <div class="sub">${[pl.createdBy==='me' ? 'Sitio añadido por ti' : (pl.kind==='negocio'?'Negocio verificado':'Lugar público'), pl.address, pl.city, pl.rating ? rating(pl.rating) : '', pl.hashtag].filter(Boolean).join(' · ')}</div>
     ${live ? `<div class="here-strip">${pingIcon('sm')}<span class="here-t"><b>Estás en ${escapeHtml(live.title)}</b><span>${people.length ? `Contigo, ${people.length} que puedes ver` : 'Aún no ves a nadie más'}</span></span>
       <span class="here-avs">${people.slice(0, 5).map(e => `<button class="avatar sm" onclick="go('u/${e.u.id}')" aria-label="Perfil de ${escapeHtml(e.u.name)}">${escapeHtml(e.u.initials || initials(e.u.name))}</button>`).join('')}</span>
       <button class="ph-btn sm" onclick="go('plan/${live.id}')">Ver</button></div>` : ''}
@@ -9704,8 +9810,8 @@ function planFormParts(d){
           <button data-v="online" class="${d.mode==='online'?'active':''}" onclick="setDraft('mode','online')">${ico('video')}<span>Videollamada</span></button></div></div>`,
     online: onlineFormFields(d),
     place: `<div class="field" id="place-field" ${d.mode==='online'?'hidden':''}><label for="f-place">Lugar</label>
-        ${friendly ? '' : `<div class="mini-map">${ico('map')} Selecciona en el mapa</div>`}
-        <select id="f-place"><option value="" ${pf.placeId?'':'selected'} disabled>Elige un lugar</option>${PLACES.map(pl=>`<option value="${pl.id}" ${pf.placeId===pl.id?'selected':''}>${pl.name} · ${pl.city}</option>`).join('')}</select></div>`,
+        ${friendly ? placeField(pf.placeId || d.placeId) : `<div class="mini-map">${ico('map')} Selecciona en el mapa</div>
+        <select id="f-place"><option value="" ${pf.placeId?'':'selected'} disabled>Elige un lugar</option>${PLACES.map(pl=>`<option value="${pl.id}" ${pf.placeId===pl.id?'selected':''}>${pl.name} · ${pl.city}</option>`).join('')}</select>`}</div>`,
     date: friendly ? whenPicker(pf.date) : `<div class="field"><label>Fecha y hora</label><input id="f-date" type="datetime-local" value="${escapeHtml(pf.date || '')}" /></div>`,
     size: `<div class="field" id="size-field" ${d.mode==='online'?'hidden':''}><label>Tamaño de grupo</label>
         <div class="iseg" id="d-size">${sizes.map(([v,l,n])=>`<button data-v="${v}" class="${d.size===v?'active':''}" onclick="setDraft('size','${v}')">${ico(n)}<span>${l}</span></button>`).join('')}</div></div>`,

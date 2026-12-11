@@ -255,7 +255,8 @@ Estética en modo oscuro tipo Instagram, minimalista, sin emojis (iconos SVG de 
    Ajustes por secciones, mapa con filtros, Notificaciones con texto, registro (fecha en
    desplegables, "Mostrar" contraseña) y videollamada (botones que dicen qué hacen). Con la
    opción de selectores, *Crear grupo* se elige tocando a cada persona y "Hacer admin" solo
-   sale en quien está dentro. Arranca con las recomendadas. Ver
+   sale en quien está dentro; y el lugar de un plan se busca (por nombre, calle o ciudad) y, si
+   no está, se añade con su dirección. Arranca con las recomendadas. Ver
    [`docs/revision-experiencia-2.md`](../docs/revision-experiencia-2.md).
 
 **Privacidad en planes pequeños:** por debajo de 10 asistentes solo se cuentan los

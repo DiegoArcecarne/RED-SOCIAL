@@ -203,6 +203,7 @@ function saveState(){
             trustedContacts: ME.trustedContacts, shareTrips: ME.shareTrips, safeCheck: ME.safeCheck, consents: ME.consents, consentLog: ME.consentLog, payouts: ME.payouts, planPresence: ME.planPresence, pinged: ME.pinged, calToken: ME.calToken, seenUpdates: ME.seenUpdates, remindersSent: ME.remindersSent, reminderPrefs: ME.reminderPrefs, adPrefs: ME.adPrefs, reco: ME.reco, recoLog: ME.recoLog, salesAlerts: ME.salesAlerts, salesSent: ME.salesSent },
       modActions: MOD_ACTIONS, adCampaigns: AD_CAMPAIGNS, userMod: USER_MOD, safety: SAFETY_EVENTS, payments: PAYMENTS, paymentMethods: PAYMENT_METHODS, ideas: IDEAS,
       extraProfiles: USERS.filter(u => u.managedBy === 'me'),
+      newPlaces: PLACES.filter(pl => pl.createdBy === 'me'),
       sets: { joined: [...state.joined], attended: [...state.attended], requested: [...state.requested], reconfirmed: [...state.reconfirmed] },
       notifications: NOTIFICATIONS,
     }));
@@ -239,6 +240,7 @@ function loadState(){
   if (Array.isArray(snap.adCampaigns)) AD_CAMPAIGNS.splice(0, AD_CAMPAIGNS.length, ...snap.adCampaigns);
   if (snap.userMod){ Object.keys(USER_MOD).forEach(k => delete USER_MOD[k]); Object.assign(USER_MOD, snap.userMod); }
   if (snap.me) Object.assign(ME, snap.me);
+  (snap.newPlaces || []).forEach(x => { if (!PLACES.some(pl => pl.id === x.id)) PLACES.push(x); });
   (snap.extraProfiles || []).forEach(x => { if (!USERS.some(u => u.id === x.id)) USERS.push(x); });
   if (snap.sets) {
     state.joined = new Set(snap.sets.joined || []);
@@ -1446,7 +1448,7 @@ function renderMapSheet(){
   const live = plans.find(p => amHere(p.id)), people = live ? peopleHere(live.id) : [];
   sheet.innerHTML = `
     <h3>${pl.secret?'Lugar por desvelar':escapeHtml(pl.name)} ${pl.verified?`<span class="vchk">${ico('check')}</span>`:''}</h3>
-    <div class="sub">${pl.kind==='negocio'?'Negocio verificado':'Lugar público'} · ${pl.city} · ${rating(pl.rating)} · ${pl.hashtag}</div>
+    <div class="sub">${[pl.createdBy==='me' ? 'Sitio añadido por ti' : (pl.kind==='negocio'?'Negocio verificado':'Lugar público'), pl.address, pl.city, pl.rating ? rating(pl.rating) : '', pl.hashtag].filter(Boolean).join(' · ')}</div>
     ${live ? `<div class="here-strip">${pingIcon('sm')}<span class="here-t"><b>Estás en ${escapeHtml(live.title)}</b><span>${people.length ? `Contigo, ${people.length} que puedes ver` : 'Aún no ves a nadie más'}</span></span>
       <span class="here-avs">${people.slice(0, 5).map(e => `<button class="avatar sm" onclick="go('u/${e.u.id}')" aria-label="Perfil de ${escapeHtml(e.u.name)}">${escapeHtml(e.u.initials || initials(e.u.name))}</button>`).join('')}</span>
       <button class="ph-btn sm" onclick="go('plan/${live.id}')">Ver</button></div>` : ''}
@@ -2281,8 +2283,8 @@ function planFormParts(d){
           <button data-v="online" class="${d.mode==='online'?'active':''}" onclick="setDraft('mode','online')">${ico('video')}<span>Videollamada</span></button></div></div>`,
     online: onlineFormFields(d),
     place: `<div class="field" id="place-field" ${d.mode==='online'?'hidden':''}><label for="f-place">Lugar</label>
-        ${friendly ? '' : `<div class="mini-map">${ico('map')} Selecciona en el mapa</div>`}
-        <select id="f-place"><option value="" ${pf.placeId?'':'selected'} disabled>Elige un lugar</option>${PLACES.map(pl=>`<option value="${pl.id}" ${pf.placeId===pl.id?'selected':''}>${pl.name} · ${pl.city}</option>`).join('')}</select></div>`,
+        ${friendly ? placeField(pf.placeId || d.placeId) : `<div class="mini-map">${ico('map')} Selecciona en el mapa</div>
+        <select id="f-place"><option value="" ${pf.placeId?'':'selected'} disabled>Elige un lugar</option>${PLACES.map(pl=>`<option value="${pl.id}" ${pf.placeId===pl.id?'selected':''}>${pl.name} · ${pl.city}</option>`).join('')}</select>`}</div>`,
     date: friendly ? whenPicker(pf.date) : `<div class="field"><label>Fecha y hora</label><input id="f-date" type="datetime-local" value="${escapeHtml(pf.date || '')}" /></div>`,
     size: `<div class="field" id="size-field" ${d.mode==='online'?'hidden':''}><label>Tamaño de grupo</label>
         <div class="iseg" id="d-size">${sizes.map(([v,l,n])=>`<button data-v="${v}" class="${d.size===v?'active':''}" onclick="setDraft('size','${v}')">${ico(n)}<span>${l}</span></button>`).join('')}</div></div>`,

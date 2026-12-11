@@ -417,3 +417,85 @@ function addShowPassword(root){
     b.setAttribute('aria-label', 'Mostrar la contraseña'); w.appendChild(b);
   });
 }
+
+
+/* ---------- Lugar del plan: buscador en vez de desplegable ----------
+   Un desplegable no sirve con miles de sitios ni deja añadir uno nuevo. Se busca por nombre,
+   ciudad o dirección; sin escribir salen los sitios que ya usaste; y si no está, se añade. */
+function placeField(id){
+  return `<input type="hidden" id="f-place" value="${escapeHtml(id || '')}" /><div id="place-pick">${placeChosenHtml(id)}</div>`;
+}
+function placeChosenHtml(id){
+  const pl = id ? getPlace(id) : null;
+  if (!pl) return `<button type="button" class="pp-btn" onclick="openPlacePicker()">${ico('search')}<span>Busca un sitio o una dirección</span></button>`;
+  return `<button type="button" class="pp-chosen" onclick="openPlacePicker()">${ico('pin')}<span class="pp-tx"><b>${escapeHtml(pl.name)}</b><span>${escapeHtml(placeSub(pl))}</span></span><span class="pp-chg">Cambiar</span></button>`;
+}
+function placeSub(pl){
+  return [pl.address, pl.city].filter(Boolean).join(', ') + ' · ' + (pl.createdBy === 'me' ? 'Sitio añadido por ti' : (pl.kind === 'negocio' ? 'Local verificado' : 'Lugar público'));
+}
+const normTxt = t => String(t || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+// Sitios donde ya has organizado o al que te apuntaste: los primeros que salen sin escribir.
+function myRecentPlaces(){
+  const ids = [];
+  PLACES.filter(pl => pl.createdBy === 'me').forEach(pl => ids.push(pl.id));
+  PLANS.filter(p => p.placeId && (p.hostId === 'me' || state.joined.has(p.id))).forEach(p => { if (!ids.includes(p.placeId)) ids.push(p.placeId); });
+  return ids.map(getPlace).filter(pl => pl && !pl.secret).slice(0, 5);
+}
+function searchPlaces(q){
+  const n = normTxt(q).trim(); if (!n) return [];
+  return PLACES.filter(pl => !pl.secret && [pl.name, pl.city, pl.address, pl.hashtag].some(f => normTxt(f).includes(n))).slice(0, 8);
+}
+function openPlacePicker(){
+  showOverlay('ov-sheet', `<div class="sheet-bg" onclick="closeOverlay()"></div><div class="sheet ppsheet" role="dialog" aria-label="Elegir lugar">
+    <div class="sheet-h"><span>¿Dónde es el plan?</span><button class="sv-x" onclick="closeOverlay()" aria-label="Cerrar">${ico('close')}</button></div>
+    <div class="pp-search">${ico('search')}<input id="pp-q" type="search" autocomplete="off" placeholder="Nombre del sitio, calle o ciudad" oninput="renderPlaceResults()" /></div>
+    <div class="sheet-list" id="pp-res">${placeResultsHtml('')}</div></div>`);
+  const q = document.getElementById('pp-q'); if (q && q.focus) q.focus();
+}
+function placeRow(pl){
+  return `<button class="pp-row" onclick="pickPlace('${pl.id}')">${ico('pin')}<span class="pp-tx"><b>${escapeHtml(pl.name)}</b><span>${escapeHtml(placeSub(pl))}</span></span></button>`;
+}
+function placeResultsHtml(q){
+  const t = String(q || '').trim();
+  if (!t){
+    const mine = myRecentPlaces(), rest = PLACES.filter(pl => !pl.secret && !mine.includes(pl)).slice(0, 6);
+    return (mine.length ? `<h3 class="pp-h">Usados por ti</h3>${mine.map(placeRow).join('')}` : '')
+      + `<h3 class="pp-h">Otros sitios</h3>${rest.map(placeRow).join('')}<p class="pp-note">Escribe para buscar entre todos los sitios. Si no está, lo puedes añadir.</p>`;
+  }
+  const found = searchPlaces(t), exact = found.some(pl => normTxt(pl.name) === normTxt(t));
+  return (found.length ? found.map(placeRow).join('') : `<p class="pp-note">No hay ningún sitio que coincida con «${escapeHtml(t)}».</p>`)
+    + (exact ? '' : `<button class="pp-row pp-add" onclick="newPlaceForm()">${ico('plus')}<span class="pp-tx"><b>Añadir «${escapeHtml(t)}»</b><span>Es un sitio nuevo: pon la dirección</span></span></button>`);
+}
+function renderPlaceResults(){
+  const box = document.getElementById('pp-res'); if (box) box.innerHTML = placeResultsHtml(val('pp-q'));
+}
+function pickPlace(id){
+  state.draft.placeId = id;
+  const inp = document.getElementById('f-place'); if (inp) inp.value = id;
+  const box = document.getElementById('place-pick'); if (box) box.innerHTML = placeChosenHtml(id);
+  const f = document.getElementById('place-field'); if (f && f.classList) f.classList.remove('invalid');
+  closeOverlay();
+  if (typeof showCreateStep === 'function' && state.cstep === 4) showCreateStep(4);   // el resumen, al día
+}
+function newPlaceForm(){
+  const name = String(val('pp-q') || '').trim();
+  const box = document.getElementById('pp-res'); if (!box) return;
+  box.innerHTML = `<div class="form pp-new">
+    <div class="field"><label for="np-name">Nombre del sitio</label><input id="np-name" maxlength="60" value="${escapeHtml(name)}" placeholder="Ej. Bar La Esquina" /></div>
+    <div class="field"><label for="np-addr">Dirección</label><input id="np-addr" maxlength="90" placeholder="Calle y número" /></div>
+    <div class="field"><label for="np-city">Ciudad</label><input id="np-city" maxlength="40" value="${escapeHtml(ME.city || 'Madrid')}" /></div>
+    <p class="hint">Se guarda para tus próximos planes. Quien vea el plan ve el nombre y la dirección.</p>
+    <button class="btn-primary" onclick="saveNewPlace()">${ico('check')} Usar este sitio</button>
+    <button class="link-btn pp-back" onclick="renderPlaceResults()">Volver a buscar</button></div>`;
+  const a = document.getElementById(name ? 'np-addr' : 'np-name'); if (a && a.focus) a.focus();
+}
+function saveNewPlace(){
+  const name = String(val('np-name') || '').trim(), address = String(val('np-addr') || '').trim(), city = String(val('np-city') || '').trim();
+  if (name.length < 2) return toast('Escribe el nombre del sitio');
+  if (address.length < 3) return toast('Escribe la dirección, para que la gente llegue');
+  if (!city) return toast('Escribe la ciudad');
+  const pl = { id:'lp' + Date.now(), name, address, city, kind:'publico', verified:false, category:(state.draft && state.draft.cat) || 'social',
+    hashtag:'', x: 20 + Math.round(Math.random() * 60), y: 25 + Math.round(Math.random() * 55), rating:0, createdBy:'me' };
+  PLACES.push(pl); saveState();
+  pickPlace(pl.id); toast('Sitio añadido');
+}

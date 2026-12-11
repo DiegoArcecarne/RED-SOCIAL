@@ -1602,3 +1602,25 @@ body.ux-sel-a,body.ux-sel-b{--ink-dim:#8d8d95}
 .gp-role .ico svg{width:13px;height:13px}
 .page-body.form > .pay-note{margin-bottom:16px}
 .ux-sel-a .adm-kpis span,.ux-sel-b .adm-kpis span,.ux-sel-a .adm-kpis em,.ux-sel-b .adm-kpis em,.ux-sel-a .pay-kpis span,.ux-sel-b .pay-kpis span,.ux-sel-a .adm-docs span,.ux-sel-b .adm-docs span,.ux-sel-a .adm-table th,.ux-sel-b .adm-table th{font-size:12.5px}
+
+/* Lugar del plan: buscador con "Añadir" (opción de crear plan A y B) */
+.pp-btn,.pp-chosen{width:100%;display:flex;align-items:center;gap:10px;min-height:52px;padding:10px 14px;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;color:var(--ink-soft);font:inherit;font-size:15px;text-align:left;cursor:pointer}
+.pp-chosen{color:var(--ink)}
+.pp-btn .ico svg,.pp-chosen .ico svg,.pp-row .ico svg{width:18px;height:18px}
+.pp-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.pp-tx b{font-size:15px;font-weight:600;color:var(--ink)}
+.pp-tx span{font-size:13px;color:var(--ink-soft);line-height:1.35}
+.pp-chg{font-size:13.5px;font-weight:600;color:var(--accent);flex:none}
+.ppsheet{height:86vh;display:flex;flex-direction:column}
+.ppsheet .sheet-list{flex:1;overflow-y:auto}
+.pp-search{display:flex;align-items:center;gap:8px;margin:4px 16px 8px;padding:0 12px;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;color:var(--ink-soft)}
+.pp-search input{flex:1;min-width:0;height:46px;background:none;border:none;outline:none;color:var(--ink);font:inherit;font-size:16px}
+.pp-h{font-size:13px;font-weight:600;color:var(--ink-soft);margin:12px 0 2px}
+.pp-row{width:100%;display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 0;background:none;border:none;border-bottom:1px solid var(--line);color:var(--ink-soft);font:inherit;text-align:left;cursor:pointer}
+.pp-add{color:var(--accent);border-bottom:none}
+.pp-add .pp-tx b{color:var(--accent)}
+.pp-note{font-size:13px;color:var(--ink-soft);line-height:1.45;margin:12px 0}
+.pp-new{padding-top:6px}
+.pp-new .btn-primary{width:100%;margin-top:6px}
+.pp-back{display:block;margin:12px auto 0}
+.pp-new .hint{font-size:13px;color:var(--ink-soft);line-height:1.45;margin:2px 0 10px}

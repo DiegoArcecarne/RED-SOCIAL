@@ -1875,6 +1875,23 @@ ox.run(`setMember('${oxU}', "admin")`); check('crear grupo: "Hacer admin" cambia
 ox.run(`setMember('${oxU}', undefined)`); check('crear grupo: tocar otra vez lo quita', ox.run(`state.draftMembers['${oxU}']`) === undefined);
 ox.nav('solicitudes'); check('solicitudes sin plan: aviso en vez de error', ox.html('view-page').includes('Abre las solicitudes desde la ficha de tu plan'));
 
+ox.nav('crear-plan'); h = ox.html('view-page'); rendered += h;
+check('lugar: buscador en vez de desplegable de todos los sitios', h.includes('Busca un sitio o una dirección') && !h.includes('<select id="f-place"') && h.includes('type="hidden" id="f-place"'));
+ox.run('openPlacePicker()'); h = ox.html('overlay'); rendered += h;
+check('lugar: sin escribir salen tus sitios y otros, con la pista para buscar', h.includes('¿Dónde es el plan?') && h.includes('Otros sitios') && h.includes('Si no está, lo puedes añadir'));
+ox.run('document.getElementById("pp-q").value = "retiro"; renderPlaceResults()'); h = ox.html('pp-res');
+check('lugar: busca sin tildes ni mayúsculas', h.includes('Parque del Retiro') && !h.includes('Azotea Círculo') && ox.run('searchPlaces("CIRCULO").length') === 1);
+ox.run('document.getElementById("pp-q").value = "Bar La Esquina"; renderPlaceResults()'); h = ox.html('pp-res');
+check('lugar: si no está, se ofrece añadirlo', h.includes('No hay ningún sitio que coincida') && h.includes('Añadir «Bar La Esquina»'));
+ox.run('newPlaceForm()'); h = ox.html('pp-res'); rendered += h;
+check('lugar nuevo: nombre ya escrito, dirección y ciudad', h.includes('value="Bar La Esquina"') && h.includes('id="np-addr"') && h.includes('id="np-city"'));
+const oxPl = ox.run('PLACES.length'); set(ox, 'np-name', 'Bar La Esquina'); set(ox, 'np-city', 'Madrid'); ox.run('saveNewPlace()');
+check('lugar nuevo: sin dirección no se guarda', ox.run('PLACES.length') === oxPl);
+set(ox, 'np-addr', 'Calle Mayor 3'); ox.run('saveNewPlace()');
+check('lugar nuevo: se guarda, queda elegido en el plan y se recuerda', ox.run('PLACES.length') === oxPl + 1 && ox.run('getPlace(document.getElementById("f-place").value).name') === 'Bar La Esquina' && ox.html('place-pick').includes('Calle Mayor 3, ') && createEnv(oxs, { ux: 'rec' }).run('PLACES.some(p => p.name === "Bar La Esquina")'));
+check('lugar: el sitio añadido sale el primero en "Usados por ti"', /Usados por ti<\/h3><button class="pp-row"[^>]*>.*?Bar La Esquina/.test(ox.run('placeResultsHtml("")')));
+ox.run('pickPlace("debod")'); check('lugar: elegir uno de la lista lo pone en el plan', ox.run('val("f-place")') === 'debod' && ox.html('place-pick').includes('Templo de Debod') && ox.html('place-pick').includes('Cambiar'));
+
 ox.run('setAllUx("ahora")'); check('"Todo como ahora" vuelve a la versión de antes y se recuerda', createEnv(oxs, { ux: 'rec' }).run('UX_AREAS.every(a => uxOpt(a.k) === "ahora")'));
 
 // --- Web instalable (PWA) ---

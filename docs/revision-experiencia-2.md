@@ -76,6 +76,32 @@ Arreglos que van con las opciones A y B (no con "Como ahora"):
 - Texto que no cabe en un selector pasa a dos líneas en vez de salirse (punto 13).
 - `--ink-dim` sube de `#6c6c73` a `#8d8d95` para que el texto secundario se lea sobre negro.
 
+## Lugar del plan: buscador en vez de desplegable
+
+Al crear un plan, el lugar se elegía en un desplegable con todos los sitios. Con ocho sitios
+funciona; con miles es imposible, y si el sitio no estaba no había forma de seguir.
+
+Con las opciones A y B de *Crear plan*:
+
+- El campo *Lugar* es un botón "Busca un sitio o una dirección" que abre una hoja con un
+  buscador. Busca por nombre, calle, ciudad o hashtag, sin importar tildes ni mayúsculas, y
+  enseña como mucho 8 resultados.
+- Sin escribir nada salen primero los sitios que ya usaste (donde organizaste o te apuntaste
+  y los que añadiste) y después otros.
+- Si lo que escribes no coincide con ningún sitio, la última fila es "Añadir «lo escrito»":
+  pide nombre (ya relleno), dirección y ciudad (la tuya), y el sitio queda elegido en el plan
+  y guardado para los siguientes. Sin dirección no se guarda.
+- El sitio elegido se ve con nombre, dirección y ciudad, y un "Cambiar".
+
+**Para el servidor:** la búsqueda no puede ir en el móvil. Hace falta
+`GET /lugares?q=&cerca=lat,lng` que busque por texto (sin tildes) y ordene por cercanía, con
+un límite de resultados, y `POST /lugares` para un sitio nuevo con nombre, dirección y
+ciudad. El servidor geocodifica la dirección para ponerlo en el mapa, comprueba si ya existe
+uno igual a pocos metros (y propone ese en vez de duplicarlo) y le pasa los filtros de
+contenido al nombre. Un sitio creado por alguien queda `creado_por` esa persona y puede
+reclamarlo después su negocio. Lugar nuevo en `docs/modelo-datos.md`: dirección, ciudad,
+`creado_por` y `estado`.
+
 ## Pantallas revisadas sin opción propia
 
 Recorridas una a una con las opciones recomendadas. Sus problemas eran los generales
