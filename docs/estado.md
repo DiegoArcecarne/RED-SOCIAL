@@ -45,7 +45,7 @@ bloque.
 | Revisión de experiencia, bloque 4: crear y cuenta (mirar sin cuenta, alta corta) | #47 | `docs/revision-experiencia.md` |
 | Videollamadas: con cuenta basta, sin verificar la identidad | #48 | `docs/videollamadas.md` |
 | A quién seguir, arriba de Publicaciones | #50 | `docs/social.md` |
-| Revisión de experiencia 2: opciones de selectores, filtros, tarjetas, crear plan y menús | (este PR) | `docs/revision-experiencia-2.md` |
+| Revisión de experiencia 2: opciones de selectores, filtros, tarjetas, crear plan y menús | #51 | `docs/revision-experiencia-2.md` |
 
 ## Pendiente
 
