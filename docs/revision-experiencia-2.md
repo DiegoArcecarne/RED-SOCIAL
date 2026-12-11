@@ -33,6 +33,11 @@ de opciones sale de la app.
 | 17 | Mapa | Sin filtros; abajo, cuatro planes cualquiera. | Enseña lugares, no los planes que buscas. |
 | 18 | Notificaciones | Calendario y engranaje sin texto arriba. | El engranaje puede ser ajustes generales o de avisos. |
 | 19 | Pestañas del perfil | Icono y texto de 11 px (Publicado, Vividos, Reseñas...). | Igual que las de Descubrir (punto 4). |
+| 20 | Registro ▸ Antes de empezar | Fecha de nacimiento con el calendario del sistema (`mm/dd/yyyy`). | Para una fecha de hace 30 años hay que retroceder mes a mes. |
+| 21 | Registro y entrar | Las contraseñas no se pueden ver. | Un error al escribirla se descubre al fallar. |
+| 22 | Alta | El avance son dos rayas sin texto. | No se sabe cuánto queda. |
+| 23 | Videollamada | "Salir" es una X roja; Micro, Cámara y Mano no dicen si están encendidos. | Una X suele cerrar sin consecuencias; aquí te saca de la llamada. |
+| 24 | Lanzar una chispa | Temas y "Cuándo" en filas con desplazamiento lateral. | Igual que el punto 11. |
 
 ## Opciones para elegir
 
@@ -51,6 +56,8 @@ ahora" vuelve a la versión anterior para comparar.
 | Ajustes | Una lista larga | **Por secciones**: Cuenta, Privacidad, Seguridad, General y Prototipo, cada una con lo que contiene | — | A |
 | Mapa | Sin filtros | **Con filtros**: los atajos de Descubrir y el botón Filtros; lugares sin planes que encajen, atenuados; abajo, todos los que encajan y cuántos son | — | A |
 | Notificaciones | Iconos sueltos | **Con texto**: "Agenda" y "Avisos" | — | A |
+| Registro y acceso | Calendario, contraseñas ocultas, rayas | **Más claro**: día, mes y año en desplegables; "Mostrar" en cada contraseña; "Paso 1 de 2" | — | A |
+| Videollamada | X roja y botones sin estado | **Botones que dicen qué hacen**: Salir con su icono; Silenciar / Activar micro, Apagar / Encender cámara, Pedir turno / Bajar la mano; el aviso de "Estás mirando", en un recuadro legible | — | A |
 
 Las pestañas del perfil siguen la opción de las pestañas de Descubrir. Los filtros son los
 mismos en Descubrir y en el Mapa: lo que se pone en uno vale para el otro.
@@ -71,9 +78,28 @@ Arreglos que van con las opciones A y B (no con "Como ahora"):
 
 ## Pantallas revisadas sin opción propia
 
-Perfil (propio y ajeno), Mensajes, Grupos, Chispas, Buscar y Agenda: sus problemas eran los
-de los selectores, las pestañas y los títulos en mayúsculas, y se arreglan con esas opciones.
-Comprobado a 390 px con las recomendadas: sin scroll horizontal ni errores.
+Recorridas una a una con las opciones recomendadas. Sus problemas eran los generales
+(selectores, pestañas, títulos en mayúsculas, chips en fila lateral) y quedan resueltos con
+esas opciones; no tienen otro fallo que justifique una alternativa:
+
+| Pantalla | Veredicto |
+|---|---|
+| Perfil propio y ajeno | Pestañas con texto (opción de pestañas); filtro Todo / De planes / Tu vida, legible. |
+| Mensajes | Chats, Planes y Solicitudes con lo elegido visible (opción de selectores). |
+| Chat | Burbujas, plan compartido y caja de mensaje como en cualquier app de mensajería. |
+| Grupos y grupo | Lista y ficha del grupo claras; roles con su etiqueta. |
+| Chispas y chispa | "Me apunto", "Quizás" y "Escribir" con texto; condiciones de la chispa explicadas abajo. |
+| Lanzar una chispa | Temas y cuándo, ya en varias filas (punto 24). |
+| Nueva publicación | Selectores con lo elegido visible y vista previa grande. |
+| Buscar | Pestañas Todo, Personas, Planes y Temas con su número. |
+| Agenda | Día, Semana, Mes y Año legibles; leyenda de colores con texto. |
+| Bienvenida y código | Botones grandes, una acción principal por pantalla. |
+
+Comprobado a 390 px: sin scroll horizontal ni errores en ninguna.
+
+## Pendiente para después de elegir
+
+- Dejar solo lo elegido, quitar `opciones.js` y el botón flotante.
 
 ## Pendiente para después de elegir
 

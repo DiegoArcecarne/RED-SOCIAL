@@ -61,6 +61,16 @@ const UX_AREAS = [
       ['ahora','Como ahora','Un calendario y un engranaje, sin texto.'],
       ['a','Con texto','"Agenda" y "Avisos", con su icono.'],
     ], rec:'a', why:'Un engranaje en Notificaciones puede ser Ajustes generales o de avisos. Con la palabra no hay que adivinar.' },
+  { k:'registro', t:'Registro y acceso', go:'opciones', where:'Crear cuenta, entrar y los dos pasos del alta (pruébalo cerrando sesión en Ajustes)',
+    opts:[
+      ['ahora','Como ahora','Fecha de nacimiento con el calendario del sistema; contraseñas sin poder verlas; el avance del alta, dos rayas.'],
+      ['a','Más claro','Fecha de nacimiento con tres desplegables (día, mes, año); botón "Mostrar" en cada contraseña; "Paso 1 de 2" escrito.'],
+    ], rec:'a', why:'Para una fecha de hace 30 años, el calendario obliga a retroceder mes a mes. Y sin ver la contraseña, un error al escribirla se descubre tarde.' },
+  { k:'sala', t:'Videollamada', go:'opciones', where:'La sala de un plan por videollamada (el debate o el ajedrez, desde Descubrir)',
+    opts:[
+      ['ahora','Como ahora','Salir es una X roja; los botones dicen Micro, Cámara y Mano, estén como estén.'],
+      ['a','Botones que dicen qué hacen','Salir con el icono de salir; cada botón dice lo que pasa al tocarlo: Silenciar o Activar micro, Apagar o Encender cámara, Pedir turno o Bajar la mano.'],
+    ], rec:'a', why:'Una X suele cerrar algo sin consecuencias; aquí te saca de la llamada. Y "Micro" no dice si está encendido o apagado: las apps de llamadas ponen el verbo.' },
 ];
 
 const UX_KEY = 'planes-ux';
@@ -380,3 +390,30 @@ function mapFiltersHtml(){
 }
 function toggleMapFilter(k, v){ state[k] = state[k] === v ? FILTER_DEF[k] : v; renderMap(); }
 function mapPlaceDim(pl){ return uxOpt('mapa') === 'a' && !filteredPlans().some(p => p.placeId === pl.id); }
+
+/* ---------- registro: fecha de nacimiento con desplegables y contraseñas visibles ---------- */
+function birthPicker(pre){
+  const [y, m, d] = String(pre || '').split('-');
+  const meses = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+  const top = new Date().getFullYear() - 18, years = []; for (let k = top; k >= top - 82; k--) years.push(k);
+  const opt = (v, l, cur) => `<option value="${v}" ${String(cur) === String(v) ? 'selected' : ''}>${l}</option>`;
+  return `<div class="field"><label>Fecha de nacimiento</label><input id="f-birth" type="hidden" value="${escapeHtml(pre || '')}" />
+    <div class="bd-row">
+      <select id="f-bd" aria-label="Día" onchange="syncBirth()"><option value="">Día</option>${Array.from({ length: 31 }, (_, i) => opt(String(i + 1).padStart(2, '0'), i + 1, d)).join('')}</select>
+      <select id="f-bm" aria-label="Mes" onchange="syncBirth()"><option value="">Mes</option>${meses.map((l, i) => opt(String(i + 1).padStart(2, '0'), l, m)).join('')}</select>
+      <select id="f-by" aria-label="Año" onchange="syncBirth()"><option value="">Año</option>${years.map(k => opt(k, k, y)).join('')}</select>
+    </div></div>`;
+}
+function syncBirth(){
+  const d = val('f-bd'), m = val('f-bm'), y = val('f-by'), f = document.getElementById('f-birth');
+  if (f) f.value = d && m && y ? `${y}-${m}-${d}` : '';
+}
+function addShowPassword(root){
+  (root.querySelectorAll ? root.querySelectorAll('input[type="password"]') : []).forEach(inp => {
+    if (!inp.parentNode || inp.dataset.pw) return; inp.dataset.pw = '1';
+    const w = document.createElement('div'); w.className = 'pw-wrap'; inp.parentNode.insertBefore(w, inp); w.appendChild(inp);
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'pw-show'; b.textContent = 'Mostrar';
+    b.onclick = () => { const on = inp.type === 'password'; inp.type = on ? 'text' : 'password'; b.textContent = on ? 'Ocultar' : 'Mostrar'; b.setAttribute('aria-pressed', String(on)); };
+    b.setAttribute('aria-label', 'Mostrar la contraseña'); w.appendChild(b);
+  });
+}

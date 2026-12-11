@@ -48,7 +48,7 @@ function createEnv(store, opts = {}) {
   // Por defecto se entra con la cuenta de demostración; { sinSesion: true } arranca en la bienvenida.
   if (!opts.sinSesion && !('planes-sesion' in store)) store['planes-sesion'] = 'demo';
   // Las pruebas de siempre describen la app "como ahora"; las opciones de diseño se prueban aparte ({ ux: 'rec' }).
-  if (opts.ux !== 'rec' && !('planes-ux' in store)) store['planes-ux'] = JSON.stringify({ sel:'ahora', tabs:'ahora', filtros:'ahora', tarjetas:'ahora', crear:'ahora', menus:'ahora', ficha:'ahora', ajustes:'ahora', mapa:'ahora', notif:'ahora' });
+  if (opts.ux !== 'rec' && !('planes-ux' in store)) store['planes-ux'] = JSON.stringify({ sel:'ahora', tabs:'ahora', filtros:'ahora', tarjetas:'ahora', crear:'ahora', menus:'ahora', ficha:'ahora', ajustes:'ahora', mapa:'ahora', notif:'ahora', registro:'ahora', sala:'ahora' });
   const reg = {};
   const audio = { notes: 0 };
   const ctx = {
@@ -1808,7 +1808,7 @@ check('sin cuenta: se ven las sugerencias y seguir pide la cuenta', sgg.html('fe
 const oxs = {}; const ox = createEnv(oxs, { ux: 'rec' });
 check('opciones: sin elegir nada, salen las recomendadas', ox.run('UX_AREAS.every(a => uxOpt(a.k) === a.rec)') && ox.run('uxOpt("filtros")') === 'b' && ox.run('uxOpt("crear")') === 'a');
 ox.nav('opciones'); h = ox.html('view-page'); rendered += h;
-check('opciones: pantalla con cada zona, sus opciones y la recomendada', ox.run('UX_AREAS.length') === 10 && ['Selectores, chips y textos', 'Filtros de Descubrir', 'Tarjetas de planes', 'Crear plan', 'Menús de acciones', 'Ficha del plan', 'Ajustes', 'Mapa', 'Notificaciones'].every(t => h.includes(t)) && count(h, /Recomendada/g) === 10 && count(h, /role="radio"/g) === 25);
+check('opciones: pantalla con cada zona, sus opciones y la recomendada', ox.run('UX_AREAS.length') === 12 && ['Selectores, chips y textos', 'Filtros de Descubrir', 'Tarjetas de planes', 'Crear plan', 'Menús de acciones', 'Ficha del plan', 'Ajustes', 'Mapa', 'Notificaciones', 'Registro y acceso', 'Videollamada'].every(t => h.includes(t)) && count(h, /Recomendada/g) === 12 && count(h, /role="radio"/g) === 29);
 ox.nav('feed'); h = ox.html('feed-list'); rendered += h;
 const oxFeed = ox.run('filteredPlans().length');
 check('tarjetas A: dos columnas con cuándo, título, lugar y precio debajo de la foto', h.includes('class="pgrid"') && count(h, /class="pcard"/g) === oxFeed && h.includes('Vermutería Victoria') && h.includes('>Gratis · ') && !h.includes('class="cell '));
@@ -1856,6 +1856,14 @@ check('mapa con filtros: atajos, botón Filtros y todos los planes que encajan',
 ox.run('toggleMapFilter("price", "pago")'); h = ox.html('map-sheet') + ox.html('map');
 check('filtrar en el mapa atenúa los lugares sin planes que encajen', ox.run('state.price') === 'pago' && h.includes(' dim') && count(h, /class="mini-plan"/g) === ox.run('filteredPlans().length'));
 ox.run('clearFilters()');
+const oxa = createEnv({}, { sinSesion: true, ux: 'rec' }); oxa.run('showAuth("edad", {})'); h = oxa.html('auth'); rendered += h;
+check('registro: fecha de nacimiento con día, mes y año', h.includes('id="f-bd"') && h.includes('id="f-bm"') && h.includes('id="f-by"') && h.includes('>abril<') && !h.includes('type="date"'));
+set(oxa, 'f-bd', '07'); set(oxa, 'f-bm', '03'); set(oxa, 'f-by', '1990'); oxa.run('syncBirth()');
+check('los tres desplegables forman la fecha', oxa.run('val("f-birth")') === '1990-03-07' && oxa.run('ageFrom(val("f-birth"))') >= 18);
+oxa.run('showAuth("perfil", {})'); check('el alta dice "Paso 1 de 2"', oxa.html('auth').includes('Paso 1 de 2'));
+const oxv = createEnv({}, { ux: 'rec' }); const oxCall = oxv.run('PLANS.find(p => p.online && callLive(p)).id');
+oxv.nav('sala/' + oxCall); h = oxv.html('view-page'); rendered += h;
+check('videollamada: salir con su icono y el texto de la sala legible', h.includes('Salir de la llamada') && h.includes('Salir</span>') && !/rb end[^>]*>\s*<i class="ico"><svg viewBox="0 0 24 24"><path d="M6 6l12 12/.test(h));
 ox.nav('notificaciones'); h = ox.html('view-page'); rendered += h;
 check('notificaciones: botones con texto (Agenda y Avisos)', h.includes('class="pb-txt"') && h.includes('Agenda</button>') && h.includes('Avisos</button>'));
 

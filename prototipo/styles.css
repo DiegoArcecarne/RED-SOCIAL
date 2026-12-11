@@ -1568,3 +1568,15 @@ body.ux-sel-a,body.ux-sel-b{--ink-dim:#8d8d95}
 :is(.ux-tabs-a,.ux-tabs-b) .prof-tabs button .ico{display:none}
 :is(.ux-tabs-a,.ux-tabs-b) .prof-tabs button{font-size:13.5px;padding:14px 2px;color:var(--ink-soft)}
 :is(.ux-tabs-a,.ux-tabs-b) .prof-tabs button.active{color:var(--ink)}
+/* --- Registro más claro --- */
+.bd-row{display:grid;grid-template-columns:.8fr 1.4fr 1fr;gap:8px}
+.pw-wrap{position:relative}
+.pw-wrap input{padding-right:84px}
+.pw-show{position:absolute;right:6px;top:50%;transform:translateY(-50%);min-height:38px;padding:0 12px;border:none;border-radius:9px;background:var(--surface-3);color:var(--ink);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.au-stepl{font-size:13px;font-weight:700;color:var(--ink-soft);margin-right:8px}
+/* --- Videollamada: textos de los botones legibles --- */
+.ux-sala-a .rb{font-size:12px;min-width:66px;text-align:center}
+.ux-sala-a .call-role{font-size:13.5px;color:var(--ink);background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:9px 11px}
+/* --- Formularios: los chips en varias filas, todos a la vista (A y B) --- */
+:is(.ux-sel-a,.ux-sel-b) .form .chips{flex-wrap:wrap;overflow:visible}
+.au-steps{align-items:center}

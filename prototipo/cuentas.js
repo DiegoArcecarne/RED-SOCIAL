@@ -121,7 +121,7 @@ const ONBOARDING = ['perfil','intereses'];   // registro corto: lo demás, cuand
 function authHead(title, back, sub){
   const i = ONBOARDING.indexOf(state.auth.step);
   return `<div class="au-top">${back ? `<button class="pb-back" onclick="${back}" aria-label="Atrás">${ico('chevL')}</button>` : '<span></span>'}
-    ${i >= 0 ? `<div class="au-steps" aria-label="Paso ${i+1} de ${ONBOARDING.length}">${ONBOARDING.map((_, k) => `<i class="${k <= i ? 'on' : ''}"></i>`).join('')}</div>` : '<span class="au-brand">Plannet</span>'}
+    ${i >= 0 ? `<div class="au-steps" aria-label="Paso ${i+1} de ${ONBOARDING.length}">${uxOpt('registro') === 'a' ? `<span class="au-stepl">Paso ${i+1} de ${ONBOARDING.length}</span>` : ''}${ONBOARDING.map((_, k) => `<i class="${k <= i ? 'on' : ''}"></i>`).join('')}</div>` : '<span class="au-brand">Plannet</span>'}
     <span style="width:34px"></span></div>
     <h2 class="au-h">${title}</h2>${sub ? `<p class="au-sub">${sub}</p>` : ''}
     ${state.auth.err ? `<p class="au-err" role="alert">${ico('alert')} ${escapeHtml(state.auth.err)}</p>` : ''}`;
@@ -133,6 +133,7 @@ function renderAuth(){
     entrar: auLogin, recuperar: auRecover, 'nueva-clave': auNewPass, perfil: auProfile, intereses: auInterests,
   }[s];
   el.innerHTML = `<div class="au">${R ? R(d) : ''}</div>`;
+  if (uxOpt('registro') === 'a') addShowPassword(el);   // botón "Mostrar" en las contraseñas (opciones.js)
 }
 
 /* ---------- pantallas ---------- */
@@ -244,7 +245,7 @@ function startTwoFA(){
 function auAge(d){
   return `${authHead('Antes de empezar', '', 'Plannet es solo para mayores de 18 años.')}
     <div class="au-form">
-      <div class="field"><label for="f-birth">Fecha de nacimiento</label><input id="f-birth" type="date" value="${escapeHtml(d.birth||'')}" max="${new Date().toISOString().slice(0,10)}" /></div>
+      ${uxOpt('registro') === 'a' ? birthPicker(d.birth) : `<div class="field"><label for="f-birth">Fecha de nacimiento</label><input id="f-birth" type="date" value="${escapeHtml(d.birth||'')}" max="${new Date().toISOString().slice(0,10)}" /></div>`}
       <label class="au-check"><input id="f-legal" type="checkbox" ${d.legal?'checked':''} />
         <span>He leído y acepto los <button class="link-btn" onclick="event.preventDefault();openLegal('terminos')">Términos</button>, la <button class="link-btn" onclick="event.preventDefault();openLegal('privacidad')">Política de privacidad</button> y el <button class="link-btn" onclick="event.preventDefault();openLegal('conducta')">Código de conducta</button>.</span></label>
       <label class="au-check"><input id="f-mkt" type="checkbox" ${d.marketing?'checked':''} /><span>Quiero recibir novedades y planes destacados por email (opcional).</span></label>

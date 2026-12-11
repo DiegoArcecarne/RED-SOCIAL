@@ -99,11 +99,11 @@ function renderCall(id){
     ${c.role === 'espectador' ? `<p class="call-role">${ico('eye')} Estás mirando. ${o.join === 'aprobacion' ? 'Para hablar, pide unirte: decide el anfitrión.' : `Para hablar, únete (quedan ${Math.max(0, p.groupMax - (p.joined || 0))} plazas).`}</p>` : ''}
     ${comments}
     <div class="room-bar">${part ? `
-      <button class="rb ${c.mic ? '' : 'off'}" onclick="toggleCall('mic')" aria-pressed="${!c.mic}" aria-label="${c.mic ? 'Silenciar micro' : 'Activar micro'}">${ico(c.mic ? 'mic' : 'micOff')}<span>Micro</span></button>
-      <button class="rb ${c.cam ? '' : 'off'}" onclick="toggleCall('cam')" aria-pressed="${!c.cam}" aria-label="${c.cam ? 'Apagar cámara' : 'Encender cámara'}">${ico(c.cam ? 'video' : 'videoOff')}<span>Cámara</span></button>
-      <button class="rb ${c.hand ? 'on' : ''}" onclick="toggleCall('hand')" aria-pressed="${c.hand}" aria-label="Levantar la mano">${ico('hand')}<span>Mano</span></button>
+      <button class="rb ${c.mic ? '' : 'off'}" onclick="toggleCall('mic')" aria-pressed="${!c.mic}" aria-label="${c.mic ? 'Silenciar micro' : 'Activar micro'}">${ico(c.mic ? 'mic' : 'micOff')}<span>${uxOpt('sala') === 'a' ? (c.mic ? 'Silenciar' : 'Activar micro') : 'Micro'}</span></button>
+      <button class="rb ${c.cam ? '' : 'off'}" onclick="toggleCall('cam')" aria-pressed="${!c.cam}" aria-label="${c.cam ? 'Apagar cámara' : 'Encender cámara'}">${ico(c.cam ? 'video' : 'videoOff')}<span>${uxOpt('sala') === 'a' ? (c.cam ? 'Apagar cámara' : 'Encender cámara') : 'Cámara'}</span></button>
+      <button class="rb ${c.hand ? 'on' : ''}" onclick="toggleCall('hand')" aria-pressed="${c.hand}" aria-label="Levantar la mano">${ico('hand')}<span>${uxOpt('sala') === 'a' ? (c.hand ? 'Bajar la mano' : 'Pedir turno') : 'Mano'}</span></button>
       ${isHost(p) ? `<button class="rb" onclick="openCallManage('${id}')" aria-label="Gestionar">${ico('users')}<span>Gestionar${c.lobby.length ? ` (${c.lobby.length})` : ''}</span></button>` : ''}` : viewerAct}
-      <button class="rb end" onclick="leaveCall()" aria-label="Salir de la llamada">${ico('close')}<span>Salir</span></button></div>
+      <button class="rb end" onclick="leaveCall()" aria-label="Salir de la llamada">${ico(uxOpt('sala') === 'a' ? 'logout' : 'close')}<span>Salir</span></button></div>
   </div>`;
   if (part && c.cam) startMyCamera();
   const cm = document.getElementById('call-cm'); if (cm) cm.scrollTop = 1e6;

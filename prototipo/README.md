@@ -252,7 +252,8 @@ Estética en modo oscuro tipo Instagram, minimalista, sin emojis (iconos SVG de 
    una o dos alternativas en selectores y textos, pestañas de Descubrir, filtros (hoja desde
    abajo o atajos de un toque), tarjetas (dos columnas o lista), crear plan (por pasos o lo
    esencial, con la fecha en botones), menús "···", ficha del plan (lo secundario en "···"),
-   Ajustes por secciones, mapa con filtros y Notificaciones con texto. Arranca con las
+   Ajustes por secciones, mapa con filtros, Notificaciones con texto, registro (fecha en
+   desplegables, "Mostrar" contraseña) y videollamada (botones que dicen qué hacen). Arranca con las
    recomendadas. Ver
    [`docs/revision-experiencia-2.md`](../docs/revision-experiencia-2.md).
 
