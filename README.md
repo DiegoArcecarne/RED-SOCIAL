@@ -30,6 +30,7 @@ bucle con un piloto low-code en Madrid antes de construir la app.
 | [`docs/plan-validacion-madrid.md`](docs/plan-validacion-madrid.md) | Piloto de 6 semanas: hipótesis, herramientas, calendario y criterios para continuar o parar |
 | [`docs/borrador-propuesta-fever.md`](docs/borrador-propuesta-fever.md) | Borrador de propuesta a Fever, a completar con los datos del piloto |
 | [`docs/revision-experiencia.md`](docs/revision-experiencia.md) | Revisión de experiencia: 33 fallos y mejoras validados, por bloques y con su estado |
+| [`docs/revision-experiencia-2.md`](docs/revision-experiencia-2.md) | Revisión de experiencia 2: selectores, filtros, tarjetas, crear plan por pasos, lugar con buscador, menús y chispas; se quedan las opciones recomendadas |
 | [`prototipo/`](prototipo/) | Prototipo visual navegable (ver su [README](prototipo/README.md)) |
 | [`scripts/`](scripts/) | Generación de `standalone.html` y prueba de humo del prototipo |
 

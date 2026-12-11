@@ -203,6 +203,7 @@ function saveState(){
             trustedContacts: ME.trustedContacts, shareTrips: ME.shareTrips, safeCheck: ME.safeCheck, consents: ME.consents, consentLog: ME.consentLog, payouts: ME.payouts, planPresence: ME.planPresence, pinged: ME.pinged, calToken: ME.calToken, seenUpdates: ME.seenUpdates, remindersSent: ME.remindersSent, reminderPrefs: ME.reminderPrefs, adPrefs: ME.adPrefs, reco: ME.reco, recoLog: ME.recoLog, salesAlerts: ME.salesAlerts, salesSent: ME.salesSent },
       modActions: MOD_ACTIONS, adCampaigns: AD_CAMPAIGNS, userMod: USER_MOD, safety: SAFETY_EVENTS, payments: PAYMENTS, paymentMethods: PAYMENT_METHODS, ideas: IDEAS,
       extraProfiles: USERS.filter(u => u.managedBy === 'me'),
+      newPlaces: PLACES.filter(pl => pl.createdBy === 'me'),
       sets: { joined: [...state.joined], attended: [...state.attended], requested: [...state.requested], reconfirmed: [...state.reconfirmed] },
       notifications: NOTIFICATIONS,
     }));
@@ -239,6 +240,7 @@ function loadState(){
   if (Array.isArray(snap.adCampaigns)) AD_CAMPAIGNS.splice(0, AD_CAMPAIGNS.length, ...snap.adCampaigns);
   if (snap.userMod){ Object.keys(USER_MOD).forEach(k => delete USER_MOD[k]); Object.assign(USER_MOD, snap.userMod); }
   if (snap.me) Object.assign(ME, snap.me);
+  (snap.newPlaces || []).forEach(x => { if (!PLACES.some(pl => pl.id === x.id)) PLACES.push(x); });
   (snap.extraProfiles || []).forEach(x => { if (!USERS.some(u => u.id === x.id)) USERS.push(x); });
   if (snap.sets) {
     state.joined = new Set(snap.sets.joined || []);
@@ -282,25 +284,12 @@ function tileWhen(p){
     : (start - Date.now() < 6 * 864e5 ? dias[d.getDay()] : `${d.getDate()} ${meses[d.getMonth()]}`);
   return `${day} ${fmtHour(d)}`;
 }
-function gridCell(p){
-  return `
-  <button class="cell ${p.gradient}" onclick="go('plan/${p.id}')" aria-label="${escapeHtml(p.title)}">
-    ${coverImg(planCover(p),500)}
-    <span class="cell-scrim"></span>
-    ${callLive(p) ? `<span class="cell-feat live">${ico('live')} En directo</span>` : (p.featured ? '<span class="cell-feat">Destacado</span>' : (isExclusive(p) ? `<span class="cell-feat">${ico('lock')} Solo en la app</span>` : (isOnline(p) ? `<span class="cell-feat">${ico('video')} Online</span>` : '')))}
-    <span class="cell-info">
-      <span class="cell-title">${escapeHtml(p.title)}</span>
-      <span class="cell-when">${tileWhen(p)}</span>
-      <span class="cell-meta">${p.paid ? money(p.price) : 'Gratis'}${p.joined ? ` · ${p.joined} van` : ''}</span>
-    </span>
-  </button>`;
-}
 function renderFeed(){
   renderFilterState();
   const plans = rankPlans(filteredPlans());   // destacados por el equipo primero y luego por intereses (recomendacion.js)
   const cont = document.getElementById('feed-list');
-  cont.innerHTML = ideasStrip() + (plans.length ? `<div class="grid">${plans.map(gridCell).join('')}</div>`
-    : emptyTab('grid','Sin planes con esos filtros','Prueba a ampliar el tamaño de grupo o el tema.'));
+  cont.innerHTML = feedWithIdeas(plans)   // la fila de chispas y las tarjetas en dos columnas (interfaz.js)
+    + (plans.length ? '' : emptyTab('grid','Sin planes con esos filtros','Prueba a ampliar el tamaño de grupo o el tema.'));
 }
 /* ======================= MURO (Vividas), STORIES Y DIRECTOS ======================= */
 function agoLabel(h){ if (h < 1) return 'ahora'; if (h < 24) return `hace ${Math.round(h)} h`; return `hace ${Math.round(h/24)} d`; }
@@ -1420,7 +1409,7 @@ function renderMap(){
     // Si estás en un plan aquí: tu chincheta y cuántos de los que ves están contigo.
     const live = PLANS.find(p => p.placeId === pl.id && amHere(p.id));
     const here = live ? `<span class="pin-here">${pingIcon('sm')}<em>${peopleHere(live.id).length + 1}</em></span>` : '';
-    return `<button class="pin ${placeKindClass(pl)} ${sel} ${live ? 'live' : ''}" style="left:${pl.x}%;top:${pl.y}%" onclick="selectPlace('${pl.id}')" aria-label="${escapeHtml(pl.name)}${live ? ' · estás aquí' : ''}">
+    return `<button class="pin ${placeKindClass(pl)} ${sel} ${live ? 'live' : ''}${mapPlaceDim(pl) ? ' dim' : ''}" style="left:${pl.x}%;top:${pl.y}%" onclick="selectPlace('${pl.id}')" aria-label="${escapeHtml(pl.name)}${live ? ' · estás aquí' : ''}">
       ${here}<span class="pin-dot">${inner}</span><span class="pin-cap">${pl.secret?'·····':escapeHtml(pl.name)}</span></button>`;
   }).join('');
   map.innerHTML = `
@@ -1435,6 +1424,7 @@ function renderMap(){
 }
 function renderMapSheet(){
   const sheet = document.getElementById('map-sheet');
+  if (!state.selectedPlace){ sheet.innerHTML = mapFiltersHtml() + filteredPlans().map(miniPlan).join(''); return; }
   if (!state.selectedPlace){
     sheet.innerHTML = `<h3>Planes cerca de ti</h3><div class="sub">Toca un lugar en el mapa para ver sus planes y su histórico.</div>` +
       PLANS.slice(0,4).map(miniPlan).join('');
@@ -1445,7 +1435,7 @@ function renderMapSheet(){
   const live = plans.find(p => amHere(p.id)), people = live ? peopleHere(live.id) : [];
   sheet.innerHTML = `
     <h3>${pl.secret?'Lugar por desvelar':escapeHtml(pl.name)} ${pl.verified?`<span class="vchk">${ico('check')}</span>`:''}</h3>
-    <div class="sub">${pl.kind==='negocio'?'Negocio verificado':'Lugar público'} · ${pl.city} · ${rating(pl.rating)} · ${pl.hashtag}</div>
+    <div class="sub">${[pl.createdBy==='me' ? 'Sitio añadido por ti' : (pl.kind==='negocio'?'Negocio verificado':'Lugar público'), pl.address, pl.city, pl.rating ? rating(pl.rating) : '', pl.hashtag].filter(Boolean).join(' · ')}</div>
     ${live ? `<div class="here-strip">${pingIcon('sm')}<span class="here-t"><b>Estás en ${escapeHtml(live.title)}</b><span>${people.length ? `Contigo, ${people.length} que puedes ver` : 'Aún no ves a nadie más'}</span></span>
       <span class="here-avs">${people.slice(0, 5).map(e => `<button class="avatar sm" onclick="go('u/${e.u.id}')" aria-label="Perfil de ${escapeHtml(e.u.name)}">${escapeHtml(e.u.initials || initials(e.u.name))}</button>`).join('')}</span>
       <button class="ph-btn sm" onclick="go('plan/${live.id}')">Ver</button></div>` : ''}
@@ -1523,7 +1513,7 @@ function renderDetail(id){
   else if ((libre || joined) && arrivalWindow(p)) cta = `<button class="btn-join" onclick="openCheckin('${p.id}')">${ico('geo')} Registrar mi llegada</button>`;
   // Antes de la hora no se registra la llegada: en un plan libre, se guarda en la agenda.
   else if (joined) cta = `<button class="btn-join done" onclick="go('agenda')">${ico('calendar')} ${libre ? 'En tu agenda' : 'Tienes plaza'} · ${whenLabel(p)}</button>`;
-  else if (libre) cta = `<button class="btn-join" onclick="joinPlan('${p.id}')">${ico('calendar')} Me interesa · a mi agenda</button>`;
+  else if (libre) cta = `<button class="btn-join" onclick="joinPlan('${p.id}')">${ico('calendar')} Guardar en mi agenda</button>`;
   else if (((p.ideaInvites || []).find(v => v.userId === 'me') || {}).status === 'pendiente') cta = `<button class="btn-join" onclick="answerPlanInvite('${p.id}','me',true)">${ico('check')} Sí, voy</button>`;
   else if (toPay) cta = `<button class="btn-join" onclick="openCheckout('${p.id}')">${ico('card')} Pagar ${money(p.price)} y confirmar</button>`;
   else if (waiting) cta = `<button class="btn-join done" disabled>${ico('clock')} Lista de espera · puesto ${waiting}</button>`;
@@ -1596,6 +1586,7 @@ function renderDetail(id){
       <span class="hero-scrim"></span>
       <button class="back-btn" onclick="history.back()" aria-label="Atrás">${ico('chevL')}</button>
       <button class="back-btn share-btn" onclick="openShare('plan:${p.id}')" aria-label="Compartir plan">${ico('send')}</button>
+      <button class="back-btn more-btn" onclick="openPlanMenu('${p.id}')" aria-label="Más opciones del plan">${ico('dots')}</button>
       <div class="hero-content">
         <div class="tags-row">
           ${accessTag(p)}
@@ -1651,8 +1642,7 @@ function renderDetail(id){
           <span class="pl-arrow">${ico('chevR')}</span></button>
       </div>`}
       ${isOnline(p) || !involved ? '' : presence}
-      ${isOnline(p) ? (involved ? '' : `<div class="block slim">${reportLink(p)}</div>`) : safetyBlock(p, safetyMode)}
-      ${recoBlock(p)}
+      ${isOnline(p) ? '' : safetyBlock(p, safetyMode)}
       <div class="block"><h4>Reseñas de ediciones anteriores</h4>
         ${REVIEWS.map(r=>`<div class="review"><div class="top"><span>${r.author}</span><span class="st">${Array(r.stars).fill(ico('star')).join('')}</span></div><p>${r.text}</p></div>`).join('')}
       </div>
@@ -1671,6 +1661,7 @@ function toggleJoin(id){
 /* ---------- solicitudes (aprobación) ---------- */
 function renderRequests(planId){
   const p = getPlan(planId);
+  if (!p){ document.getElementById('view-page').innerHTML = pageHead('Solicitudes') + `<div class="page-body"><div class="empty-tab"><span class="empty-ic">${ico('shield')}</span><p>Abre las solicitudes desde la ficha de tu plan.</p></div></div>`; return; }
   const group = p.groupId ? getGroup(p.groupId) : null;
   const admins = group ? group.members.filter(m=>m.role==='admin').map(m=>getUser(m.userId)) : [];
   const reqs = requestsForPlan(planId);
@@ -2057,8 +2048,11 @@ function saveProfile(){
 /* ---------- ajustes ---------- */
 function renderSettings(){
   const view = document.getElementById('view-page');
+  return settingsBySection(view, settingsHtml());   // por secciones (interfaz.js)
+}
+function settingsHtml(){
   const row = (icon,label,extra='')=>`<button class="set-row" onclick="toast('Pendiente en el prototipo')"><span class="sr-ic">${ico(icon)}</span><span class="sr-l">${label}</span>${extra}<span class="pl-arrow">${ico('chevR')}</span></button>`;
-  view.innerHTML = pageHead('Ajustes') + `
+  return `
     <div class="page-body">
       <div class="set-group"><div class="set-title">Cuenta</div>
         <button class="set-row" onclick="go('editar-perfil')"><span class="sr-ic">${ico('user')}</span><span class="sr-l">Editar perfil</span><span class="pl-arrow">${ico('chevR')}</span></button>
@@ -2179,25 +2173,30 @@ function renderGroupDetail(id){
 function renderCreateGroup(){
   const view = document.getElementById('view-page');
   const others = USERS.filter(u=>u.id!=='me');
-  const memberRows = others.map(u=>{
-    const role = state.draftMembers[u.id];
-    return `<div class="pick-row">
-      <span class="avatar sm">${u.initials}</span><span class="pick-n">${escapeHtml(u.name)} ${typeBadge(u)}</span>
-      <div class="role-seg">
-        <button class="${role===undefined?'active':''}" onclick="setMember('${u.id}',undefined)">No</button>
-        <button class="${role==='miembro'?'active':''}" onclick="setMember('${u.id}','miembro')">Miembro</button>
-        <button class="${role==='admin'?'active':''}" onclick="setMember('${u.id}','admin')">Admin</button>
-      </div></div>`;
-  }).join('');
+  const memberRows = groupPickRows(others);
   view.innerHTML = pageHead('Crear grupo') + `
     <div class="page-body form">
       <div class="field"><label for="f-gname">Nombre del grupo ${counter('f-gname','groupName',state.draftGName)}</label><input ${lim('f-gname','groupName')} placeholder="Ej. Runners Madrid" value="${escapeHtml(state.draftGName||'')}" /></div>
       <div class="field"><label for="f-gabout">Descripción ${counter('f-gabout','groupAbout',state.draftGAbout)}</label><textarea ${lim('f-gabout','groupAbout')} rows="2" placeholder="¿De qué va el grupo?">${escapeHtml(state.draftGAbout||'')}</textarea></div>
       <div class="field"><label>Miembros y roles</label>
-        <p class="hint">Tú eres admin por defecto. Puedes nombrar varios admins.</p>
+        <p class="hint">Toca a quien quieras añadir. Tú eres admin; si quieres, nombra a más.</p>
         ${memberRows}</div>
       <div class="form-actions"><button class="btn-primary" onclick="publishGroup()">${ico('check')} Crear grupo</button></div>
     </div>`;
+}
+/* Selector de miembros amigable: tocar la fila añade o quita; el rol solo aparece en quien está dentro */
+function groupPickRows(others){
+  const n = Object.keys(state.draftMembers).length;
+  return `<p class="gp-count">${n ? (n===1 ? '1 persona añadida' : n+' personas añadidas') : 'Nadie añadido todavía'}</p>` + others.map(u=>{
+    const role = state.draftMembers[u.id];
+    const inside = role !== undefined;
+    return `<div class="gp-row${inside?' on':''}">
+      <button class="gp-main" onclick="setMember('${u.id}',${inside?'undefined':"'miembro'"})" aria-pressed="${inside}">
+        <span class="avatar sm">${u.initials}</span><span class="pick-n">${escapeHtml(u.name)} ${typeBadge(u)}</span>
+        <span class="gp-ck">${inside ? ico('check') : ''}</span></button>
+      ${inside ? `<button class="gp-role${role==='admin'?' on':''}" onclick="setMember('${u.id}','${role==='admin'?'miembro':'admin'}')">${role==='admin' ? ico('shield')+' Admin' : 'Hacer admin'}</button>` : ''}
+    </div>`;
+  }).join('');
 }
 function setMember(uid, role){ state.draftGName=val('f-gname'); state.draftGAbout=val('f-gabout'); if(role===undefined) delete state.draftMembers[uid]; else state.draftMembers[uid]=role; renderCreateGroup(); }
 function publishGroup(){
@@ -2230,53 +2229,47 @@ function renderCreateChooser(){
 function renderCreatePlan(){
   const view = document.getElementById('view-page');
   const d = state.draft;
-  const sizes=[['intimo','Íntimo','user'],['mediano','Mediano','users'],['grande','Grande','group']];
-  const adminGroups = GROUPS.filter(g=>g.members.some(m=>m.userId==='me'&&m.role==='admin'));
   if (state.pendingGroup) d.group = state.pendingGroup;
+  const f = planFormParts(d);
+  // Por pasos: Qué, Cuándo y dónde, Cómo es y Revisa (interfaz.js).
+  state.cstep = 1; state.wpDay = null;
+  view.innerHTML = pageHead('Crear plan') + createPlanSteps(f);
+  showCreateStep(1);
+}
+// Cada campo del formulario de crear plan, por separado (los ids son los mismos en todas las opciones).
+function planFormParts(d){
+  const adminGroups = GROUPS.filter(g=>g.members.some(m=>m.userId==='me'&&m.role==='admin'));
   const pf = d.prefill || {};   // al convertir una chispa en plan
-  view.innerHTML = pageHead('Crear plan') + `
-    <div class="page-body form">
-      <div class="field"><label>Portada</label>
+  // Tema, cuándo, lugar, tamaño, precio, cancelación, asistencia y grupo son filas que dicen lo
+  // elegido y abren las opciones en una hoja desde abajo (interfaz.js).
+  return {
+    cover: `<div class="field"><label>Portada</label>
         <div class="cover-prev" id="photo-prev">${coverPrevHtml(d)}</div>
-        <p class="hint">Haz una foto o elígela de la galería. Mientras no subas ninguna, va esta, la del tema del plan.</p></div>
-      ${d.fromIdea ? `<div class="pl-banner">${ico('spark')}<div><b>Convirtiendo tu chispa en plan</b><p>Al publicarlo entran los que se animaron y su chat del plan.</p></div></div>` : ''}
-      <div class="field"><label for="f-title">Título ${counter('f-title','planTitle',pf.title)}</label><input ${lim('f-title','planTitle')} placeholder="Ej. Atardecer en el mirador" value="${escapeHtml(pf.title || '')}" /></div>
-      <div class="field"><label for="f-desc">Descripción ${counter('f-desc','planDesc',pf.desc)}</label><textarea ${lim('f-desc','planDesc')} rows="3" placeholder="¿En qué consiste el plan?">${escapeHtml(pf.desc || '')}</textarea></div>
-      <div class="field"><label>Dónde</label>
+        <p class="hint">Haz una foto o elígela de la galería. Mientras no subas ninguna, va esta, la del tema del plan.</p></div>`,
+    banner: d.fromIdea ? `<div class="pl-banner">${ico('spark')}<div><b>Convirtiendo tu chispa en plan</b><p>Al publicarlo entran los que se animaron y su chat del plan.</p></div></div>` : '',
+    title: `<div class="field"><label for="f-title">Título ${counter('f-title','planTitle',pf.title)}</label><input ${lim('f-title','planTitle')} placeholder="Ej. Atardecer en el mirador" value="${escapeHtml(pf.title || '')}" /></div>`,
+    desc: `<div class="field"><label for="f-desc">Descripción ${counter('f-desc','planDesc',pf.desc)}</label><textarea ${lim('f-desc','planDesc')} rows="3" placeholder="¿En qué consiste el plan?">${escapeHtml(pf.desc || '')}</textarea></div>`,
+    mode: `<div class="field"><label>Dónde</label>
         <div class="iseg" id="d-mode"><button data-v="presencial" class="${d.mode!=='online'?'active':''}" onclick="setDraft('mode','presencial')">${ico('pin')}<span>En persona</span></button>
-          <button data-v="online" class="${d.mode==='online'?'active':''}" onclick="setDraft('mode','online')">${ico('video')}<span>Videollamada</span></button></div></div>
-      ${onlineFormFields(d)}
-      <div class="field" id="place-field" ${d.mode==='online'?'hidden':''}><label>Lugar</label>
-        <div class="mini-map">${ico('map')} Selecciona en el mapa</div>
-        <select id="f-place"><option value="" ${pf.placeId?'':'selected'} disabled>Elige un lugar</option>${PLACES.map(pl=>`<option value="${pl.id}" ${pf.placeId===pl.id?'selected':''}>${pl.name} · ${pl.city}</option>`).join('')}</select></div>
-      <div class="field"><label>Fecha y hora</label><input id="f-date" type="datetime-local" value="${escapeHtml(pf.date || '')}" /></div>
-      <div class="field" id="size-field" ${d.mode==='online'?'hidden':''}><label>Tamaño de grupo</label>
-        <div class="iseg" id="d-size">${sizes.map(([v,l,n])=>`<button data-v="${v}" class="${d.size===v?'active':''}" onclick="setDraft('size','${v}')">${ico(n)}<span>${l}</span></button>`).join('')}</div></div>
-      <div class="field"><label>Tema</label>
-        <div class="chips" id="d-cat">${activeCategories().map(c=>`<button data-v="${c.id}" class="${d.cat===c.id?'active':''}" onclick="setDraft('cat','${c.id}')">${ico(ICON_FOR_CAT[c.id]||'hash')}<span>${c.label}</span></button>`).join('')}</div></div>
-      <div class="field"><label>Precio</label>
-        <div class="iseg" id="d-price">
-          <button data-v="gratis" class="${d.price==='gratis'?'active':''}" onclick="setDraft('price','gratis')">${ico('ticket')}<span>Gratis</span></button>
-          <button data-v="pago" class="${d.price==='pago'?'active':''}" onclick="setDraft('price','pago')">${ico('euro')}<span>De pago</span></button></div>
+          <button data-v="online" class="${d.mode==='online'?'active':''}" onclick="setDraft('mode','online')">${ico('video')}<span>Videollamada</span></button></div></div>`,
+    online: onlineFormFields(d),
+    place: `<div class="field" id="place-field" ${d.mode==='online'?'hidden':''}><label>Lugar</label>${placeField(pf.placeId || d.placeId)}</div>`,
+    date: whenPicker(pf.date),
+    size: choiceField('size', d),
+    cat: catRow(d),
+    price: `<div class="field"><label>Precio</label>
+        ${choiceRow('price')}
         <div id="paid-opts" ${d.price === 'pago' ? '' : 'hidden'}>
           <input id="f-price" type="number" min="1" max="500" step="0.5" placeholder="Precio por plaza en €" style="margin-top:8px" oninput="updatePriceHint()" value="${escapeHtml(d.priceValue || '')}" />
           <p class="hint" id="price-hint">${priceHint(d.priceValue)}</p>
           <label class="sub-l">Política de cancelación</label>
-          <div class="iseg" id="d-policy">${Object.entries(CANCEL_POLICIES).map(([k, v]) => `<button data-v="${k}" class="${(d.policy || 'flexible') === k ? 'active' : ''}" onclick="setDraft('policy','${k}')"><span>${v.label}</span></button>`).join('')}</div>
-          <p class="hint" id="policy-hint">${escapeHtml(policyHint(d.policy))}</p>
+          ${choiceRow('policy')}
           ${payoutsReady() ? '' : `<button class="vg-inline" onclick="state.draft.priceValue=val('f-price');go('cobros')">${ico('euro')} Para cobrar, configura antes tus cobros (datos fiscales y cuenta bancaria).</button>`}
         </div>
-        ${ticketFormFields(d)}</div>
-      <div class="field" id="access-field" ${d.mode==='online'?'hidden':''}><label>Tipo de asistencia</label>
-        <div class="iseg" id="d-access">
-          <button data-v="libre" class="${d.access==='libre'?'active':''}" onclick="setDraft('access','libre')">${ico('globe')}<span>Libre</span></button>
-          <button data-v="aprobacion" class="${d.access==='aprobacion'?'active':''}" onclick="setDraft('access','aprobacion')">${ico('hand')}<span>Con aprobación</span></button></div>
-        <p class="hint" id="access-hint">${d.access==='aprobacion'?'Recibirás solicitudes de asistencia y decides a quién aceptas.':'Cualquiera puede asistir; al llegar, cada persona escanea tu QR de llegada.'}</p></div>
-      <div class="field"><label>Grupo organizador (opcional)</label>
-        <select id="f-group"><option value="">Ninguno</option>${adminGroups.map(g=>`<option value="${g.id}" ${d.group===g.id?'selected':''}>${g.name}</option>`).join('')}</select>
-        <p class="hint">Si eliges un grupo, sus admins aprueban las solicitudes.</p></div>
-      <div class="form-actions"><button class="btn-primary" onclick="publishPlan()">${ico('check')} Publicar plan</button></div>
-    </div>`;
+        ${ticketFormFields(d)}</div>`,
+    access: choiceField('access', d),
+    group: adminGroups.length ? choiceField('group', d) : '',
+  };
 }
 // Portada al crear: se ve siempre la foto que tendrá el plan (la tuya o la del tema) y se cambia con un toque.
 function coverPrevHtml(d){
@@ -2292,7 +2285,7 @@ function setDraft(key,v){
   const c=id&&document.getElementById(id);
   if(c) c.querySelectorAll('button').forEach(b=>b.classList.toggle('active', b.dataset.v===v));
   if(key==='cat' || key==='mode') refreshCoverPrev();
-  if(key==='price'){ const o=document.getElementById('paid-opts'); if(o) o.hidden = v!=='pago'; }
+  if(key==='price'){ const o=document.getElementById('paid-opts'); if(o) o.hidden = v!=='pago'; const vs=document.getElementById('vip-sub'); if(vs) vs.textContent = vipSub(v); }
   if(key==='mode'){ ['place-field','size-field','access-field'].forEach(f=>{ const e=document.getElementById(f); if(e) e.hidden = v==='online'; }); const o=document.getElementById('online-opts'); if(o) o.hidden = v!=='online'; }
   if(key==='ovis'){ const e=document.getElementById('ocom-field'); if(e) e.hidden = v==='privada'; const h=document.getElementById('ovis-hint'); if(h) h.textContent = v==='privada' ? 'Solo quien está en la llamada. No sale en Descubrir: invita con el enlace.' : 'Cualquiera puede verla en directo, aunque no participe.'; }
   if(key==='policy'){ const h=document.getElementById('policy-hint'); if(h) h.textContent = policyHint(v); }
@@ -2339,6 +2332,7 @@ function markInvalid(id, msg){
   if (f && f.classList) f.classList.add('invalid');
   if (el.setAttribute) el.setAttribute('aria-invalid', 'true');
   if (el.addEventListener) el.addEventListener('input', () => { if (f && f.classList) f.classList.remove('invalid'); el.removeAttribute && el.removeAttribute('aria-invalid'); }, { once:true });
+  if (typeof uxRevealField === 'function') uxRevealField(el);   // en "por pasos", abre el paso del campo
   if (el.scrollIntoView) el.scrollIntoView({ block:'center', behavior:'smooth' });
   if (el.focus) el.focus();
 }
@@ -2512,49 +2506,12 @@ function activeFilters(){
   if ((state.mode || 'todos') !== 'todos') out.push(['mode', 'todos', (FILTER_MODES.find(x => x[0] === state.mode) || [])[1]]);
   return out;
 }
-function buildFilters(){
-  const cont = document.getElementById('feed-filters');
-  const ichip=(v,l,name,act)=>`<button data-v="${v}" class="${act?'active':''}">${ico(name)}<span>${l}</span></button>`;
-  const open = !!state.filtersOpen;
-  cont.innerHTML = `
-    <div class="filter-bar">
-      <button class="search-entry" onclick="go('buscar')">${ico('search')}<span>Busca planes, personas o #temas</span></button>
-      <button class="filter-btn" id="filter-btn" aria-expanded="${open}" aria-controls="filter-panel" onclick="toggleFilters()">${ico('sliders')}<span>Filtros</span><em id="filter-count" hidden></em></button>
-    </div>
-    <div class="filter-active" id="filter-active"></div>
-    <div class="filter-panel" id="filter-panel" ${open ? '' : 'hidden'}>
-      <div class="chips" id="chips-cat">${ichip('todas','Todos','hash',state.category==='todas')}${activeCategories().map(c=>ichip(c.id,c.label,ICON_FOR_CAT[c.id]||'hash',state.category===c.id)).join('')}</div>
-      <div class="seg-row">
-        <div class="iseg" id="seg-size">${FILTER_SIZES.map(([v,l,n])=>ichip(v,l,n,state.size===v)).join('')}</div>
-        <div class="iseg" id="seg-price">${FILTER_PRICES.map(([v,l,n])=>ichip(v,l,n,state.price===v)).join('')}</div></div>
-      <div class="iseg" id="seg-mode">${FILTER_MODES.map(([v,l,n])=>ichip(v,l,n,(state.mode||'todos')===v)).join('')}</div>
-      <div class="iseg when-seg" id="seg-when">${WHEN_OPTS.map(([v,l])=>`<button data-v="${v}" class="${state.when===v?'active':''}">${v==='todo'?ico('clock'):''}<span>${l}</span></button>`).join('')}</div>
-      <div class="filter-foot"><button class="link-btn dim" onclick="clearFilters()">Quitar filtros</button><button class="ph-btn primary" onclick="toggleFilters(false)">Ver planes</button></div>
-    </div>`;
-  cont.querySelector('#seg-when').onclick = e=>{ const b=e.target.closest('button'); if(!b)return; state.when=b.dataset.v; setActive('#seg-when button',b); renderFeed(); };
-  cont.querySelector('#seg-size').onclick = e=>{ const b=e.target.closest('button'); if(!b)return; state.size=b.dataset.v; setActive('#seg-size button',b); renderFeed(); };
-  cont.querySelector('#seg-mode').onclick = e=>{ const b=e.target.closest('button'); if(!b)return; state.mode=b.dataset.v; setActive('#seg-mode button',b); renderFeed(); };
-  cont.querySelector('#seg-price').onclick = e=>{ const b=e.target.closest('button'); if(!b)return; state.price=b.dataset.v; setActive('#seg-price button',b); renderFeed(); };
-  cont.querySelector('#chips-cat').onclick = e=>{ const b=e.target.closest('button'); if(!b)return; state.category=b.dataset.v; setActive('#chips-cat button',b); renderFeed(); };
-  renderFilterState();
-}
-function toggleFilters(open){
-  state.filtersOpen = open === undefined ? !state.filtersOpen : open;
-  const panel = document.getElementById('filter-panel'), btn = document.getElementById('filter-btn');
-  if (panel) panel.hidden = !state.filtersOpen;
-  if (btn){ btn.setAttribute && btn.setAttribute('aria-expanded', String(state.filtersOpen)); btn.classList.toggle('open', state.filtersOpen); }
-  renderFilterState();
-}
-// Contador del botón y chips de los filtros puestos (solo con el panel cerrado).
-function renderFilterState(){
-  const act = activeFilters();
-  const n = document.getElementById('filter-count'), btn = document.getElementById('filter-btn'), box = document.getElementById('filter-active');
-  if (n){ n.textContent = String(act.length); n.hidden = !act.length; }
-  if (btn) btn.classList.toggle('on', act.length > 0);
-  if (box) box.innerHTML = state.filtersOpen ? '' : act.map(([k, def, l]) => `<button class="f-chip" onclick="clearFilter('${k}','${def}')" aria-label="Quitar el filtro ${escapeHtml(l)}">${escapeHtml(l)}${ico('close')}</button>`).join('');
-}
+// Buscador, botón Filtros (abre la hoja) y, debajo, los atajos de un toque (interfaz.js).
+function buildFilters(){ buildFiltersUx(); }
+function toggleFilters(open){ if (open === false) closeOverlay(); else openFilterSheet(); }
+function renderFilterState(){ renderFilterStateUx(); }
 function clearFilter(k, def){ state[k] = def; buildFilters(); renderFeed(); }
-function clearFilters(){ Object.assign(state, { category:'todas', size:'todos', price:'todos', when:'todo', mode:'todos' }); buildFilters(); renderFeed(); }
+function clearFilters(){ Object.assign(state, { category:'todas', size:'todos', price:'todos', when:'todo', mode:'todos' }); buildFilters(); renderFeed(); if (/^#\/mapa/.test(location.hash || '')) renderMap(); }
 
 /* ---------- la cabecera y la barra de abajo se esconden al bajar y vuelven al subir ----------
    Más pantalla para los planes. Al llegar arriba, al cambiar de pantalla o en el chat,
@@ -2576,7 +2533,6 @@ function onViewScroll(e){
   if (v.scrollHeight - v.clientHeight < 240) return;   // poco contenido: no merece la pena
   if (dy > 6) setChromeHidden(true); else if (dy < -6) setChromeHidden(false);
 }
-function setActive(sel,el){ document.querySelectorAll(sel).forEach(x=>x.classList.remove('active')); el.classList.add('active'); }
 
 /* ---------- router ---------- */
 function go(path){ location.hash = '#/'+path; }

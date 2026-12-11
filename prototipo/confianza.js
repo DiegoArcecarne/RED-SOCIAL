@@ -437,7 +437,8 @@ function reportLink(p){ return `<button class="link-btn dim" onclick="reportPlan
 // y garantías, sin el SOS) o 'min' (aún no vas: solo reportar).
 function safetyBlock(p, mode){
   mode = mode || 'full';
-  if (mode === 'min') return `<div class="block slim">${reportLink(p)}</div>`;
+  if (mode === 'min') return '';   // reportar, en el menú "···" de la ficha (interfaz.js)
+
   const sos = activeSos(p.id), list = trustedContacts();
   if (mode === 'compact') return `<div class="block" id="safety-${p.id}"><h4>Seguridad</h4>
     ${list.length ? (planShared(p.id) ? `<div class="safe-row">${ico('check')}<span>Compartido con ${escapeHtml(contactNames().join(' y '))}</span></div>`

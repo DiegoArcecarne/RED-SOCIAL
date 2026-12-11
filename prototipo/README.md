@@ -247,6 +247,17 @@ Estética en modo oscuro tipo Instagram, minimalista, sin emojis (iconos SVG de 
    cuentas: locales verificados primero, después quien comparte planes de tus temas. Seguir de
    un toque o a varios a la vez, y ocultarlo (vuelve desde Ajustes). Prueba con una cuenta
    nueva o con *Ver planes sin cuenta*.
+34. **Revisión de experiencia 2** (`interfaz.js`) — lo elegido es fijo: selectores con lo
+   elegido en blanco y textos de 13 px; pestañas solo con la palabra; filtros con atajos de un
+   toque (Hoy, Mañana, Este finde, Gratis, Videollamada) y el resto en una hoja que dice
+   cuántos planes quedan; tarjetas en dos columnas; las chispas en una sola fila; crear plan
+   por pasos (Qué, Cuándo y dónde, Cómo es, Revisa) con tema, cuándo, tamaño, precio,
+   cancelación, quién puede ir y grupo en filas que se abren en una hoja; el lugar se busca y,
+   si no está, se añade con su dirección; ficha con lo secundario en "···"; Ajustes por
+   secciones; mapa con filtros; Notificaciones con texto; registro con la fecha en
+   desplegables y "Mostrar" contraseña; videollamada con botones que dicen qué hacen; y crear
+   grupo tocando a cada persona. Ver
+   [`docs/revision-experiencia-2.md`](../docs/revision-experiencia-2.md).
 
 **Privacidad en planes pequeños:** por debajo de 10 asistentes solo se cuentan los
 visibles, para que nadie pueda deducir quién fue en privado.
@@ -256,7 +267,7 @@ condiciones de las cuentas profesionales están pendientes de decidir.
 
 ## Para desarrollar
 
-Edita **solo las fuentes** (`index.html`, `styles.css`, `data.js`, `cuentas.js`, `planes.js`, `social.js`, `confianza.js`, `pagos.js`, `chispas.js`, `admin.js`, `agenda.js`, `videollamadas.js`, `publicidad.js`, `entradas.js`, `lanzamiento.js`, `recomendacion.js`, `app.js`).
+Edita **solo las fuentes** (`index.html`, `styles.css`, `data.js`, `cuentas.js`, `planes.js`, `social.js`, `confianza.js`, `pagos.js`, `chispas.js`, `admin.js`, `agenda.js`, `videollamadas.js`, `publicidad.js`, `entradas.js`, `lanzamiento.js`, `recomendacion.js`, `interfaz.js`, `app.js`).
 `standalone.html` y `web/` se generan; no los edites a mano. Desde la raíz del repositorio:
 
 ```bash
