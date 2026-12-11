@@ -1624,3 +1624,35 @@ body.ux-sel-a,body.ux-sel-b{--ink-dim:#8d8d95}
 .pp-new .btn-primary{width:100%;margin-top:6px}
 .pp-back{display:block;margin:12px auto 0}
 .pp-new .hint{font-size:13px;color:var(--ink-soft);line-height:1.45;margin:2px 0 10px}
+
+/* Crear plan: filas que dicen lo elegido y abren las opciones en una hoja */
+.pick-row2{width:100%;display:flex;align-items:center;gap:10px;min-height:52px;padding:10px 14px;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;color:var(--ink);font:inherit;font-size:15px;text-align:left;cursor:pointer}
+.pick-row2 .pr-v{flex:1;min-width:0}
+.pick-row2.empty{color:var(--ink-soft)}
+.pick-row2 .ico svg{width:18px;height:18px}
+.pick-row2 > .ico:last-child{color:var(--ink-dim)}
+.field.invalid .pick-row2{border-color:var(--like)}
+.wsheet .wp-days{margin:4px 0 6px}
+.wsheet #wp-other{margin:6px 0}
+.wsheet #wp-hour{width:100%}
+.pp-row.on .pp-tx b{color:var(--ink)}
+.pp-ok{color:var(--accent);flex:none}
+.pp-ok .ico svg{width:18px;height:18px}
+.sheet .sheet-list > .pp-row:last-child{border-bottom:none}
+/* Portada más baja en crear plan: que no empuje lo importante */
+.cform .cover-prev{aspect-ratio:3/1}
+
+/* Chispas en Descubrir: una fila (A) o un bloque entre los planes (B) */
+.ideas-bar{display:flex;align-items:center;gap:12px;width:calc(100% - 24px);margin:4px 12px 12px;padding:12px 14px;background:var(--surface-2);border:1px solid var(--line);border-radius:14px;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.ib-ic{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--surface-3);color:var(--accent);flex:none}
+.ib-ic .ico svg{width:18px;height:18px}
+.ib-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.ib-tx b{font-size:15px;font-weight:600}
+.ib-tx span{font-size:13px;color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ideas-bar > .ico:last-child{color:var(--ink-dim)}
+.ideas-box{margin:8px 12px 14px;padding:12px 0 4px;background:var(--surface);border:1px solid var(--line);border-radius:16px}
+.ideas-box .ideas-h{padding:0 14px}
+.ideas-sub{font-size:13px;color:var(--ink-soft);line-height:1.45;padding:2px 14px 8px}
+.ideas-box .ideas-row{padding-left:14px}
+.wsheet .wp-days{flex-wrap:wrap;overflow:visible}
+.wsheet #wp-hour,.wsheet #wp-other{width:100%;height:48px;padding:0 12px;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;color:var(--ink);font:inherit;font-size:16px;color-scheme:dark}

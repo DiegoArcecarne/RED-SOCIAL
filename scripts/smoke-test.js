@@ -48,7 +48,7 @@ function createEnv(store, opts = {}) {
   // Por defecto se entra con la cuenta de demostración; { sinSesion: true } arranca en la bienvenida.
   if (!opts.sinSesion && !('planes-sesion' in store)) store['planes-sesion'] = 'demo';
   // Las pruebas de siempre describen la app "como ahora"; las opciones de diseño se prueban aparte ({ ux: 'rec' }).
-  if (opts.ux !== 'rec' && !('planes-ux' in store)) store['planes-ux'] = JSON.stringify({ sel:'ahora', tabs:'ahora', filtros:'ahora', tarjetas:'ahora', crear:'ahora', menus:'ahora', ficha:'ahora', ajustes:'ahora', mapa:'ahora', notif:'ahora', registro:'ahora', sala:'ahora' });
+  if (opts.ux !== 'rec' && !('planes-ux' in store)) store['planes-ux'] = JSON.stringify({ sel:'ahora', tabs:'ahora', filtros:'ahora', tarjetas:'ahora', crear:'ahora', menus:'ahora', ficha:'ahora', ajustes:'ahora', mapa:'ahora', notif:'ahora', registro:'ahora', sala:'ahora', chispas:'ahora' });
   const reg = {};
   const audio = { notes: 0 };
   const ctx = {
@@ -1808,7 +1808,7 @@ check('sin cuenta: se ven las sugerencias y seguir pide la cuenta', sgg.html('fe
 const oxs = {}; const ox = createEnv(oxs, { ux: 'rec' });
 check('opciones: sin elegir nada, salen las recomendadas', ox.run('UX_AREAS.every(a => uxOpt(a.k) === a.rec)') && ox.run('uxOpt("filtros")') === 'b' && ox.run('uxOpt("crear")') === 'a');
 ox.nav('opciones'); h = ox.html('view-page'); rendered += h;
-check('opciones: pantalla con cada zona, sus opciones y la recomendada', ox.run('UX_AREAS.length') === 12 && ['Selectores, chips y textos', 'Filtros de Descubrir', 'Tarjetas de planes', 'Crear plan', 'Menús de acciones', 'Ficha del plan', 'Ajustes', 'Mapa', 'Notificaciones', 'Registro y acceso', 'Videollamada'].every(t => h.includes(t)) && count(h, /Recomendada/g) === 12 && count(h, /role="radio"/g) === 29);
+check('opciones: pantalla con cada zona, sus opciones y la recomendada', ox.run('UX_AREAS.length') === 13 && ['Selectores, chips y textos', 'Filtros de Descubrir', 'Tarjetas de planes', 'Crear plan', 'Menús de acciones', 'Ficha del plan', 'Ajustes', 'Mapa', 'Notificaciones', 'Registro y acceso', 'Videollamada', 'Chispas en Descubrir'].every(t => h.includes(t)) && count(h, /Recomendada/g) === 13 && count(h, /role="radio"/g) === 32);
 ox.nav('feed'); h = ox.html('feed-list'); rendered += h;
 const oxFeed = ox.run('filteredPlans().length');
 check('tarjetas A: dos columnas con cuándo, título, lugar y precio debajo de la foto', h.includes('class="pgrid"') && count(h, /class="pcard"/g) === oxFeed && h.includes('Vermutería Victoria') && h.includes('>Gratis · ') && !h.includes('class="cell '));
@@ -1830,10 +1830,16 @@ check('sin resultados, el botón lo dice y no se pulsa', ox.run('document.getEle
 ox.run('clearFilters()'); check('"Borrar todo" deja los filtros como al principio', ox.run('activeFilters().length') === 0);
 ox.nav('crear-plan'); h = ox.html('view-page'); rendered += h;
 check('crear plan A: cuatro pasos con barra de avance', h.includes('Paso 1 de 4 · Qué') && count(h, /class="cstep"/g) === 4 && h.includes('id="cs-next"') && ox.run('state.cstep') === 1);
-check('fecha con botones (Hoy, Mañana, días) y la hora aparte', h.includes('id="wp-days"') && h.includes('>Hoy<') && h.includes('>Mañana<') && h.includes('Otro día') && h.includes('id="wp-hour"') && /id="f-date" type="hidden"/.test(h) && !h.includes('datetime-local'));
+check('tema y cuándo son una fila cada uno, no una pared de botones', h.includes('id="cat-row"') && h.includes('id="when-row"') && h.includes('Elige día y hora') && !h.includes('id="wp-days"') && !h.includes('id="d-cat"') && /id="f-date" type="hidden"/.test(h) && !h.includes('datetime-local'));
+ox.run('openCatSheet()'); h = ox.html('overlay'); rendered += h;
+check('tema: hoja con la lista y el elegido marcado', h.includes('¿De qué va el plan?') && h.includes('aria-checked="true"') && count(h, /role="radio"/g) === ox.run('activeCategories().length'));
+ox.run('pickCat("cultura")'); check('tema: un toque elige, cierra y lo dice la fila', ox.run('state.draft.cat') === 'cultura' && ox.run('document.getElementById("overlay").hidden') === true);
+ox.run('openWhenSheet()'); h = ox.html('overlay'); rendered += h;
+check('cuándo: hoja con días en botones (Hoy, Mañana...), hora y Listo', h.includes('id="wp-days"') && h.includes('>Hoy<') && h.includes('>Mañana<') && h.includes('Otro día') && h.includes('id="wp-hour"') && h.includes('Listo'));
 ox.run('createStep(1)'); check('sin título no se pasa de paso', ox.run('state.cstep') === 1);
 const oxTmr = ox.run('(() => { const d = new Date(Date.now() + 864e5), p = n => String(n).padStart(2, "0"); return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()); })()');
 ox.run(`pickDay("${oxTmr}")`); check('elegir "Mañana" pone el día y las 20:00', ox.run('val("f-date")') === oxTmr + 'T20:00');
+ox.run('whenDone()'); check('cuándo: "Listo" cierra la hoja', ox.run('document.getElementById("overlay").hidden') === true);
 set(ox, 'f-title', 'Paseo por el Capricho'); ox.run('document.getElementById("f-place").value = PLACES[0].id');
 ox.run('createStep(1); createStep(1); createStep(1)'); h = ox.html('cs-review');
 check('el último paso resume el plan y deja cambiar cada dato', ox.run('state.cstep') === 4 && h.includes('Paseo por el Capricho') && h.includes('Cambiar') && h.includes(ox.run('PLACES[0].name')));
@@ -1892,6 +1898,11 @@ check('lugar nuevo: se guarda, queda elegido en el plan y se recuerda', ox.run('
 check('lugar: el sitio añadido sale el primero en "Usados por ti"', /Usados por ti<\/h3><button class="pp-row"[^>]*>.*?Bar La Esquina/.test(ox.run('placeResultsHtml("")')));
 ox.run('pickPlace("debod")'); check('lugar: elegir uno de la lista lo pone en el plan', ox.run('val("f-place")') === 'debod' && ox.html('place-pick').includes('Templo de Debod') && ox.html('place-pick').includes('Cambiar'));
 
+ox.nav('feed'); h = ox.html('feed-list');
+check('chispas A: una sola fila con cuántas hay, que lleva a todas', h.includes('class="ideas-bar"') && h.includes('chispas buscando gente') && h.includes("go('chispas')") && !h.includes('class="ideas-row"'));
+ox.run('setUxOpt("chispas", "b"); renderFeed()'); h = ox.html('feed-list'); rendered += h;
+check('chispas B: bloque explicado después de los cuatro primeros planes', h.includes('class="ideas-box"') && h.includes('Si se anima suficiente gente, se hacen') && count(h.slice(0, h.indexOf('ideas-box')), /class="p(card|row)"/g) === 4);
+ox.run('setUxOpt("chispas", "a")');
 ox.run('setAllUx("ahora")'); check('"Todo como ahora" vuelve a la versión de antes y se recuerda', createEnv(oxs, { ux: 'rec' }).run('UX_AREAS.every(a => uxOpt(a.k) === "ahora")'));
 
 // --- Web instalable (PWA) ---

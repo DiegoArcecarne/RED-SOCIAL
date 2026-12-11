@@ -33,9 +33,15 @@ const UX_AREAS = [
   { k:'crear', t:'Crear plan', go:'crear-plan', where:'El formulario para publicar un plan',
     opts:[
       ['ahora','Como ahora','Un formulario largo de 12 campos; la fecha, con el selector del sistema.'],
-      ['a','Por pasos','Cuatro pasos (Qué, Cuándo y dónde, Cómo es, Revisa) con una barra de avance. La fecha, con botones: Hoy, Mañana, sáb 13... y la hora aparte.'],
-      ['b','Lo esencial','Una sola pantalla con lo que hace falta (título, tema, cuándo, dónde). Precio, tamaño, asistencia, grupo y portada, plegados en "Más opciones", con lo que llevan puesto.'],
+      ['a','Por pasos','Cuatro pasos (Qué, Cuándo y dónde, Cómo es, Revisa) con una barra de avance. Tema, cuándo y lugar son una fila cada uno que dice lo elegido y, al tocarla, abre las opciones desde abajo.'],
+      ['b','Lo esencial','Una sola pantalla con lo que hace falta (título, tema, cuándo, dónde), con las mismas filas que se abren al tocarlas. Precio, tamaño, asistencia, grupo y portada, plegados en "Más opciones", con lo que llevan puesto.'],
     ], rec:'a', why:'Doce campos seguidos asustan y el orden no ayuda (la portada depende del tema, que va después). Por pasos, cada pantalla pide poco y al final se revisa todo antes de publicar.' },
+  { k:'chispas', t:'Chispas en Descubrir', go:'feed', where:'Las chispas (ideas de plan que buscan gente) encima de los planes',
+    opts:[
+      ['ahora','Como ahora','Un título suelto y una fila de tarjetas que se desliza, encima de todos los planes.'],
+      ['a','Una fila','Una sola fila con el número de chispas y sus títulos; al tocarla se abren todas. Los planes empiezan justo debajo.'],
+      ['b','Entre los planes','Un bloque enmarcado, con una frase que explica qué es una chispa, después de los cuatro primeros planes.'],
+    ], rec:'a', why:'Las chispas ocupaban la primera pantalla y un título sin marco no dice qué son ni que se pueden tocar. Lo primero que se busca en Descubrir son planes.' },
   { k:'menus', t:'Menús de acciones', go:'feed', where:'El menú "···" de publicaciones, perfiles y planes',
     opts:[
       ['ahora','Como ahora','Cada acción en una caja con una flecha, como si llevara a otra pantalla.'],
@@ -303,21 +309,61 @@ function whenLong(d){
 
 /* ---------- elegir el día y la hora con botones ---------- */
 // Escribe en #f-date (oculto) el mismo valor que el campo de fecha del sistema: AAAA-MM-DDTHH:MM.
+// Cuándo: una fila que dice lo elegido; al tocarla, los días y la hora en una hoja desde abajo.
 function whenPicker(pre){
+  const pd = pre ? new Date(pre) : null;
+  return `<div class="field" id="when-field"><label>Cuándo</label>
+    <input id="f-date" type="hidden" value="${escapeHtml(pre || '')}" />
+    ${pickRow('when-row', 'clock', pd ? whenLong(pd) : '', 'Elige día y hora', 'openWhenSheet()')}</div>`;
+}
+// Fila de formulario que abre una hoja: lo elegido a la vista, sin ocupar la pantalla.
+function pickRow(id, icon, value, empty, onclick){
+  return `<button type="button" class="pick-row2${value ? '' : ' empty'}" id="${id}" onclick="${onclick}">${ico(icon)}<span class="pr-v">${escapeHtml(value || empty)}</span>${ico('chevR')}</button>`;
+}
+function setPickRow(id, value){ const r = document.getElementById(id); if (!r) return; const v = r.querySelector && r.querySelector('.pr-v'); if (v) v.textContent = value; r.classList && r.classList.remove('empty'); }
+function openWhenSheet(){
   const p2 = (n) => String(n).padStart(2, '0'), iso = (d) => `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}`;
-  const pd = pre ? new Date(pre) : null, now = new Date();
-  const dayV = pd ? iso(pd) : '', hourV = pd ? fmtHour(pd) : '20:00';
+  const pre = val('f-date'), pd = pre ? new Date(pre) : null, now = new Date();
+  const dayV = state.wpDay || (pd ? iso(pd) : ''), hourV = pd ? fmtHour(pd) : '20:00';
   const dias = ['dom','lun','mar','mié','jue','vie','sáb'];
   const days = Array.from({ length: 7 }, (_, i) => { const d = new Date(now); d.setDate(now.getDate() + i); return [iso(d), i === 0 ? 'Hoy' : i === 1 ? 'Mañana' : `${dias[d.getDay()]} ${d.getDate()}`]; });
   const other = dayV && !days.some(x => x[0] === dayV);
   const hours = []; for (let h = 0; h < 24; h++) for (const m of [0, 30]) hours.push(`${p2(h)}:${p2(m)}`);
-  return `<div class="field" id="when-field"><label>Cuándo</label>
-    <input id="f-date" type="hidden" value="${escapeHtml(pre || '')}" />
-    <div class="chips wp-days" id="wp-days" role="radiogroup" aria-label="Día">${days.map(([v, l]) => `<button data-v="${v}" class="${dayV === v ? 'active' : ''}" role="radio" aria-checked="${dayV === v}" onclick="pickDay('${v}')"><span>${l}</span></button>`).join('')}
-      <button data-v="otro" class="${other ? 'active' : ''}" onclick="pickDay('otro')"><span>Otro día</span></button></div>
-    <input id="wp-other" type="date" ${other ? '' : 'hidden'} value="${other ? dayV : ''}" min="${iso(now)}" onchange="pickDay(this.value, true)" aria-label="Elige el día" />
-    <div class="wp-hour"><label for="wp-hour" class="sub-l">Hora</label><select id="wp-hour" onchange="syncWhen()">${hours.map(h => `<option ${h === hourV ? 'selected' : ''}>${h}</option>`).join('')}</select></div>
-    <p class="hint" id="wp-hint">${pd ? escapeHtml(whenLong(pd)) : 'Elige el día; la hora, a las 20:00 si no la cambias.'}</p></div>`;
+  showOverlay('ov-sheet', `<div class="sheet-bg" onclick="closeOverlay()"></div><div class="sheet wsheet" role="dialog" aria-label="Cuándo">
+    <div class="sheet-h"><span>¿Cuándo es?</span><button class="sv-x" onclick="closeOverlay()" aria-label="Cerrar">${ico('close')}</button></div>
+    <div class="sheet-list">
+      <h3 class="pp-h">Día</h3>
+      <div class="chips wp-days" id="wp-days" role="radiogroup" aria-label="Día">${days.map(([v, l]) => `<button data-v="${v}" class="${dayV === v ? 'active' : ''}" role="radio" aria-checked="${dayV === v}" onclick="pickDay('${v}')"><span>${l}</span></button>`).join('')}
+        <button data-v="otro" class="${other ? 'active' : ''}" onclick="pickDay('otro')"><span>Otro día</span></button></div>
+      <input id="wp-other" type="date" ${other ? '' : 'hidden'} value="${other ? dayV : ''}" min="${iso(now)}" onchange="pickDay(this.value, true)" aria-label="Elige el día" />
+      <h3 class="pp-h">Hora</h3>
+      <select id="wp-hour" onchange="syncWhen()">${hours.map(h => `<option ${h === hourV ? 'selected' : ''}>${h}</option>`).join('')}</select>
+      <p class="pp-note" id="wp-hint">${pd ? escapeHtml(whenLong(pd)) : 'Elige el día; la hora es a las 20:00 si no la cambias.'}</p>
+    </div>
+    <div class="fs-foot"><button class="btn-primary" id="wp-ok" onclick="whenDone()">Listo</button></div></div>`);
+}
+function whenDone(){
+  if (!state.wpDay && !val('f-date')) return toast('Elige un día');
+  syncWhen(); closeOverlay();
+  if (state.cstep === 4) showCreateStep(4);
+}
+// Tema: fila con el tema elegido; la lista, en una hoja. Un toque elige y cierra.
+function catRow(d){
+  const c = (activeCategories().find(x => x.id === d.cat) || {});
+  return `<div class="field" id="cat-field"><label>Tema</label>${pickRow('cat-row', ICON_FOR_CAT[d.cat] || 'hash', c.label || '', 'Elige un tema', 'openCatSheet()')}</div>`;
+}
+function openCatSheet(){
+  const cur = state.draft.cat;
+  showOverlay('ov-sheet', `<div class="sheet-bg" onclick="closeOverlay()"></div><div class="sheet" role="dialog" aria-label="Tema">
+    <div class="sheet-h"><span>¿De qué va el plan?</span><button class="sv-x" onclick="closeOverlay()" aria-label="Cerrar">${ico('close')}</button></div>
+    <div class="sheet-list" role="radiogroup">${activeCategories().map(c => `<button class="pp-row${c.id === cur ? ' on' : ''}" role="radio" aria-checked="${c.id === cur}" onclick="pickCat('${c.id}')">${ico(ICON_FOR_CAT[c.id] || 'hash')}<span class="pp-tx"><b>${c.label}</b></span>${c.id === cur ? `<span class="pp-ok">${ico('check')}</span>` : ''}</button>`).join('')}</div></div>`);
+}
+function pickCat(id){
+  setDraft('cat', id);
+  const r = document.getElementById('cat-row'), c = activeCategories().find(x => x.id === id);
+  setPickRow('cat-row', c ? c.label : '');
+  const i = r && r.querySelector && r.querySelector('.ico'); if (i) i.innerHTML = SVG[ICON_FOR_CAT[id] || 'hash'] || '';
+  closeOverlay();
 }
 function pickDay(v, fromOther){
   const other = document.getElementById('wp-other');
@@ -330,7 +376,9 @@ function syncWhen(){
   const day = state.wpDay || (val('f-date') || '').slice(0, 10); if (!day) return;
   const hour = val('wp-hour') || '20:00', f = document.getElementById('f-date');
   if (f){ f.value = `${day}T${hour}`; const fl = f.closest && f.closest('.field'); if (fl && fl.classList) fl.classList.remove('invalid'); }
-  const h = document.getElementById('wp-hint'); if (h) h.textContent = whenLong(new Date(`${day}T${hour}`));
+  const txt = whenLong(new Date(`${day}T${hour}`));
+  const h = document.getElementById('wp-hint'); if (h) h.textContent = txt;
+  setPickRow('when-row', txt);
 }
 
 /* ---------- ficha limpia: lo secundario, en el menú "···" ---------- */
@@ -498,4 +546,23 @@ function saveNewPlace(){
     hashtag:'', x: 20 + Math.round(Math.random() * 60), y: 25 + Math.round(Math.random() * 55), rating:0, createdBy:'me' };
   PLACES.push(pl); saveState();
   pickPlace(pl.id); toast('Sitio añadido');
+}
+
+
+/* ---------- Chispas en Descubrir ---------- */
+// "Como ahora": la tira de siempre arriba. A: una sola fila. B: un bloque explicado entre los planes.
+function feedWithIdeas(plans){
+  const opt = uxOpt('chispas'), list = visibleIdeas();
+  if (opt === 'ahora' || !list.length) return ideasStrip() + (plans.length ? planTiles(plans) : '');
+  if (opt === 'a') return ideasBar(list) + (plans.length ? planTiles(plans) : '');
+  const block = `<section class="ideas-box"><div class="ideas-h"><span>${ico('spark')} Chispas</span><button class="link-btn" onclick="go('chispas')">Ver todas</button></div>
+    <p class="ideas-sub">Planes que alguien está pensando hacer. Si se anima suficiente gente, se hacen.</p>
+    <div class="ideas-row">${list.slice(0, 8).map(ideaCard).join('')}</div></section>`;
+  if (!plans.length) return block;
+  return planTiles(plans.slice(0, 4)) + block + (plans.length > 4 ? planTiles(plans.slice(4)) : '');
+}
+function ideasBar(list){
+  const n = list.length;
+  return `<button class="ideas-bar" onclick="go('chispas')"><span class="ib-ic">${ico('spark')}</span>
+    <span class="ib-tx"><b>${n === 1 ? '1 chispa' : n + ' chispas'} buscando gente</b><span>${escapeHtml(list.slice(0, 3).map(x => x.title).join(' · '))}</span></span>${ico('chevR')}</button>`;
 }

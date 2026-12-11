@@ -301,8 +301,8 @@ function renderFeed(){
   renderFilterState();
   const plans = rankPlans(filteredPlans());   // destacados por el equipo primero y luego por intereses (recomendacion.js)
   const cont = document.getElementById('feed-list');
-  cont.innerHTML = ideasStrip() + (plans.length ? planTiles(plans)   // la forma de las tarjetas, según la opción (opciones.js)
-    : emptyTab('grid','Sin planes con esos filtros','Prueba a ampliar el tamaño de grupo o el tema.'));
+  cont.innerHTML = feedWithIdeas(plans)   // chispas y forma de las tarjetas, según las opciones (opciones.js)
+    + (plans.length ? '' : emptyTab('grid','Sin planes con esos filtros','Prueba a ampliar el tamaño de grupo o el tema.'));
 }
 /* ======================= MURO (Vividas), STORIES Y DIRECTOS ======================= */
 function agoLabel(h){ if (h < 1) return 'ahora'; if (h < 24) return `hace ${Math.round(h)} h`; return `hace ${Math.round(h/24)} d`; }
@@ -2288,7 +2288,7 @@ function planFormParts(d){
     date: friendly ? whenPicker(pf.date) : `<div class="field"><label>Fecha y hora</label><input id="f-date" type="datetime-local" value="${escapeHtml(pf.date || '')}" /></div>`,
     size: `<div class="field" id="size-field" ${d.mode==='online'?'hidden':''}><label>Tamaño de grupo</label>
         <div class="iseg" id="d-size">${sizes.map(([v,l,n])=>`<button data-v="${v}" class="${d.size===v?'active':''}" onclick="setDraft('size','${v}')">${ico(n)}<span>${l}</span></button>`).join('')}</div></div>`,
-    cat: `<div class="field"><label>Tema</label>
+    cat: friendly ? catRow(d) : `<div class="field"><label>Tema</label>
         <div class="chips" id="d-cat">${activeCategories().map(c=>`<button data-v="${c.id}" class="${d.cat===c.id?'active':''}" onclick="setDraft('cat','${c.id}')">${ico(ICON_FOR_CAT[c.id]||'hash')}<span>${c.label}</span></button>`).join('')}</div></div>`,
     price: `<div class="field"><label>Precio</label>
         <div class="iseg" id="d-price">

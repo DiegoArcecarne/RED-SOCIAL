@@ -76,6 +76,30 @@ Arreglos que van con las opciones A y B (no con "Como ahora"):
 - Texto que no cabe en un selector pasa a dos líneas en vez de salirse (punto 13).
 - `--ink-dim` sube de `#6c6c73` a `#8d8d95` para que el texto secundario se lea sobre negro.
 
+## Crear plan: filas en vez de paredes de botones
+
+Los ocho días y los ocho temas en botones ocupaban media pantalla y empujaban hacia abajo
+lo importante (título, descripción, lugar). Con las opciones A y B de *Crear plan*:
+
+- **Tema** y **Cuándo** son una fila cada uno, del alto de un campo, que dice lo elegido
+  ("Cultura", "domingo 13 de diciembre · 20:00") o lo que falta ("Elige día y hora").
+- Al tocarla se abre una hoja desde abajo. Tema: la lista con el elegido marcado; un toque
+  elige y cierra. Cuándo: los días en botones, "Otro día", la hora y "Listo".
+- Es el mismo patrón que el lugar: un campo cerrado que se abre al tocarlo. Así cada paso
+  cabe en una pantalla.
+- La portada, más baja (3:1 en vez de 16:9).
+
+## Chispas en Descubrir (zona nueva)
+
+Las chispas salían encima de todos los planes con un título suelto y una fila de tarjetas:
+ocupaban la primera pantalla y no se entendía qué eran. Opciones:
+
+- **Como ahora**: la tira de siempre.
+- **A, una fila (recomendada)**: "3 chispas buscando gente" con sus títulos; al tocarla se
+  abren todas. Los planes empiezan justo debajo.
+- **B, entre los planes**: un bloque enmarcado con una frase que explica qué es una chispa,
+  después de los cuatro primeros planes.
+
 ## Lugar del plan: buscador en vez de desplegable
 
 Al crear un plan, el lugar se elegía en un desplegable con todos los sitios. Con ocho sitios
