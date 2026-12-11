@@ -199,7 +199,7 @@ function saveState(){
       posts: POSTS, groups: GROUPS, requests: REQUESTS, stories: STORIES, ratings: RATINGS, follows: FOLLOWS, conversations: CONVERSATIONS, reports: REPORTS, followRequests: FOLLOW_REQUESTS,
       me: { profilePublic: ME.profilePublic, presencePublic: ME.presencePublic, attendedPlanIds: ME.attendedPlanIds,
             name: ME.name, handle: ME.handle, initials: ME.initials, bio: ME.bio, business: ME.business, ratings: ME.ratings, dmMode: ME.dmMode, blocked: ME.blocked, verified: ME.verified, profiles: ME.profiles,
-            city: ME.city, languages: ME.languages, stats: ME.stats, notifPrefs: ME.notifPrefs, mentions: ME.mentions, mentionPolicy: ME.mentionPolicy, recentSearches: ME.recentSearches, interests: ME.interests, radiusKm: ME.radiusKm, locationAllowed: ME.locationAllowed, rejectedFrom: ME.rejectedFrom,
+            city: ME.city, languages: ME.languages, stats: ME.stats, notifPrefs: ME.notifPrefs, mentions: ME.mentions, mentionPolicy: ME.mentionPolicy, recentSearches: ME.recentSearches, interests: ME.interests, radiusKm: ME.radiusKm, locationAllowed: ME.locationAllowed, rejectedFrom: ME.rejectedFrom, suggestHidden: ME.suggestHidden,
             trustedContacts: ME.trustedContacts, shareTrips: ME.shareTrips, safeCheck: ME.safeCheck, consents: ME.consents, consentLog: ME.consentLog, payouts: ME.payouts, planPresence: ME.planPresence, pinged: ME.pinged, calToken: ME.calToken, seenUpdates: ME.seenUpdates, remindersSent: ME.remindersSent, reminderPrefs: ME.reminderPrefs, adPrefs: ME.adPrefs, reco: ME.reco, recoLog: ME.recoLog, salesAlerts: ME.salesAlerts, salesSent: ME.salesSent },
       modActions: MOD_ACTIONS, adCampaigns: AD_CAMPAIGNS, userMod: USER_MOD, safety: SAFETY_EVENTS, payments: PAYMENTS, paymentMethods: PAYMENT_METHODS, ideas: IDEAS,
       extraProfiles: USERS.filter(u => u.managedBy === 'me'),
@@ -451,7 +451,7 @@ function renderWall(){
   const all = wallPosts();
   const posts = rankPosts(byOrigin(all, state.wallFilter));   // por intereses (recomendacion.js)
   const used = new Set();
-  let out = storiesStrip() + `<div class="wall-filter">${originFilter(all, state.wallFilter, v => `setWallFilter('${v}')`, 'Vida')}</div>`;
+  let out = storiesStrip() + suggestBlock(!posts.length) + `<div class="wall-filter">${originFilter(all, state.wallFilter, v => `setWallFilter('${v}')`, 'Vida')}</div>`;
   if (!posts.length) out += emptyTab('image', 'Nada por aquí todavía', 'Cuando la gente a la que sigues publique, lo verás aquí.');
   posts.forEach((po,i) => {
     out += postCard(po);
@@ -2078,6 +2078,9 @@ function renderSettings(){
           <span class="tg-info"><span class="tg-n">Presencia por defecto: ${ME.presencePublic?'pública':'privada'}</span><span class="tg-s">Cómo apareces al registrar tu llegada</span></span>
           <span class="switch ${ME.presencePublic?'on':''}"><span class="knob"></span></span></div>
         <button class="set-row" onclick="go('intereses')"><span class="sr-ic">${ico('spark')}</span><span class="sr-l">Tus intereses y recomendaciones<span class="or-s">qué ves en Descubrir y por qué</span></span><span class="soon">${recoOn() ? 'Activadas' : 'Por fecha'}</span><span class="pl-arrow">${ico('chevR')}</span></button>
+        <div class="toggle-row set" onclick="toggleSuggestions()">
+          <span class="tg-ic">${ico('users')}</span><span class="tg-info"><span class="tg-n">Sugerencias de a quién seguir</span><span class="tg-s">Arriba de Publicaciones mientras sigues a pocas cuentas</span></span>
+          <span class="switch ${ME.suggestHidden ? '' : 'on'}"><span class="knob"></span></span></div>
       </div>
       <div class="set-group"><div class="set-title">Menciones y etiquetas</div>
         <div class="set-box"><span class="sb-l">Quién puede mencionarte o etiquetarte</span>

@@ -59,7 +59,8 @@ Dos pasos con indicador de progreso. Si se cierra la app, continúa en el paso d
 1. **Perfil**: nombre (máx. 30) y nombre de usuario (3–30; minúsculas, números, punto y guion bajo; único). La foto, la descripción, la ciudad y los idiomas se ponen después en Editar perfil.
 2. **Intereses**: al menos 3 categorías y la distancia de los planes (5, 10, 25 o 50 km).
 
-Al terminar se entra a Descubrir ▸ Planes. La ubicación se pide en contexto. Las sugerencias de a quién seguir, que eran un paso del alta, están pendientes de llevarse a Publicaciones.
+Al terminar se entra a Descubrir ▸ Planes. La ubicación se pide en contexto. Las sugerencias de a quién seguir, que eran un paso del alta, salen arriba de
+Publicaciones (ver [`social.md`](social.md), A quién seguir).
 
 ## Inicio de sesión, recuperación y seguridad
 

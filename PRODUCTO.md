@@ -519,7 +519,7 @@ Paso 4 — Perfil mínimo. Solo nombre y nombre de usuario. La foto, la biograf�
 
 Paso 5 — Intereses. El usuario elige al menos tres categorías y el radio de los planes. Esto alimenta el ranking por afinidad desde el primer scroll, para que el feed no arranque en frío. Es el último paso.
 
-Aterrizaje. El usuario llega a Descubrir ▸ Planes, ordenados por sus intereses. La ubicación se pide cuando hace falta ("cerca de mí"), no en el alta. Las sugerencias de a quién seguir (anclas recurrentes, locales y anfitriones verificados), que antes eran un paso del alta, quedan pendientes de mostrarse en Publicaciones mientras no sigas a nadie. La verificación de identidad todavía no se ha pedido: aparece en el siguiente gesto con consecuencia presencial.
+Aterrizaje. El usuario llega a Descubrir ▸ Planes, ordenados por sus intereses. La ubicación se pide cuando hace falta ("cerca de mí"), no en el alta. Las sugerencias de a quién seguir (locales y anfitriones verificados primero, después quien comparte planes de tus temas), que antes eran un paso del alta, salen arriba de Publicaciones mientras sigues a menos de cinco cuentas: seguir es de un toque y no necesita que te sigan de vuelta. Se pueden ocultar y volver a activar en Ajustes. La verificación de identidad todavía no se ha pedido: aparece en el siguiente gesto con consecuencia presencial.
 
 (Cambio tras la revisión de experiencia de diciembre de 2026: el alta tenía ocho pantallas antes de ver un plan; ahora son cinco, y se puede mirar antes.)
 

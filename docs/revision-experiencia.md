@@ -92,7 +92,7 @@ bloques, cada uno con su PR.
     se pide al apuntarse, escribir, comentar, seguir o publicar, con el motivo, y sin guardar
     nada mientras tanto. El alta pasa de ocho pantallas a cinco: cuenta, código, edad, perfil
     (solo nombre y usuario) e intereses. La verificación en dos pasos, en Ajustes ▸ Seguridad.
-    Pendiente: llevar las sugerencias de a quién seguir a Publicaciones.
+    Las sugerencias de a quién seguir salen ahora arriba de Publicaciones (PR #50).
 27. **Ajustes.** Icono de engranaje de verdad y la pantalla se llama Ajustes.
 28. **Perfil.** Una sola fila de pestañas con nombre (Publicado, Vividos, Reseñas, Etiquetas,
     Guardado); el filtro Todo / De planes / Tu vida, en chips ligeros.

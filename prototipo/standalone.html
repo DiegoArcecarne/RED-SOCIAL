@@ -803,6 +803,13 @@ button.pm-mute{border:none;cursor:pointer;font:inherit}
 .au-person .conv-main b{display:inline-flex;align-items:center;gap:5px}
 .au-fbtn{flex:none;width:auto;padding:8px 14px}
 .au-all{align-self:flex-end;font-size:13px}
+.suggest{margin:4px 12px 10px;padding:14px;border:1px solid var(--line);border-radius:16px;background:var(--surface);display:flex;flex-direction:column;gap:12px}
+.suggest-h{display:grid;grid-template-columns:1fr auto;column-gap:10px;align-items:start}
+.suggest-h b{font-size:15px}
+.suggest-h span{grid-column:1;font-size:12.5px;color:var(--ink-soft);margin-top:2px}
+.suggest-h .pb-back{grid-column:2;grid-row:1 / span 2}
+.suggest .au-person .conv-av{border:none;cursor:pointer;font:inherit;font-weight:700}
+.suggest-all{align-self:flex-start;font-size:13px}
 .sim-note{position:absolute;top:8px;left:8px;right:8px;z-index:90}
 .sim-in{width:100%;display:flex;flex-direction:column;gap:3px;text-align:left;background:rgba(44,44,48,.97);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:16px;padding:11px 13px;color:var(--ink);font:inherit;font-size:13.5px;line-height:1.4;box-shadow:0 10px 30px rgba(0,0,0,.5);cursor:pointer;animation:simin .3s ease-out}
 .sim-app{font-size:11.5px;color:var(--ink-soft);display:flex;gap:6px;align-items:center}
@@ -3965,6 +3972,46 @@ function applyShared(meta, blobs){
   toast(blobs.length ? 'Recibido: revisa y publica' : 'Texto recibido en el pie');
 }
 
+/* ---------- a quién seguir ----------
+   Antes era un paso del alta; ahora sale arriba de Descubrir ▸ Publicaciones mientras sigas a
+   pocas cuentas (menos de SUGGEST_UNTIL), y se puede ocultar. Orden: locales y anfitriones
+   verificados, gente que comparte planes de tus temas y perfiles con más seguidores. Solo con
+   lo que pasa en la app; nada de agenda del móvil ni de otras redes. */
+const SUGGEST_UNTIL = 5, SUGGEST_SHOWN = 4;
+function myFollowCount(){ return FOLLOWS.filter(f => f[0] === 'me').length; }
+function followSuggestions(){
+  const cats = new Set(ME.interests || []);
+  return USERS.filter(u => u.id !== 'me' && !u.managedBy && !follows('me', u.id) && !(ME.blocked || []).includes(u.id)).map(u => {
+    const hosted = PLANS.filter(p => p.host && p.host.name === u.name);
+    const posts = POSTS.filter(p => p.authorId === u.id && p.planId && cats.has((getPlan(p.planId) || {}).category));
+    const why = u.type === 'profesional' ? `Local verificado${hosted.length ? ' · ' + hosted.length + (hosted.length === 1 ? ' plan' : ' planes') : ''}`
+      : (posts.length ? `Planes de ${(getCategory((getPlan(posts[0].planId) || {}).category) || {}).label || 'tus temas'}`
+      : (follows(u.id, 'me') ? 'Te sigue' : 'Popular en Madrid'));
+    return { u, why, score: (u.type === 'profesional' && u.verified ? 100 : 0) + posts.length * 10 + (follows(u.id, 'me') ? 30 : 0) + (u.followers || 0) / 100 };
+  }).sort((a, b) => b.score - a.score);
+}
+function suggestBlock(empty){
+  if (ME.suggestHidden || (!state.guest && myFollowCount() >= SUGGEST_UNTIL)) return '';
+  const list = followSuggestions().slice(0, empty ? 8 : SUGGEST_SHOWN); if (!list.length) return '';
+  return `<section class="suggest" aria-label="A quién seguir">
+    <div class="suggest-h"><b>A quién seguir</b><span>Así tus Publicaciones se llenan de planes que te gustan.</span>
+      <button class="pb-back sm" onclick="hideSuggestions()" aria-label="Ocultar sugerencias">${ico('close')}</button></div>
+    ${list.map(({ u, why }) => `<div class="au-person"><button class="avatar conv-av" onclick="go('u/${u.id}')" aria-label="Ver el perfil de ${escapeHtml(u.name)}">${escapeHtml(u.initials || initials(u.name))}</button>
+      <span class="conv-main"><b>${escapeHtml(u.name)} ${u.verified ? `<span class="vchk">${ico('check')}</span>` : ''}${typeBadge(u)}</b><span>${escapeHtml(why)}</span></span>
+      <button class="ph-btn primary au-fbtn" onclick="followSuggested('${u.id}')">${isPrivate(u) ? 'Solicitar' : 'Seguir'}</button></div>`).join('')}
+    ${list.length > 1 ? `<button class="link-btn suggest-all" onclick="followAllSuggested()">Seguir a estos ${list.length}</button>` : ''}
+  </section>`;
+}
+function followSuggested(uid){ toggleFollow(uid, true); if (!state.guest) renderContent(); }
+function followAllSuggested(){
+  if (state.guest) return askAccount('Crea tu cuenta para seguir a gente y sitios');
+  const ids = followSuggestions().slice(0, SUGGEST_SHOWN).map(x => x.u.id);
+  ids.forEach(id => { if (!follows('me', id)) toggleFollow(id, true); });
+  toast(`Sigues a ${ids.length} más`); renderContent();
+}
+function hideSuggestions(){ ME.suggestHidden = true; saveState(); renderContent(); toast('Sugerencias ocultas: puedes volver a verlas en Ajustes'); }
+function toggleSuggestions(){ ME.suggestHidden = !ME.suggestHidden; saveState(); renderSettings(); }
+
 
 /* =========================================================================
    Confianza y seguridad (simulado en el navegador). En la app real todo esto lo
@@ -6943,7 +6990,7 @@ function saveState(){
       posts: POSTS, groups: GROUPS, requests: REQUESTS, stories: STORIES, ratings: RATINGS, follows: FOLLOWS, conversations: CONVERSATIONS, reports: REPORTS, followRequests: FOLLOW_REQUESTS,
       me: { profilePublic: ME.profilePublic, presencePublic: ME.presencePublic, attendedPlanIds: ME.attendedPlanIds,
             name: ME.name, handle: ME.handle, initials: ME.initials, bio: ME.bio, business: ME.business, ratings: ME.ratings, dmMode: ME.dmMode, blocked: ME.blocked, verified: ME.verified, profiles: ME.profiles,
-            city: ME.city, languages: ME.languages, stats: ME.stats, notifPrefs: ME.notifPrefs, mentions: ME.mentions, mentionPolicy: ME.mentionPolicy, recentSearches: ME.recentSearches, interests: ME.interests, radiusKm: ME.radiusKm, locationAllowed: ME.locationAllowed, rejectedFrom: ME.rejectedFrom,
+            city: ME.city, languages: ME.languages, stats: ME.stats, notifPrefs: ME.notifPrefs, mentions: ME.mentions, mentionPolicy: ME.mentionPolicy, recentSearches: ME.recentSearches, interests: ME.interests, radiusKm: ME.radiusKm, locationAllowed: ME.locationAllowed, rejectedFrom: ME.rejectedFrom, suggestHidden: ME.suggestHidden,
             trustedContacts: ME.trustedContacts, shareTrips: ME.shareTrips, safeCheck: ME.safeCheck, consents: ME.consents, consentLog: ME.consentLog, payouts: ME.payouts, planPresence: ME.planPresence, pinged: ME.pinged, calToken: ME.calToken, seenUpdates: ME.seenUpdates, remindersSent: ME.remindersSent, reminderPrefs: ME.reminderPrefs, adPrefs: ME.adPrefs, reco: ME.reco, recoLog: ME.recoLog, salesAlerts: ME.salesAlerts, salesSent: ME.salesSent },
       modActions: MOD_ACTIONS, adCampaigns: AD_CAMPAIGNS, userMod: USER_MOD, safety: SAFETY_EVENTS, payments: PAYMENTS, paymentMethods: PAYMENT_METHODS, ideas: IDEAS,
       extraProfiles: USERS.filter(u => u.managedBy === 'me'),
@@ -7195,7 +7242,7 @@ function renderWall(){
   const all = wallPosts();
   const posts = rankPosts(byOrigin(all, state.wallFilter));   // por intereses (recomendacion.js)
   const used = new Set();
-  let out = storiesStrip() + `<div class="wall-filter">${originFilter(all, state.wallFilter, v => `setWallFilter('${v}')`, 'Vida')}</div>`;
+  let out = storiesStrip() + suggestBlock(!posts.length) + `<div class="wall-filter">${originFilter(all, state.wallFilter, v => `setWallFilter('${v}')`, 'Vida')}</div>`;
   if (!posts.length) out += emptyTab('image', 'Nada por aquí todavía', 'Cuando la gente a la que sigues publique, lo verás aquí.');
   posts.forEach((po,i) => {
     out += postCard(po);
@@ -8822,6 +8869,9 @@ function renderSettings(){
           <span class="tg-info"><span class="tg-n">Presencia por defecto: ${ME.presencePublic?'pública':'privada'}</span><span class="tg-s">Cómo apareces al registrar tu llegada</span></span>
           <span class="switch ${ME.presencePublic?'on':''}"><span class="knob"></span></span></div>
         <button class="set-row" onclick="go('intereses')"><span class="sr-ic">${ico('spark')}</span><span class="sr-l">Tus intereses y recomendaciones<span class="or-s">qué ves en Descubrir y por qué</span></span><span class="soon">${recoOn() ? 'Activadas' : 'Por fecha'}</span><span class="pl-arrow">${ico('chevR')}</span></button>
+        <div class="toggle-row set" onclick="toggleSuggestions()">
+          <span class="tg-ic">${ico('users')}</span><span class="tg-info"><span class="tg-n">Sugerencias de a quién seguir</span><span class="tg-s">Arriba de Publicaciones mientras sigues a pocas cuentas</span></span>
+          <span class="switch ${ME.suggestHidden ? '' : 'on'}"><span class="knob"></span></span></div>
       </div>
       <div class="set-group"><div class="set-title">Menciones y etiquetas</div>
         <div class="set-box"><span class="sb-l">Quién puede mencionarte o etiquetarte</span>

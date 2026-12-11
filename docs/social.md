@@ -60,6 +60,18 @@ Valoraciones de planes, Compartir), [`bucle-de-planes.md`](bucle-de-planes.md)
 - **Página de cada tema**: publicaciones con ese #tema y planes en el lugar asociado.
 - Servidor: Postgres con `unaccent` y búsqueda por trigramas (o un motor como Meilisearch o Typesense). Los filtros de privacidad y bloqueo se aplican en la consulta. Las sugerencias se ordenan por cercanía en el grafo (amigos, amigos de amigos) y por actividad.
 
+## A quién seguir
+
+- Sale arriba de Descubrir ▸ Publicaciones mientras sigues a menos de 5 cuentas (antes era un
+  paso del alta). Sin cuenta también se ve; al pulsar Seguir se pide crear la cuenta.
+- Orden: locales y anfitriones verificados; gente que comparte planes de tus temas; quien ya
+  te sigue; el resto por seguidores. Nunca quien ya sigues, quien has bloqueado ni tus perfiles.
+- Solo con lo que pasa en la app: nada de la agenda del móvil ni de otras redes.
+- Seguir de uno en uno o "Seguir a estos N". Un perfil privado se pide ("Solicitar").
+- Se puede ocultar (×) y volver a activar en Ajustes ▸ Sugerencias de a quién seguir.
+- Servidor: `GET /sugerencias/seguir?limite=4` con el mismo orden; `PUT /me/preferencias {
+  sugerenciasOcultas }`.
+
 ## Menciones y etiquetas
 
 - Llegan a **Notificaciones ▸ Menciones** (antes, una pestaña de Descubrir); si hay alguna pendiente, la campana lleva un punto:
