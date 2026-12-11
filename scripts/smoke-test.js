@@ -47,6 +47,8 @@ function makeAudio(counter) {
 function createEnv(store, opts = {}) {
   // Por defecto se entra con la cuenta de demostración; { sinSesion: true } arranca en la bienvenida.
   if (!opts.sinSesion && !('planes-sesion' in store)) store['planes-sesion'] = 'demo';
+  // Las pruebas de siempre describen la app "como ahora"; las opciones de diseño se prueban aparte ({ ux: 'rec' }).
+  if (opts.ux !== 'rec' && !('planes-ux' in store)) store['planes-ux'] = JSON.stringify({ sel:'ahora', tabs:'ahora', filtros:'ahora', tarjetas:'ahora', crear:'ahora', menus:'ahora' });
   const reg = {};
   const audio = { notes: 0 };
   const ctx = {
@@ -1801,6 +1803,46 @@ sg2.run('toggleSuggestions()'); check('Ajustes: volver a ver las sugerencias', s
 sg2.nav('ajustes'); check('Ajustes: interruptor de sugerencias', sg2.html('view-page').includes('Sugerencias de a quién seguir'));
 const sgg = createEnv({}, { sinSesion: true }); sgg.run("browseAsGuest(); setContentTab('vividas')");
 check('sin cuenta: se ven las sugerencias y seguir pide la cuenta', sgg.html('feed-list').includes('A quién seguir') && (sgg.run('followSuggested(followSuggestions()[0].u.id)'), sgg.html('auth').includes('Crea tu cuenta para seguir')) && sgg.run('myFollowCount()') === 0);
+
+// --- Opciones de diseño (revisión de experiencia 2, opciones.js) ---
+const oxs = {}; const ox = createEnv(oxs, { ux: 'rec' });
+check('opciones: sin elegir nada, salen las recomendadas', ox.run('UX_AREAS.every(a => uxOpt(a.k) === a.rec)') && ox.run('uxOpt("filtros")') === 'b' && ox.run('uxOpt("crear")') === 'a');
+ox.nav('opciones'); h = ox.html('view-page'); rendered += h;
+check('opciones: pantalla con cada zona, sus opciones y la recomendada', ox.run('UX_AREAS.length') === 6 && ['Selectores, chips y textos', 'Filtros de Descubrir', 'Tarjetas de planes', 'Crear plan', 'Menús de acciones'].every(t => h.includes(t)) && count(h, /Recomendada/g) === 6 && count(h, /role="radio"/g) === 17);
+ox.nav('feed'); h = ox.html('feed-list'); rendered += h;
+const oxFeed = ox.run('filteredPlans().length');
+check('tarjetas A: dos columnas con cuándo, título, lugar y precio debajo de la foto', h.includes('class="pgrid"') && count(h, /class="pcard"/g) === oxFeed && h.includes('Vermutería Victoria') && h.includes('>Gratis · ') && !h.includes('class="cell '));
+ox.run('setUxOpt("tarjetas", "b"); renderFeed()'); h = ox.html('feed-list');
+check('tarjetas B: lista con foto a un lado', h.includes('class="plist"') && count(h, /class="prow"/g) === oxFeed && h.includes('Por videollamada'));
+h = ox.html('feed-filters') + ox.html('filter-active'); rendered += h;
+check('filtros B: atajos de un toque debajo del buscador', ['Hoy', 'Mañana', 'Este finde', 'Gratis', 'Videollamada'].every(t => h.includes('>' + t + '<')) && h.includes('id="filter-btn"'));
+ox.run('toggleQuickFilter("when", "manana")');
+check('atajo "Mañana": filtra y se ve marcado', ox.run('state.when') === 'manana' && ox.run('filteredPlans().every(p => matchesWhen(p, "manana"))') && /f-chip on[^>]*>.*Mañana/.test(ox.html('filter-active')));
+ox.run('toggleQuickFilter("when", "manana")'); check('el mismo atajo otra vez lo quita', ox.run('state.when') === 'todo');
+ox.run('state.category = "gastro"; renderFeed()'); h = ox.html('filter-active');
+check('un filtro que no es atajo sale como chip con su aspa', h.includes('Quitar el filtro Gastronomía') && ox.run('document.getElementById("filter-count").textContent') === '1');
+ox.run('openFilterSheet()'); h = ox.html('overlay'); rendered += h;
+check('hoja de filtros: grupos con título y botón con cuántos planes', ['Cuándo', 'Tema', 'Precio', 'Cómo', 'Tamaño del grupo'].every(t => h.includes('<h3>' + t + '</h3>')) && ox.run('document.getElementById("fs-apply").textContent') === `Ver ${ox.run('filteredPlans().length')} planes`);
+ox.run('setSheetFilter("price", "pago")');
+check('cambiar en la hoja filtra ya y actualiza el número', ox.run('state.price') === 'pago' && ox.run('filteredPlans().every(p => p.paid)') && ox.run('document.getElementById("fs-apply").textContent').startsWith('Ver '));
+ox.run('setSheetFilter("category", "outdoor"); setSheetFilter("mode", "online")');
+check('sin resultados, el botón lo dice y no se pulsa', ox.run('document.getElementById("fs-apply").textContent') === 'Ningún plan con estos filtros' && ox.run('document.getElementById("fs-apply").disabled') === true);
+ox.run('clearFilters()'); check('"Borrar todo" deja los filtros como al principio', ox.run('activeFilters().length') === 0);
+ox.nav('crear-plan'); h = ox.html('view-page'); rendered += h;
+check('crear plan A: cuatro pasos con barra de avance', h.includes('Paso 1 de 4 · Qué') && count(h, /class="cstep"/g) === 4 && h.includes('id="cs-next"') && ox.run('state.cstep') === 1);
+check('fecha con botones (Hoy, Mañana, días) y la hora aparte', h.includes('id="wp-days"') && h.includes('>Hoy<') && h.includes('>Mañana<') && h.includes('Otro día') && h.includes('id="wp-hour"') && /id="f-date" type="hidden"/.test(h) && !h.includes('datetime-local'));
+ox.run('createStep(1)'); check('sin título no se pasa de paso', ox.run('state.cstep') === 1);
+const oxTmr = ox.run('(() => { const d = new Date(Date.now() + 864e5), p = n => String(n).padStart(2, "0"); return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()); })()');
+ox.run(`pickDay("${oxTmr}")`); check('elegir "Mañana" pone el día y las 20:00', ox.run('val("f-date")') === oxTmr + 'T20:00');
+set(ox, 'f-title', 'Paseo por el Capricho'); ox.run('document.getElementById("f-place").value = PLACES[0].id');
+ox.run('createStep(1); createStep(1); createStep(1)'); h = ox.html('cs-review');
+check('el último paso resume el plan y deja cambiar cada dato', ox.run('state.cstep') === 4 && h.includes('Paseo por el Capricho') && h.includes('Cambiar') && h.includes(ox.run('PLACES[0].name')));
+const oxN = ox.run('PLANS.length'); ox.run('createStep(1)');
+check('publicar desde el último paso crea el plan', ox.run('PLANS.length') === oxN + 1 && ox.run('PLANS[0].title') === 'Paseo por el Capricho');
+ox.run('setUxOpt("crear", "b")'); ox.nav('crear-plan'); h = ox.html('view-page'); rendered += h;
+check('crear plan B: lo esencial arriba y el resto en "Más opciones" con lo que lleva puesto', h.includes('Más opciones') && h.includes('Gratis · Mediano · Libre') && h.indexOf('id="f-title"') < h.indexOf('Más opciones') && h.indexOf('id="d-price"') > h.indexOf('Más opciones') && !h.includes('cstep'));
+ox.nav('ajustes'); check('Ajustes ▸ Prototipo lleva a las opciones de diseño', ox.html('view-page').includes("go('opciones')"));
+ox.run('setAllUx("ahora")'); check('"Todo como ahora" vuelve a la versión de antes y se recuerda', createEnv(oxs, { ux: 'rec' }).run('UX_AREAS.every(a => uxOpt(a.k) === "ahora")'));
 
 // --- Web instalable (PWA) ---
 const pdir = path.join(__dirname, '..', 'prototipo');

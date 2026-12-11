@@ -299,7 +299,7 @@ function renderFeed(){
   renderFilterState();
   const plans = rankPlans(filteredPlans());   // destacados por el equipo primero y luego por intereses (recomendacion.js)
   const cont = document.getElementById('feed-list');
-  cont.innerHTML = ideasStrip() + (plans.length ? `<div class="grid">${plans.map(gridCell).join('')}</div>`
+  cont.innerHTML = ideasStrip() + (plans.length ? planTiles(plans)   // la forma de las tarjetas, según la opción (opciones.js)
     : emptyTab('grid','Sin planes con esos filtros','Prueba a ampliar el tamaño de grupo o el tema.'));
 }
 /* ======================= MURO (Vividas), STORIES Y DIRECTOS ======================= */
@@ -2116,6 +2116,7 @@ function renderSettings(){
         <button class="set-row" onclick="go('cobros')"><span class="sr-ic">${ico('euro')}</span><span class="sr-l">Cobros<span class="or-s">si organizas planes de pago</span></span><span class="soon">${payoutsReady() ? 'Activos' : (ME.payouts ? 'En revisión' : 'Sin configurar')}</span><span class="pl-arrow">${ico('chevR')}</span></button>
       </div>
       <div class="set-group"><div class="set-title">Prototipo</div>
+        <button class="set-row" onclick="go('opciones')"><span class="sr-ic">${ico('sliders')}</span><span class="sr-l">Opciones de diseño<span class="or-s">compara versiones de filtros, tarjetas, crear plan y menús</span></span><span class="pl-arrow">${ico('chevR')}</span></button>
         <div class="set-row static"><span class="sr-ic">${ico('alert')}</span><span class="sr-l">Versión de prueba<span class="or-s">las personas, los planes y los pagos son de ejemplo</span></span></div>
         <div class="set-row static"><span class="sr-ic">${ico('image')}</span><span class="sr-l">Fotos de Unsplash (licencia Unsplash)</span></div>
         <div class="toggle-row set" onclick="setVerifiedSim(!ME.verified)">
@@ -2230,31 +2231,42 @@ function renderCreateChooser(){
 function renderCreatePlan(){
   const view = document.getElementById('view-page');
   const d = state.draft;
-  const sizes=[['intimo','Íntimo','user'],['mediano','Mediano','users'],['grande','Grande','group']];
-  const adminGroups = GROUPS.filter(g=>g.members.some(m=>m.userId==='me'&&m.role==='admin'));
   if (state.pendingGroup) d.group = state.pendingGroup;
-  const pf = d.prefill || {};   // al convertir una chispa en plan
+  const f = planFormParts(d);
+  // El orden y la forma del formulario dependen de la opción de diseño elegida (opciones.js).
+  if (typeof uxOpt === 'function' && uxOpt('crear') !== 'ahora'){ state.cstep = 1; state.wpDay = null; view.innerHTML = pageHead('Crear plan') + createPlanUx(f, d); afterCreatePlanUx(); return; }
   view.innerHTML = pageHead('Crear plan') + `
     <div class="page-body form">
-      <div class="field"><label>Portada</label>
+      ${f.cover}${f.banner}${f.title}${f.desc}${f.mode}${f.online}${f.place}${f.date}${f.size}${f.cat}${f.price}${f.access}${f.group}
+      <div class="form-actions"><button class="btn-primary" onclick="publishPlan()">${ico('check')} Publicar plan</button></div>
+    </div>`;
+}
+// Cada campo del formulario de crear plan, por separado (los ids son los mismos en todas las opciones).
+function planFormParts(d){
+  const sizes=[['intimo','Íntimo','user'],['mediano','Mediano','users'],['grande','Grande','group']];
+  const adminGroups = GROUPS.filter(g=>g.members.some(m=>m.userId==='me'&&m.role==='admin'));
+  const pf = d.prefill || {};   // al convertir una chispa en plan
+  const friendly = typeof uxOpt === 'function' && uxOpt('crear') !== 'ahora';
+  return {
+    cover: `<div class="field"><label>Portada</label>
         <div class="cover-prev" id="photo-prev">${coverPrevHtml(d)}</div>
-        <p class="hint">Haz una foto o elígela de la galería. Mientras no subas ninguna, va esta, la del tema del plan.</p></div>
-      ${d.fromIdea ? `<div class="pl-banner">${ico('spark')}<div><b>Convirtiendo tu chispa en plan</b><p>Al publicarlo entran los que se animaron y su chat del plan.</p></div></div>` : ''}
-      <div class="field"><label for="f-title">Título ${counter('f-title','planTitle',pf.title)}</label><input ${lim('f-title','planTitle')} placeholder="Ej. Atardecer en el mirador" value="${escapeHtml(pf.title || '')}" /></div>
-      <div class="field"><label for="f-desc">Descripción ${counter('f-desc','planDesc',pf.desc)}</label><textarea ${lim('f-desc','planDesc')} rows="3" placeholder="¿En qué consiste el plan?">${escapeHtml(pf.desc || '')}</textarea></div>
-      <div class="field"><label>Dónde</label>
+        <p class="hint">Haz una foto o elígela de la galería. Mientras no subas ninguna, va esta, la del tema del plan.</p></div>`,
+    banner: d.fromIdea ? `<div class="pl-banner">${ico('spark')}<div><b>Convirtiendo tu chispa en plan</b><p>Al publicarlo entran los que se animaron y su chat del plan.</p></div></div>` : '',
+    title: `<div class="field"><label for="f-title">Título ${counter('f-title','planTitle',pf.title)}</label><input ${lim('f-title','planTitle')} placeholder="Ej. Atardecer en el mirador" value="${escapeHtml(pf.title || '')}" /></div>`,
+    desc: `<div class="field"><label for="f-desc">Descripción ${counter('f-desc','planDesc',pf.desc)}</label><textarea ${lim('f-desc','planDesc')} rows="3" placeholder="¿En qué consiste el plan?">${escapeHtml(pf.desc || '')}</textarea></div>`,
+    mode: `<div class="field"><label>Dónde</label>
         <div class="iseg" id="d-mode"><button data-v="presencial" class="${d.mode!=='online'?'active':''}" onclick="setDraft('mode','presencial')">${ico('pin')}<span>En persona</span></button>
-          <button data-v="online" class="${d.mode==='online'?'active':''}" onclick="setDraft('mode','online')">${ico('video')}<span>Videollamada</span></button></div></div>
-      ${onlineFormFields(d)}
-      <div class="field" id="place-field" ${d.mode==='online'?'hidden':''}><label>Lugar</label>
-        <div class="mini-map">${ico('map')} Selecciona en el mapa</div>
-        <select id="f-place"><option value="" ${pf.placeId?'':'selected'} disabled>Elige un lugar</option>${PLACES.map(pl=>`<option value="${pl.id}" ${pf.placeId===pl.id?'selected':''}>${pl.name} · ${pl.city}</option>`).join('')}</select></div>
-      <div class="field"><label>Fecha y hora</label><input id="f-date" type="datetime-local" value="${escapeHtml(pf.date || '')}" /></div>
-      <div class="field" id="size-field" ${d.mode==='online'?'hidden':''}><label>Tamaño de grupo</label>
-        <div class="iseg" id="d-size">${sizes.map(([v,l,n])=>`<button data-v="${v}" class="${d.size===v?'active':''}" onclick="setDraft('size','${v}')">${ico(n)}<span>${l}</span></button>`).join('')}</div></div>
-      <div class="field"><label>Tema</label>
-        <div class="chips" id="d-cat">${activeCategories().map(c=>`<button data-v="${c.id}" class="${d.cat===c.id?'active':''}" onclick="setDraft('cat','${c.id}')">${ico(ICON_FOR_CAT[c.id]||'hash')}<span>${c.label}</span></button>`).join('')}</div></div>
-      <div class="field"><label>Precio</label>
+          <button data-v="online" class="${d.mode==='online'?'active':''}" onclick="setDraft('mode','online')">${ico('video')}<span>Videollamada</span></button></div></div>`,
+    online: onlineFormFields(d),
+    place: `<div class="field" id="place-field" ${d.mode==='online'?'hidden':''}><label for="f-place">Lugar</label>
+        ${friendly ? '' : `<div class="mini-map">${ico('map')} Selecciona en el mapa</div>`}
+        <select id="f-place"><option value="" ${pf.placeId?'':'selected'} disabled>Elige un lugar</option>${PLACES.map(pl=>`<option value="${pl.id}" ${pf.placeId===pl.id?'selected':''}>${pl.name} · ${pl.city}</option>`).join('')}</select></div>`,
+    date: friendly ? whenPicker(pf.date) : `<div class="field"><label>Fecha y hora</label><input id="f-date" type="datetime-local" value="${escapeHtml(pf.date || '')}" /></div>`,
+    size: `<div class="field" id="size-field" ${d.mode==='online'?'hidden':''}><label>Tamaño de grupo</label>
+        <div class="iseg" id="d-size">${sizes.map(([v,l,n])=>`<button data-v="${v}" class="${d.size===v?'active':''}" onclick="setDraft('size','${v}')">${ico(n)}<span>${l}</span></button>`).join('')}</div></div>`,
+    cat: `<div class="field"><label>Tema</label>
+        <div class="chips" id="d-cat">${activeCategories().map(c=>`<button data-v="${c.id}" class="${d.cat===c.id?'active':''}" onclick="setDraft('cat','${c.id}')">${ico(ICON_FOR_CAT[c.id]||'hash')}<span>${c.label}</span></button>`).join('')}</div></div>`,
+    price: `<div class="field"><label>Precio</label>
         <div class="iseg" id="d-price">
           <button data-v="gratis" class="${d.price==='gratis'?'active':''}" onclick="setDraft('price','gratis')">${ico('ticket')}<span>Gratis</span></button>
           <button data-v="pago" class="${d.price==='pago'?'active':''}" onclick="setDraft('price','pago')">${ico('euro')}<span>De pago</span></button></div>
@@ -2266,17 +2278,16 @@ function renderCreatePlan(){
           <p class="hint" id="policy-hint">${escapeHtml(policyHint(d.policy))}</p>
           ${payoutsReady() ? '' : `<button class="vg-inline" onclick="state.draft.priceValue=val('f-price');go('cobros')">${ico('euro')} Para cobrar, configura antes tus cobros (datos fiscales y cuenta bancaria).</button>`}
         </div>
-        ${ticketFormFields(d)}</div>
-      <div class="field" id="access-field" ${d.mode==='online'?'hidden':''}><label>Tipo de asistencia</label>
+        ${ticketFormFields(d)}</div>`,
+    access: `<div class="field" id="access-field" ${d.mode==='online'?'hidden':''}><label>Tipo de asistencia</label>
         <div class="iseg" id="d-access">
           <button data-v="libre" class="${d.access==='libre'?'active':''}" onclick="setDraft('access','libre')">${ico('globe')}<span>Libre</span></button>
           <button data-v="aprobacion" class="${d.access==='aprobacion'?'active':''}" onclick="setDraft('access','aprobacion')">${ico('hand')}<span>Con aprobación</span></button></div>
-        <p class="hint" id="access-hint">${d.access==='aprobacion'?'Recibirás solicitudes de asistencia y decides a quién aceptas.':'Cualquiera puede asistir; al llegar, cada persona escanea tu QR de llegada.'}</p></div>
-      <div class="field"><label>Grupo organizador (opcional)</label>
+        <p class="hint" id="access-hint">${d.access==='aprobacion'?'Recibirás solicitudes de asistencia y decides a quién aceptas.':'Cualquiera puede asistir; al llegar, cada persona escanea tu QR de llegada.'}</p></div>`,
+    group: `<div class="field"><label for="f-group">Grupo organizador (opcional)</label>
         <select id="f-group"><option value="">Ninguno</option>${adminGroups.map(g=>`<option value="${g.id}" ${d.group===g.id?'selected':''}>${g.name}</option>`).join('')}</select>
-        <p class="hint">Si eliges un grupo, sus admins aprueban las solicitudes.</p></div>
-      <div class="form-actions"><button class="btn-primary" onclick="publishPlan()">${ico('check')} Publicar plan</button></div>
-    </div>`;
+        <p class="hint">Si eliges un grupo, sus admins aprueban las solicitudes.</p></div>`,
+  };
 }
 // Portada al crear: se ve siempre la foto que tendrá el plan (la tuya o la del tema) y se cambia con un toque.
 function coverPrevHtml(d){
@@ -2339,6 +2350,7 @@ function markInvalid(id, msg){
   if (f && f.classList) f.classList.add('invalid');
   if (el.setAttribute) el.setAttribute('aria-invalid', 'true');
   if (el.addEventListener) el.addEventListener('input', () => { if (f && f.classList) f.classList.remove('invalid'); el.removeAttribute && el.removeAttribute('aria-invalid'); }, { once:true });
+  if (typeof uxRevealField === 'function') uxRevealField(el);   // en "por pasos", abre el paso del campo
   if (el.scrollIntoView) el.scrollIntoView({ block:'center', behavior:'smooth' });
   if (el.focus) el.focus();
 }
@@ -2513,6 +2525,7 @@ function activeFilters(){
   return out;
 }
 function buildFilters(){
+  if (uxOpt('filtros') !== 'ahora') return buildFiltersUx();   // hoja de filtros o atajos (opciones.js)
   const cont = document.getElementById('feed-filters');
   const ichip=(v,l,name,act)=>`<button data-v="${v}" class="${act?'active':''}">${ico(name)}<span>${l}</span></button>`;
   const open = !!state.filtersOpen;
@@ -2539,6 +2552,7 @@ function buildFilters(){
   renderFilterState();
 }
 function toggleFilters(open){
+  if (uxOpt('filtros') !== 'ahora'){ if (open === false) closeOverlay(); else openFilterSheet(); return; }
   state.filtersOpen = open === undefined ? !state.filtersOpen : open;
   const panel = document.getElementById('filter-panel'), btn = document.getElementById('filter-btn');
   if (panel) panel.hidden = !state.filtersOpen;
@@ -2547,6 +2561,7 @@ function toggleFilters(open){
 }
 // Contador del botón y chips de los filtros puestos (solo con el panel cerrado).
 function renderFilterState(){
+  if (uxOpt('filtros') !== 'ahora') return renderFilterStateUx();
   const act = activeFilters();
   const n = document.getElementById('filter-count'), btn = document.getElementById('filter-btn'), box = document.getElementById('filter-active');
   if (n){ n.textContent = String(act.length); n.hidden = !act.length; }
@@ -2602,6 +2617,7 @@ function scrollTop(v){ const el=document.getElementById('view-'+v); if(el) el.sc
 const GUEST_ASK = { perfil:'Crea tu cuenta para tener tu perfil', mensajes:'Crea tu cuenta para escribir a otras personas', notificaciones:'Crea tu cuenta para recibir avisos de tus planes',
   crear:'Crea tu cuenta para crear planes y publicaciones', grupos:'Crea tu cuenta para unirte a grupos', agenda:'Crea tu cuenta para tener tu agenda' };
 function router(){
+  updateUxFab(location.hash);
   stopMusic(); checkReminders(); checkSalesAlerts(); updateDmBadge(); updateNotifBadge(); updateMentionsDot(); setChromeHidden(false);
   const hash = location.hash.replace(/^#\//,'') || 'feed';
   const [route,arg] = hash.split('/');
@@ -2651,6 +2667,7 @@ function router(){
     case 'crear-post':  renderCreatePost(); showView('page'); scrollTop('page'); break;
     case 'crear-grupo': renderCreateGroup(); showView('page'); scrollTop('page'); break;
     case 'crear-directo': renderCreateLive(); showView('page'); scrollTop('page'); break;
+    case 'opciones': renderUxLab(); showView('page'); scrollTop('page'); break;   // opciones de diseño (opciones.js)
     default:        state.navTab='feed'; renderContent(); showView('feed');
   }
 }
@@ -2693,7 +2710,7 @@ function init(){
   window.addEventListener('pagehide', saveState);
   document.addEventListener('visibilitychange', () => { if (document.hidden) stopMusic(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !overlayEl().hidden) (liveState.host ? endLive() : closeOverlay()); });
-  buildFilters();
+  applyUx();   // clases de las opciones de diseño y filtros (opciones.js)
   document.querySelectorAll('.content-tabs button').forEach(b=>{ b.onclick=()=>setContentTab(b.dataset.tab); });
   document.querySelectorAll('.tabbar button').forEach(b=>{ b.onclick=()=>go(b.dataset.nav==='crear'?'crear':b.dataset.nav); });
   window.addEventListener('hashchange', router);

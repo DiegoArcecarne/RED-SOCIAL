@@ -247,6 +247,12 @@ Estética en modo oscuro tipo Instagram, minimalista, sin emojis (iconos SVG de 
    cuentas: locales verificados primero, después quien comparte planes de tus temas. Seguir de
    un toque o a varios a la vez, y ocultarlo (vuelve desde Ajustes). Prueba con una cuenta
    nueva o con *Ver planes sin cuenta*.
+34. **Opciones de diseño (revisión de experiencia 2)** — *Ajustes ▸ Prototipo ▸ Opciones de
+   diseño* (o el botón *Opciones* en las cuatro secciones) cambia entre la versión de ahora y
+   una o dos alternativas en selectores y textos, pestañas de Descubrir, filtros (hoja desde
+   abajo o atajos de un toque), tarjetas (dos columnas o lista), crear plan (por pasos o lo
+   esencial, con la fecha en botones) y menús "···". Arranca con las recomendadas. Ver
+   [`docs/revision-experiencia-2.md`](../docs/revision-experiencia-2.md).
 
 **Privacidad en planes pequeños:** por debajo de 10 asistentes solo se cuentan los
 visibles, para que nadie pueda deducir quién fue en privado.
@@ -256,7 +262,7 @@ condiciones de las cuentas profesionales están pendientes de decidir.
 
 ## Para desarrollar
 
-Edita **solo las fuentes** (`index.html`, `styles.css`, `data.js`, `cuentas.js`, `planes.js`, `social.js`, `confianza.js`, `pagos.js`, `chispas.js`, `admin.js`, `agenda.js`, `videollamadas.js`, `publicidad.js`, `entradas.js`, `lanzamiento.js`, `recomendacion.js`, `app.js`).
+Edita **solo las fuentes** (`index.html`, `styles.css`, `data.js`, `cuentas.js`, `planes.js`, `social.js`, `confianza.js`, `pagos.js`, `chispas.js`, `admin.js`, `agenda.js`, `videollamadas.js`, `publicidad.js`, `entradas.js`, `lanzamiento.js`, `recomendacion.js`, `opciones.js`, `app.js`).
 `standalone.html` y `web/` se generan; no los edites a mano. Desde la raíz del repositorio:
 
 ```bash
