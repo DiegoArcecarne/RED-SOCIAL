@@ -1586,6 +1586,15 @@ let mf = null; try { mf = JSON.parse(fs.readFileSync(path.join(pdir0, 'manifest.
 check('PWA: sale en el menú de compartir (share_target con fotos y vídeos) y captura los enlaces', !!mf && mf.share_target.method === 'POST' && mf.share_target.params.files[0].accept.includes('image/*') && mf.handle_links === 'preferred'
   && fs.readFileSync(path.join(pdir0, 'sw.js'), 'utf8').includes('recibir-compartido'));
 
+// --- Perfil con insignias, amigos recientes y tarjeta para publicar ---
+sh.nav('perfil'); const pfh = sh.html('view-perfil'); rendered += pfh;
+check('perfil: tres insignias (identidad, fiabilidad, perfil público)', (pfh.match(/class="ph-badge[ "]/g) || []).length === 3 && pfh.includes('Identidad verificada') && pfh.includes('Perfil público'));
+const pfFriends = sh.run('followingOf("me").filter(id => areFriends("me", id)).length');
+check('perfil: amigos recientes (os seguís los dos) con "Ver todos"', pfFriends > 0 && pfh.includes('Amigos recientes') && (pfh.match(/class="phf"/g) || []).length === Math.min(pfFriends, 8));
+check('perfil: tarjeta para publicar solo en el propio', pfh.includes('newLifePost()') && !sh.run('renderProfile("lucia"), document.getElementById("view-page").innerHTML').includes('newLifePost()'));
+sh.run('newLifePost()'); check('tarjeta para publicar: abre una publicación de vida', sh.run('location.hash') === '#/crear-post' && sh.run('state.draftPost.origin') === 'vida');
+sh.run('renderProfile("lucia")'); check('perfil ajeno: insignia de amistad', sh.html('view-page').includes('Sois amigos'));
+
 // --- Web instalable (PWA) ---
 const pdir = path.join(__dirname, '..', 'prototipo');
 let man = null; try { man = JSON.parse(fs.readFileSync(path.join(pdir, 'manifest.webmanifest'), 'utf8')); } catch (err) {}

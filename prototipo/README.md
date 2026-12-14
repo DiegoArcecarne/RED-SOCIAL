@@ -213,6 +213,11 @@ Estética en modo oscuro tipo Instagram, minimalista, sin emojis (iconos SVG de 
    más aire entre filas, lo no leído (mensajes y avisos) en su propia tarjeta y la barra de
    abajo como un menú flotante con la pestaña activa en píldora. Respeta
    *reducir transparencia* del sistema. Está al final de `styles.css`.
+28. **Perfil agrupado** — foto, nombre y cifras en una sola tarjeta; los datos personales en
+   tres insignias (identidad, fiabilidad o cuenta profesional o amistad, y perfil público o
+   privado); la presentación junto a *Editar* y *Compartir*; **amigos recientes** (os seguís
+   los dos); en el tuyo, una tarjeta para contar un plan vivido; y las pestañas se quedan
+   fijas al bajar.
 
 **Privacidad en planes pequeños:** por debajo de 10 asistentes solo se cuentan los
 visibles, para que nadie pueda deducir quién fue en privado.

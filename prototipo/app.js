@@ -1724,6 +1724,7 @@ function renderProfile(uid){
   const nPosts = postsByUser(u.id).length, nAtt = (u.attendedPlanIds||[]).length;
   const head = me ? '' : pageHead(u.handle || u.name);   // como en Instagram: el @usuario arriba, el nombre abajo
   container.innerHTML = `${head}
+    <section class="ph-card">
     <div class="profile-head">
       <span class="avatar lg">${u.initials||initials(u.name)}</span>
       <div class="ph-main">
@@ -1736,15 +1737,18 @@ function renderProfile(uid){
           <span><b>${nAtt}</b> ${nAtt===1?'asistido':'asistidos'}</span>
           <button class="ph-stat" onclick="go('seguidores/${me ? 'me' : u.id}')"><b>${followerCount(u)}</b> seguidores</button>
         </div>
-        ${me ? (() => { const r = reliability(); return `<div class="ph-rel">${ico('check')} Fiabilidad ${r.pct} % · ${r.noShows} ${r.noShows === 1 ? 'no presentado' : 'no presentados'}${r.late ? ` · ${r.late} ${r.late === 1 ? 'cancelación tardía' : 'cancelaciones tardías'}` : ''}</div>`; })() : ''}
       </div>
     </div>
+    ${profileBadges(u, me)}
     ${about ? `<p class="bio">${about}</p>` : ''}
     ${me ? `<div class="ph-actions"><button class="ph-btn" onclick="go('editar-perfil')">Editar perfil</button><button class="ph-btn" onclick="openShare('u:me')">Compartir perfil</button></div>`
       : (u.managedBy === 'me' ? `<div class="ph-actions"><span class="hint">${ico('briefcase')} Gestionas este perfil desde tu cuenta personal.</span><button class="ph-btn" onclick="openProfileSwitcher()">Tus perfiles</button></div>`
       : (ME.blocked || []).includes(u.id) ? `<div class="ph-actions"><span class="hint">Has bloqueado a ${escapeHtml(u.name)}.</span><button class="ph-btn" onclick="unblockUser('${u.id}')">Desbloquear</button></div>`
         : sanctionNote(u) ? `<div class="ph-actions"><span class="hint">${escapeHtml(sanctionNote(u))}</span><button class="ph-btn ph-more" onclick="openUserMenu('${u.id}')" aria-label="Más opciones">${ico('dots')}</button></div>`
         : `<div class="ph-actions">${followButton(u)}<button class="ph-btn" onclick="openDm('${u.id}')">Mensaje</button><button class="ph-btn ph-more" onclick="openUserMenu('${u.id}')" aria-label="Más opciones">${ico('dots')}</button></div>`)}
+    </section>
+    ${canSeeProfile(u) ? profileFriends(u) : ''}
+    ${me ? `<button class="ph-compose" onclick="newLifePost()"><span class="avatar">${u.initials||initials(u.name)}</span><span class="phc-t">Cuenta un plan que hayas vivido</span><span class="phc-ic">${ico('image')}</span></button>` : ''}
     ${(me && !u.profilePublic)?`<div class="priv-banner">${ico('lock')} Perfil privado: solo tus seguidores aprobados ven tu actividad.</div>`:''}
     ${!canSeeProfile(u) ? `<div class="empty-tab priv-block"><span class="empty-ic">${ico('lock')}</span><h3>Esta cuenta es privada</h3><p>Sigue a ${escapeHtml(u.name)} para ver sus publicaciones, planes y valoraciones.</p></div>` : `
     <div class="prof-tabs" role="tablist">${[['posts','grid','Publicaciones'],['vividas','play','Vividas'],['valoraciones','star','Valoraciones'],['etiquetadas','tag','Etiquetadas']].concat(me ? [['guardados','bookmark','Guardados']] : []).map(([t,i,l])=>
@@ -1752,6 +1756,27 @@ function renderProfile(uid){
     </div>
     <div id="profile-grid">${tab==='posts'?profileGridPosts(me?'me':u.id):(tab==='vividas'?profileGridVividas(u):(tab==='etiquetadas'?postGrid(taggedPosts(me?'me':u.id), me?'Aquí salen las publicaciones en las que te etiquetan y aceptas.':'Nadie le ha etiquetado todavía.'):(tab==='guardados'&&me?`<p class="hint saved-note">${ico('lock')} Solo tú ves lo que guardas.</p>`+postGrid(POSTS.filter(p=>p.savedByMe&&canSeePost(p)), 'Guarda publicaciones con el marcador para verlas aquí.'):profileRatings(u, me))))}</div>`}`;
 }
+/* Tres insignias pequeñas con los datos del perfil que ya existen (sin inventar ninguno):
+   identidad, fiabilidad (solo en el tuyo) o categoría del negocio, y si el perfil es público. */
+function profileBadges(u, me){
+  const b = [];
+  if (me && !isVerified()) b.push(`<button class="ph-badge warn" onclick="requireVerified('Verifica tu identidad')">${ico('shield')} Sin verificar</button>`);
+  else if (u.verified) b.push(`<span class="ph-badge">${ico('shield')} Identidad verificada</span>`);
+  if (me){ const r = reliability(); b.push(`<span class="ph-badge">${ico('check')} Fiabilidad ${r.pct} % · ${r.noShows} ${r.noShows === 1 ? 'no presentado' : 'no presentados'}${r.late ? ` · ${r.late} ${r.late === 1 ? 'cancelación tardía' : 'cancelaciones tardías'}` : ''}</span>`); }
+  else if (u.type === 'profesional') b.push(`<span class="ph-badge">${ico('briefcase')} Cuenta profesional</span>`);
+  else if (follows(u.id, 'me')) b.push(`<span class="ph-badge">${ico('user')} ${follows('me', u.id) ? 'Sois amigos' : 'Te sigue'}</span>`);
+  b.push(`<span class="ph-badge">${ico(u.profilePublic === false ? 'lock' : 'globe')} Perfil ${u.profilePublic === false ? 'privado' : 'público'}</span>`);
+  return `<div class="ph-badges">${b.join('')}</div>`;
+}
+/* Amigos recientes (os seguís los dos), los últimos primero. */
+function profileFriends(u){
+  const ids = followingOf(u.id).filter(id => areFriends(u.id, id) && !(ME.blocked || []).includes(id)).reverse();
+  const fr = ids.map(getUser).filter(Boolean).slice(0, 8);
+  if (!fr.length) return '';
+  return `<section class="ph-friends"><div class="notif-h"><span>Amigos recientes</span><button class="link-btn" onclick="go('seguidores/${u.id}')">Ver todos</button></div>
+    <div class="phf-row">${fr.map(f => `<button class="phf" onclick="go('${f.id === 'me' ? 'perfil' : 'u/' + f.id}')"><span class="avatar">${f.initials || initials(f.name)}</span><span>${escapeHtml(f.name.split(' ')[0])}</span></button>`).join('')}</div></section>`;
+}
+function newLifePost(){ state.draftPost = freshPostDraft(); state.draftPost.origin = 'vida'; go('crear-post'); }
 function setProfileTab(t, uid){ state.profileTab=t; renderProfile(uid==='me'?'me':uid); }
 
 /* ---------- valoraciones de planes y quién las ve ----------
