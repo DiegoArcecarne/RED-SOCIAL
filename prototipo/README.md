@@ -208,6 +208,11 @@ Estética en modo oscuro tipo Instagram, minimalista, sin emojis (iconos SVG de 
    *Demo: abre la venta* para comprar. La web pública del plan dice "Entradas solo en la app"
    y el registro que llega por su enlace queda contado. Ver
    [`docs/lanzamiento.md`](../docs/lanzamiento.md).
+27. **Interfaz de cristal** — capa de estilo flotante de aire iOS en toda la app: título
+   grande, botones redondos de cristal, buscador y filtros en píldora (el activo, en azul),
+   más aire entre filas, lo no leído (mensajes y avisos) en su propia tarjeta y la barra de
+   abajo como un menú flotante con la pestaña activa en píldora. Respeta
+   *reducir transparencia* del sistema. Está al final de `styles.css`.
 
 **Privacidad en planes pequeños:** por debajo de 10 asistentes solo se cuentan los
 visibles, para que nadie pueda deducir quién fue en privado.

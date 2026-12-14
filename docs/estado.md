@@ -37,6 +37,7 @@ bloque.
 | Entradas especiales (zona VIP) y planes freemium | #39 | `docs/pagos.md` |
 | Planes exclusivos de la app (lanzamiento y promoción) | #40 | `docs/lanzamiento.md` |
 | Nombre: Plannet (plan + net) en la app, la web y los documentos | #41 | `PRODUCTO.md` |
+| Interfaz de cristal: cabecera, filtros y barra inferior flotantes | — | `prototipo/README.md` |
 
 ## Pendiente
 
