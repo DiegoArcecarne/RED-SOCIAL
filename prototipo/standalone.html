@@ -1726,6 +1726,21 @@ button.ph-badge{cursor:pointer}
 /* Barra inferior: el botón de crear, redondo y del acento */
 .create-fab{width:52px;height:52px;border-radius:50%;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 6px 18px rgba(133,206,209,.35)}
 
+/* ======================= Rejilla de planes limpia =======================
+   Dos columnas; la foto sola, con las esquinas redondeadas y como mucho una etiqueta pequeña
+   de cristal; el título y los datos debajo, sobre el negro, sin texto encima de la imagen. */
+.pgrid{grid-template-columns:repeat(2,1fr);gap:22px 12px;padding:4px 14px 0}
+.pcell{aspect-ratio:auto;background:none;border-radius:0;overflow:visible;justify-content:flex-start;color:var(--ink)}
+.cell-pic{position:relative;display:block;aspect-ratio:4/5;border-radius:20px;overflow:hidden}
+.cell-pic .cover-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cell-pic::after{content:"";position:absolute;inset:0;border-radius:inherit;border:1px solid rgba(255,255,255,.07);pointer-events:none;z-index:1}
+.pcell .cell-feat{top:10px;left:10px;font-size:11px;font-weight:600;letter-spacing:0;padding:5px 9px;border-radius:999px;background:rgba(20,20,22,.45);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--glass-line)}
+.pcell .cell-feat.live{background:var(--live);border-color:transparent}
+.pcell .cell-info{padding:10px 2px 0}
+.pcell .cell-title{font-size:14.5px;font-weight:600;line-height:1.28;letter-spacing:-.2px;color:var(--ink)}
+.pcell .cell-when{margin-top:5px;font-size:12.5px;font-weight:500;color:var(--ink)}
+.pcell .cell-meta{margin-top:1px;font-size:12.5px;font-weight:400;color:var(--ink-soft)}
+
   </style>
 </head>
 <body>
@@ -7392,10 +7407,9 @@ function tileWhen(p){
 }
 function gridCell(p){
   return `
-  <button class="cell ${p.gradient}" onclick="go('plan/${p.id}')" aria-label="${escapeHtml(p.title)}">
-    ${coverImg(planCover(p),500)}
-    <span class="cell-scrim"></span>
-    ${callLive(p) ? `<span class="cell-feat live">${ico('live')} En directo</span>` : (p.featured ? '<span class="cell-feat">Destacado</span>' : (isExclusive(p) ? `<span class="cell-feat">${ico('lock')} Solo en la app</span>` : (isOnline(p) ? `<span class="cell-feat">${ico('video')} Online</span>` : '')))}
+  <button class="cell pcell" onclick="go('plan/${p.id}')" aria-label="${escapeHtml(p.title)}">
+    <span class="cell-pic ${p.gradient}">${coverImg(planCover(p),500)}
+    ${callLive(p) ? `<span class="cell-feat live">${ico('live')} En directo</span>` : (p.featured ? '<span class="cell-feat">Destacado</span>' : (isExclusive(p) ? `<span class="cell-feat">${ico('lock')} Solo en la app</span>` : (isOnline(p) ? `<span class="cell-feat">${ico('video')} Online</span>` : '')))}</span>
     <span class="cell-info">
       <span class="cell-title">${escapeHtml(p.title)}</span>
       <span class="cell-when">${tileWhen(p)}</span>
@@ -7407,7 +7421,7 @@ function renderFeed(){
   renderFilterState();
   const plans = rankPlans(filteredPlans());   // destacados por el equipo primero y luego por intereses (recomendacion.js)
   const cont = document.getElementById('feed-list');
-  cont.innerHTML = ideasStrip() + (plans.length ? `<div class="grid">${plans.map(gridCell).join('')}</div>`
+  cont.innerHTML = ideasStrip() + (plans.length ? `<div class="grid pgrid">${plans.map(gridCell).join('')}</div>`
     : emptyTab('grid','Sin planes con esos filtros','Prueba a ampliar el tamaño de grupo o el tema.'));
 }
 /* ======================= MURO (Vividas), STORIES Y DIRECTOS ======================= */
@@ -8842,7 +8856,7 @@ function profileGridVividas(u){
   const plans = (u.attendedPlanIds||[]).map(getPlan).filter(Boolean);
   if (!plans.length) return `<div class="empty-tab"><span class="empty-ic">${ico('play')}</span><p>Aún no hay Vividas.</p></div>`;
   return `<div class="grid">${plans.map(p=>`
-    <button class="cell ${p.gradient}" onclick="go('plan/${p.id}')" aria-label="${escapeHtml(p.title)}">
+    <button class="cell" onclick="go('plan/${p.id}')" aria-label="${escapeHtml(p.title)}">
       ${coverImg(planCover(p),500)}
       <span class="cell-scrim"></span><span class="cell-corner">${freeIcon(p)}</span>
       <span class="cell-info"><span class="cell-title">${escapeHtml(p.title)}</span></span></button>`).join('')}</div>`;

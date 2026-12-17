@@ -261,7 +261,9 @@ Estética en modo oscuro tipo Instagram, minimalista, sin emojis (iconos SVG de 
    ancho fundida con el negro y el título fino. El acento es Aqua Splash (Pantone 14-4812,
    `#85CED1`, color del año 2027) con el texto oscuro encima; los botones son grandes
    píldoras de cristal (el principal, en el acento) y los de volver o cerrar, círculos de
-   cristal. Está al final de `styles.css`.
+   cristal. Los planes de Descubrir van en dos columnas: la foto sola, con las esquinas
+   redondeadas y como mucho una etiqueta, y el título, el día y el precio debajo. Está al
+   final de `styles.css`.
 35. **Perfil agrupado** — foto, nombre y cifras en una sola tarjeta; los datos personales en
    tres insignias (identidad, fiabilidad o cuenta profesional o amistad, y perfil público o
    privado); la presentación junto a *Editar* y *Compartir*; **amigos recientes** (os seguís

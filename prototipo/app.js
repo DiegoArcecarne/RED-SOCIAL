@@ -284,10 +284,9 @@ function tileWhen(p){
 }
 function gridCell(p){
   return `
-  <button class="cell ${p.gradient}" onclick="go('plan/${p.id}')" aria-label="${escapeHtml(p.title)}">
-    ${coverImg(planCover(p),500)}
-    <span class="cell-scrim"></span>
-    ${callLive(p) ? `<span class="cell-feat live">${ico('live')} En directo</span>` : (p.featured ? '<span class="cell-feat">Destacado</span>' : (isExclusive(p) ? `<span class="cell-feat">${ico('lock')} Solo en la app</span>` : (isOnline(p) ? `<span class="cell-feat">${ico('video')} Online</span>` : '')))}
+  <button class="cell pcell" onclick="go('plan/${p.id}')" aria-label="${escapeHtml(p.title)}">
+    <span class="cell-pic ${p.gradient}">${coverImg(planCover(p),500)}
+    ${callLive(p) ? `<span class="cell-feat live">${ico('live')} En directo</span>` : (p.featured ? '<span class="cell-feat">Destacado</span>' : (isExclusive(p) ? `<span class="cell-feat">${ico('lock')} Solo en la app</span>` : (isOnline(p) ? `<span class="cell-feat">${ico('video')} Online</span>` : '')))}</span>
     <span class="cell-info">
       <span class="cell-title">${escapeHtml(p.title)}</span>
       <span class="cell-when">${tileWhen(p)}</span>
@@ -299,7 +298,7 @@ function renderFeed(){
   renderFilterState();
   const plans = rankPlans(filteredPlans());   // destacados por el equipo primero y luego por intereses (recomendacion.js)
   const cont = document.getElementById('feed-list');
-  cont.innerHTML = ideasStrip() + (plans.length ? `<div class="grid">${plans.map(gridCell).join('')}</div>`
+  cont.innerHTML = ideasStrip() + (plans.length ? `<div class="grid pgrid">${plans.map(gridCell).join('')}</div>`
     : emptyTab('grid','Sin planes con esos filtros','Prueba a ampliar el tamaño de grupo o el tema.'));
 }
 /* ======================= MURO (Vividas), STORIES Y DIRECTOS ======================= */
@@ -1734,7 +1733,7 @@ function profileGridVividas(u){
   const plans = (u.attendedPlanIds||[]).map(getPlan).filter(Boolean);
   if (!plans.length) return `<div class="empty-tab"><span class="empty-ic">${ico('play')}</span><p>Aún no hay Vividas.</p></div>`;
   return `<div class="grid">${plans.map(p=>`
-    <button class="cell ${p.gradient}" onclick="go('plan/${p.id}')" aria-label="${escapeHtml(p.title)}">
+    <button class="cell" onclick="go('plan/${p.id}')" aria-label="${escapeHtml(p.title)}">
       ${coverImg(planCover(p),500)}
       <span class="cell-scrim"></span><span class="cell-corner">${freeIcon(p)}</span>
       <span class="cell-info"><span class="cell-title">${escapeHtml(p.title)}</span></span></button>`).join('')}</div>`;

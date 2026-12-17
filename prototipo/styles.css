@@ -1708,3 +1708,18 @@ button.ph-badge{cursor:pointer}
 .chips button.active em,.chip-filter button.active em{color:var(--on-accent);opacity:.75}
 /* Barra inferior: el botón de crear, redondo y del acento */
 .create-fab{width:52px;height:52px;border-radius:50%;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 6px 18px rgba(133,206,209,.35)}
+
+/* ======================= Rejilla de planes limpia =======================
+   Dos columnas; la foto sola, con las esquinas redondeadas y como mucho una etiqueta pequeña
+   de cristal; el título y los datos debajo, sobre el negro, sin texto encima de la imagen. */
+.pgrid{grid-template-columns:repeat(2,1fr);gap:22px 12px;padding:4px 14px 0}
+.pcell{aspect-ratio:auto;background:none;border-radius:0;overflow:visible;justify-content:flex-start;color:var(--ink)}
+.cell-pic{position:relative;display:block;aspect-ratio:4/5;border-radius:20px;overflow:hidden}
+.cell-pic .cover-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cell-pic::after{content:"";position:absolute;inset:0;border-radius:inherit;border:1px solid rgba(255,255,255,.07);pointer-events:none;z-index:1}
+.pcell .cell-feat{top:10px;left:10px;font-size:11px;font-weight:600;letter-spacing:0;padding:5px 9px;border-radius:999px;background:rgba(20,20,22,.45);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--glass-line)}
+.pcell .cell-feat.live{background:var(--live);border-color:transparent}
+.pcell .cell-info{padding:10px 2px 0}
+.pcell .cell-title{font-size:14.5px;font-weight:600;line-height:1.28;letter-spacing:-.2px;color:var(--ink)}
+.pcell .cell-when{margin-top:5px;font-size:12.5px;font-weight:500;color:var(--ink)}
+.pcell .cell-meta{margin-top:1px;font-size:12.5px;font-weight:400;color:var(--ink-soft)}

@@ -1720,6 +1720,7 @@ const dsc = createEnv({});
 check('Descubrir: dos pestañas, Planes y Publicaciones', count(html, /<button data-tab="/g) === 2 && html.includes('<span>Planes</span>') && html.includes('<span>Publicaciones</span>') && !html.includes('<span>Vividas</span>'));
 dsc.nav('feed'); dsc.run("setContentTab('disponibles')"); h = dsc.html('feed-list');
 check('tarjetas: día y hora, precio en texto y cuántos van', h.includes('class="cell-when"') && h.includes('>' + dsc.run('tileWhen(getPlan("p4"))') + '<') && h.includes('>35 € · 6 van<') && h.includes('>Gratis · ') && !h.includes('cell-corner'));
+check('rejilla de planes limpia: dos columnas y el texto debajo de la foto, no encima', h.includes('class="grid pgrid"') && /<span class="cell-pic [^"]*">[\s\S]*?<\/span>\s*<span class="cell-info">/.test(h) && !/class="cell pcell"[^>]*>[\s\S]{0,40}cell-scrim/.test(h) && css.includes('.pgrid{grid-template-columns:repeat(2,1fr)'));
 check('tarjetas: "Hoy", "Mañana" o el día, con la hora', /^(Hoy|Mañana|lun|mar|mié|jue|vie|sáb|dom|\d+ [a-z]{3}) \d\d:\d\d$/.test(dsc.run('tileWhen(getPlan("p4"))')));
 check('un solo buscador en Planes: la lupa se esconde', dsc.run('document.getElementById("search-btn").hidden') === true);
 dsc.run("setContentTab('vividas')");
