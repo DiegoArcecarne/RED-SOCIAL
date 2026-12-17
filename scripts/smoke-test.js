@@ -1938,6 +1938,16 @@ check('PWA: manifest válido, pantalla completa y con iconos que existen', !!man
 check('PWA: el HTML enlaza el manifest y el icono de iPhone', html.includes('rel="manifest"') && html.includes('apple-touch-icon') && fs.existsSync(path.join(pdir, 'sw.js')));
 
 // --- Sin emojis en la interfaz ---
+// --- Márgenes y pantallas que faltaban (mapa, buscador, notificaciones) ---
+const mg = createEnv({});
+check('márgenes: un solo margen lateral (--gutter) en Descubrir, perfil, ficha y chat', css.includes(':root{--gutter:16px}') && ['.ideas-bar{width:calc(100% - 2 * var(--gutter))', '.pgrid{padding-left:var(--gutter)', '.ph-about{margin:0 var(--gutter)}', '.detail-hero{padding-left:var(--gutter)', '.chat-body{padding-left:var(--gutter)'].every(x => css.includes(x)));
+mg.nav('buscar'); h = mg.html('sr-res'); rendered += h;
+check('buscador vacío: planes populares (los más apuntados) y temas', h.includes('Planes populares') && h.includes('class="sr-pop"') && count(h, /class="pcard"/g) === mg.run('popularPlans().length') && mg.run('popularPlans().every((p, i, a) => !i || (a[i - 1].joined || 0) >= (p.joined || 0))') && h.includes('Temas populares'));
+mg.nav('mapa'); h = mg.html('map');
+check('mapa: chinchetas y leyenda sobre el mapa en tarjeta', count(h, /class="pin /g) === mg.run('PLACES.length') && h.includes('map-legend') && css.includes('.map{height:420px;min-height:0;border-radius:28px'));
+mg.nav('notificaciones'); h = mg.html('view-page'); rendered += h;
+check('notificaciones: Agenda y Avisos en su propia línea (no se sale de la pantalla)', h.includes('pb-txt') && css.includes('.pb-btns:has(.pb-txt){order:3;flex:1 0 100%'));
+
 const emoji = /[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}]/u;
 check('ninguna vista contiene emojis', !emoji.test(rendered));
 

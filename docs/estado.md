@@ -49,6 +49,7 @@ bloque.
 | Interfaz de cristal: cabecera, filtros y barra inferior flotantes | — | `prototipo/README.md` |
 | Color Aqua Splash (Pantone 14-4812) y botones grandes de cristal | — | `prototipo/README.md` |
 | Perfil agrupado: insignias, amigos recientes, tarjeta para publicar y pestañas fijas | — | `prototipo/README.md` |
+| Un solo margen (16 px) en toda la app; mapa, buscador y Notificaciones rediseñados | — | `prototipo/README.md` |
 
 ## Pendiente
 

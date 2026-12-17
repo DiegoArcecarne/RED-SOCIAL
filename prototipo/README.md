@@ -283,6 +283,13 @@ Estética en modo oscuro tipo Instagram, minimalista, sin emojis (iconos SVG de 
    los dos); en el tuyo, una tarjeta para contar un plan vivido; y las pestañas se quedan
    fijas al bajar. Arriba, una portada con la foto de la última publicación (degradado si el
    perfil es privado para quien mira) y la foto de perfil grande y centrada encima.
+37. **Márgenes y pantallas que faltaban** — un solo margen lateral de 16 px (`--gutter`) en
+   todas las pantallas, y 16 px también por dentro de tarjetas, filas y campos, para que el
+   texto quede alineado de una pieza a otra. El mapa es una tarjeta redondeada con calles, río
+   y parques suaves, chinchetas claras de cristal (el negocio verificado, en el acento) y la
+   lista de planes en filas limpias. El buscador vacío enseña los planes con más gente
+   apuntada en una fila que se desliza y los temas populares. En Notificaciones, *Agenda* y
+   *Avisos* van en su propia línea.
 
 **Privacidad en planes pequeños:** por debajo de 10 asistentes solo se cuentan los
 visibles, para que nadie pueda deducir quién fue en privado.
