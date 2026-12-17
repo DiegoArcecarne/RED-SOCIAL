@@ -1703,6 +1703,19 @@ function resolveRequest(reqId, decision, planId){
 }
 
 /* ---------- perfil ---------- */
+// Tarjeta de publicación en las rejillas del perfil: la foto sola (con un icono pequeño si es
+// vídeo o carrusel) y debajo el plan o el texto, y los me gusta con lo que hace que se publicó.
+function postCell(po){
+  const plan = po.planId && getPlan(po.planId);
+  const line = plan ? plan.title : (po.caption || '');
+  const kind = po.kind && po.kind !== 'foto' ? `<span class="cell-corner">${ico(POST_ICON[po.kind] || 'image')}</span>` : '';
+  return `
+    <button class="cell pcell" onclick="openPost('${po.id}')" aria-label="${escapeHtml(po.caption || '')}">
+      <span class="cell-pic ${(po.media || [])[0] || 'g-dark'}">${coverImg((po.imgs || [])[0], 500)}${kind}</span>
+      <span class="cell-info">${line ? `<span class="cell-title one">${escapeHtml(line)}</span>` : ''}
+        <span class="cell-meta">${po.likes || 0} me gusta${po.ago != null ? ` · ${agoLabel(po.ago)}` : ''}</span></span>
+    </button>`;
+}
 function profileGridPosts(uid){
   const me = uid === 'me';
   const all = postsByUser(uid).slice().sort((a,b)=>(a.ago||0)-(b.ago||0));
@@ -1712,23 +1725,17 @@ function profileGridPosts(uid){
   const filter = all.length ? `<div class="prof-filter">${originChips(all, f, v => `setProfileFilter('${v}','${uid}')`, me ? 'Tu vida' : 'Su vida')}</div>` : '';
   const emptyText = { todo:'Aún no hay publicaciones.', plan:'Aún no hay publicaciones de planes.', vida: me ? 'Aún no has compartido nada de tu vida.' : 'Aún no ha compartido nada de su vida.' }[f];
   if (!posts.length) return `${filter}<div class="empty-tab"><span class="empty-ic">${ico('image')}</span><p>${emptyText}</p></div>`;
-  return `${filter}<div class="grid">${posts.map(po=>{ const plan = po.planId && getPlan(po.planId);
-    return `
-    <button class="cell ${po.media[0]}" onclick="openPost('${po.id}')" aria-label="${escapeHtml(po.caption)}">
-      ${coverImg((po.imgs||[])[0],500)}
-      <span class="cell-scrim"></span><span class="cell-corner">${ico(POST_ICON[po.kind]||'image')}</span>
-      <span class="cell-info"><span class="cell-meta">${plan ? `${ico('ticket')} <span class="cm-t">${escapeHtml(plan.title)}</span>` : `${ico('heart')} ${po.likes}`}</span></span>
-    </button>`; }).join('')}</div>`;
+  return `${filter}<div class="grid pgrid">${posts.map(postCell).join('')}</div>`;
 }
 function setProfileFilter(f, uid){ stopMusic(); state.profileFilter = f; const g = document.getElementById('profile-grid'); if (g) g.innerHTML = profileGridPosts(uid); }
 function profileGridVividas(u){
   const plans = (u.attendedPlanIds||[]).map(getPlan).filter(Boolean);
   if (!plans.length) return `<div class="empty-tab"><span class="empty-ic">${ico('play')}</span><p>Aún no hay Vividas.</p></div>`;
-  return `<div class="grid">${plans.map(p=>`
-    <button class="cell ${p.gradient}" onclick="go('plan/${p.id}')" aria-label="${escapeHtml(p.title)}">
-      ${coverImg(planCover(p),500)}
-      <span class="cell-scrim"></span><span class="cell-corner">${freeIcon(p)}</span>
-      <span class="cell-info"><span class="cell-title">${escapeHtml(p.title)}</span></span></button>`).join('')}</div>`;
+  return `<div class="grid pgrid">${plans.map(p=>`
+    <button class="cell pcell" onclick="go('plan/${p.id}')" aria-label="${escapeHtml(p.title)}">
+      <span class="cell-pic ${p.gradient || 'g-dark'}">${coverImg(planCover(p),500)}</span>
+      <span class="cell-info"><span class="cell-title">${escapeHtml(p.title)}</span>
+        <span class="cell-meta">${escapeHtml(isOnline(p) ? 'Videollamada' : (p.secret ? 'Zona aproximada' : ((getPlace(p.placeId) || {}).name || '')))}</span></span></button>`).join('')}</div>`;
 }
 function renderProfile(uid){
   const me = (uid==='me' || !uid);
@@ -1752,6 +1759,7 @@ function renderProfile(uid){
   const nPosts = postsByUser(u.id).length, nAtt = (u.attendedPlanIds||[]).length;
   const head = me ? '' : pageHead(u.handle || u.name);   // como en Instagram: el @usuario arriba, el nombre abajo
   container.innerHTML = `${head}
+    <section class="ph-card">${profileCover(u)}
     <div class="profile-head">
       <span class="avatar lg">${u.initials||initials(u.name)}</span>
       <div class="ph-main">
@@ -1764,15 +1772,18 @@ function renderProfile(uid){
           <span><b>${nAtt}</b> ${nAtt===1?'asistido':'asistidos'}</span>
           <button class="ph-stat" onclick="go('seguidores/${me ? 'me' : u.id}')"><b>${followerCount(u)}</b> seguidores</button>
         </div>
-        ${me ? (() => { const r = reliability(); return `<div class="ph-rel">${ico('check')} Fiabilidad ${r.pct} % · ${r.noShows} ${r.noShows === 1 ? 'no presentado' : 'no presentados'}${r.late ? ` · ${r.late} ${r.late === 1 ? 'cancelación tardía' : 'cancelaciones tardías'}` : ''}</div>`; })() : ''}
       </div>
     </div>
-    ${about ? `<p class="bio">${about}</p>` : ''}
+    ${profileBadges(u, me)}
+    <div class="ph-about">${about ? `<b class="pa-h">Sobre ${me ? 'mí' : escapeHtml(u.name.split(' ')[0])}</b><p class="bio">${about}</p>` : ''}
     ${me ? `<div class="ph-actions"><button class="ph-btn" onclick="go('editar-perfil')">Editar perfil</button><button class="ph-btn" onclick="openShare('u:me')">Compartir perfil</button></div>`
       : (u.managedBy === 'me' ? `<div class="ph-actions"><span class="hint">${ico('briefcase')} Gestionas este perfil desde tu cuenta personal.</span><button class="ph-btn" onclick="openProfileSwitcher()">Tus perfiles</button></div>`
       : (ME.blocked || []).includes(u.id) ? `<div class="ph-actions"><span class="hint">Has bloqueado a ${escapeHtml(u.name)}.</span><button class="ph-btn" onclick="unblockUser('${u.id}')">Desbloquear</button></div>`
         : sanctionNote(u) ? `<div class="ph-actions"><span class="hint">${escapeHtml(sanctionNote(u))}</span><button class="ph-btn ph-more" onclick="openUserMenu('${u.id}')" aria-label="Más opciones">${ico('dots')}</button></div>`
         : `<div class="ph-actions">${followButton(u)}<button class="ph-btn" onclick="openDm('${u.id}')">Mensaje</button><button class="ph-btn ph-more" onclick="openUserMenu('${u.id}')" aria-label="Más opciones">${ico('dots')}</button></div>`)}
+    </div></section>
+    ${canSeeProfile(u) ? profileFriends(u) : ''}
+    ${me ? `<button class="ph-compose" onclick="newLifePost()"><span class="avatar">${u.initials||initials(u.name)}</span><span class="phc-t">Cuenta un plan que hayas vivido</span><span class="phc-ic">${ico('image')}</span></button>` : ''}
     ${(me && !u.profilePublic)?`<div class="priv-banner">${ico('lock')} Perfil privado: solo tus seguidores aprobados ven tu actividad.</div>`:''}
     ${!canSeeProfile(u) ? `<div class="empty-tab priv-block"><span class="empty-ic">${ico('lock')}</span><h3>Esta cuenta es privada</h3><p>Sigue a ${escapeHtml(u.name)} para ver sus publicaciones, planes y valoraciones.</p></div>` : `
     <div class="prof-tabs" role="tablist">${[['posts','grid','Publicado'],['vividas','play','Vividos'],['valoraciones','star','Reseñas'],['etiquetadas','tag','Etiquetas']].concat(me ? [['guardados','bookmark','Guardado']] : []).map(([t,i,l])=>
@@ -1780,6 +1791,33 @@ function renderProfile(uid){
     </div>
     <div id="profile-grid">${tab==='posts'?profileGridPosts(me?'me':u.id):(tab==='vividas'?profileGridVividas(u):(tab==='etiquetadas'?postGrid(taggedPosts(me?'me':u.id), me?'Aquí salen las publicaciones en las que te etiquetan y aceptas.':'Nadie le ha etiquetado todavía.'):(tab==='guardados'&&me?`<p class="hint saved-note">${ico('lock')} Solo tú ves lo que guardas.</p>`+postGrid(POSTS.filter(p=>p.savedByMe&&canSeePost(p)), 'Guarda publicaciones con el marcador para verlas aquí.'):profileRatings(u, me))))}</div>`}`;
 }
+/* Portada del perfil: la foto de su publicación más reciente (solo si quien mira puede ver
+   el perfil); si no hay, un degradado. */
+function profileCover(u){
+  const po = canSeeProfile(u) ? postsByUser(u.id).find(x => (x.imgs || []).length) : null;
+  return `<div class="ph-cover ${po ? '' : 'g-dark'}">${po ? coverImg(po.imgs[0], 800) : ''}<span class="ab-scrim"></span></div>`;
+}
+/* Tres insignias pequeñas con los datos del perfil que ya existen (sin inventar ninguno):
+   identidad, fiabilidad (solo en el tuyo) o categoría del negocio, y si el perfil es público. */
+function profileBadges(u, me){
+  const b = [];
+  if (me && !isVerified()) b.push(`<button class="ph-badge warn" onclick="requireVerified('Verifica tu identidad')">${ico('shield')} Sin verificar</button>`);
+  else if (u.verified) b.push(`<span class="ph-badge">${ico('shield')} Identidad verificada</span>`);
+  if (me){ const r = reliability(); b.push(`<span class="ph-badge">${ico('check')} Fiabilidad ${r.pct} % · ${r.noShows} ${r.noShows === 1 ? 'no presentado' : 'no presentados'}${r.late ? ` · ${r.late} ${r.late === 1 ? 'cancelación tardía' : 'cancelaciones tardías'}` : ''}</span>`); }
+  else if (u.type === 'profesional') b.push(`<span class="ph-badge">${ico('briefcase')} Cuenta profesional</span>`);
+  else if (follows(u.id, 'me')) b.push(`<span class="ph-badge">${ico('user')} ${follows('me', u.id) ? 'Sois amigos' : 'Te sigue'}</span>`);
+  b.push(`<span class="ph-badge">${ico(u.profilePublic === false ? 'lock' : 'globe')} Perfil ${u.profilePublic === false ? 'privado' : 'público'}</span>`);
+  return `<div class="ph-badges">${b.join('')}</div>`;
+}
+/* Amigos recientes (os seguís los dos), los últimos primero. */
+function profileFriends(u){
+  const ids = followingOf(u.id).filter(id => areFriends(u.id, id) && !(ME.blocked || []).includes(id)).reverse();
+  const fr = ids.map(getUser).filter(Boolean).slice(0, 8);
+  if (!fr.length) return '';
+  return `<section class="ph-friends"><div class="notif-h"><span>Amigos recientes</span><button class="link-btn" onclick="go('seguidores/${u.id}')">Ver todos</button></div>
+    <div class="phf-row">${fr.map(f => `<button class="phf" onclick="go('${f.id === 'me' ? 'perfil' : 'u/' + f.id}')"><span class="avatar">${f.initials || initials(f.name)}</span><span>${escapeHtml(f.name.split(' ')[0])}</span></button>`).join('')}</div></section>`;
+}
+function newLifePost(){ state.draftPost = freshPostDraft(); state.draftPost.origin = 'vida'; go('crear-post'); }
 function setProfileTab(t, uid){ state.profileTab=t; renderProfile(uid==='me'?'me':uid); }
 
 /* ---------- valoraciones de planes y quién las ve ----------
@@ -2544,9 +2582,27 @@ function showView(name){
   const ph = document.getElementById('phone'); if (ph && ph.classList) ph.classList.toggle('sub', name === 'page' || name === 'detail');
   syncSearchBtn(name);
   document.getElementById('appbar-tabs').style.display = (name==='feed')?'block':'none';
+  renderAppbarHero(name==='feed');
   const navFor = { feed:'feed', mapa:'mapa', grupos:'grupos', perfil:'perfil' };
   const active = navFor[name] || state.navTab;
   document.querySelectorAll('.tabbar button').forEach(b=> b.classList.toggle('active', b.dataset.nav===active));
+}
+/* Foto de cabecera en Descubrir: la portada de tu próximo plan (o del destacado si no tienes
+   ninguno), con el título encima y una línea que lleva al plan. */
+function renderAppbarHero(on){
+  const bar = document.getElementById('appbar'), hero = document.getElementById('appbar-hero'), sub = document.getElementById('appbar-sub');
+  if (!bar || !bar.classList || !hero || !sub) return;
+  const next = on ? upcomingItems().find(i => i.planId && getPlan(i.planId)) : null;
+  const p = on ? (next ? getPlan(next.planId) : (PLANS.find(x => x.featured) || PLANS[0])) : null;
+  bar.classList.toggle('has-hero', !!p);
+  if (!p){ hero.innerHTML = ''; sub.hidden = true; return; }
+  hero.className = 'ab-hero ' + (p.gradient || 'g-dark');
+  hero.innerHTML = coverImg(planCover(p), 800) + '<span class="ab-scrim"></span>';
+  sub.hidden = false;
+  const w = next ? whenShort(next.start) : '';
+  sub.textContent = next ? `${w.charAt(0).toUpperCase() + w.slice(1)} · ${p.title}` : `Destacado: ${p.title}`;
+  if (sub.setAttribute) sub.setAttribute('aria-label', next ? `Tu próximo plan: ${p.title}, ${w}` : `Plan destacado: ${p.title}`);
+  sub.onclick = () => go('plan/' + p.id);
 }
 // Un solo buscador a la vista: en Descubrir ▸ Planes ya está la barra, así que la lupa se esconde.
 function syncSearchBtn(view){

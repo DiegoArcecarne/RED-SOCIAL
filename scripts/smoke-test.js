@@ -196,6 +196,7 @@ a.run('setProfileFilter("vida","marco")'); h = a.html('profile-grid');
 check('perfil ajeno: "Su vida" muestra solo sus publicaciones sin plan', count(h, /class="cell /g) === a.run('POSTS.filter(p => p.authorId === "marco" && !p.planId).length'));
 a.run('setProfileFilter("plan","marco")'); h = a.html('profile-grid');
 check('perfil ajeno: "Planes" muestra solo sus experiencias de planes', count(h, /class="cell /g) === a.run('POSTS.filter(p => p.authorId === "marco" && p.planId).length'));
+check('perfil: rejilla limpia, foto sola y texto debajo', h.includes('class="grid pgrid"') && !h.includes('cell-scrim') && h.includes('me gusta'));
 a.nav('u/lucia');
 check('cada perfil empieza en "Todo"', a.run('state.profileFilter') === 'todo');
 a.nav('crear-post'); a.run('setPostField("origin","vida")'); h = a.html('view-page');
@@ -1808,6 +1809,27 @@ allSettings(sg2); check('Ajustes: interruptor de sugerencias', sg2.html('view-pa
 const sgg = createEnv({}, { sinSesion: true }); sgg.run("browseAsGuest(); setContentTab('vividas')");
 check('sin cuenta: se ven las sugerencias y seguir pide la cuenta', sgg.html('feed-list').includes('A quién seguir') && (sgg.run('followSuggested(followSuggestions()[0].u.id)'), sgg.html('auth').includes('Crea tu cuenta para seguir')) && sgg.run('myFollowCount()') === 0);
 
+// --- Perfil con insignias, amigos recientes y tarjeta para publicar ---
+sh.nav('perfil'); const pfh = sh.html('view-perfil'); rendered += pfh;
+check('perfil: tres insignias (identidad, fiabilidad, perfil público)', (pfh.match(/class="ph-badge[ "]/g) || []).length === 3 && pfh.includes('Identidad verificada') && pfh.includes('Perfil público'));
+const pfFriends = sh.run('followingOf("me").filter(id => areFriends("me", id)).length');
+check('perfil: amigos recientes (os seguís los dos) con "Ver todos"', pfFriends > 0 && pfh.includes('Amigos recientes') && (pfh.match(/class="phf"/g) || []).length === Math.min(pfFriends, 8));
+check('perfil: tarjeta para publicar solo en el propio', pfh.includes('newLifePost()') && !sh.run('renderProfile("lucia"), document.getElementById("view-page").innerHTML').includes('newLifePost()'));
+sh.run('newLifePost()'); check('tarjeta para publicar: abre una publicación de vida', sh.run('location.hash') === '#/crear-post' && sh.run('state.draftPost.origin') === 'vida');
+sh.run('renderProfile("lucia")'); check('perfil ajeno: insignia de amistad', sh.html('view-page').includes('Sois amigos'));
+
+// --- Cabecera con foto en Descubrir ---
+sh.nav('feed'); const abSub = sh.run('document.getElementById("appbar-sub").textContent');
+const abNext = sh.run('(upcomingItems().find(i => i.planId && getPlan(i.planId)) || {}).title');
+check('cabecera de Descubrir: foto y línea con el próximo plan', !!abNext && abSub.includes(abNext) && sh.html('appbar-hero').includes('cover-img'));
+
+// --- Perfil con portada (diseño de referencia) ---
+sh.nav('perfil'); const pfc = sh.html('view-perfil');
+check('perfil: portada con la foto de su última publicación y "Sobre mí" con los botones', pfc.includes('class="ph-cover') && pfc.includes('cover-img') && pfc.includes('Sobre mí') && pfc.indexOf('Sobre mí') < pfc.indexOf("go('editar-perfil')"));
+sh.run('renderProfile("irene")'); check('perfil privado: la portada no enseña sus fotos', sh.html('view-page').includes('ph-cover g-dark') && !sh.html('view-page').includes('ph-cover"><img'));
+
+// --- Estilos: ningún comentario sin cerrar (se tragaría todo lo que viene después) ---
+check('estilos: todos los comentarios se cierran', (() => { let i = 0; while ((i = css.indexOf('/*', i)) >= 0) { const e = css.indexOf('*/', i + 2), n = css.indexOf('/*', i + 2); if (e < 0 || (n >= 0 && n < e)) return false; i = e + 2; } return true; })());
 // --- Interfaz (revisión de experiencia 2, interfaz.js) ---
 const oxs = {}; const ox = createEnv(oxs);
 ox.nav('feed'); h = ox.html('feed-list'); rendered += h;

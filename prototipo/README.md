@@ -258,6 +258,31 @@ Estética en modo oscuro tipo Instagram, minimalista, sin emojis (iconos SVG de 
    desplegables y "Mostrar" contraseña; videollamada con botones que dicen qué hacen; y crear
    grupo tocando a cada persona. Ver
    [`docs/revision-experiencia-2.md`](../docs/revision-experiencia-2.md).
+35. **Diseño de referencia (interfaz de cristal)** — capa de estilo flotante de aire iOS en toda la app: título
+   grande, botones redondos de cristal, buscador y filtros en píldora (el activo, en el acento),
+   más aire entre filas, lo no leído (mensajes y avisos) en su propia tarjeta y la barra de
+   abajo como un menú flotante con la pestaña activa en píldora. Respeta
+   *reducir transparencia* del sistema. En Descubrir, la cabecera lleva de fondo la portada
+   de tu próximo plan (o la del destacado) con el título fino encima y una línea que lleva al
+   plan. La barra de abajo es de solo iconos y la pestaña activa va en una píldora clara con
+   su nombre. Lo no leído es una franja de lado a lado. El mismo sistema en todas las
+   pantallas: cada pantalla interior lleva su propia cabecera (sin la barra de Plannet
+   encima), títulos de sección normales en vez de mayúsculas, tarjetas rellenas sin borde,
+   menús y hojas como tarjetas grandes con asa, y la ficha del plan con la portada a todo el
+   ancho fundida con el negro y el título fino. El acento es Aqua Splash (Pantone 14-4812,
+   `#85CED1`, color del año 2027) con el texto oscuro encima; los botones son grandes
+   píldoras de cristal (el principal, en el acento) y los de volver o cerrar, círculos de
+   cristal. Los planes de Descubrir van en dos columnas: la foto sola, con las esquinas
+   redondeadas y como mucho una etiqueta, y el título, el día y el precio debajo. Las rejillas del perfil
+   (publicaciones, vividos, etiquetadas y guardadas) usan las mismas tarjetas, con el plan o
+   el texto y los me gusta debajo. Está al
+   final de `styles.css`.
+36. **Perfil agrupado** — foto, nombre y cifras en una sola tarjeta; los datos personales en
+   tres insignias (identidad, fiabilidad o cuenta profesional o amistad, y perfil público o
+   privado); la presentación junto a *Editar* y *Compartir*; **amigos recientes** (os seguís
+   los dos); en el tuyo, una tarjeta para contar un plan vivido; y las pestañas se quedan
+   fijas al bajar. Arriba, una portada con la foto de la última publicación (degradado si el
+   perfil es privado para quien mira) y la foto de perfil grande y centrada encima.
 
 **Privacidad en planes pequeños:** por debajo de 10 asistentes solo se cuentan los
 visibles, para que nadie pueda deducir quién fue en privado.

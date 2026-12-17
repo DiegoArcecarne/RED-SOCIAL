@@ -327,9 +327,7 @@ function removeFollower(uid){ const i = FOLLOWS.findIndex(([a, b]) => a === uid 
 function taggedPosts(uid){ return POSTS.filter(p => (p.taggedUserIds || []).includes(uid) && canSeePost(p) && (uid !== 'me' || mentionStatus(mentionKey('tag', p.id)) === 'aceptada')); }
 function postGrid(list, empty){
   if (!list.length) return `<div class="empty-tab"><span class="empty-ic">${ico('image')}</span><p>${empty}</p></div>`;
-  return `<div class="grid">${list.map(po => `<button class="cell ${(po.media || [])[0] || 'g-dark'}" onclick="openPost('${po.id}')" aria-label="${escapeHtml(po.caption || '')}">
-    ${coverImg((po.imgs || [])[0], 500)}<span class="cell-scrim"></span><span class="cell-corner">${ico(POST_ICON[po.kind] || 'image')}</span>
-    <span class="cell-info"><span class="cell-meta">${ico('heart')} ${po.likes || 0}</span></span></button>`).join('')}</div>`;
+  return `<div class="grid pgrid">${list.map(postCell).join('')}</div>`;
 }
 
 /* ---------- búsqueda de personas, planes y #temas ---------- */
