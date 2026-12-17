@@ -2002,3 +2002,31 @@ button.ph-badge{cursor:pointer}
 .live-row{padding:0 var(--gutter) 18px;scroll-padding-inline:var(--gutter)}
 .sec-h,.st-grid{padding-left:var(--gutter);padding-right:var(--gutter)}
 .ov-post .post-top .sv-x{width:46px;height:46px;border-radius:50%;background:var(--glass-btn);border:1px solid var(--glass-btn-line);box-shadow:var(--glass-shine);display:grid;place-items:center;font-size:19px}
+
+/* ---------- Arreglos de las pruebas con agentes ---------- */
+/* Reportar: margen al pie para que el botón de enviar no quede cortado. */
+.sheet-list.rep{padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}
+.confirm-sheet{gap:10px}
+.confirm-sheet .btn-ghost{margin-top:0}
+/* Precio de un plan: etiqueta y "€" dentro del campo. */
+.price-in{position:relative;margin-top:6px}
+.price-in input{width:100%;padding-right:40px}
+.price-eur{position:absolute;right:var(--gutter);top:50%;transform:translateY(-50%);color:var(--ink-soft);font-weight:600;pointer-events:none}
+/* Avisos: debajo de la cabecera (no tapan el título ni el botón atrás); se cierran al tocarlos. */
+.toast{top:calc(62px + env(safe-area-inset-top,0px));max-width:calc(100% - 2 * var(--gutter));text-align:center;cursor:pointer}
+.toast.show{pointer-events:auto}
+/* Ficha del plan: la barra de abajo es opaca y con borde, para que se vea dónde acaba el contenido. */
+.action-bar{background:rgba(10,10,12,.92);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid var(--glass-line)}
+.action-bar .pr{min-width:0}
+.action-bar .pr .k{white-space:normal;max-width:150px;line-height:1.3}
+/* Verificación: barra de pasos arriba de cada paso. */
+.vf-steps{display:flex;gap:6px;margin-bottom:4px}
+.vf-steps span{flex:1;height:4px;border-radius:2px;background:var(--surface-3)}
+.vf-steps span.done{background:var(--accent);opacity:.55}
+.vf-steps span.cur{background:var(--accent)}
+.vf .btn-ghost{margin-top:0}
+/* Mensajes a quien no te sigue: se explica antes de escribir y después de enviar. */
+.chat-first{display:flex;gap:10px;align-items:flex-start;margin:0 0 10px;padding:12px var(--gutter);border-radius:18px;background:var(--glass);border:1px solid var(--glass-line);font-size:12.5px;line-height:1.45;color:var(--ink-soft)}
+.chat-first > .ico{color:var(--accent);flex:none;margin-top:2px}
+.chat-first b,.chat-wait b{display:flex;align-items:center;gap:6px;color:var(--ink);font-size:13.5px;margin-bottom:3px}
+.chat-wait p{line-height:1.45}

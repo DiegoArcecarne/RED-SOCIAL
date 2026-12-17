@@ -68,28 +68,31 @@ En total, 13 agentes y 420 acciones:
 - **Coste:** los tres agentes con IA gastaron unos 300.000 tokens en total. Los usuarios
   simulados no gastan tokens.
 
-### Por arreglar, de más a menos grave
+### Fallos, de más a menos grave
 
-| # | Gravedad | Pantalla | Qué pasa | Fuente |
-|---:|---|---|---|---|
-| 1 | Alta | Reportar | "Bloquear también" viene activado: reportar bloquea sin querer. Además, el botón "Enviar reporte" queda cortado por abajo | Rocío |
-| 2 | Alta | Menú del perfil | Con alguien ya bloqueado sigue poniendo "Bloquear", y al tocarlo lo desbloquea sin confirmar | Rocío |
-| 3 | Alta | Crear plan de pago | Los datos de cobro (nombre, DNI, dirección, IBAN) se piden al publicar, no al elegir "De pago", y repiten datos que la verificación ya tiene | Tomás |
-| 4 | Media | Toda la app | Los avisos (toast) duran mucho, siguen en pantalla al cambiar de pantalla y tapan el título y el botón atrás | Nerea, Tomás, Rocío |
-| 5 | Media | Ficha del plan | La barra fija de abajo tapa contenido ("Quién asiste", QR de llegada), y el anfitrión ve un precio como si fuera a comprar | Nerea, Tomás |
-| 6 | Media | Ficha del plan | "Verifícate para ir" no explica por qué hace falta verificarse, ni siquiera en un plan gratis | Nerea, simulados (11 veces sin verificar) |
-| 7 | Media | Verificación | Cinco pasos sin progreso ni estado de espera; solo se puede hacer foto, no subirla | Nerea |
-| 8 | Media | Mensajes | El primer mensaje a quien no sigues se queda como solicitud, y solo lo dice un texto gris al pie. Después no hay campo para escribir, sin más explicación | Nerea, simulados (9 veces) |
-| 9 | Media | Crear plan · Revisa | No salen la cancelación ni el grupo organizador, y la fila "Grupo" enseña el tamaño | Tomás |
-| 10 | Media | Crear plan · precio | El campo de precio no tiene etiqueta ni "€" | Tomás |
-| 11 | Media | Ajustes · Privacidad | El ajuste se llama "Perfil público" (al revés de lo que se busca) y las consecuencias solo se explican después del cambio. En el selector de mensajes, "Como solicitud" se parte en dos líneas | Rocío |
-| 12 | Media | Perfil inexistente | Pantalla negra con "Perfil no encontrado", sin cabecera ni botón para volver | Rocío |
-| 13 | Baja | Perfil, Descubrir | Zonas de toque pequeñas: @usuario (20 px de alto), cifras del perfil (17 px), línea del plan destacado en Descubrir (23 px), "Ver todo" (15 px) | automático |
-| 14 | Baja | Perfil | Las pestañas se cortan ("Publica…", "Guarda…") | Tomás |
-| 15 | Baja | Agenda | Hay un anuncio "Patrocinado" entre los días de la agenda | Tomás |
-| 16 | Baja | Buscar | "senderismo" no encuentra nada, aunque hay planes de montaña, y no propone alternativas | Nerea |
-| 17 | Baja | Aviso de cambio | Dice "avisamos a 0 personas" en un plan sin apuntados | Tomás |
-| 18 | Baja | Crear grupo | Lista de miembros larga y sin buscador | Tomás |
+Los de gravedad alta y media están arreglados (comprobaciones "agentes 1" a "agentes 12" en
+`scripts/smoke-test.js`). Quedan los de gravedad baja.
+
+| # | Gravedad | Pantalla | Qué pasa | Fuente | Estado |
+|---:|---|---|---|---|---|
+| 1 | Alta | Reportar | "Bloquear también" viene activado: reportar bloquea sin querer. Además, el botón "Enviar reporte" queda cortado por abajo | Rocío | Arreglado: viene desactivado y el botón tiene sitio al pie |
+| 2 | Alta | Menú del perfil | Con alguien ya bloqueado sigue poniendo "Bloquear", y al tocarlo lo desbloquea sin confirmar | Rocío | Arreglado: el menú ya cambiaba a Desbloquear (el fallo era del guion de Rocío); ahora bloquear y desbloquear piden confirmación y explican qué pasa |
+| 3 | Alta | Crear plan de pago | Los datos de cobro (nombre, DNI, dirección, IBAN) se piden al publicar, no al elegir "De pago", y repiten datos que la verificación ya tiene | Tomás | Arreglado en parte: al elegir "De pago" se avisa de que hará falta el IBAN y los datos fiscales, y el nombre viene de la verificación. El DNI y la dirección se siguen pidiendo porque los exige el proveedor de pagos |
+| 4 | Media | Toda la app | Los avisos (toast) duran mucho, siguen en pantalla al cambiar de pantalla y tapan el título y el botón atrás | Nerea, Tomás, Rocío | Arreglado: duran según lo largo del texto, salen debajo de la cabecera, se cierran al tocarlos y al cambiar de pantalla |
+| 5 | Media | Ficha del plan | La barra fija de abajo tapa contenido ("Quién asiste", QR de llegada), y el anfitrión ve un precio como si fuera a comprar | Nerea, Tomás | Arreglado: barra opaca con borde; el anfitrión ve "Tu plan" y sus apuntados |
+| 6 | Media | Ficha del plan | "Verifícate para ir" no explica por qué hace falta verificarse, ni siquiera en un plan gratis | Nerea, simulados (11 veces sin verificar) | Arreglado: debajo del precio pone que todos van con la identidad verificada; la hoja explica el resto |
+| 7 | Media | Verificación | Cinco pasos sin progreso ni estado de espera; solo se puede hacer foto, no subirla | Nerea | Arreglado: barra de pasos, opción de subir una foto y aviso de no cerrar mientras comprueba |
+| 8 | Media | Mensajes | El primer mensaje a quien no sigues se queda como solicitud, y solo lo dice un texto gris al pie. Después no hay campo para escribir, sin más explicación | Nerea, simulados (9 veces) | Arreglado: antes de escribir, una tarjeta lo explica; después, qué pasa y cuándo vuelve el campo |
+| 9 | Media | Crear plan · Revisa | No salen la cancelación ni el grupo organizador, y la fila "Grupo" enseña el tamaño | Tomás | Arreglado: salen Cancelación, Tamaño (con cuántas personas) y Organiza |
+| 10 | Media | Crear plan · precio | El campo de precio no tiene etiqueta ni "€" | Tomás | Arreglado: etiqueta "Precio por plaza" y "€" dentro del campo |
+| 11 | Media | Ajustes · Privacidad | El ajuste se llama "Perfil público" (al revés de lo que se busca) y las consecuencias solo se explican después del cambio. En el selector de mensajes, "Como solicitud" se parte en dos líneas | Rocío | Arreglado: se llama "Perfil privado" y explica qué cambia antes de tocarlo; "Solicitud" cabe en una línea |
+| 12 | Media | Perfil inexistente | Pantalla negra con "Perfil no encontrado", sin cabecera ni botón para volver | Rocío | Arreglado: cabecera con atrás, explicación y botón para volver a Descubrir |
+| 13 | Baja | Perfil, Descubrir | Zonas de toque pequeñas: @usuario (20 px de alto), cifras del perfil (17 px), línea del plan destacado en Descubrir (23 px), "Ver todo" (15 px) | automático | Pendiente |
+| 14 | Baja | Perfil | Las pestañas se cortan ("Publica…", "Guarda…") | Tomás | Pendiente |
+| 15 | Baja | Agenda | Hay un anuncio "Patrocinado" entre los días de la agenda | Tomás | Pendiente |
+| 16 | Baja | Buscar | "senderismo" no encuentra nada, aunque hay planes de montaña, y no propone alternativas | Nerea | Pendiente |
+| 17 | Baja | Aviso de cambio | Dice "avisamos a 0 personas" en un plan sin apuntados | Tomás | Pendiente |
+| 18 | Baja | Crear grupo | Lista de miembros larga y sin buscador | Tomás | Pendiente |
 
 ### Sin confirmar
 

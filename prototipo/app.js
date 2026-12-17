@@ -136,9 +136,13 @@ function escapeHtml(s){ return (s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&
 function val(id){ const el=document.getElementById(id); return el?el.value:''; }
 function toast(msg){
   const t=document.getElementById('toast');
-  t.textContent=msg;t.classList.add('show');
-  clearTimeout(t._tmo);t._tmo=setTimeout(()=>t.classList.remove('show'),2100);
+  t.textContent=msg;t.classList.add('show');t._at=Date.now();
+  if(!t.onclick) t.onclick=hideToast;
+  clearTimeout(t._tmo);t._tmo=setTimeout(hideToast,Math.min(3200,1400+msg.length*18));
 }
+// El aviso se cierra al tocarlo y al cambiar de pantalla (salvo el que acompaña al cambio).
+function hideToast(){ const t=document.getElementById('toast'); if(t) t.classList.remove('show'); }
+function hideStaleToast(){ const t=document.getElementById('toast'); if(t && t.classList.contains('show') && Date.now()-(t._at||0) > 600) hideToast(); }
 // Cuenta profesional: solo el icono (el texto sobra; se explica al pasar o leer en voz alta).
 function typeBadge(u){ return u.type==='profesional' ? `<span class="pro-ic" title="Cuenta profesional" aria-label="Cuenta profesional" role="img">${ico('briefcase')}</span>` : ''; }
 
@@ -668,7 +672,7 @@ function carouselDots(track, id){
    anti-acoso de PRODUCTO.md: modos de recepción (cerrado / bajo solicitud / abierto),
    un solo mensaje de presentación, fotos de desconocidos difuminadas, bloqueo y reporte. */
 // Mensajes de quien no conoces: no recibirlos, recibirlos como solicitud o directamente.
-const DM_MODES = [['cerrado','No recibir','lock'],['solicitud','Como solicitud','shield'],['abierto','Directamente','globe']];
+const DM_MODES = [['cerrado','No recibir','lock'],['solicitud','Solicitud','shield'],['abierto','Directamente','globe']];
 const REPORT_REASONS = [
   ['spam','Spam o publicidad'], ['acoso','Acoso, insultos u odio'], ['sexual','Contenido sexual que no he pedido'],
   ['suplantacion','Se hace pasar por otra persona'], ['estafa','Estafa o fraude'], ['menor','Puede ser menor de edad'],
@@ -800,10 +804,10 @@ function renderChat(id){
   let foot;
   if (st === 'solicitud') foot = `<div class="chat-req"><p><b>${escapeHtml(u.name)}</b> quiere enviarte un mensaje. No sabrá que lo has leído hasta que aceptes.</p>
       <div class="chat-req-b"><button class="ph-btn" onclick="rejectRequest('${c.id}')">Rechazar</button><button class="ph-btn primary" onclick="acceptRequest('${c.id}')">Aceptar</button></div>
-      <div class="chat-req-l"><button class="link-btn" onclick="blockUser('${u.id}')">${ico('lock')} Bloquear</button><button class="link-btn danger" onclick="openReport('${u.id}','${c.id}')">${ico('alert')} Reportar</button></div></div>`;
-  else if (!canWrite(c)) foot = `<div class="chat-req"><p>${ico('clock')} Solicitud enviada. Podrás escribir más cuando ${escapeHtml(u.name.split(' ')[0])} la acepte.</p></div>`;
-  else foot = `${c.status === 'enviada' ? `<p class="hint chat-note">${escapeHtml(u.name.split(' ')[0])} no te sigue: tu primer mensaje le llegará como solicitud y solo puedes enviar uno.</p>` : ''}
-    <div class="chat-in"><input id="msg-input" maxlength="${LIMITS.message}" placeholder="Mensaje…" onkeydown="if(event.key==='Enter')sendMsg('${c.id}')">
+      <div class="chat-req-l"><button class="link-btn" onclick="askBlock('${u.id}')">${ico('lock')} Bloquear</button><button class="link-btn danger" onclick="openReport('${u.id}','${c.id}')">${ico('alert')} Reportar</button></div></div>`;
+  else if (!canWrite(c)) foot = `<div class="chat-req chat-wait"><p><b>${ico('clock')} Solicitud enviada</b>${escapeHtml(u.name.split(' ')[0])} la verá en Solicitudes. Cuando la acepte, podréis seguir hablando y aquí volverá a salir el campo para escribir. Si no la acepta, no te llega ningún aviso.</p></div>`;
+  else foot = `${c.status === 'enviada' ? `<div class="chat-first">${ico('send')}<p><b>Tu primer mensaje llega como solicitud</b>${escapeHtml(u.name.split(' ')[0])} no te sigue, así que solo puedes enviar uno hasta que lo acepte. Di quién eres y por qué le escribes.</p></div>` : ''}
+    <div class="chat-in"><input id="msg-input" maxlength="${LIMITS.message}" placeholder="${c.status === 'enviada' ? 'Tu mensaje de presentación…' : 'Mensaje…'}" onkeydown="if(event.key==='Enter')sendMsg('${c.id}')">
       <button class="pa" onclick="sendMsg('${c.id}')" aria-label="Enviar">${ico('send')}</button></div>`;
   view.innerHTML = head + pinned + `<div class="chat-body">${first ? `<div class="chat-sep">${minLabel(first.min)}</div>` : ''}${bubbles || '<p class="hint" style="text-align:center">Escribe el primer mensaje.</p>'}</div><div class="chat-foot">${foot}</div>`;
   view.scrollTop = view.scrollHeight || 0;
@@ -867,8 +871,8 @@ function rejectAllRequests(){
    persona, una conversación, una publicación, un comentario o un plan (obj); el reporte
    guarda el texto como prueba y va a la cola del panel de moderación. */
 function openReport(uid, convId, obj){
-  // Bloquear viene marcado al reportar a una persona o una conversación; no al reportar un contenido suelto.
-  state.report = { uid, convId: convId || null, obj: obj || null, reason: null, block: !!uid && (!obj || ['usuario','conversacion'].includes(obj.objectType)) };
+  // Bloquear nunca viene marcado: reportar no debe bloquear sin que la persona lo elija.
+  state.report = { uid, convId: convId || null, obj: obj || null, reason: null, block: false };
   renderReport();
 }
 function renderReport(){
@@ -914,6 +918,23 @@ function blockUser(uid, quiet){
   if (!quiet) toast('Has bloqueado a ' + u.name);
   if (/^#\/(chat|mensajes)/.test(location.hash)) go('mensajes/' + (state.inboxTab || 'chats')); else router();
 }
+// Bloquear y desbloquear piden confirmación: dicen qué pasa antes de hacerlo.
+function askBlock(uid){
+  const u = getUser(uid) || { name:'' }, n = escapeHtml((u.name || '').split(' ')[0]);
+  showOverlay('ov-sheet', `<div class="sheet-bg" onclick="closeOverlay()"></div><div class="sheet" role="dialog" aria-label="Bloquear">
+    <div class="sheet-h"><span>¿Bloquear a ${escapeHtml(u.name)}?</span><button class="sv-x" onclick="closeOverlay()" aria-label="Cerrar">${ico('close')}</button></div>
+    <div class="sheet-list confirm-sheet"><p class="hint">${n} no verá tu perfil ni tus planes, no podrá escribirte ni apuntarse a lo que organices. Se borra vuestra conversación y dejáis de seguiros. No le avisamos.</p>
+      <button class="btn-primary danger-btn" onclick="blockUser('${uid}')">Bloquear</button>
+      <button class="btn-ghost" onclick="closeOverlay()">Cancelar</button></div></div>`);
+}
+function askUnblock(uid){
+  const u = getUser(uid) || { name:'' }, n = escapeHtml((u.name || '').split(' ')[0]);
+  showOverlay('ov-sheet', `<div class="sheet-bg" onclick="closeOverlay()"></div><div class="sheet" role="dialog" aria-label="Desbloquear">
+    <div class="sheet-h"><span>¿Desbloquear a ${escapeHtml(u.name)}?</span><button class="sv-x" onclick="closeOverlay()" aria-label="Cerrar">${ico('close')}</button></div>
+    <div class="sheet-list confirm-sheet"><p class="hint">${n} podrá volver a ver tu perfil y tus planes y escribirte. No le avisamos.</p>
+      <button class="btn-primary" onclick="closeOverlay();unblockUser('${uid}')">Desbloquear</button>
+      <button class="btn-ghost" onclick="closeOverlay()">Cancelar</button></div></div>`);
+}
 function unblockUser(uid){ ME.blocked = (ME.blocked || []).filter(x => x !== uid); saveState(); toast('Desbloqueado'); if (location.hash === '#/bloqueados') renderBlocked(); else renderProfile(uid); }
 function openChatMenu(id){
   const c = getConversation(id); if (!c) return; const u = getUser(c.with) || { name:'' };
@@ -922,7 +943,7 @@ function openChatMenu(id){
     <div class="sheet-list">
       <button class="sh-row" onclick="closeOverlay();go('u/${u.id}')">${ico('user')}<span>Ver perfil</span>${ico('chevR')}</button>
       <button class="sh-row" onclick="openReport('${u.id}','${c.id}')">${ico('alert')}<span>Reportar</span>${ico('chevR')}</button>
-      <button class="sh-row danger" onclick="blockUser('${u.id}')">${ico('lock')}<span>Bloquear</span>${ico('chevR')}</button>
+      <button class="sh-row danger" onclick="askBlock('${u.id}')">${ico('lock')}<span>Bloquear</span>${ico('chevR')}</button>
     </div></div>`);
 }
 // Escribir a alguien desde su perfil o desde "nuevo mensaje".
@@ -1502,13 +1523,14 @@ function renderDetail(id){
   const view = document.getElementById('view-detail');
 
   const host = canRunPlan(p), waiting = waitPos(p), full = isFull(p);
+  const needsVerify = !isCancelled(p) && !isHost(p) && !isVerified() && !attended && !joined && !isOnline(p) && !callCta(p) && !exclusiveCta(p);
   const pay = p.paid ? myPayment(p.id) : null, toPay = pay && pay.status === 'pendiente';
   let cta;
   if (isCancelled(p)) cta = `<button class="btn-join done" disabled>${ico('close')} Plan cancelado</button>`;
   else if (callCta(p)) cta = callCta(p);   // videollamada: entrar o ver en directo (videollamadas.js)
   else if (exclusiveCta(p)) cta = exclusiveCta(p);   // exclusivo de la app: aún no se puede comprar (lanzamiento.js)
-  else if (isHost(p)) cta = `<button class="btn-join" onclick="openHostQr('${p.id}')">${ico('grid')} Mostrar QR de llegada</button>`;
-  else if (!isVerified() && !attended && !joined && !isOnline(p)) cta = `<button class="btn-join" onclick="requireVerified('Verifica tu identidad para ir a este plan', () => renderDetail('${p.id}'))">${ico('shield')} Verifícate para ir</button>`;
+  else if (isHost(p)) cta = `<button class="btn-join" onclick="openHostQr('${p.id}')">${ico('grid')} QR de llegada</button>`;
+  else if (needsVerify) cta = `<button class="btn-join" onclick="requireVerified('Verifica tu identidad para ir a este plan', () => renderDetail('${p.id}'))">${ico('shield')} Verifícate para ir</button>`;
   else if (attended) cta = `<button class="btn-join done" disabled>${ico('check')} Asististe · verificado</button>`;
   else if ((libre || joined) && arrivalWindow(p)) cta = `<button class="btn-join" onclick="openCheckin('${p.id}')">${ico('geo')} Registrar mi llegada</button>`;
   // Antes de la hora no se registra la llegada: en un plan libre, se guarda en la agenda.
@@ -1647,7 +1669,8 @@ function renderDetail(id){
         ${REVIEWS.map(r=>`<div class="review"><div class="top"><span>${r.author}</span><span class="st">${Array(r.stars).fill(ico('star')).join('')}</span></div><p>${r.text}</p></div>`).join('')}
       </div>
       <div class="action-bar">
-        <div class="pr"><div class="v">${p.paid?money(p.price):'Gratis'}</div><div class="k">${ticketsOf(p).length ? escapeHtml(ticketsLine(p)) : (p.paid?'pago protegido hasta el plan':(libre?'plan libre':'sin coste'))}</div></div>
+        ${isHost(p) ? `<div class="pr"><div class="v">Tu plan</div><div class="k">${p.joined} apuntad${p.joined === 1 ? 'o' : 'os'}${p.paid ? ' · ' + money(p.price) + ' la plaza' : ''}</div></div>`
+          : `<div class="pr"><div class="v">${p.paid?money(p.price):'Gratis'}</div><div class="k">${needsVerify ? 'aquí todos van con la identidad verificada' : (ticketsOf(p).length ? escapeHtml(ticketsLine(p)) : (p.paid?'pago protegido hasta el plan':(libre?'plan libre':'sin coste')))}</div></div>`}
         ${cta}
       </div>
     </div>`;
@@ -1740,7 +1763,7 @@ function profileGridVividas(u){
 function renderProfile(uid){
   const me = (uid==='me' || !uid);
   const u = me ? ME : getUser(uid);
-  if (!u){ document.getElementById(me?'view-perfil':'view-page').innerHTML = '<div class="empty-tab"><p>Perfil no encontrado.</p></div>'; return; }
+  if (!u){ document.getElementById(me?'view-perfil':'view-page').innerHTML = pageHead('Perfil') + `<div class="empty-tab"><span class="empty-ic">${ico('user')}</span><h3>Este perfil no existe</h3><p>Puede que el enlace esté mal escrito o que la cuenta se haya borrado.</p><button class="btn-primary" style="margin-top:14px" onclick="go('feed')">Volver a Descubrir</button></div>`; return; }
   const container = me ? document.getElementById('view-perfil') : document.getElementById('view-page');
   const tab = state.profileTab;
   const fid = me ? 'me' : u.id;
@@ -1778,7 +1801,7 @@ function renderProfile(uid){
     <div class="ph-about">${about ? `<b class="pa-h">Sobre ${me ? 'mí' : escapeHtml(u.name.split(' ')[0])}</b><p class="bio">${about}</p>` : ''}
     ${me ? `<div class="ph-actions"><button class="ph-btn" onclick="go('editar-perfil')">Editar perfil</button><button class="ph-btn" onclick="openShare('u:me')">Compartir perfil</button></div>`
       : (u.managedBy === 'me' ? `<div class="ph-actions"><span class="hint">${ico('briefcase')} Gestionas este perfil desde tu cuenta personal.</span><button class="ph-btn" onclick="openProfileSwitcher()">Tus perfiles</button></div>`
-      : (ME.blocked || []).includes(u.id) ? `<div class="ph-actions"><span class="hint">Has bloqueado a ${escapeHtml(u.name)}.</span><button class="ph-btn" onclick="unblockUser('${u.id}')">Desbloquear</button></div>`
+      : (ME.blocked || []).includes(u.id) ? `<div class="ph-actions"><span class="hint">Has bloqueado a ${escapeHtml(u.name)}.</span><button class="ph-btn" onclick="askUnblock('${u.id}')">Desbloquear</button></div>`
         : sanctionNote(u) ? `<div class="ph-actions"><span class="hint">${escapeHtml(sanctionNote(u))}</span><button class="ph-btn ph-more" onclick="openUserMenu('${u.id}')" aria-label="Más opciones">${ico('dots')}</button></div>`
         : `<div class="ph-actions">${followButton(u)}<button class="ph-btn" onclick="openDm('${u.id}')">Mensaje</button><button class="ph-btn ph-more" onclick="openUserMenu('${u.id}')" aria-label="Más opciones">${ico('dots')}</button></div>`)}
     </div></section>
@@ -2103,8 +2126,8 @@ function settingsHtml(){
       <div class="set-group"><div class="set-title">Privacidad</div>
         <div class="toggle-row set" onclick="toggleProfilePrivacy()">
           <span class="tg-ic">${ico(ME.profilePublic?'globe':'lock')}</span>
-          <span class="tg-info"><span class="tg-n">Perfil ${ME.profilePublic?'público':'privado'}</span><span class="tg-s">Quién puede ver tu actividad</span></span>
-          <span class="switch ${ME.profilePublic?'on':''}"><span class="knob"></span></span></div>
+          <span class="tg-info"><span class="tg-n">Perfil privado</span><span class="tg-s">${ME.profilePublic ? 'Desactivado: cualquiera ve tus publicaciones y tus planes vividos y puede seguirte. Si lo activas, solo tus seguidores los verán y quien quiera seguirte tendrá que pedirlo.' : 'Activado: solo tus seguidores ven tus publicaciones y tus planes vividos; quien quiera seguirte te lo pide. Si lo desactivas, se aceptan las solicitudes pendientes.'}</span></span>
+          <span class="switch ${ME.profilePublic?'':'on'}" role="switch" aria-checked="${!ME.profilePublic}"><span class="knob"></span></span></div>
         <div class="toggle-row set" onclick="togglePresenceDefault()">
           <span class="tg-ic">${ico(ME.presencePublic?'globe':'lock')}</span>
           <span class="tg-info"><span class="tg-n">Presencia por defecto: ${ME.presencePublic?'pública':'privada'}</span><span class="tg-s">Cómo apareces al registrar tu llegada</span></span>
@@ -2298,11 +2321,12 @@ function planFormParts(d){
     price: `<div class="field"><label>Precio</label>
         ${choiceRow('price')}
         <div id="paid-opts" ${d.price === 'pago' ? '' : 'hidden'}>
-          <input id="f-price" type="number" min="1" max="500" step="0.5" placeholder="Precio por plaza en €" style="margin-top:8px" oninput="updatePriceHint()" value="${escapeHtml(d.priceValue || '')}" />
+          <label class="sub-l" for="f-price">Precio por plaza</label>
+          <div class="price-in"><input id="f-price" type="number" inputmode="decimal" min="1" max="500" step="0.5" placeholder="Ej.: 12" oninput="updatePriceHint()" value="${escapeHtml(d.priceValue || '')}" /><span class="price-eur" aria-hidden="true">€</span></div>
           <p class="hint" id="price-hint">${priceHint(d.priceValue)}</p>
           <label class="sub-l">Política de cancelación</label>
           ${choiceRow('policy')}
-          ${payoutsReady() ? '' : `<button class="vg-inline" onclick="state.draft.priceValue=val('f-price');go('cobros')">${ico('euro')} Para cobrar, configura antes tus cobros (datos fiscales y cuenta bancaria).</button>`}
+          ${payoutsReady() ? '' : `<button class="vg-inline" onclick="state.draft.priceValue=val('f-price');go('cobros')">${ico('euro')} Antes de publicar, configura tus cobros: IBAN y datos fiscales. Lo haces una vez y tarda un par de minutos.</button>`}
         </div>
         ${ticketFormFields(d)}</div>`,
     access: choiceField('access', d),
@@ -2614,7 +2638,7 @@ function scrollTop(v){ const el=document.getElementById('view-'+v); if(el) el.sc
 const GUEST_ASK = { perfil:'Crea tu cuenta para tener tu perfil', mensajes:'Crea tu cuenta para escribir a otras personas', notificaciones:'Crea tu cuenta para recibir avisos de tus planes',
   crear:'Crea tu cuenta para crear planes y publicaciones', grupos:'Crea tu cuenta para unirte a grupos', agenda:'Crea tu cuenta para tener tu agenda' };
 function router(){
-  stopMusic(); checkReminders(); checkSalesAlerts(); updateDmBadge(); updateNotifBadge(); updateMentionsDot(); setChromeHidden(false);
+  stopMusic(); hideStaleToast(); checkReminders(); checkSalesAlerts(); updateDmBadge(); updateNotifBadge(); updateMentionsDot(); setChromeHidden(false);
   const hash = location.hash.replace(/^#\//,'') || 'feed';
   const [route,arg] = hash.split('/');
   if (state.guest && !GUEST_ROUTES.includes(route)){ askAccount(GUEST_ASK[route] || GUEST_ASK[route.split('-')[0]] || 'Crea tu cuenta para seguir'); return; }
