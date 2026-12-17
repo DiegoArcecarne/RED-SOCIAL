@@ -248,7 +248,7 @@ Estética en modo oscuro tipo Instagram, minimalista, sin emojis (iconos SVG de 
    un toque o a varios a la vez, y ocultarlo (vuelve desde Ajustes). Prueba con una cuenta
    nueva o con *Ver planes sin cuenta*.
 34. **Diseño de referencia (interfaz de cristal)** — capa de estilo flotante de aire iOS en toda la app: título
-   grande, botones redondos de cristal, buscador y filtros en píldora (el activo, en azul),
+   grande, botones redondos de cristal, buscador y filtros en píldora (el activo, en el acento),
    más aire entre filas, lo no leído (mensajes y avisos) en su propia tarjeta y la barra de
    abajo como un menú flotante con la pestaña activa en píldora. Respeta
    *reducir transparencia* del sistema. En Descubrir, la cabecera lleva de fondo la portada
@@ -258,7 +258,10 @@ Estética en modo oscuro tipo Instagram, minimalista, sin emojis (iconos SVG de 
    pantallas: cada pantalla interior lleva su propia cabecera (sin la barra de Plannet
    encima), títulos de sección normales en vez de mayúsculas, tarjetas rellenas sin borde,
    menús y hojas como tarjetas grandes con asa, y la ficha del plan con la portada a todo el
-   ancho fundida con el negro y el título fino. Está al final de `styles.css`.
+   ancho fundida con el negro y el título fino. El acento es Aqua Splash (Pantone 14-4812,
+   `#85CED1`, color del año 2027) con el texto oscuro encima; los botones son grandes
+   píldoras de cristal (el principal, en el acento) y los de volver o cerrar, círculos de
+   cristal. Está al final de `styles.css`.
 35. **Perfil agrupado** — foto, nombre y cifras en una sola tarjeta; los datos personales en
    tres insignias (identidad, fiabilidad o cuenta profesional o amistad, y perfil público o
    privado); la presentación junto a *Editar* y *Compartir*; **amigos recientes** (os seguís
