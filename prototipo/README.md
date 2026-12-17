@@ -283,6 +283,23 @@ Estética en modo oscuro tipo Instagram, minimalista, sin emojis (iconos SVG de 
    los dos); en el tuyo, una tarjeta para contar un plan vivido; y las pestañas se quedan
    fijas al bajar. Arriba, una portada con la foto de la última publicación (degradado si el
    perfil es privado para quien mira) y la foto de perfil grande y centrada encima.
+37. **Márgenes y pantallas que faltaban** — un solo margen lateral de 16 px (`--gutter`) en
+   todas las pantallas, y 16 px también por dentro de tarjetas, filas y campos, para que el
+   texto quede alineado de una pieza a otra. El mapa es una tarjeta redondeada con calles, río
+   y parques suaves, chinchetas claras de cristal (el negocio verificado, en el acento) y la
+   lista de planes en filas limpias. El buscador vacío enseña los planes con más gente
+   apuntada en una fila que se desliza y los temas populares. En Notificaciones, *Agenda* y
+   *Avisos* van en su propia línea.
+
+38. **Arreglos de las pruebas con agentes** — reportar ya no bloquea si no lo eliges; bloquear
+   y desbloquear piden confirmación y dicen qué pasa. Al elegir un plan de pago se avisa de
+   que hará falta el IBAN. Los avisos salen debajo de la cabecera, se cierran al tocarlos y
+   al cambiar de pantalla. En la ficha, la barra de abajo es opaca, el anfitrión ve "Tu plan"
+   y, sin verificar, se explica por qué hace falta. La verificación tiene barra de pasos y
+   deja subir una foto. El primer mensaje a quien no te sigue se explica antes y después de
+   enviarlo. *Revisa* enseña cancelación, tamaño y quién organiza; el precio tiene etiqueta y
+   "€"; el ajuste se llama *Perfil privado*; un perfil que no existe tiene cabecera y salida.
+   Lista completa en [`docs/pruebas-agentes.md`](../docs/pruebas-agentes.md).
 
 **Privacidad en planes pequeños:** por debajo de 10 asistentes solo se cuentan los
 visibles, para que nadie pueda deducir quién fue en privado.

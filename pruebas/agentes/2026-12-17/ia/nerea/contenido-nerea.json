@@ -1,0 +1,59 @@
+{
+  "yo": {
+    "nombre": "Nerea Campos",
+    "usuario": "@nerea_cm",
+    "intereses": [
+      "social",
+      "fiesta",
+      "cultura"
+    ],
+    "verificado": true,
+    "bio": "Recién llegada a Madrid. Busco planes tranquilos y gente sin postureo."
+  },
+  "publicaciones": [
+    {
+      "id": "npo1797543845621",
+      "texto": "Mi primera semana en Madrid: perdida en el metro pero con ganas de conocer gente de verdad.",
+      "plan": null,
+      "me_gusta": 0,
+      "comentarios": 0
+    }
+  ],
+  "comentarios": [
+    {
+      "en": "po7",
+      "texto": "Qué pinta tan buena, ¿hay sitio para uno más?"
+    },
+    {
+      "en": "po7",
+      "texto": "Me apunto a la próxima, soy nueva por aquí."
+    },
+    {
+      "en": "po11",
+      "texto": "Gracias por el consejo, lo apunto."
+    }
+  ],
+  "me_gusta": [
+    "po7"
+  ],
+  "guardadas": [],
+  "planes_creados": [],
+  "planes_apuntado": [],
+  "chispas": [
+    {
+      "id": "chmxs36nlcss1tn",
+      "titulo": "Vermut y paseo por Lavapiés",
+      "texto": "Acabo de llegar a Madrid y no conozco a nadie. Me apetece un vermut tranquilo y pasear por Lavapiés el sábado. Sin rollo, solo gente maja."
+    }
+  ],
+  "sigue": [
+    "marco"
+  ],
+  "mensajes": [
+    {
+      "conv": "c1797543846754lucia",
+      "texto": "Hola Lucía, soy Nerea, me acabo de mudar. ¿Me recomiendas algún plan para este finde?"
+    }
+  ],
+  "busquedas": []
+}

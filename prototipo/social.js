@@ -367,6 +367,8 @@ function renderSearchResults(){
     const recent = ME.recentSearches || [];
     box.innerHTML = `${recent.length ? `<div class="notif-h"><span>Recientes</span><button class="link-btn" onclick="clearRecentSearches()">Borrar</button></div>
         <div class="tag-chips">${recent.map(s => `<button class="tag-chip" onclick="state.search.q=${escapeHtml(JSON.stringify(s))};renderSearch()">${ico('clock')} ${escapeHtml(s)}</button>`).join('')}</div>` : ''}
+      <div class="notif-h"><span>Planes populares</span></div>
+      <div class="sr-pop">${popularPlans().map(planCard).join('')}</div>
       <div class="notif-h"><span>Temas populares</span></div>
       <div class="tag-chips">${allHashtags().slice(0, 8).map(x => `<button class="tag-chip" onclick="go('tema/${encodeURIComponent(x.tag)}')">#${escapeHtml(x.tag)}</button>`).join('')}</div>`;
     return;
@@ -388,6 +390,8 @@ function renderSearchResults(){
     + (t === 'todo' || t === 'temas' ? sec('Temas', r.tags, tag, 'temas') : '');
   box.innerHTML = html || `<div class="empty-tab"><span class="empty-ic">${ico('search')}</span><p>Sin resultados para «${escapeHtml(q)}».</p></div>`;
 }
+// Con el buscador vacío: los planes que más gente tiene apuntada (los que se pueden ver).
+function popularPlans(){ return PLANS.filter(p => !isCancelled(p) && !p.removed && !p.held && canSeeOnline(p) && new Date(p.when).getTime() + (p.durationMin || 180) * 60000 > Date.now()).sort((a, b) => (b.joined || 0) - (a.joined || 0)).slice(0, 6); }
 function saveRecentSearch(q){ q = String(q || '').trim(); if (!q) return; ME.recentSearches = [q].concat((ME.recentSearches || []).filter(x => x !== q)).slice(0, 8); saveState(); }
 function clearRecentSearches(){ ME.recentSearches = []; saveState(); renderSearchResults(); }
 // Página de un tema: publicaciones con ese hashtag y planes en su lugar.

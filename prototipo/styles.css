@@ -1932,3 +1932,101 @@ button.ph-badge{cursor:pointer}
 .pc-when{font-size:12.5px;font-weight:600;color:var(--accent);margin-bottom:3px}
 .pc-title{font-size:14.5px;font-weight:600;letter-spacing:-.2px;line-height:1.28}
 .pc-meta{font-size:12.5px;line-height:1.45}
+
+/* =========================================================================
+   Márgenes: un solo margen lateral en toda la app (--gutter, 16 px). Todo lo que va pegado al
+   borde de la pantalla empieza y acaba a esa distancia; lo que va a sangre (fotos de portada,
+   mapa, franjas de no leído) no lleva margen.
+   ========================================================================= */
+:root{--gutter:16px}
+.ideas-bar{width:calc(100% - 2 * var(--gutter));margin:4px var(--gutter) 14px;padding:14px 16px}
+.pgrid{padding-left:var(--gutter);padding-right:var(--gutter);gap:22px 12px}
+.st-grid{padding:0 var(--gutter)}
+.ph-about{margin:0 var(--gutter)}
+.ph-compose{width:calc(100% - 2 * var(--gutter));margin:12px var(--gutter);padding:12px 16px}
+.prof-tabs{margin:8px var(--gutter)}
+.prof-filter{padding:10px var(--gutter) 8px}
+.ph-badges{padding-left:var(--gutter);padding-right:var(--gutter)}
+.detail-hero{padding-left:var(--gutter);padding-right:var(--gutter)}
+.chat-body{padding-left:var(--gutter);padding-right:var(--gutter)}
+.adv-title{margin-left:0;margin-right:0}
+.post-h,.post-actions,.post-body{padding-left:var(--gutter);padding-right:var(--gutter)}
+.ov-post .post-top{padding-left:var(--gutter);padding-right:var(--gutter)}
+.post-actions{padding-left:calc(var(--gutter) - 6px);padding-right:calc(var(--gutter) - 6px)}
+.chat-foot{padding-left:var(--gutter);padding-right:var(--gutter)}
+/* Por dentro, todas las tarjetas, filas y campos dejan también 16 px a los lados: el texto de
+   una tarjeta queda alineado con el de la de al lado. */
+.mini-plan,.group-card,.mp-search,.ag-entry,.choose,.pick-row2,.idea-card,.mod-card,.pay-note,.toggle-row,.acct-ok,.set-row{padding-left:16px;padding-right:16px}
+.field input,.field textarea,.field select,.pick-row,.search-entry{padding-left:16px;padding-right:16px}
+
+/* =========================================================================
+   Pantallas que faltaban: mapa, buscador y cabecera de Notificaciones.
+   ========================================================================= */
+/* Mapa: una tarjeta redondeada dentro del margen, con calles suaves, un río y parques; las
+   chinchetas son círculos de cristal claros (el negocio verificado, en el acento). */
+.map-wrap{padding:4px var(--gutter) 0}
+.map{height:420px;min-height:0;border-radius:28px;border:1px solid var(--glass-line);
+  background:
+    radial-gradient(60px 44px at 78% 74%,rgba(133,206,209,.10),transparent 70%),
+    radial-gradient(80px 60px at 22% 58%,rgba(140,170,150,.10),transparent 70%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='380' viewBox='0 0 360 380'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.06' stroke-width='6' stroke-linecap='round'%3E%3Cpath d='M-10 120 C80 100 160 150 370 110'/%3E%3Cpath d='M-10 260 C90 240 200 300 370 250'/%3E%3Cpath d='M90 -10 C100 120 70 240 110 390'/%3E%3Cpath d='M250 -10 C230 100 270 250 240 390'/%3E%3C/g%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.035' stroke-width='2'%3E%3Cpath d='M-10 60 H370 M-10 190 H370 M-10 330 H370 M40 -10 V390 M170 -10 V390 M310 -10 V390'/%3E%3C/g%3E%3Cpath d='M-10 330 C60 300 120 350 190 320 S300 280 370 300' fill='none' stroke='%2385CED1' stroke-opacity='.10' stroke-width='14' stroke-linecap='round'/%3E%3C/svg%3E") center/cover,
+    #111114}
+.map::before,.map::after{display:none}
+.map-hint{display:none}   /* lo dice ya el título de debajo ("16 planes cerca de ti · toca un lugar") */
+.pin-dot{width:36px;height:36px;color:#0b0b0d;background:rgba(242,242,244,.92);border:1px solid rgba(255,255,255,.6);box-shadow:0 6px 18px rgba(0,0,0,.45)}
+.pin.public .pin-dot{background:rgba(242,242,244,.92);border-color:rgba(255,255,255,.6)}
+.pin.business .pin-dot{background:var(--accent);border-color:rgba(255,255,255,.5);color:var(--on-accent)}
+.pin.secret .pin-dot{background:rgba(30,30,34,.7);color:#fff;border-color:var(--glass-line);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.pin.selected .pin-dot{outline:3px solid rgba(133,206,209,.45);outline-offset:2px;transform:scale(1.08)}
+.pin-cap{margin-top:6px;font-size:11px;font-weight:600;padding:3px 9px;border-radius:999px}
+.map-legend{left:14px;right:14px;bottom:14px}
+.lgd.business{background:var(--accent)}.lgd.public{background:#f2f2f4}.lgd.secret{background:#3a3a3e;border:1px solid rgba(255,255,255,.3)}
+.map-sheet{padding:18px var(--gutter) 0}
+.map-sheet h3{font-size:20px;font-weight:600;letter-spacing:-.3px}
+/* La lista de planes del mapa: filas limpias, sin caja, con la foto redondeada. */
+.mini-plan{background:none;border:none;border-radius:0;padding:10px 0;margin:0;gap:14px}
+.mini-thumb{width:58px;height:58px;border-radius:16px}
+.mini-t{font-size:15px;font-weight:600}
+.mini-m{font-size:12.5px}
+/* Buscador vacío: planes populares en una fila que se desliza. */
+.sr-pop{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1 * var(--gutter));padding:0 var(--gutter) 4px}
+.sr-pop::-webkit-scrollbar{display:none}
+.sr-pop .pcard{flex:0 0 150px}
+.sr-pop .pc-img{aspect-ratio:4/5}
+.tag-chip{min-height:40px;padding:0 14px;font-size:13px;color:var(--ink);background:var(--glass-btn);border-color:var(--glass-btn-line);box-shadow:var(--glass-shine)}
+/* Cabecera de Notificaciones: el título en su línea y Agenda y Avisos debajo, en dos píldoras. */
+.page-bar:has(.pb-btns .pb-txt){flex-wrap:wrap;row-gap:12px}
+.pb-btns:has(.pb-txt){order:3;flex:1 0 100%;gap:8px}
+.pb-txt{min-height:44px;padding:0 16px;background:var(--glass-btn);border-color:var(--glass-btn-line);box-shadow:var(--glass-shine)}
+.ph-card .ph-priv{right:var(--gutter);top:-108px;min-height:40px;padding:0 14px}
+.live-row{padding:0 var(--gutter) 18px;scroll-padding-inline:var(--gutter)}
+.sec-h,.st-grid{padding-left:var(--gutter);padding-right:var(--gutter)}
+.ov-post .post-top .sv-x{width:46px;height:46px;border-radius:50%;background:var(--glass-btn);border:1px solid var(--glass-btn-line);box-shadow:var(--glass-shine);display:grid;place-items:center;font-size:19px}
+
+/* ---------- Arreglos de las pruebas con agentes ---------- */
+/* Reportar: margen al pie para que el botón de enviar no quede cortado. */
+.sheet-list.rep{padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}
+.confirm-sheet{gap:10px}
+.confirm-sheet .btn-ghost{margin-top:0}
+/* Precio de un plan: etiqueta y "€" dentro del campo. */
+.price-in{position:relative;margin-top:6px}
+.price-in input{width:100%;padding-right:40px}
+.price-eur{position:absolute;right:var(--gutter);top:50%;transform:translateY(-50%);color:var(--ink-soft);font-weight:600;pointer-events:none}
+/* Avisos: debajo de la cabecera (no tapan el título ni el botón atrás); se cierran al tocarlos. */
+.toast{top:calc(62px + env(safe-area-inset-top,0px));max-width:calc(100% - 2 * var(--gutter));text-align:center;cursor:pointer}
+.toast.show{pointer-events:auto}
+/* Ficha del plan: la barra de abajo es opaca y con borde, para que se vea dónde acaba el contenido. */
+.action-bar{background:rgba(10,10,12,.92);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid var(--glass-line)}
+.action-bar .pr{min-width:0}
+.action-bar .pr .k{white-space:normal;max-width:150px;line-height:1.3}
+/* Verificación: barra de pasos arriba de cada paso. */
+.vf-steps{display:flex;gap:6px;margin-bottom:4px}
+.vf-steps span{flex:1;height:4px;border-radius:2px;background:var(--surface-3)}
+.vf-steps span.done{background:var(--accent);opacity:.55}
+.vf-steps span.cur{background:var(--accent)}
+.vf .btn-ghost{margin-top:0}
+/* Mensajes a quien no te sigue: se explica antes de escribir y después de enviar. */
+.chat-first{display:flex;gap:10px;align-items:flex-start;margin:0 0 10px;padding:12px var(--gutter);border-radius:18px;background:var(--glass);border:1px solid var(--glass-line);font-size:12.5px;line-height:1.45;color:var(--ink-soft)}
+.chat-first > .ico{color:var(--accent);flex:none;margin-top:2px}
+.chat-first b,.chat-wait b{display:flex;align-items:center;gap:6px;color:var(--ink);font-size:13.5px;margin-bottom:3px}
+.chat-wait p{line-height:1.45}

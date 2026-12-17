@@ -370,14 +370,14 @@ function renderPayouts(){
 }
 // Alta de cobros: tipo, datos fiscales, cuenta bancaria y verificación (Stripe Connect Express).
 function renderPayoutSetup(){
-  const view = document.getElementById('view-page'), d = state.payoutForm || (state.payoutForm = { kind:'particular' });
+  const view = document.getElementById('view-page'), d = state.payoutForm || (state.payoutForm = { kind:'particular', legalName: (typeof isVerified === 'function' && isVerified() && ME.name) || '' });
   if (!isVerified()){ view.innerHTML = pageHead('Cobros') + `<div class="empty-tab"><span class="empty-ic">${ico('shield')}</span><h3>Primero, verifica tu identidad</h3><p>Para cobrar planes hace falta tener la identidad verificada.</p>
     <button class="btn-primary" style="margin-top:14px" onclick="requireVerified('Verifica tu identidad para cobrar', () => renderPayouts())">Verificar ahora</button></div>`; return; }
   view.innerHTML = pageHead('Configura tus cobros') + `<div class="page-body form">
     <div class="pay-note">${ico('euro')}<p>Para cobrar planes de pago. Las personas pagan al reservar; lo retenemos hasta el plan y te llega el <b>85 %</b> a tu cuenta 48 h después de celebrarse. Los pagos los gestiona Stripe.</p></div>
     <div class="field"><label>Cobras como</label><div class="iseg">${[['particular','Particular','user'],['empresa','Autónomo o empresa','briefcase']].map(([v, l, n]) => `<button class="${d.kind === v ? 'active' : ''}" onclick="capturePayout();state.payoutForm.kind='${v}';renderPayoutSetup()">${ico(n)}<span>${l}</span></button>`).join('')}</div>
       <p class="hint">${d.kind === 'particular' ? 'Para planes ocasionales. Si organizas de forma habitual, tienes que darte de alta como autónomo.' : 'Emitirás la factura de cada entrada; nosotros te facturamos la comisión.'}</p></div>
-    <div class="field"><label for="f-legal">${d.kind === 'empresa' ? 'Nombre o razón social' : 'Nombre y apellidos (como en tu DNI)'}</label><input id="f-legal" autocomplete="name" value="${escapeHtml(d.legalName || '')}"></div>
+    <div class="field"><label for="f-legal">${d.kind === 'empresa' ? 'Nombre o razón social' : 'Nombre y apellidos (como en tu DNI)'}</label><input id="f-legal" autocomplete="name" value="${escapeHtml(d.legalName || '')}">${d.kind !== 'empresa' && isVerified() ? '<p class="hint">Lo tomamos de tu perfil verificado; corrígelo si en el DNI aparece distinto.</p>' : ''}</div>
     <div class="field"><label for="f-taxid">${d.kind === 'empresa' ? 'NIF o CIF' : 'DNI o NIE'}</label><input id="f-taxid" autocapitalize="characters" value="${escapeHtml(d.taxId || '')}"></div>
     <div class="field"><label for="f-addr">Dirección fiscal</label><input id="f-addr" autocomplete="street-address" value="${escapeHtml(d.address || '')}"></div>
     <div class="field"><label for="f-iban">Cuenta bancaria (IBAN)</label><input id="f-iban" autocapitalize="characters" placeholder="ES00 0000 0000 0000 0000 0000" value="${escapeHtml(d.iban || '')}"></div>

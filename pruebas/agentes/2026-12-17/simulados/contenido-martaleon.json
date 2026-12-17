@@ -1,0 +1,77 @@
+{
+  "yo": {
+    "nombre": "Marta León",
+    "usuario": "@martaleon",
+    "intereses": [
+      "bienestar",
+      "cultura",
+      "social"
+    ],
+    "verificado": false,
+    "bio": "Siempre con un plan en la cabeza"
+  },
+  "publicaciones": [
+    {
+      "id": "npo1797544280787",
+      "texto": "Probando la carta nueva con amigos",
+      "plan": null,
+      "me_gusta": 0,
+      "comentarios": 0
+    },
+    {
+      "id": "npo1797544269687",
+      "texto": "Domingo de mercado y vermú",
+      "plan": null,
+      "me_gusta": 0,
+      "comentarios": 0
+    },
+    {
+      "id": "npo1797544259622",
+      "texto": "Atardecer con gente que conocí ayer",
+      "plan": null,
+      "me_gusta": 0,
+      "comentarios": 0
+    }
+  ],
+  "comentarios": [
+    {
+      "en": "po7",
+      "texto": "Yo fui la semana pasada y repetiría"
+    }
+  ],
+  "me_gusta": [
+    "po8",
+    "po10",
+    "po11"
+  ],
+  "guardadas": [],
+  "planes_creados": [],
+  "planes_apuntado": [],
+  "chispas": [
+    {
+      "id": "chmxs3g0533058f",
+      "titulo": "Cine de verano esta semana",
+      "texto": "Hay sesión al aire libre. ¿Vamos?"
+    },
+    {
+      "id": "chmxs3fwo2lqgv5",
+      "titulo": "Partido de pádel",
+      "texto": "Busco dos personas para un partido el jueves por la tarde"
+    },
+    {
+      "id": "chmxs3fog86gpw2",
+      "titulo": "Partido de pádel",
+      "texto": "Busco dos personas para un partido el jueves por la tarde"
+    },
+    {
+      "id": "chmxs3fncg77a4b",
+      "titulo": "Partido de pádel",
+      "texto": "Busco dos personas para un partido el jueves por la tarde"
+    }
+  ],
+  "sigue": [
+    "david"
+  ],
+  "mensajes": [],
+  "busquedas": []
+}

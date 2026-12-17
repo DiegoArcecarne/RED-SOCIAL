@@ -1,0 +1,84 @@
+{
+  "yo": {
+    "nombre": "Dani Ortega",
+    "usuario": "@daniortega",
+    "intereses": [
+      "deporte",
+      "cultura",
+      "gastro"
+    ],
+    "verificado": false,
+    "bio": ""
+  },
+  "publicaciones": [
+    {
+      "id": "npo1797544288404",
+      "texto": "Domingo de mercado y vermú",
+      "plan": null,
+      "me_gusta": 0,
+      "comentarios": 0
+    },
+    {
+      "id": "npo1797544265938",
+      "texto": "Probando la carta nueva con amigos",
+      "plan": null,
+      "me_gusta": 0,
+      "comentarios": 0
+    },
+    {
+      "id": "npo1797544263206",
+      "texto": "Ruta corta por la sierra y vuelta antes de comer",
+      "plan": null,
+      "me_gusta": 0,
+      "comentarios": 0
+    }
+  ],
+  "comentarios": [
+    {
+      "en": "po8",
+      "texto": "¿A qué hora quedáis?"
+    },
+    {
+      "en": "po8",
+      "texto": "¿Hace falta llevar algo?"
+    },
+    {
+      "en": "po9",
+      "texto": "¿Es apto para principiantes?"
+    },
+    {
+      "en": "po10",
+      "texto": "¿Hace falta llevar algo?"
+    },
+    {
+      "en": "po10",
+      "texto": "¿Es apto para principiantes?"
+    }
+  ],
+  "me_gusta": [
+    "po7",
+    "po10"
+  ],
+  "guardadas": [],
+  "planes_creados": [],
+  "planes_apuntado": [],
+  "chispas": [
+    {
+      "id": "chmxs3gc3m0skuz",
+      "titulo": "Partido de pádel",
+      "texto": "Busco dos personas para un partido el jueves por la tarde"
+    },
+    {
+      "id": "chmxs3frbzivfjn",
+      "titulo": "Ruta fácil el domingo",
+      "texto": "Algo de dos o tres horas, sin prisas. ¿Quién se anima?"
+    }
+  ],
+  "sigue": [
+    "marco",
+    "lucia",
+    "david"
+  ],
+  "mensajes": [],
+  "busquedas": []
+}

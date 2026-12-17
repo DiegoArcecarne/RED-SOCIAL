@@ -31,6 +31,7 @@ bucle con un piloto low-code en Madrid antes de construir la app.
 | [`docs/borrador-propuesta-fever.md`](docs/borrador-propuesta-fever.md) | Borrador de propuesta a Fever, a completar con los datos del piloto |
 | [`docs/revision-experiencia.md`](docs/revision-experiencia.md) | Revisión de experiencia: 33 fallos y mejoras validados, por bloques y con su estado |
 | [`docs/revision-experiencia-2.md`](docs/revision-experiencia-2.md) | Revisión de experiencia 2: selectores, filtros, tarjetas, crear plan por pasos, lugar con buscador, menús y chispas; se quedan las opciones recomendadas |
+| [`docs/pruebas-agentes.md`](docs/pruebas-agentes.md) | Pruebas con agentes: usuarios simulados y agentes con IA usan la app, guardan lo que hacen y detectan fallos de diseño y usabilidad (datos en `pruebas/agentes/`) |
 | [`prototipo/`](prototipo/) | Prototipo visual navegable (ver su [README](prototipo/README.md)) |
 | [`scripts/`](scripts/) | Generación de `standalone.html` y prueba de humo del prototipo |
 

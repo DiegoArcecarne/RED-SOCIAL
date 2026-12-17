@@ -1,0 +1,36 @@
+{
+  "yo": {
+    "nombre": "Omar Haddad",
+    "usuario": "@omarh",
+    "intereses": [
+      "gastro",
+      "bienestar",
+      "viajeros"
+    ],
+    "verificado": false,
+    "bio": "Nueva en Madrid, con ganas de conocer gente"
+  },
+  "publicaciones": [],
+  "comentarios": [],
+  "me_gusta": [
+    "po7",
+    "po13",
+    "pv3"
+  ],
+  "guardadas": [],
+  "planes_creados": [],
+  "planes_apuntado": [],
+  "chispas": [
+    {
+      "id": "chmxs3eo550v6cy",
+      "titulo": "Cena de tapas",
+      "texto": "Ruta de tapas por La Latina el viernes"
+    }
+  ],
+  "sigue": [
+    "nora",
+    "sara"
+  ],
+  "mensajes": [],
+  "busquedas": []
+}

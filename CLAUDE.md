@@ -15,7 +15,7 @@ antes de empezar.
   dice qué tiene que hacer el servidor). Añadir el punto al README del prototipo y la fila a la
   tabla de documentos del README principal.
 - **Diseño**: oscuro, sobrio, estilo Instagram; **sin emojis** en ningún sitio; iconos de línea
-  fina (SVG en `SVG` de `app.js`); un solo acento, Aqua Splash `#85CED1` (`--accent`, con texto oscuro `--on-accent` encima); botones grandes de cristal; colores como variables en
+  fina (SVG en `SVG` de `app.js`); un solo acento, Aqua Splash `#85CED1` (`--accent`, con texto oscuro `--on-accent` encima); botones grandes de cristal; un solo margen lateral de 16 px (`--gutter`), también por dentro de las tarjetas; colores como variables en
   `:root` de `styles.css`. Pensado para móvil (390 px de ancho); comprobar que no hay scroll
   horizontal.
 - **Privacidad y confianza primero**: nada de píxeles ni rastreo de terceros (issue #28);
