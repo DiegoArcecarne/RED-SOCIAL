@@ -1595,6 +1595,11 @@ check('perfil: tarjeta para publicar solo en el propio', pfh.includes('newLifePo
 sh.run('newLifePost()'); check('tarjeta para publicar: abre una publicación de vida', sh.run('location.hash') === '#/crear-post' && sh.run('state.draftPost.origin') === 'vida');
 sh.run('renderProfile("lucia")'); check('perfil ajeno: insignia de amistad', sh.html('view-page').includes('Sois amigos'));
 
+// --- Cabecera con foto en Descubrir ---
+sh.nav('feed'); const abSub = sh.run('document.getElementById("appbar-sub").textContent');
+const abNext = sh.run('(upcomingItems().find(i => i.planId && getPlan(i.planId)) || {}).title');
+check('cabecera de Descubrir: foto y línea con el próximo plan', !!abNext && abSub.includes(abNext) && sh.html('appbar-hero').includes('cover-img'));
+
 // --- Web instalable (PWA) ---
 const pdir = path.join(__dirname, '..', 'prototipo');
 let man = null; try { man = JSON.parse(fs.readFileSync(path.join(pdir, 'manifest.webmanifest'), 'utf8')); } catch (err) {}

@@ -2527,9 +2527,27 @@ const VIEWS = ['feed','mapa','grupos','perfil','detail','page'];
 function showView(name){
   VIEWS.forEach(v=> document.getElementById('view-'+v).classList.toggle('hidden', v!==name));
   document.getElementById('appbar-tabs').style.display = (name==='feed')?'block':'none';
+  renderAppbarHero(name==='feed');
   const navFor = { feed:'feed', mapa:'mapa', grupos:'grupos', perfil:'perfil' };
   const active = navFor[name] || state.navTab;
   document.querySelectorAll('.tabbar button').forEach(b=> b.classList.toggle('active', b.dataset.nav===active));
+}
+/* Foto de cabecera en Descubrir: la portada de tu próximo plan (o del destacado si no tienes
+   ninguno), con el título encima y una línea que lleva al plan. */
+function renderAppbarHero(on){
+  const bar = document.getElementById('appbar'), hero = document.getElementById('appbar-hero'), sub = document.getElementById('appbar-sub');
+  if (!bar || !bar.classList || !hero || !sub) return;
+  const next = on ? upcomingItems().find(i => i.planId && getPlan(i.planId)) : null;
+  const p = on ? (next ? getPlan(next.planId) : (PLANS.find(x => x.featured) || PLANS[0])) : null;
+  bar.classList.toggle('has-hero', !!p);
+  if (!p){ hero.innerHTML = ''; sub.hidden = true; return; }
+  hero.className = 'ab-hero ' + (p.gradient || 'g-dark');
+  hero.innerHTML = coverImg(planCover(p), 800) + '<span class="ab-scrim"></span>';
+  sub.hidden = false;
+  const w = next ? whenShort(next.start) : '';
+  sub.textContent = next ? `${w.charAt(0).toUpperCase() + w.slice(1)} · ${p.title}` : `Destacado: ${p.title}`;
+  if (sub.setAttribute) sub.setAttribute('aria-label', next ? `Tu próximo plan: ${p.title}, ${w}` : `Plan destacado: ${p.title}`);
+  sub.onclick = () => go('plan/' + p.id);
 }
 function scrollTop(v){ const el=document.getElementById('view-'+v); if(el) el.scrollTop=0; }
 function router(){

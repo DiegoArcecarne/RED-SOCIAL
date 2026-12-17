@@ -212,7 +212,10 @@ Estética en modo oscuro tipo Instagram, minimalista, sin emojis (iconos SVG de 
    grande, botones redondos de cristal, buscador y filtros en píldora (el activo, en azul),
    más aire entre filas, lo no leído (mensajes y avisos) en su propia tarjeta y la barra de
    abajo como un menú flotante con la pestaña activa en píldora. Respeta
-   *reducir transparencia* del sistema. Está al final de `styles.css`.
+   *reducir transparencia* del sistema. En Descubrir, la cabecera lleva de fondo la portada
+   de tu próximo plan (o la del destacado) con el título fino encima y una línea que lleva al
+   plan. La barra de abajo es de solo iconos y la pestaña activa va en una píldora clara con
+   su nombre. Lo no leído es una franja de lado a lado. Está al final de `styles.css`.
 28. **Perfil agrupado** — foto, nombre y cifras en una sola tarjeta; los datos personales en
    tres insignias (identidad, fiabilidad o cuenta profesional o amistad, y perfil público o
    privado); la presentación junto a *Editar* y *Compartir*; **amigos recientes** (os seguís
