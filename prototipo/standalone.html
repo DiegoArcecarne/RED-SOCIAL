@@ -53,7 +53,7 @@ body{background:#000;color:var(--ink);display:flex;justify-content:center;-webki
 .ico svg.fill,.ico svg .fill{fill:currentColor;stroke:none}
 
 /* Cabecera */
-.appbar{position:sticky;top:0;z-index:20;background:rgba(0,0,0,.82);backdrop-filter:blur(14px);padding:16px 18px 0;border-bottom:1px solid var(--line)}
+.appbar{position:sticky;top:0;z-index:20;background:var(--bg);padding:16px 18px 0;border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:baseline;gap:10px;padding-bottom:12px}
 .brand h1{font-size:20px;font-weight:700;letter-spacing:-.5px}
 .brand .tag{font-size:11px;color:var(--ink-dim);letter-spacing:.3px}
@@ -98,7 +98,8 @@ body{background:#000;color:var(--ink);display:flex;justify-content:center;-webki
 .cell-corner{position:absolute;top:7px;right:7px;z-index:2;font-size:13px;color:rgba(255,255,255,.82);background:rgba(0,0,0,.42);backdrop-filter:blur(3px);width:24px;height:24px;border-radius:7px;display:grid;place-items:center}
 .cell-info{position:relative;z-index:2;padding:9px 9px 10px}
 .cell-title{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:12.5px;font-weight:700;line-height:1.22;letter-spacing:-.2px}
-.cell-meta{display:flex;align-items:center;gap:4px;margin-top:4px;font-size:10.5px;color:rgba(255,255,255,.72);font-weight:500}
+.cell-when{display:block;margin-top:4px;font-size:11px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cell-meta{display:block;margin-top:2px;font-size:10.5px;color:rgba(255,255,255,.72);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cell-meta .ico{font-size:12px}
 
 /* Placeholder de pestañas */
@@ -121,8 +122,8 @@ body{background:#000;color:var(--ink);display:flex;justify-content:center;-webki
 .pin.secret .pin-dot{background:#2a2a2e;border-color:rgba(255,255,255,.28)}
 .pin.selected .pin-dot{outline:3px solid rgba(255,255,255,.22);transform:scale(1.06)}
 .pin-cap{margin-top:5px;font-size:10.5px;font-weight:600;background:rgba(20,20,22,.92);color:var(--ink);padding:2px 7px;border-radius:7px;white-space:nowrap;border:1px solid var(--line)}
-.map-legend{position:absolute;bottom:12px;left:12px;z-index:4;display:flex;flex-direction:column;gap:5px}
-.map-legend .lg{display:flex;align-items:center;gap:7px;font-size:11px;font-weight:600;color:var(--ink);background:rgba(20,20,22,.9);padding:4px 9px;border-radius:8px;border:1px solid var(--line)}
+.map-legend{position:absolute;bottom:10px;left:12px;right:12px;z-index:4;display:flex;flex-wrap:wrap;gap:5px}
+.map-legend .lg{display:flex;align-items:center;gap:6px;font-size:10.5px;font-weight:600;color:var(--ink);background:rgba(20,20,22,.9);padding:4px 9px;border-radius:8px;border:1px solid var(--line)}
 .lgd{width:10px;height:10px;border-radius:50%}
 .lgd.business{background:#3a5f55}.lgd.public{background:#37526e}.lgd.secret{background:#3a3a3e}
 .map-sheet{padding:16px 16px 0}
@@ -138,11 +139,12 @@ body{background:#000;color:var(--ink);display:flex;justify-content:center;-webki
 
 /* ===================== DETALLE ===================== */
 #view-detail{padding-bottom:0}
-.detail-hero{height:240px;position:relative;display:flex;align-items:flex-end;padding:18px}
+.detail-hero{min-height:240px;position:relative;display:flex;align-items:flex-end;padding:66px 18px 18px}   /* arriba, sitio para la flecha y compartir: el texto nunca los pisa */
 .hero-scrim{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.85),rgba(0,0,0,.15) 60%,rgba(0,0,0,.35))}
 .hero-content{position:relative;z-index:2}
 .back-btn{position:absolute;top:14px;left:14px;z-index:3;width:38px;height:38px;border-radius:50%;background:rgba(0,0,0,.5);backdrop-filter:blur(4px);border:1px solid rgba(255,255,255,.15);color:#fff;cursor:pointer;display:grid;place-items:center;font-size:16px}
 .detail-hero h2{font-size:24px;font-weight:700;letter-spacing:-.6px;line-height:1.18;color:#fff;margin-top:8px}
+.hero-when{display:flex;align-items:center;gap:7px;margin-top:10px;font-size:17px;font-weight:700;color:#fff}
 .hero-loc{display:flex;align-items:center;gap:6px;margin-top:8px;font-size:13px;color:rgba(255,255,255,.82)}
 .tags-row{display:flex;gap:6px;flex-wrap:wrap}
 .tag{font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px;display:inline-flex;align-items:center;gap:5px}
@@ -155,10 +157,11 @@ body{background:#000;color:var(--ink);display:flex;justify-content:center;-webki
 .block{background:var(--surface);border:1px solid var(--line);border-radius:15px;padding:15px;margin-bottom:12px}
 .block h4{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--ink-dim);margin-bottom:11px;font-weight:700}
 .block p{font-size:14.5px;line-height:1.55;color:var(--ink)}
+.block.slim{background:none;border:none;padding:4px 2px}
 .block p.hint{font-size:12.5px;color:var(--ink-soft);margin-top:8px;line-height:1.5}
 .host-card{display:flex;align-items:center;gap:12px}
 .avatar{width:46px;height:46px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:16px;font-weight:700;color:var(--ink);background:var(--surface-3);border:1px solid var(--line)}
-.avatar.sm{width:34px;height:34px;font-size:12px;border:2px solid var(--bg);margin-left:-10px}
+.avatar.sm{width:34px;height:34px;font-size:12px;border:2px solid var(--surface);margin-left:-5px}
 .avatar.sm:first-child{margin-left:0}
 .avatar.lg{width:74px;height:74px;font-size:25px}
 .host-card .meta{flex:1}
@@ -197,7 +200,7 @@ body{background:#000;color:var(--ink);display:flex;justify-content:center;-webki
 .switch.on{background:var(--accent);border-color:var(--accent)}
 .switch.on .knob{left:19px;background:#fff}
 
-.action-bar{position:sticky;bottom:var(--tbo);transition:bottom .22s ease;background:rgba(0,0,0,.9);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:13px 16px;display:flex;align-items:center;gap:14px;margin:14px -16px 0}
+.action-bar{position:sticky;bottom:var(--tbo);transition:bottom .22s ease;background:var(--bg);border-top:1px solid var(--line);padding:13px 16px;display:flex;align-items:center;gap:14px;margin:14px -16px 0}
 .action-bar .pr .v{font-size:19px;font-weight:800}
 .action-bar .pr .k{font-size:11px;color:var(--ink-soft);margin-top:1px}
 .btn-join{flex:1;border:none;border-radius:13px;padding:15px;font-size:15px;font-weight:800;color:#fff;cursor:pointer;font-family:inherit;background:var(--accent);display:flex;align-items:center;justify-content:center;gap:7px}
@@ -218,7 +221,7 @@ body{background:#000;color:var(--ink);display:flex;justify-content:center;-webki
 .priv-banner{display:flex;align-items:center;gap:9px;font-size:12.5px;color:var(--ink-soft);background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:11px 13px;margin:0 16px 12px}
 
 /* Navegación inferior */
-.tabbar{position:absolute;left:0;right:0;bottom:0;height:var(--tb);padding-bottom:env(safe-area-inset-bottom,0px);z-index:30;background:rgba(0,0,0,.92);backdrop-filter:blur(14px);border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-around}
+.tabbar{position:absolute;left:0;right:0;bottom:0;height:var(--tb);padding-bottom:env(safe-area-inset-bottom,0px);z-index:30;background:var(--bg);border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-around}
 .tabbar button{background:none;border:none;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--ink-dim);font-size:11px;font-weight:600;cursor:pointer;flex:1;font-family:inherit}
 .tabbar button .ico{font-size:23px}
 .tabbar button.active{color:var(--ink)}
@@ -231,7 +234,7 @@ body{background:#000;color:var(--ink);display:flex;justify-content:center;-webki
 .g-forest{background:linear-gradient(150deg,#1d302c,#0e1916)}
 
 /* Toast */
-.toast{position:absolute;left:50%;bottom:78px;transform:translateX(-50%) translateY(16px);background:var(--surface-3);border:1px solid var(--line);color:var(--ink);padding:11px 18px;border-radius:999px;font-size:13px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:95;white-space:nowrap;max-width:90%}
+.toast{position:absolute;left:50%;top:calc(14px + env(safe-area-inset-top,0px));bottom:auto;transform:translateX(-50%) translateY(-16px);background:var(--surface-3);border:1px solid var(--line);color:var(--ink);padding:11px 18px;border-radius:999px;font-size:13px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:95;white-space:nowrap;max-width:90%}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
 /* ======================= NUEVAS VISTAS (creación, grupos, perfil+, ajustes) ======================= */
@@ -242,7 +245,7 @@ body{background:#000;color:var(--ink);display:flex;justify-content:center;-webki
 .create-fab .ico{font-size:24px}
 
 /* Barra de página (pantallas apiladas) */
-.page-bar{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 14px;background:rgba(0,0,0,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.page-bar{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 14px;background:var(--bg);border-bottom:1px solid var(--line)}
 .pb-title{font-size:16px;font-weight:700}
 .pb-back{width:34px;height:34px;border-radius:50%;background:var(--surface-2);border:1px solid var(--line);color:var(--ink);display:grid;place-items:center;cursor:pointer;font-size:15px}
 .pb-action{background:none;border:none;color:var(--accent);font-weight:700;font-size:14px;display:inline-flex;align-items:center;gap:5px;cursor:pointer;font-family:inherit}
@@ -253,6 +256,8 @@ body{background:#000;color:var(--ink);display:flex;justify-content:center;-webki
 .field label{display:block;font-size:12px;font-weight:700;color:var(--ink-soft);margin-bottom:8px;text-transform:uppercase;letter-spacing:.4px}
 .field input,.field textarea,.field select{width:100%;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 13px;color:var(--ink);font-family:inherit;font-size:14.5px;outline:none}
 .field input:focus,.field textarea:focus,.field select:focus{border-color:var(--accent)}
+.field.invalid input,.field.invalid textarea,.field.invalid select{border-color:var(--live)}
+.field.invalid label{color:var(--live)}
 .field textarea{resize:vertical}
 .field select option{background:#16161a;color:var(--ink)}
 .field .hint{font-size:12px;color:var(--ink-soft);margin-top:7px;line-height:1.45}
@@ -269,6 +274,11 @@ body{background:#000;color:var(--ink);display:flex;justify-content:center;-webki
 
 /* Chooser de creación */
 .choose{display:flex;align-items:center;gap:14px;width:100%;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:15px;margin-bottom:12px;cursor:pointer;font-family:inherit;color:var(--ink);text-align:left}
+.choose-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.choose-big{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 14px;cursor:pointer;font-family:inherit;color:var(--ink);text-align:left}
+.choose-big .ch-ic{background:var(--accent);color:#fff}
+.choose-big .ch-t{font-size:17px;font-weight:800}
+.choose-big .ch-s{font-size:12.5px;color:var(--ink-soft);line-height:1.35}
 .ch-ic{width:42px;height:42px;border-radius:11px;background:var(--surface-3);display:grid;place-items:center;font-size:20px;flex:none}
 .ch-tx{flex:1}.ch-t{display:block;font-size:15px;font-weight:700}.ch-s{display:block;font-size:12.5px;color:var(--ink-soft);margin-top:2px}
 
@@ -523,8 +533,12 @@ body{background:#000;color:var(--ink);display:flex;justify-content:center;-webki
 
 /* Pestañas del perfil: icono; el nombre solo en la activa */
 .prof-tabs button .ico{font-size:17px}
-.prof-tabs button .pt-l{display:none}
-.prof-tabs button.active .pt-l{display:inline}
+.prof-tabs button{flex-direction:column;gap:4px;padding:10px 2px;text-transform:none;letter-spacing:0;font-size:11px;min-width:0}
+.prof-tabs button .pt-l{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.chip-filter{display:flex;gap:6px;flex-wrap:wrap}
+.chip-filter button{background:none;border:1px solid var(--line);border-radius:999px;color:var(--ink-soft);font:inherit;font-size:12.5px;font-weight:600;padding:6px 12px;min-height:34px;cursor:pointer}
+.chip-filter button.active{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.chip-filter em{font-style:normal;opacity:.65;margin-left:2px}
 .follows-you{display:inline-block;margin-top:3px;font-size:11px;font-weight:600;color:var(--ink-soft);background:var(--surface-2);border:1px solid var(--line);border-radius:6px;padding:2px 7px}
 .ph-priv.primary{background:var(--accent);border-color:var(--accent);color:#fff}
 
@@ -588,13 +602,15 @@ body{background:#000;color:var(--ink);display:flex;justify-content:center;-webki
 .sh-lock{display:flex;gap:8px;align-items:flex-start}
 
 /* Mensajes */
-.dm-btn{position:relative;align-self:center;background:none;border:none;color:var(--ink);font-size:22px;padding:2px;cursor:pointer;display:inline-flex}
-.dm-badge{position:absolute;top:-4px;right:-7px;min-width:17px;height:17px;padding:0 4px;border-radius:999px;background:var(--live);color:#fff;font-size:10.5px;font-weight:800;display:grid;place-items:center;font-style:normal;border:2px solid #000}
+.dm-btn{position:relative;align-self:center;background:none;border:none;color:var(--ink);font-size:22px;padding:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin:-10px -6px}
+.dm-badge{position:absolute;top:5px;right:3px;min-width:17px;height:17px;padding:0 4px;border-radius:999px;background:var(--live);color:#fff;font-size:10.5px;font-weight:800;display:grid;place-items:center;font-style:normal;border:2px solid #000}
 .ph-btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
 .inbox{display:flex;flex-direction:column;gap:10px}
 .inbox .mp-search{margin:0}
 .tab-dot{width:6px;height:6px;border-radius:50%;background:var(--live);display:inline-block}
-.link-btn{background:none;border:none;padding:0;color:var(--ink);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer}
+.link-btn{position:relative;background:none;border:none;padding:0;color:var(--ink);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer}
+/* Zona de toque de al menos 44 px sin mover el texto */
+.link-btn::after{content:"";position:absolute;left:-6px;right:-6px;top:50%;height:44px;transform:translateY(-50%)}
 .conv{display:flex;align-items:center;gap:12px;width:100%;background:none;border:none;color:var(--ink);font:inherit;text-align:left;padding:8px 0;cursor:pointer}
 .conv-av{flex:none;width:50px;height:50px;font-size:15px}
 .conv-av.plan{position:relative;border-radius:14px;overflow:hidden;display:block}
@@ -628,7 +644,7 @@ body{background:#000;color:var(--ink);display:flex;justify-content:center;-webki
 .msg-img{position:relative;display:block;width:200px;aspect-ratio:1;border-radius:14px;overflow:hidden;background:var(--surface-2)}
 .msg-img.blur .cover-img{filter:blur(18px);transform:scale(1.15)}
 .msg-reveal{position:absolute;inset:auto 8px 8px 8px;background:rgba(0,0,0,.6);border:none;color:#fff;border-radius:10px;padding:7px 8px;font:inherit;font-size:11.5px;font-weight:600;display:flex;align-items:center;gap:6px;cursor:pointer}
-.chat-foot{position:sticky;bottom:var(--tbo);background:rgba(0,0,0,.9);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:8px 12px}
+.chat-foot{position:sticky;bottom:var(--tbo);background:var(--bg);border-top:1px solid var(--line);padding:8px 12px}
 .view#view-page:not(.hidden):has(.chat-foot){padding-bottom:0;display:flex;flex-direction:column}
 .chat-body{flex:1 0 auto}
 .chat-in{display:flex;align-items:center;gap:8px}
@@ -768,12 +784,12 @@ button.pm-mute{border:none;cursor:pointer;font:inherit}
 .au-check{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.45;color:var(--ink);cursor:pointer}
 .au-check input{width:20px;height:20px;accent-color:var(--accent);flex:none;margin-top:1px}
 .au-check .link-btn{font-weight:700}
-.au-hero{position:relative;display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:150px;gap:4px;overflow:hidden}
+.au-hero{position:relative;display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:clamp(96px,13vh,150px);gap:4px;overflow:hidden}
 .au-pic{position:relative;overflow:hidden;display:block}
 .au-shade{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,0) 35%,#000)}
 .au-body{display:flex;flex-direction:column;gap:12px;padding:0 22px 28px;margin-top:-34px;position:relative}
 .au-logo{font-size:22px;font-weight:800;letter-spacing:-.5px}
-.au-vals{list-style:none;display:flex;flex-direction:column;gap:10px;margin:4px 0 8px}
+.au-vals{list-style:none;display:flex;flex-direction:column;gap:8px;margin:2px 0 6px}
 .au-vals li{display:flex;gap:10px;font-size:14px;line-height:1.45;color:var(--ink-soft)}
 .au-vals .ico{font-size:18px;color:var(--ink);flex:none;margin-top:1px}
 .au-body .btn-ghost{margin-top:0}
@@ -787,6 +803,13 @@ button.pm-mute{border:none;cursor:pointer;font:inherit}
 .au-person .conv-main b{display:inline-flex;align-items:center;gap:5px}
 .au-fbtn{flex:none;width:auto;padding:8px 14px}
 .au-all{align-self:flex-end;font-size:13px}
+.suggest{margin:4px 12px 10px;padding:14px;border:1px solid var(--line);border-radius:16px;background:var(--surface);display:flex;flex-direction:column;gap:12px}
+.suggest-h{display:grid;grid-template-columns:1fr auto;column-gap:10px;align-items:start}
+.suggest-h b{font-size:15px}
+.suggest-h span{grid-column:1;font-size:12.5px;color:var(--ink-soft);margin-top:2px}
+.suggest-h .pb-back{grid-column:2;grid-row:1 / span 2}
+.suggest .au-person .conv-av{border:none;cursor:pointer;font:inherit;font-weight:700}
+.suggest-all{align-self:flex-start;font-size:13px}
 .sim-note{position:absolute;top:8px;left:8px;right:8px;z-index:90}
 .sim-in{width:100%;display:flex;flex-direction:column;gap:3px;text-align:left;background:rgba(44,44,48,.97);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:16px;padding:11px 13px;color:var(--ink);font:inherit;font-size:13.5px;line-height:1.4;box-shadow:0 10px 30px rgba(0,0,0,.5);cursor:pointer;animation:simin .3s ease-out}
 .sim-app{font-size:11.5px;color:var(--ink-soft);display:flex;gap:6px;align-items:center}
@@ -811,6 +834,11 @@ button.pm-mute{border:none;cursor:pointer;font:inherit}
 .when-seg button span{font-size:11.5px}
 .when-seg button .ico{font-size:14px}
 .photo-prev{position:relative;margin-top:10px}
+.cover-prev{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--surface-2)}
+.cover-prev img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cover-badge{position:absolute;top:10px;left:10px;font-size:11px;font-weight:700;color:#fff;background:rgba(0,0,0,.6);border-radius:7px;padding:4px 8px}
+.field .cover-change{position:absolute;right:10px;bottom:10px;display:inline-flex;align-items:center;gap:6px;min-height:40px;margin:0;padding:0 14px;border-radius:999px;background:rgba(0,0,0,.72);color:#fff;font-size:13px;font-weight:700;text-transform:none;letter-spacing:0;cursor:pointer}
+.cover-prev .pv-x{position:absolute;top:10px;right:10px}
 .photo-prev:empty{display:none}
 .photo-prev img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:14px;border:1px solid var(--line)}
 .pv-x{position:absolute;top:8px;right:8px}
@@ -848,6 +876,10 @@ label.add-media{cursor:pointer}
 .qr .btn-ghost{margin-top:0}
 .notif-h{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.4px;margin-top:6px}
 .notif-h .link-btn{text-transform:none;letter-spacing:0;font-size:12.5px}
+.notif-h + .tag-chips{margin-top:10px}
+.tag-chips + .notif-h{margin-top:20px}
+.ideas-intro{margin-bottom:14px}
+.ideas-cta{margin-bottom:16px}
 .notif{display:flex;align-items:flex-start;gap:12px;width:100%;background:none;border:none;color:var(--ink);font:inherit;text-align:left;padding:9px 0;cursor:pointer}
 .notif-ic{flex:none;width:38px;height:38px;border-radius:50%;background:var(--surface-2);border:1px solid var(--line);display:grid;place-items:center;font-size:17px}
 .notif-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;font-size:13.5px;line-height:1.4;color:var(--ink-soft)}
@@ -877,8 +909,9 @@ button.avatar{cursor:pointer;font:inherit;font-weight:700;color:var(--ink)}
 .cm-del{margin-left:auto;flex:none;background:none;border:none;color:var(--ink-dim);font-size:14px;padding:4px;cursor:pointer}
 .saved-note{display:flex;gap:6px;align-items:center;padding:10px 14px;font-size:12.5px;color:var(--ink-soft)}
 .priv-block h3{font-size:16px;margin-top:6px}
-.content-tabs button.has-dot .ico{position:relative;overflow:visible}
-.content-tabs button.has-dot .ico::after{content:"";position:absolute;top:-2px;right:-6px;width:7px;height:7px;border-radius:50%;background:var(--live)}
+/* Menciones pendientes: punto en la campana si no hay otra insignia */
+.dm-btn.has-dot::after{content:"";position:absolute;top:9px;right:9px;width:8px;height:8px;border-radius:50%;background:var(--live);border:2px solid var(--bg)}
+.dm-btn.has-dot:has(.dm-badge:not([hidden]))::after{display:none}
 .mentions{gap:12px}
 .mention-it{display:flex;gap:12px;align-items:flex-start}
 .mention-th{position:relative;flex:none;width:56px;height:56px;border-radius:10px;overflow:hidden;border:none;padding:0;cursor:pointer}
@@ -1187,6 +1220,7 @@ a.ph-btn{text-decoration:none;display:flex;align-items:center;justify-content:ce
 .ag-wd-h span{font-size:11px;color:var(--ink-dim);text-transform:uppercase;letter-spacing:.4px}
 .ag-wd.today .ag-wd-h b{background:var(--ink);color:var(--bg)}
 .ag-wd-items{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px;justify-content:center}
+.ag-free-run{width:100%;background:none;border:none;border-bottom:1px solid var(--line);color:var(--ink-dim);font:inherit;font-size:13px;text-align:left;padding:12px 4px;cursor:pointer;min-height:44px}
 /* mes */
 .ag-mh,.ag-grid{display:grid;grid-template-columns:repeat(7,1fr)}
 .ag-mh span{text-align:center;font-size:11px;color:var(--ink-dim);font-weight:700;padding-bottom:6px}
@@ -1243,7 +1277,7 @@ a.ph-btn{text-decoration:none;display:flex;align-items:center;justify-content:ce
 .call-facts > div > .ico{font-size:17px;color:var(--ink);flex:none;margin-top:1px}
 .call-facts b{display:block;color:var(--ink);font-size:13.5px}
 /* la sala */
-.room{display:flex;flex-direction:column;gap:10px;min-height:100%;padding:10px 12px 14px;background:#000}
+.room{display:flex;flex-direction:column;gap:10px;min-height:100%;padding:calc(10px + env(safe-area-inset-top,0px)) 12px 0;background:#000}
 .room-top{display:flex;align-items:center;gap:10px}
 .room-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
 .room-t b{font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1251,7 +1285,7 @@ a.ph-btn{text-decoration:none;display:flex;align-items:center;justify-content:ce
 .room-t .ico{font-size:13px;color:var(--live)}
 .room-stage{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .room-stage.n5,.room-stage.n6,.room-stage.n7,.room-stage.n8,.room-stage.n9{grid-template-columns:repeat(3,1fr)}
-.room-stage.n5 .tile,.room-stage.n6 .tile,.room-stage.n7 .tile,.room-stage.n8 .tile,.room-stage.n9 .tile{aspect-ratio:1/1}
+.room-stage.n5 .tile,.room-stage.n6 .tile,.room-stage.n7 .tile,.room-stage.n8 .tile,.room-stage.n9 .tile{aspect-ratio:4/3}
 .room-stage.n5 .tile-av,.room-stage.n6 .tile-av,.room-stage.n7 .tile-av,.room-stage.n8 .tile-av,.room-stage.n9 .tile-av{width:40px;height:40px;font-size:14px}
 .room-stage.n1{grid-template-columns:1fr}
 .room-stage.n1 .tile{aspect-ratio:3/4}
@@ -1266,11 +1300,11 @@ a.ph-btn{text-decoration:none;display:flex;align-items:center;justify-content:ce
 .tile-n .ico{font-size:12px;color:#f0b9bd}
 .tile-hand{position:absolute;top:6px;right:6px;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:14px}
 .call-role{font-size:12.5px;color:var(--ink-soft);display:flex;gap:6px;align-items:center}
-.call-cm{flex:1;min-height:90px;max-height:160px;overflow-y:auto;display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--ink-soft);padding:2px 2px}
+.call-cm{flex:1;min-height:60px;max-height:130px;overflow-y:auto;display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--ink-soft);padding:2px 2px}
 .call-cm b{color:var(--ink);font-weight:700;margin-right:3px}
 .call-in{margin:0}
 .call-nocm{font-size:12px;color:var(--ink-dim);text-align:center}
-.room-bar{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+.room-bar{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;margin-top:auto;padding:8px 0 calc(12px + env(safe-area-inset-bottom,0px));position:sticky;bottom:0;background:#000;z-index:2}
 .room-bar .ph-btn{flex:1}
 .rb{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:58px;background:none;border:none;color:var(--ink);font:inherit;font-size:11px;cursor:pointer}
 .rb .ico{width:46px;height:46px;border-radius:50%;background:var(--surface-3);border:1px solid var(--line);display:grid;place-items:center;font-size:19px}
@@ -1424,7 +1458,7 @@ a.ph-btn{text-decoration:none;display:flex;align-items:center;justify-content:ce
 .create-fab{width:50px;height:50px;border-radius:50%;box-shadow:0 6px 18px rgba(61,111,179,.5)}
 .phone.chrome-hidden .tabbar{transform:translateY(calc(100% + 24px))}
 .view{padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}
-.toast{bottom:calc(var(--tbo) + 14px);border-radius:var(--pill);background:var(--glass-strong);border-color:var(--glass-line);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.toast{border-radius:var(--pill);background:var(--glass-strong);border-color:var(--glass-line);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
 
 /* Barras pegadas abajo (unirse al plan, escribir en el chat) también flotan */
 .action-bar,.chat-foot{background:linear-gradient(to top,rgba(0,0,0,.95) 60%,rgba(0,0,0,0));border-top:none;backdrop-filter:none;-webkit-backdrop-filter:none}
@@ -1505,7 +1539,7 @@ button.ph-badge{cursor:pointer}
 .appbar.has-hero .brand{flex-wrap:wrap;row-gap:0}
 .appbar.has-hero .brand h1{order:5;width:100%;margin-top:92px;font-size:42px;font-weight:300;letter-spacing:-1.2px;line-height:1.05;text-shadow:0 2px 18px rgba(0,0,0,.35)}
 .appbar.has-hero .brand .tag{order:0;margin-right:auto}
-.appbar.has-hero .brand .spacer{display:none}
+.appbar.has-hero .brand .spacer{display:block;order:0;flex:1}
 .appbar.has-hero .dm-btn{order:1}
 .ab-sub{order:6;width:100%;background:none;border:none;padding:4px 0 2px;color:rgba(255,255,255,.82);font:inherit;font-size:14px;text-align:left;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ab-sub[hidden]{display:none}
@@ -1540,7 +1574,6 @@ button.ph-badge{cursor:pointer}
   --surface-3:#2a2a2e;
   --line:rgba(255,255,255,.06);
 }
-.phone.sub-view .appbar{display:none}
 
 /* Títulos de sección: como "Personal details" o "Friends" en la referencia */
 .block h4,.set-title,.adv-title,.strip-h,.sec-h,.sh-sec,.notif-h,.ideas-h,.prof-tab{
@@ -1548,7 +1581,7 @@ button.ph-badge{cursor:pointer}
 .notif-h .link-btn,.ideas-h .link-btn,.ideas-h button{font-size:13.5px;font-weight:600;color:var(--accent);text-decoration:none}
 .notif-h a,.notif-h button{color:var(--accent);text-decoration:none}
 .field label{text-transform:none;letter-spacing:0;font-size:13.5px;font-weight:600;color:var(--ink-soft)}
-.inject-tag,.ss-badge,.live-badge,.sev,.og-d,.qr-code span,.ag-wd-h span,.ag-ad-h em{text-transform:none;letter-spacing:0}
+.sp-bar em,.inject-tag,.ss-badge,.live-badge,.sev,.og-d,.qr-code span,.ag-wd-h span,.ag-ad-h em{text-transform:none;letter-spacing:0}
 .block h4{margin-bottom:10px}
 .set-title,.adv-title{margin:22px 2px 10px}
 
@@ -1626,18 +1659,38 @@ button.ph-badge{cursor:pointer}
 @media (prefers-reduced-transparency: reduce){
   .appbar,.tabbar,.dm-btn,.pb-back,.back-btn,.toast,.map-hint{backdrop-filter:none;-webkit-backdrop-filter:none;background:#18181b}
 }
+=======
+/* ---------- recomendación y anuncios en Descubrir (recomendacion.js) ---------- */
+.inject-wrap{margin:14px;display:flex;flex-direction:column;gap:6px}
+.inject-wrap .inject{margin:0}
+.sp-bar{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--ink-soft);min-width:0}
+.sp-bar em{font-style:normal;font-weight:800;color:var(--ink);font-size:10.5px;letter-spacing:.3px;text-transform:uppercase;border:1px solid var(--line);border-radius:5px;padding:1px 5px;flex:none}
+.sp-bar span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sp-bar .link-btn{font-size:11.5px;flex:none}
+.sr-ad{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:8px 10px 2px;margin:6px 0}
+.sr-ad .conv{padding-left:0;padding-right:0}
+.block.reco .ad-why{margin:4px 0 8px}
+
+/* Pantallas interiores: sin cabecera de la app ni barra inferior (cada una lleva su barra con flecha) */
+.phone.sub{--tbo:0px}
+.phone.sub .appbar,.phone.sub .tabbar{display:none}
+.phone.sub .view{padding-bottom:env(safe-area-inset-bottom,0px)}
+.phone.sub .page-bar{padding-top:calc(13px + env(safe-area-inset-top,0px))}
+.phone.sub .back-btn{top:calc(14px + env(safe-area-inset-top,0px))}
+.phone.sub .action-bar,.phone.sub .chat-foot{padding-bottom:calc(13px + env(safe-area-inset-bottom,0px))}
+.dm-btn[hidden]{display:none}
+.phone.sub .detail-hero{padding-top:calc(66px + env(safe-area-inset-top,0px))}
 
   </style>
 </head>
 <body>
-  <div class="phone">
+  <div class="phone" id="phone">
     <header class="appbar" id="appbar">
       <div class="ab-hero" id="appbar-hero" aria-hidden="true"></div>
       <div class="brand">
         <h1>Plannet</h1>
         <button class="ab-sub" id="appbar-sub" hidden></button>
         <span class="spacer"></span>
-        <span class="tag">prototipo</span>
         <button class="dm-btn" id="search-btn" aria-label="Buscar planes, personas o temas" onclick="go('buscar')">
           <i class="ico"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.4"/><path d="M15.7 15.7 20 20"/></svg></i>
         </button>
@@ -1650,17 +1703,11 @@ button.ph-badge{cursor:pointer}
       </div>
       <div id="appbar-tabs">
         <nav class="content-tabs">
-          <button data-tab="vividas" aria-label="Vividas">
-            <i class="ico"><svg viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="3.5"/><path d="M10.5 9.2v5.6l4.5-2.8z" class="fill"/></svg></i><span>Vividas</span>
+          <button data-tab="disponibles" class="active" aria-label="Planes">
+            <i class="ico"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.4"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.4"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.4"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.4"/></svg></i><span>Planes</span>
           </button>
-          <button data-tab="disponibles" class="active" aria-label="Disponibles">
-            <i class="ico"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.4"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.4"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.4"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.4"/></svg></i><span>Disponibles</span>
-          </button>
-          <button data-tab="stories" aria-label="Stories">
-            <i class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4"/><circle cx="12" cy="12" r="2.6" class="fill"/></svg></i><span>Stories</span>
-          </button>
-          <button data-tab="menciones" aria-label="Menciones">
-            <i class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.6"/><path d="M15.6 12v1.6a2.4 2.4 0 0 0 4.4-1.6 8 8 0 1 0-3.2 6.4"/></svg></i><span>Menciones</span>
+          <button data-tab="vividas" aria-label="Publicaciones">
+            <i class="ico"><svg viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="3.5"/><path d="M10.5 9.2v5.6l4.5-2.8z" class="fill"/></svg></i><span>Publicaciones</span>
           </button>
         </nav>
       </div>
@@ -1729,19 +1776,33 @@ const CATEGORIES = [
 
 // Lugares (entidad persistente). x/y = posición % sobre el mapa estilizado.
 const PLACES = [
-  { id: 'victoria',  name: 'Vermutería Victoria', kind: 'negocio', verified: true,  city: 'Burgos', category: 'gastro',  hashtag: '#himnovictoria',     x: 22, y: 30, rating: 4.8 },
-  { id: 'azotea',    name: 'Azotea Círculo',      kind: 'negocio', verified: true,  city: 'Madrid', category: 'fiesta',  hashtag: '#rooftopmadrid',     x: 54, y: 44, rating: 4.6 },
-  { id: 'debod',     name: 'Templo de Debod',     kind: 'publico', verified: false, city: 'Madrid', category: 'outdoor', hashtag: '#atardecerdebod',    x: 40, y: 52, rating: 4.9 },
-  { id: 'retiro',    name: 'Parque del Retiro',   kind: 'publico', verified: false, city: 'Madrid', category: 'outdoor', hashtag: '#retiromorning',     x: 66, y: 60, rating: 4.7 },
-  { id: 'clamores',  name: 'Sala Clamores',       kind: 'negocio', verified: false, city: 'Madrid', category: 'cultura', hashtag: '#clamoresjazz',      x: 60, y: 30, rating: 4.5 },
-  { id: 'sierra',    name: 'Mirador de la Sierra', kind: 'publico', verified: false, city: 'Madrid', category: 'deporte', hashtag: '#trailamanecer',     x: 30, y: 68, rating: 4.8 },
-  { id: 'secreto',   name: 'Lugar por desvelar',  kind: 'publico', verified: false, city: 'Madrid', category: 'gastro',  hashtag: '#cenasecretamadrid', x: 48, y: 22, rating: 4.9, secret: true },
-  { id: 'lavapies',  name: 'Plaza de Lavapiés',   kind: 'publico', verified: false, city: 'Madrid', category: 'viajeros', hashtag: '#tapasviajeros',    x: 72, y: 46, rating: 4.6 },
+  { id: 'victoria',  name: 'Vermutería Victoria', kind: 'negocio', verified: true,  city: 'Burgos', category: 'gastro',  hashtag: '#himnovictoria',     x: 22, y: 32, rating: 4.8 },
+  { id: 'azotea',    name: 'Azotea Círculo',      kind: 'negocio', verified: true,  city: 'Madrid', category: 'fiesta',  hashtag: '#rooftopmadrid',     x: 42, y: 47, rating: 4.6 },
+  { id: 'debod',     name: 'Templo de Debod',     kind: 'publico', verified: false, city: 'Madrid', category: 'outdoor', hashtag: '#atardecerdebod',    x: 22, y: 62, rating: 4.9 },
+  { id: 'retiro',    name: 'Parque del Retiro',   kind: 'publico', verified: false, city: 'Madrid', category: 'outdoor', hashtag: '#retiromorning',     x: 64, y: 72, rating: 4.7 },
+  { id: 'clamores',  name: 'Sala Clamores',       kind: 'negocio', verified: false, city: 'Madrid', category: 'cultura', hashtag: '#clamoresjazz',      x: 76, y: 28, rating: 4.5 },
+  { id: 'sierra',    name: 'Mirador de la Sierra', kind: 'publico', verified: false, city: 'Madrid', category: 'deporte', hashtag: '#trailamanecer',     x: 32, y: 84, rating: 4.8 },
+  { id: 'secreto',   name: 'Lugar por desvelar',  kind: 'publico', verified: false, city: 'Madrid', category: 'gastro',  hashtag: '#cenasecretamadrid', x: 52, y: 30, rating: 4.9, secret: true },
+  { id: 'lavapies',  name: 'Plaza de Lavapiés',   kind: 'publico', verified: false, city: 'Madrid', category: 'viajeros', hashtag: '#tapasviajeros',    x: 76, y: 52, rating: 4.6 },
 ];
 
 // Helper: fecha futura a partir de ahora
 // Redondeado al cuarto de hora, como las horas reales de un plan.
 const hoursFromNow = (h) => new Date(Math.round((Date.now() + h * 3600 * 1000) / 900000) * 900000);
+// Planes de ejemplo a una hora del día creíble: el día sale de "dentro de unas h horas" y la hora
+// es fija (una cena a las 21:30, no a las 10:30). Si esa hora ya ha pasado, pasa al día siguiente.
+const atClock = (h, hhmm, gapMin = 30) => {
+  // hhmm puede ser una lista de horas posibles: se toma la primera que llegue después del margen.
+  const opts = [].concat(hhmm).map(t => {
+    const [hh, mm] = t.split(':').map(Number), d = new Date(Date.now() + h * 3600 * 1000);
+    d.setHours(hh, mm, 0, 0);
+    while (d.getTime() < Date.now() + gapMin * 60000) d.setDate(d.getDate() + 1);
+    return d;
+  });
+  return opts.sort((a, b) => a - b)[0];
+};
+// Hora de la puesta de sol aproximada en Madrid según el mes (para atardeceres).
+const SUNSET = ['17:45','18:15','19:30','20:45','21:15','21:30','21:30','21:00','20:15','19:30','18:00','17:30'][new Date().getMonth()];
 
 // Planes (unidad atómica). level: 1 ancla recurrente, 2 usuario gratuito, 3 pago curado.
 const PLANS = [
@@ -1749,7 +1810,7 @@ const PLANS = [
     id: 'p1', title: 'El himno de la Victoria', placeId: 'victoria', category: 'gastro',
     level: 1, paid: false, price: 0, recurring: true,
     host: { name: 'Vermutería Victoria', business: true, verified: true, rating: 4.8, reliability: 99 },
-    when: hoursFromNow(5), groupMin: 10, groupMax: 60, joined: 41,
+    when: atClock(5, '22:00'), groupMin: 10, groupMax: 60, joined: 41,
     gradient: 'g-wine',
     summary: 'Cada noche a las 22:00, todo el bar canta. El ritual de Burgos que ya tiene gente: solo súmate.',
     secret: false,
@@ -1758,7 +1819,7 @@ const PLANS = [
     id: 'p2', title: 'Atardecer en el Templo de Debod', placeId: 'debod', category: 'outdoor',
     level: 2, paid: false, price: 0, recurring: false,
     host: { name: 'Lucía R.', business: false, verified: true, rating: 4.9, reliability: 96 },
-    when: hoursFromNow(28), groupMin: 4, groupMax: 15, joined: 9,
+    when: atClock(28, SUNSET), groupMin: 4, groupMax: 15, joined: 9,
     gradient: 'g-sunset',
     summary: 'Quedada para ver el mejor atardecer de Madrid. Traed manta y algo para picar.',
     updates: [
@@ -1770,7 +1831,7 @@ const PLANS = [
     id: 'p3', title: 'Rooftop Sunset Sessions', placeId: 'azotea', category: 'fiesta',
     level: 3, paid: true, price: 18, recurring: false,
     host: { name: 'Azotea Círculo', business: true, verified: true, rating: 4.6, reliability: 98 },
-    when: hoursFromNow(52), groupMin: 20, groupMax: 80, joined: 63,
+    when: atClock(52, SUNSET), groupMin: 20, groupMax: 80, joined: 63,
     gradient: 'g-grape',
     summary: 'DJ set al atardecer en una de las mejores azoteas del centro. Primera consumición incluida.',
     updates: [
@@ -1782,7 +1843,7 @@ const PLANS = [
     id: 'p4', title: 'Cena secreta · lugar por desvelar', placeId: 'secreto', category: 'gastro',
     level: 3, paid: true, price: 35, recurring: false,
     host: { name: 'Mesa 0 · Originals', business: true, verified: true, rating: 4.9, reliability: 100 },
-    when: hoursFromNow(74), groupMin: 6, groupMax: 8, joined: 6,
+    when: atClock(74, '21:30'), groupMin: 6, groupMax: 8, joined: 6,
     gradient: 'g-dark',
     summary: 'Ocho desconocidos, un menú de autor y una ubicación que se revela 2 horas antes. El secreto es parte del plan.',
     secret: true,
@@ -1791,7 +1852,7 @@ const PLANS = [
     id: 'p5', title: 'Trail al amanecer en la Sierra', placeId: 'sierra', category: 'deporte',
     level: 1, paid: false, price: 0, recurring: true,
     host: { name: 'Club Amanecer Trail', business: false, verified: true, rating: 4.8, reliability: 97 },
-    when: hoursFromNow(20), groupMin: 5, groupMax: 20, joined: 12,
+    when: atClock(20, '08:00'), groupMin: 5, groupMax: 20, joined: 12,
     gradient: 'g-forest',
     summary: 'Ruta suave de 8 km para ver salir el sol. Ritmo de grupo, nadie se queda atrás.',
     secret: false,
@@ -1800,7 +1861,7 @@ const PLANS = [
     id: 'p6', title: 'Ruta de tapas para viajeros', placeId: 'lavapies', category: 'viajeros',
     level: 2, paid: false, price: 0, recurring: false,
     host: { name: 'Marco T.', business: false, verified: true, rating: 4.7, reliability: 92 },
-    when: hoursFromNow(31), groupMin: 4, groupMax: 12, joined: 7,
+    when: atClock(31, '20:30'), groupMin: 4, groupMax: 12, joined: 7,
     gradient: 'g-sunset',
     summary: '¿Recién llegado a Madrid? Tapeo por Lavapiés con gente que también está de paso.',
     secret: false,
@@ -1809,7 +1870,7 @@ const PLANS = [
     id: 'p7', title: 'Jazz íntimo en Clamores', placeId: 'clamores', category: 'cultura',
     level: 3, paid: true, price: 14, recurring: false,
     host: { name: 'Sala Clamores', business: true, verified: true, rating: 4.5, reliability: 96 },
-    when: hoursFromNow(46), groupMin: 10, groupMax: 40, joined: 40,
+    when: atClock(46, '21:00'), groupMin: 10, groupMax: 40, joined: 40,
     gradient: 'g-grape',
     summary: 'Directo de jazz en formato reducido. Vente solo o con quien quieras: la sala hace el resto.',
     secret: false,
@@ -1818,7 +1879,7 @@ const PLANS = [
     id: 'p8', title: 'Yoga al sol en el Retiro', placeId: 'retiro', category: 'bienestar',
     level: 2, paid: false, price: 0, recurring: true,
     host: { name: 'Ana P.', business: false, verified: true, rating: 4.9, reliability: 98 },
-    when: hoursFromNow(15), groupMin: 3, groupMax: 18, joined: 10,
+    when: atClock(15, '10:30'), groupMin: 3, groupMax: 18, joined: 10,
     gradient: 'g-forest',
     summary: 'Sesión de 45 min para empezar el sábado con calma. Trae esterilla.',
     secret: false,
@@ -1827,7 +1888,8 @@ const PLANS = [
     id: 'p9', title: 'Cata de vinos naturales', placeId: 'clamores', category: 'gastro',
     level: 3, paid: true, price: 22, recurring: false,
     host: { name: 'Vinos Vivos', business: true, verified: true, rating: 4.7, reliability: 97 },
-    when: hoursFromNow(20), groupMin: 8, groupMax: 24, joined: 15,
+    // Siempre entre 2,5 y 20 h: es el plan con la reconfirmación del día.
+    when: atClock(0, ['13:00', '19:30'], 150), groupMin: 8, groupMax: 24, joined: 15,
     gradient: 'g-wine',
     summary: 'Seis referencias de vino natural con un sumiller que te lo cuenta sin pretensiones.',
     secret: false,
@@ -1842,7 +1904,7 @@ const PLANS = [
     id: 'p10', title: 'Running club al anochecer', placeId: 'retiro', category: 'deporte',
     level: 1, paid: false, price: 0, recurring: true,
     host: { name: 'Madrid Night Runners', business: false, verified: true, rating: 4.8, reliability: 95 },
-    when: hoursFromNow(9), groupMin: 6, groupMax: 30, joined: 18,
+    when: atClock(9, '19:00'), groupMin: 6, groupMax: 30, joined: 18,
     gradient: 'g-dark',
     summary: '5 km a ritmo suave por el Retiro. Grupos por nivel, nadie corre solo.',
     secret: false,
@@ -1851,7 +1913,7 @@ const PLANS = [
     id: 'p11', title: 'Mercado de diseño independiente', placeId: 'lavapies', category: 'cultura',
     level: 2, paid: false, price: 0, recurring: false,
     host: { name: 'Carla D.', business: false, verified: true, rating: 4.6, reliability: 90 },
-    when: hoursFromNow(34), groupMin: 4, groupMax: 25, joined: 11,
+    when: atClock(34, '11:00'), groupMin: 4, groupMax: 25, joined: 11,
     gradient: 'g-grape',
     summary: 'Vuelta por los puestos de creadores locales y caña final con el grupo.',
     secret: false,
@@ -1860,7 +1922,7 @@ const PLANS = [
     id: 'p12', title: 'Cine de verano en azotea', placeId: 'azotea', category: 'cultura',
     level: 3, paid: true, price: 12, recurring: false,
     host: { name: 'Azotea Círculo', business: true, verified: true, rating: 4.6, reliability: 98 },
-    when: hoursFromNow(60), groupMin: 15, groupMax: 50, joined: 29,
+    when: atClock(60, '22:00'), groupMin: 15, groupMax: 50, joined: 29,
     gradient: 'g-sunset',
     summary: 'Proyección bajo las estrellas con manta y palomitas incluidas.',
     secret: false,
@@ -1887,7 +1949,7 @@ const PLANS = [
     id: 'p14', title: 'Iniciación al ajedrez por videollamada', placeId: null, category: 'cultura',
     level: 2, paid: false, price: 0, recurring: false, hostId: 'marco',
     host: { name: 'Marco T.', business: false, verified: true, rating: 4.9, reliability: 99 },
-    when: hoursFromNow(30), durationMin: 60, groupMin: 2, groupMax: 12, joined: 7,
+    when: atClock(30, '19:00'), durationMin: 60, groupMin: 2, groupMax: 12, joined: 7,
     joinType: 'apuntado', approval: 'automatica', online: { visibility: 'publica', comments: false, join: 'libre' },
     gradient: 'g-dark',
     summary: 'Clase para empezar desde cero: movimientos, primeras aperturas y una partida comentada. Con cámara, hasta 12 personas; si solo quieres mirar, entra sin apuntarte.',
@@ -1897,7 +1959,7 @@ const PLANS = [
     id: 'p15', title: 'Club de lectura: Panza de burro', placeId: null, category: 'cultura',
     level: 2, paid: false, price: 0, recurring: false, hostId: 'sara',
     host: { name: 'Sara M.', business: false, verified: true, rating: 4.7, reliability: 97 },
-    when: hoursFromNow(50), durationMin: 90, groupMin: 2, groupMax: 6, joined: 4,
+    when: atClock(50, '20:00'), durationMin: 90, groupMin: 2, groupMax: 6, joined: 4,
     joinType: 'apuntado', approval: 'manual', online: { visibility: 'privada', comments: false, join: 'aprobacion' },
     gradient: 'g-sunset',
     summary: 'Comentamos la novela de Andrea Abreu. Grupo pequeño y privado: solo entra quien está apuntado.',
@@ -1906,10 +1968,10 @@ const PLANS = [
   /* Exclusivo de la app (lanzamiento.js): la venta abre a una hora anunciada y solo aquí, con
      cuenta verificada. waiting: lista de aviso; signups: registros llegados por su enlace. */
   {
-    id: 'p16', title: 'Fiesta de lanzamiento de planes', placeId: 'azotea', category: 'fiesta',
+    id: 'p16', title: 'Fiesta de lanzamiento de Plannet', placeId: 'azotea', category: 'fiesta',
     level: 3, paid: true, price: 12, recurring: false, hostId: 'azotea',
     host: { name: 'Azotea Círculo', business: true, verified: true, rating: 4.6, reliability: 98 },
-    when: hoursFromNow(24 * 9), durationMin: 300, groupMin: 40, groupMax: 150, joined: 0,
+    when: atClock(24 * 9, '20:00'), durationMin: 300, groupMin: 40, groupMax: 150, joined: 0,
     joinType: 'apuntado', approval: 'automatica',
     exclusive: { salesAt: hoursFromNow(50).getTime(), earlyHours: 24, waiting: 1240, signups: 312, sold: 0 },
     gradient: 'g-grape',
@@ -2333,12 +2395,14 @@ const AGENDA_HISTORY = [
   { id:'h8', planId:'p2', title:'Atardecer en el Templo de Debod', placeId:'debod', when: daysAgoAt(95, 20, 15), status:'asistio' },
   { id:'h9', planId:'p8', title:'Yoga al sol en el Retiro', placeId:'retiro', when: daysAgoAt(124, 10), status:'asistio' },
 ];
-/* Publicidad (publicidad.js): planes promocionados por su anfitrión y campañas de marca.
-   surfaces: dónde sale (de momento, la agenda). budget y spent en €; bid: prioridad. */
+/* Publicidad (publicidad.js y recomendacion.js): planes promocionados por su anfitrión y
+   campañas de marca. surfaces: dónde sale (agenda, muro = Vividas, busqueda). keywords:
+   palabras de búsqueda con las que sale (además del título y el tema). budget y spent en €;
+   bid: prioridad; bySurface: veces vista en cada sitio (agregado, sin saber quién). */
 const AD_CAMPAIGNS = [
-  { id:'ad1', planId:'p12', advertiserId:'azotea', advertiser:'Azotea Círculo', surfaces:['agenda'], budget:60, spent:21.4, bid:2, status:'activa', impressions:3560, clicks:98 },
-  { id:'ad2', planId:'p7', advertiserId:'clamores', advertiser:'Sala Clamores', surfaces:['agenda'], budget:40, spent:12.1, bid:1, status:'activa', impressions:2010, clicks:51 },
-  { id:'ad3', planId:null, advertiserId:'rutaverde', advertiser:'Ruta Verde', surfaces:['agenda'], categories:['deporte','outdoor'], budget:120, spent:44, bid:1, status:'activa', impressions:7300, clicks:160,
+  { id:'ad1', planId:'p12', advertiserId:'azotea', advertiser:'Azotea Círculo', surfaces:['agenda','muro','busqueda'], keywords:['cine','azotea','pelicula'], budget:60, spent:21.4, bid:2, status:'activa', impressions:3560, clicks:98 },
+  { id:'ad2', planId:'p7', advertiserId:'clamores', advertiser:'Sala Clamores', surfaces:['agenda','busqueda'], keywords:['jazz','concierto','musica en directo'], budget:40, spent:12.1, bid:1, status:'activa', impressions:2010, clicks:51 },
+  { id:'ad3', planId:null, advertiserId:'rutaverde', advertiser:'Ruta Verde', surfaces:['agenda','muro'], categories:['deporte','outdoor'], keywords:['bici','bicicleta','ruta'], budget:120, spent:44, bid:1, status:'activa', impressions:7300, clicks:160,
     title:'Bicis de alquiler para tus planes del finde', text:'Recógela el sábado y devuélvela el domingo. Un 15 % menos si vas a un plan de la app.', cta:'Ver la oferta', photo:'1532298229144-0ec0c57515c7' },
 ];
 // Métricas del piloto por semana (simuladas: en la app real salen del registro de eventos).
@@ -2477,7 +2541,7 @@ function maskTo(to){ return to.includes('@') ? to.replace(/^(.).*(@.*)$/, '$1•
 function deliverCode(to, purpose, via){
   const code = String(Math.floor(100000 + Math.random() * 900000));
   state.otp = { code, purpose, to, via: via || (to.includes('@') ? 'email' : 'sms'), exp: Date.now() + OTP_TTL_MS, tries: 0, resendAt: Date.now() + OTP_RESEND_MS };
-  const from = state.otp.via === 'app' ? 'Autenticador' : (state.otp.via === 'email' ? 'Correo · Plannet' : 'SMS · planes');
+  const from = state.otp.via === 'app' ? 'Autenticador' : (state.otp.via === 'email' ? 'Correo · Plannet' : 'SMS · Plannet');
   showSimNotice(from, state.otp.via === 'app' ? `Código actual: ${code}` : `Tu código de Plannet es ${code}. Caduca en 10 minutos. No lo compartas con nadie.`, code);
   return code;
 }
@@ -2486,6 +2550,7 @@ function showSimNotice(from, text, code){
   n.innerHTML = `<button class="sim-in" onclick="fillCode('${code || ''}')"><span class="sim-app">${ico('chat')} ${escapeHtml(from)} · ahora</span><span>${escapeHtml(text)}</span>${code ? '<span class="sim-tap">Toca para rellenar</span>' : ''}</button>`;
   n.hidden = false; clearTimeout(n._t); n._t = setTimeout(() => { n.hidden = true; }, 12000);
 }
+function hideSimNotice(){ const n = document.getElementById('sim-note'); if (n){ n.hidden = true; clearTimeout(n._t); } }
 function fillCode(code){ const i = document.getElementById('f-otp'); if (i && code){ i.value = code; } const n = document.getElementById('sim-note'); if (n) n.hidden = true; }
 // Comprueba el código: caduca a los 10 min y admite 5 intentos.
 function checkOtp(input){
@@ -2513,7 +2578,7 @@ function showAuth(step, data){
 }
 function hideAuth(){ const el = authEl(); if (el){ el.hidden = true; el.innerHTML = ''; } state.auth = null; }
 function authErr(msg){ state.auth.err = msg; renderAuth(); }
-const ONBOARDING = ['perfil','intereses','ubicacion','seguir'];
+const ONBOARDING = ['perfil','intereses'];   // registro corto: lo demás, cuando haga falta
 function authHead(title, back, sub){
   const i = ONBOARDING.indexOf(state.auth.step);
   return `<div class="au-top">${back ? `<button class="pb-back" onclick="${back}" aria-label="Atrás">${ico('chevL')}</button>` : '<span></span>'}
@@ -2527,7 +2592,7 @@ function renderAuth(){
   const s = state.auth.step, d = state.auth.data;
   const R = { bienvenida: auWelcome, registro: auRegister, codigo: auCode, '2fa': auTwoFA, edad: auAge, menor: auMinor,
     entrar: auLogin, recuperar: auRecover, 'nueva-clave': auNewPass, perfil: auProfile, intereses: auInterests,
-    ubicacion: auLocation, seguir: auFollow }[s];
+  }[s];
   el.innerHTML = `<div class="au">${R ? R(d) : ''}</div>`;
 }
 
@@ -2546,13 +2611,14 @@ function auWelcome(){
       </ul>
       <button class="btn-primary" onclick="showAuth('registro', {})">Crear cuenta</button>
       <button class="btn-ghost" onclick="showAuth('entrar', {})">Ya tengo cuenta</button>
+      <button class="btn-ghost" onclick="browseAsGuest()">${ico('compass')} Ver planes sin cuenta</button>
       <button class="link-btn au-demo" onclick="loginDemo()">Entrar con la cuenta de demostración</button>
       <button class="link-btn au-demo" onclick="openInstallHelp()">${ico('phone')} Instalar en el móvil</button>
     </div>`;
 }
 function auRegister(d){
   const m = d.method || 'email';
-  return `${authHead('Crea tu cuenta', "showAuth('bienvenida', {})", 'Te enviaremos un código para confirmar que es tuyo.')}
+  return `${authHead('Crea tu cuenta', "showAuth('bienvenida', {})", d.reason ? escapeHtml(d.reason) + '. Te enviaremos un código para confirmar que es tuyo.' : 'Te enviaremos un código para confirmar que es tuyo.')}
     <div class="au-form">
       <div class="iseg">${[['email','Email','doc'],['telefono','Teléfono','phone']].map(([v,l,n]) => `<button class="${m===v?'active':''}" onclick="state.auth.data.method='${v}';state.auth.err='';renderAuth()">${ico(n)}<span>${l}</span></button>`).join('')}</div>
       <div class="field"><label for="f-id">${m==='email'?'Email':'Teléfono'}</label>
@@ -2561,7 +2627,25 @@ function auRegister(d){
         <input id="f-pass" type="password" autocomplete="new-password" placeholder="Mínimo 8, con letras y números" /></div>
       <button class="btn-primary" onclick="submitRegister()">Continuar</button>
       <p class="au-fine">¿Ya tienes cuenta? <button class="link-btn" onclick="showAuth('entrar', {})">Entra</button></p>
+      ${state.guest ? `<p class="au-fine"><button class="link-btn" onclick="keepBrowsing()">Seguir mirando sin cuenta</button></p>` : ''}
     </div>`;
+}
+/* ---------- mirar sin cuenta ----------
+   Se pueden ver planes, el mapa, perfiles y publicaciones sin registrarse. La cuenta se pide
+   al hacer algo con otras personas: apuntarse, escribir, comentar, seguir, publicar. Nada se
+   guarda en este modo (ni pisa los datos de otra cuenta en este navegador). */
+const GUEST_ROUTES = ['feed','mapa','plan','p','u','tema','buscar','chispas','chispa','stories'];
+function browseAsGuest(){
+  state.guest = true;
+  freshWorld(); ME.name = ''; ME.handle = ''; ME.initials = '';
+  hideAuth(); state.contentTab = 'disponibles';
+  location.hash = takeDestino() || '#/feed'; router();
+}
+function askAccount(reason){ showAuth('registro', { reason: reason || 'Crea tu cuenta para seguir' }); return false; }
+function keepBrowsing(){
+  hideAuth();
+  const route = (location.hash.replace(/^#\//, '') || 'feed').split('/')[0];
+  if (!GUEST_ROUTES.includes(route)) go('feed');
 }
 function submitRegister(){
   const d = state.auth.data, m = d.method || 'email';
@@ -2593,7 +2677,8 @@ function auCode(){
 function submitCode(){
   const err = checkOtp(val('f-otp')); if (err) return authErr(err);
   const o = state.otp; state.otp = null; state.auth.err = '';
-  if (o.purpose === 'registro') return showAuth('2fa');
+  hideSimNotice();   // el aviso con el código ya no hace falta: que no tape el paso siguiente
+  if (o.purpose === 'registro') return showAuth('edad');   // la verificación en dos pasos, en Ajustes ▸ Seguridad
   if (o.purpose === '2fa-alta'){ state.auth.data.pending.twoFA = state.auth.data.twoMethod; toast('Verificación en dos pasos activada'); return showAuth('edad'); }
   if (o.purpose === 'login2fa') return finishLogin(state.auth.data.accountId);
   if (o.purpose === 'recuperar') return showAuth('nueva-clave');
@@ -2661,7 +2746,7 @@ function createAccount(d){
     onboarded:false, step:'perfil', failed:0, createdAt:new Date().toISOString(),
     origin: (lsGet(DESTINO_KEY) || '').replace(/^#\//, '') || null };   // de qué enlace viene (lanzamientos: registros por plan)
   const list = accounts(); list.push(acc); saveAccounts(list);
-  lsSet(SESSION_KEY, id);
+  lsSet(SESSION_KEY, id); state.guest = false;   // si venía mirando sin cuenta, desde ahora se guarda
   freshWorld(); saveState();
   state.auth.data = {};
   showAuth('perfil');
@@ -2776,26 +2861,18 @@ function logout(){ lsDel(SESSION_KEY); location.hash = '#/feed'; location.reload
 
 /* ---------- onboarding ---------- */
 function auProfile(){
-  const langs = ME.languages || ['es'];
-  return `${authHead('Tu perfil', '', 'Es tu perfil personal: el que verás en los planes y en el muro.')}
+  return `${authHead('Tu perfil', '', 'Solo tu nombre y tu usuario. La foto, la descripción y la ciudad, cuando quieras, en Editar perfil.')}
     <div class="au-form">
-      <div class="ep-photo"><span class="avatar lg">${escapeHtml(ME.initials || '+')}</span><button class="pb-action" onclick="toast('Elegir foto estará disponible en la app')">Añadir foto</button></div>
       <div class="field"><label for="f-pname">Nombre ${counter('f-pname','name',ME.name)}</label><input ${lim('f-pname','name')} autocomplete="name" value="${escapeHtml(ME.name||'')}" placeholder="Cómo quieres que te llamen" /></div>
       <div class="field"><label for="f-puser">Nombre de usuario ${counter('f-puser','username',(ME.handle||'').replace(/^@/,''))}</label>
-        <div class="at-input"><span>@</span><input id="f-puser" maxlength="${LIMITS.username}" autocapitalize="none" spellcheck="false" value="${escapeHtml((ME.handle||'').replace(/^@/,''))}" oninput="this.value=this.value.toLowerCase();countChars(this,'username')" /></div></div>
-      <div class="field"><label for="f-pbio">Descripción (opcional) ${counter('f-pbio','bio',ME.bio)}</label><textarea ${lim('f-pbio','bio')} rows="2" placeholder="Qué planes te gustan">${escapeHtml(ME.bio||'')}</textarea></div>
-      <div class="field"><label for="f-pcity">Ciudad (opcional)</label><select id="f-pcity"><option value="">Prefiero no decirlo</option>${CITIES.map(c => `<option ${ME.city===c?'selected':''}>${c}</option>`).join('')}</select></div>
-      <div class="field"><label>Idiomas que hablas</label><div class="tag-chips">${LANGS.map(([v,l]) => `<button class="tag-chip ${langs.includes(v)?'active':''}" onclick="toggleLang('${v}')">${l}</button>`).join('')}</div></div>
-      <div class="vg-note">${ico('shield')}<p>${VERIFY_WHY}</p></div>
+        <div class="at-input"><span>@</span><input id="f-puser" maxlength="${LIMITS.username}" autocapitalize="none" spellcheck="false" value="${escapeHtml((ME.handle||'').replace(/^@/,''))}" oninput="this.value=this.value.toLowerCase();countChars(this,'username')" placeholder="tu_usuario" /></div></div>
       <button class="btn-primary" onclick="submitProfile()">Continuar</button>
     </div>`;
 }
-function captureProfile(){ ME.name = val('f-pname'); ME.handle = '@' + val('f-puser').trim().toLowerCase(); ME.bio = val('f-pbio'); ME.city = val('f-pcity'); }
-function toggleLang(v){ captureProfile(); const l = ME.languages = ME.languages || ['es']; const i = l.indexOf(v); if (i >= 0){ if (l.length > 1) l.splice(i, 1); } else l.push(v); renderAuth(); }
 function submitProfile(){
   const name = clip(val('f-pname'), 'name'); if (!name) return authErr('Escribe tu nombre.');
   const user = val('f-puser').trim().toLowerCase(); const err = usernameError(user, 'me'); if (err) return authErr(err);
-  Object.assign(ME, { name, handle:'@' + user, initials: initials(name), bio: clip(val('f-pbio'), 'bio'), city: val('f-pcity') });
+  Object.assign(ME, { name, handle:'@' + user, initials: initials(name) });
   stepDone('intereses');
 }
 function stepDone(next){ const a = currentAccount(); if (a) updateAccount(a.id, { step: next }); saveState(); state.auth.err = ''; showAuth(next); }
@@ -2805,56 +2882,14 @@ function auInterests(){
     <div class="au-form">
       <div class="au-cats">${CATEGORIES.map(c => `<button class="au-cat ${sel.includes(c.id)?'on':''}" onclick="toggleInterest('${c.id}')" aria-pressed="${sel.includes(c.id)}">${ico(ICON_FOR_CAT[c.id]||'hash')}<span>${escapeHtml(c.label)}</span></button>`).join('')}</div>
       <div class="field"><label>Distancia de los planes</label><div class="iseg">${[5,10,25,50].map(k => `<button class="${(ME.radiusKm||10)===k?'active':''}" onclick="ME.radiusKm=${k};renderAuth()"><span>${k} km</span></button>`).join('')}</div></div>
-      <button class="btn-primary" ${sel.length >= 3 ? '' : 'disabled'} onclick="stepDone('ubicacion')">Continuar${sel.length < 3 ? ` (${sel.length}/3)` : ''}</button>
+      <button class="btn-primary" ${sel.length >= 3 ? '' : 'disabled'} onclick="finishOnboarding()">Empezar${sel.length < 3 ? ` (${sel.length}/3)` : ''}</button>
     </div>`;
 }
 function toggleInterest(id){ const l = ME.interests = ME.interests || []; const i = l.indexOf(id); if (i >= 0) l.splice(i, 1); else l.push(id); renderAuth(); }
-function auLocation(){
-  return `${authHead('Planes cerca de ti', "showAuth('intereses')")}
-    <div class="au-form">
-      <span class="vg-ic au-big">${ico('pin')}</span>
-      <p class="au-sub">Usamos tu ubicación para enseñarte planes cerca y lo que está pasando ahora mismo a tu alrededor. No la compartimos con nadie y puedes quitar el permiso en Ajustes.</p>
-      <button class="btn-primary" onclick="askLocation()">Permitir ubicación</button>
-      <button class="btn-ghost" onclick="ME.locationAllowed=false;stepDone('seguir')">Ahora no</button>
-      <p class="au-fine dim">Sin ubicación la app funciona igual; solo pierdes "cerca de mí".</p>
-    </div>`;
-}
-function askLocation(){
-  const done = (ok) => { ME.locationAllowed = ok; toast(ok ? 'Ubicación permitida' : 'Sin ubicación: puedes activarla luego'); stepDone('seguir'); };
-  if (typeof navigator !== 'undefined' && navigator.geolocation && /^https?:/.test(location.protocol || '')){
-    try { navigator.geolocation.getCurrentPosition(() => done(true), () => done(false), { timeout: 8000 }); return; } catch (e) {}
-  }
-  done(true);   // en la demo sin geolocalización, se simula el permiso
-}
-// Sugerencias: locales y anfitriones verificados, y gente que encaja con tus intereses.
-function followSuggestions(){
-  const cats = new Set(ME.interests || []);
-  return USERS.filter(u => u.id !== 'me' && !u.managedBy).map(u => {
-    const hosted = PLANS.filter(p => p.host && p.host.name === u.name);
-    const posts = POSTS.filter(p => p.authorId === u.id && p.planId && cats.has((getPlan(p.planId) || {}).category));
-    const why = u.type === 'profesional' ? `Local verificado${u.business ? ' · ' + u.business.category : ''}${hosted.length ? ' · ' + hosted.length + ' planes' : ''}`
-      : (posts.length ? `Comparte planes de ${escapeHtml((getCategory((getPlan(posts[0].planId) || {}).category) || {}).label || 'tus intereses')}` : 'Perfil destacado en tu ciudad');
-    return { u, why, score: (u.type === 'profesional' ? 100 : 0) + posts.length * 10 + (u.followers || 0) / 100 };
-  }).sort((a, b) => b.score - a.score);
-}
-function auFollow(){
-  const list = followSuggestions();
-  return `${authHead('Sigue a gente y sitios', "showAuth('ubicacion')", 'Así tu muro empieza lleno. Seguir no necesita que te sigan de vuelta.')}
-    <div class="au-form">
-      <button class="link-btn au-all" onclick="followAllSuggested()">Seguir a todos</button>
-      ${list.map(({ u, why }) => { const on = follows('me', u.id);
-        return `<div class="au-person"><span class="avatar conv-av">${escapeHtml(u.initials||initials(u.name))}</span>
-          <span class="conv-main"><b>${escapeHtml(u.name)} ${u.verified?`<span class="vchk">${ico('check')}</span>`:''}${typeBadge(u)}</b><span>${why}</span></span>
-          <button class="ph-btn ${on?'':'primary'} au-fbtn" onclick="toggleSuggested('${u.id}')">${on?'Siguiendo':'Seguir'}</button></div>`; }).join('')}
-      <button class="btn-primary" onclick="finishOnboarding()">Empezar</button>
-    </div>`;
-}
-function toggleSuggested(uid){ const i = FOLLOWS.findIndex(f => f[0] === 'me' && f[1] === uid); if (i >= 0) FOLLOWS.splice(i, 1); else FOLLOWS.push(['me', uid]); renderAuth(); }
-function followAllSuggested(){ followSuggestions().forEach(({ u }) => { if (!follows('me', u.id)) FOLLOWS.push(['me', u.id]); }); renderAuth(); }
 function finishOnboarding(){
   const a = currentAccount(); if (a) updateAccount(a.id, { onboarded:true, step:null });
   saveState(); hideAuth();
-  state.contentTab = 'vividas'; location.hash = takeDestino() || '#/feed'; router();
+  state.contentTab = 'disponibles'; location.hash = takeDestino() || '#/feed'; router();   // una cuenta nueva aún no sigue a nadie: empieza por los planes
   toast(`Te damos la bienvenida, ${(ME.name || '').split(' ')[0]}`);
 }
 
@@ -3017,6 +3052,23 @@ const hoursTo = (p) => (p.when - Date.now()) / 3600000;
 function fmtHour(d){ return `${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`; }
 function dayWord(p){ const h = hoursTo(p); const d = new Date(p.when), n = new Date(); const t = new Date(n); t.setDate(n.getDate() + 1);
   if (d.toDateString() === n.toDateString()) return 'Hoy'; if (d.toDateString() === t.toDateString()) return 'Mañana'; return h < 0 ? 'Ya' : fmtWhen(d); }
+// Día y hora del plan, para la ficha: "Hoy · 22:00", "Mañana · 20:30", "sáb 13 dic · 21:30".
+function whenLabel(p){
+  const d = new Date(p.when), n = new Date(), t = new Date(n); t.setDate(n.getDate() + 1);
+  const dias = ['dom','lun','mar','mié','jue','vie','sáb'], meses = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+  const day = d.toDateString() === n.toDateString() ? 'Hoy' : d.toDateString() === t.toDateString() ? 'Mañana' : `${dias[d.getDay()]} ${d.getDate()} ${meses[d.getMonth()]}`;
+  return `${day} · ${fmtHour(d)}`;
+}
+const fmtLeft = (ms) => { const m = Math.max(1, Math.round(ms / 60000)); return m < 60 ? `${m} min` : `${Math.floor(m / 60)} h${m % 60 ? ' ' + (m % 60) + ' min' : ''}`; };
+// Dato de la ficha: cuánto falta, cuánto le queda si está en marcha, o que ya terminó.
+function whenKpi(p){
+  const start = new Date(p.when).getTime(), end = start + (p.durationMin || 180) * 60000, now = Date.now();
+  if (now < start) return `<div class="v">${fmtCountdown(new Date(start))}</div><div class="k">${ico('clock')} empieza en</div>`;
+  if (now <= end) return `<div class="v">${isOnline(p) ? 'En directo' : 'En marcha'}</div><div class="k">${ico('clock')} termina en ${fmtLeft(end - now)}</div>`;
+  return `<div class="v">Terminado</div><div class="k">${ico('clock')} ${whenLabel(p)}</div>`;
+}
+// Ventana real para registrar la llegada (desde 1 h antes hasta 4 h después), sin el atajo de la demo.
+function arrivalWindow(p){ const m = (Date.now() - new Date(p.when)) / 60000; return m >= -CHECKIN_BEFORE_MIN && m <= CHECKIN_AFTER_MIN; }
 function isHost(p){ return p.hostId === 'me'; }
 function canRunPlan(p){ return isHost(p) || canManage(p); }   // anfitrión, o admin del grupo organizador
 function isFull(p){ return p.joinType !== 'libre' && (p.joined || 0) >= p.groupMax; }
@@ -3065,22 +3117,20 @@ function pickPlanPhoto(input){
   const f = input && input.files && input.files[0]; if (!f) return;
   if (!/^image\//.test(f.type)){ toast('Elige una imagen'); return; }
   resizeImage(f, 1200, 0.8).then(url => {
-    state.draft.photo = url;
-    const pv = document.getElementById('photo-prev');
-    if (pv) pv.innerHTML = `<img src="${url}" alt="Portada del plan"><button class="sv-x pv-x" onclick="clearPlanPhoto()" aria-label="Quitar foto">${ico('close')}</button>`;
+    state.draft.photo = url; refreshCoverPrev();
   }, () => toast('No se ha podido leer la foto'));
 }
-function clearPlanPhoto(){ state.draft.photo = null; const pv = document.getElementById('photo-prev'); if (pv) pv.innerHTML = ''; }
+function clearPlanPhoto(){ state.draft.photo = null; refreshCoverPrev(); }
 
 /* ---------- apuntarse, lista de espera y cancelar ---------- */
 function joinPlan(id){
   const p = getPlan(id); if (!p || isCancelled(p)) return;
-  if (!requireVerified('Verifica tu identidad para apuntarte', () => joinPlan(id))) return;
+  if (!requireForPlan(p, 'Verifica tu identidad para apuntarte', () => joinPlan(id))) return;
   if (!canBuyNow(p)){ toast('La venta aún no está abierta: pulsa "Avísame"'); return; }   // plan exclusivo de la app (lanzamiento.js)
   const pay = p.paid && myPayment(id);
   if (isFull(p) && !(pay && pay.status === 'pendiente')) return joinWaitlist(id);
   if (p.paid && !(pay && pay.status === 'retenido')) return openCheckout(id);   // de pago: primero se paga (pagos.js)
-  completeJoin(id, 'Apuntado · te esperamos');
+  completeJoin(id, p.joinType === 'libre' ? 'En tu agenda · te avisamos antes' : 'Apuntado · te esperamos');
 }
 function completeJoin(id, msg){
   const p = getPlan(id); if (!p) return;
@@ -3132,7 +3182,7 @@ function checkReminders(){
 function demoReminder(id){ const p = getPlan(id); if (!p) return; sendReminder(p, 'horas', 2 * 3600000); toast('Te llega el recordatorio de 2 h antes'); }
 function joinWaitlist(id){
   const p = getPlan(id); if (!p) return;
-  if (!requireVerified('Verifica tu identidad para apuntarte a la lista de espera', () => joinWaitlist(id))) return;
+  if (!requireForPlan(p, 'Verifica tu identidad para apuntarte a la lista de espera', () => joinWaitlist(id))) return;
   if (!p.waitlist.includes('me')) p.waitlist.push('me');
   saveState();
   toast(`Estás en la lista de espera (puesto ${waitPos(p)}). Te avisamos si queda una plaza.`);
@@ -3517,17 +3567,25 @@ function askNotifPermission(){
   if (typeof Notification === 'undefined'){ toast('Este navegador no permite avisos. Instala la app en el móvil.'); return; }
   Notification.requestPermission().then(r => { toast(r === 'granted' ? 'Avisos activados en este dispositivo' : 'Sin permiso para avisos'); renderNotifications(); });
 }
+// Entrada a las menciones (antes, una pestaña de Descubrir): cuántas esperan respuesta.
+function mentionsEntry(){
+  const pend = pendingMentions().length, all = myMentions().length;
+  return `<button class="ag-entry" onclick="go('menciones')"><span class="notif-ic">${ico('at')}</span>
+    <span class="notif-t"><b>Menciones</b>${pend ? `${pend} ${pend === 1 ? 'espera' : 'esperan'} tu respuesta` : (all ? 'Todas respondidas' : 'Aún nadie te ha mencionado')}<span>Quién te menciona o te etiqueta</span></span>${pend ? '<i class="conv-dot sm"></i>' : ''}${ico('chevR')}</button>`;
+}
 function renderNotifications(){
   const view = document.getElementById('view-page');
   const perm = typeof Notification === 'undefined' ? 'no' : Notification.permission;
   const item = (n) => { const [icon] = NOTIF_TYPES[n.type] || [n.type === 'seguridad' ? 'shield' : 'bell'];
     return `<button class="notif ${n.read ? '' : 'unread'}" onclick="openNotif('${n.id}')"><span class="notif-ic">${ico(icon)}</span>
       <span class="notif-t">${escapeHtml(n.text)}<span>${minLabel(notifAge(n))}</span></span>${n.read ? '' : '<i class="conv-dot sm"></i>'}</button>`; };
-  const fresh = NOTIFICATIONS.filter(n => !n.read), old = NOTIFICATIONS.filter(n => n.read);
+  const byAge = (a, b) => notifAge(a) - notifAge(b);   // de la más reciente a la más antigua
+  const fresh = NOTIFICATIONS.filter(n => !n.read).sort(byAge), old = NOTIFICATIONS.filter(n => n.read).sort(byAge);
   view.innerHTML = `<div class="page-bar"><button class="pb-back" onclick="history.back()" aria-label="Atrás">${ico('chevL')}</button>
       <span class="pb-title">Notificaciones</span><span class="pb-btns"><button class="pb-back" onclick="go('agenda')" aria-label="Agenda">${ico('calendar')}</button><button class="pb-back" onclick="openNotifPrefs()" aria-label="Preferencias">${ico('gear')}</button></span></div>
     <div class="page-body inbox">
       ${agendaEntry()}
+      ${mentionsEntry()}
       ${followRequestsHtml()}
       ${perm === 'default' ? `<button class="vg-inline" onclick="askNotifPermission()">${ico('bell')} Activa los avisos en este dispositivo para enterarte aunque no tengas la app abierta.</button>` : ''}
       ${fresh.length ? `<div class="notif-h"><span>Nuevas</span><button class="link-btn" onclick="markAllNotifs()">Marcar todo como leído</button></div>${fresh.map(item).join('')}` : ''}
@@ -3878,7 +3936,9 @@ function openPostMenu(id){
     <div class="sheet-list">
       ${mine ? `<button class="sh-row" onclick="openEditCaption('${id}')">${ico('doc')}<span>Editar el pie</span>${ico('chevR')}</button>
         <button class="sh-row danger" onclick="openDeletePost('${id}')">${ico('close')}<span>Eliminar publicación</span>${ico('chevR')}</button>`
-      : `<button class="sh-row" onclick="closeOverlay();toggleFollowQuiet('${u.id}')">${ico('user')}<span>${follows('me', u.id) ? 'Dejar de seguir' : 'Seguir'} a ${escapeHtml(u.name)}</span>${ico('chevR')}</button>
+      : `<button class="sh-row" onclick="openPostWhy('${id}')">${ico('spark')}<span>Por qué veo esto</span>${ico('chevR')}</button>
+        <button class="sh-row" onclick="hidePost('${id}')">${ico('eye')}<span>No me interesa</span>${ico('chevR')}</button>
+        <button class="sh-row" onclick="closeOverlay();toggleFollowQuiet('${u.id}')">${ico('user')}<span>${follows('me', u.id) ? 'Dejar de seguir' : 'Seguir'} a ${escapeHtml(u.name)}</span>${ico('chevR')}</button>
         <button class="sh-row danger" onclick="openReport('${u.id}', null, { objectType:'publicacion', postId:'${id}' })">${ico('alert')}<span>Reportar</span>${ico('chevR')}</button>`}
       <button class="sh-row" onclick="closeOverlay();copyShareLink('${id}')">${ico('link')}<span>Copiar enlace</span>${ico('chevR')}</button>
     </div></div>`);
@@ -4068,8 +4128,12 @@ function renderSearchResults(){
   const tag = (x) => `<button class="conv" onclick="saveRecentSearch(state.search.q);go('tema/${encodeURIComponent(x.tag)}')"><span class="conv-av tag-av">${ico('hash')}</span>
     <span class="conv-main"><b>#${escapeHtml(x.tag)}</b><span>${x.n} ${x.n === 1 ? 'publicación' : 'publicaciones'}</span></span></button>`;
   const sec = (title, list, fn, k) => list.length ? `${t === 'todo' ? `<div class="notif-h"><span>${title}</span>${list.length > 3 ? `<button class="link-btn" onclick="setSearchTab('${k}')">Ver todo</button>` : ''}</div>` : ''}${(t === 'todo' ? list.slice(0, 3) : list).map(fn).join('')}` : '';
+  // Como mucho un resultado patrocinado, encima de los planes y solo si tiene que ver con lo buscado (recomendacion.js).
+  const ad = t === 'todo' || t === 'planes' ? searchAdRow(q, r.plans) : null;
+  const plans = ad && ad.planId ? r.plans.filter(p => p.id !== ad.planId) : r.plans;
   const html = (t === 'todo' || t === 'personas' ? sec('Personas', r.people, person, 'personas') : '')
-    + (t === 'todo' || t === 'planes' ? sec('Planes', r.plans, plan, 'planes') : '')
+    + (ad ? `${t === 'todo' && !plans.length ? '<div class="notif-h"><span>Planes</span></div>' : ''}${ad.html}` : '')
+    + (t === 'todo' || t === 'planes' ? sec('Planes', plans, plan, 'planes') : '')
     + (t === 'todo' || t === 'temas' ? sec('Temas', r.tags, tag, 'temas') : '');
   box.innerHTML = html || `<div class="empty-tab"><span class="empty-ic">${ico('search')}</span><p>Sin resultados para «${escapeHtml(q)}».</p></div>`;
 }
@@ -4121,10 +4185,10 @@ const pendingMentions = () => myMentions().filter(m => mentionStatus(m.key) === 
 function answerMention(key, ok){
   ME.mentions = Object.assign({}, ME.mentions || {}, { [key]: ok ? 'aceptada' : 'rechazada' });
   if (!ok && key.startsWith('tag:')){ const po = POSTS.find(p => p.id === key.split(':')[1]); if (po) po.taggedUserIds = (po.taggedUserIds || []).filter(x => x !== 'me'); }
-  saveState(); toast(ok ? 'Aceptada: aparece en tu perfil' : 'Quitada: no se asocia a tu perfil'); updateMentionsDot(); renderContent();
+  saveState(); toast(ok ? 'Aceptada: aparece en tu perfil' : 'Quitada: no se asocia a tu perfil'); updateMentionsDot(); if (location.hash.startsWith('#/menciones')) renderMentionsPage(); else renderContent();
 }
 function updateMentionsDot(){
-  const b = document.querySelector && document.querySelector('.content-tabs button[data-tab="menciones"]');
+  const b = document.getElementById('notif-btn');   // las menciones están en Notificaciones
   if (b && b.classList) b.classList.toggle('has-dot', pendingMentions().length > 0);
 }
 function renderMentionsTab(){
@@ -4179,6 +4243,46 @@ function applyShared(meta, blobs){
   }
   toast(blobs.length ? 'Recibido: revisa y publica' : 'Texto recibido en el pie');
 }
+
+/* ---------- a quién seguir ----------
+   Antes era un paso del alta; ahora sale arriba de Descubrir ▸ Publicaciones mientras sigas a
+   pocas cuentas (menos de SUGGEST_UNTIL), y se puede ocultar. Orden: locales y anfitriones
+   verificados, gente que comparte planes de tus temas y perfiles con más seguidores. Solo con
+   lo que pasa en la app; nada de agenda del móvil ni de otras redes. */
+const SUGGEST_UNTIL = 5, SUGGEST_SHOWN = 4;
+function myFollowCount(){ return FOLLOWS.filter(f => f[0] === 'me').length; }
+function followSuggestions(){
+  const cats = new Set(ME.interests || []);
+  return USERS.filter(u => u.id !== 'me' && !u.managedBy && !follows('me', u.id) && !(ME.blocked || []).includes(u.id)).map(u => {
+    const hosted = PLANS.filter(p => p.host && p.host.name === u.name);
+    const posts = POSTS.filter(p => p.authorId === u.id && p.planId && cats.has((getPlan(p.planId) || {}).category));
+    const why = u.type === 'profesional' ? `Local verificado${hosted.length ? ' · ' + hosted.length + (hosted.length === 1 ? ' plan' : ' planes') : ''}`
+      : (posts.length ? `Planes de ${(getCategory((getPlan(posts[0].planId) || {}).category) || {}).label || 'tus temas'}`
+      : (follows(u.id, 'me') ? 'Te sigue' : 'Popular en Madrid'));
+    return { u, why, score: (u.type === 'profesional' && u.verified ? 100 : 0) + posts.length * 10 + (follows(u.id, 'me') ? 30 : 0) + (u.followers || 0) / 100 };
+  }).sort((a, b) => b.score - a.score);
+}
+function suggestBlock(empty){
+  if (ME.suggestHidden || (!state.guest && myFollowCount() >= SUGGEST_UNTIL)) return '';
+  const list = followSuggestions().slice(0, empty ? 8 : SUGGEST_SHOWN); if (!list.length) return '';
+  return `<section class="suggest" aria-label="A quién seguir">
+    <div class="suggest-h"><b>A quién seguir</b><span>Así tus Publicaciones se llenan de planes que te gustan.</span>
+      <button class="pb-back sm" onclick="hideSuggestions()" aria-label="Ocultar sugerencias">${ico('close')}</button></div>
+    ${list.map(({ u, why }) => `<div class="au-person"><button class="avatar conv-av" onclick="go('u/${u.id}')" aria-label="Ver el perfil de ${escapeHtml(u.name)}">${escapeHtml(u.initials || initials(u.name))}</button>
+      <span class="conv-main"><b>${escapeHtml(u.name)} ${u.verified ? `<span class="vchk">${ico('check')}</span>` : ''}${typeBadge(u)}</b><span>${escapeHtml(why)}</span></span>
+      <button class="ph-btn primary au-fbtn" onclick="followSuggested('${u.id}')">${isPrivate(u) ? 'Solicitar' : 'Seguir'}</button></div>`).join('')}
+    ${list.length > 1 ? `<button class="link-btn suggest-all" onclick="followAllSuggested()">Seguir a estos ${list.length}</button>` : ''}
+  </section>`;
+}
+function followSuggested(uid){ toggleFollow(uid, true); if (!state.guest) renderContent(); }
+function followAllSuggested(){
+  if (state.guest) return askAccount('Crea tu cuenta para seguir a gente y sitios');
+  const ids = followSuggestions().slice(0, SUGGEST_SHOWN).map(x => x.u.id);
+  ids.forEach(id => { if (!follows('me', id)) toggleFollow(id, true); });
+  toast(`Sigues a ${ids.length} más`); renderContent();
+}
+function hideSuggestions(){ ME.suggestHidden = true; saveState(); renderContent(); toast('Sugerencias ocultas: puedes volver a verlas en Ajustes'); }
+function toggleSuggestions(){ ME.suggestHidden = !ME.suggestHidden; saveState(); renderSettings(); }
 
 
 /* =========================================================================
@@ -4615,8 +4719,20 @@ function arrivedSafe(planId){
   toast(trustedContacts().length ? 'Avisado: ' + contactNames().join(' y ') + ' saben que estás bien' : 'Anotado');
 }
 // Bloque "Seguridad" de la ficha del plan.
-function safetyBlock(p){
+function reportLink(p){ return `<button class="link-btn dim" onclick="reportPlan('${p.id}')">${ico('alert')} Reportar este plan</button>`; }
+// mode: 'full' (durante el plan o con un SOS activo: botón SOS), 'compact' (vas: contactos de confianza
+// y garantías, sin el SOS) o 'min' (aún no vas: solo reportar).
+function safetyBlock(p, mode){
+  mode = mode || 'full';
+  if (mode === 'min') return `<div class="block slim">${reportLink(p)}</div>`;
   const sos = activeSos(p.id), list = trustedContacts();
+  if (mode === 'compact') return `<div class="block" id="safety-${p.id}"><h4>Seguridad</h4>
+    ${list.length ? (planShared(p.id) ? `<div class="safe-row">${ico('check')}<span>Compartido con ${escapeHtml(contactNames().join(' y '))}</span></div>`
+        : `<button class="sh-row" onclick="shareWithContacts('${p.id}')">${ico('send')}<span>Compartir el plan con mis contactos de confianza</span>${ico('chevR')}</button>`)
+      : `<button class="sh-row" onclick="go('contactos-confianza')">${ico('user')}<span>Añade un contacto de confianza</span>${ico('chevR')}</button>`}
+    <p class="hint">${ico('alert')} Durante el plan tendrás aquí el botón SOS.</p>
+    ${reportLink(p)}
+  </div>`;
   return `<div class="block" id="safety-${p.id}"><h4>Seguridad</h4>
     ${sos ? `<div class="pl-banner bad">${ico('alert')}<div><b>Alerta SOS enviada</b><p>El equipo de seguridad la está atendiendo${sos.contacts.length ? (sos.contacts.length === 1 ? ' y lo sabe ' : ' y lo saben ') + escapeHtml(sos.contacts.join(' y ')) : ''}. Si estás en peligro, llama al 112.</p>
       <div class="pl-banner-b"><a class="ph-btn primary" href="tel:112">Llamar al 112</a><button class="ph-btn" onclick="closeSos('${sos.id}','usuario')">Estoy bien</button></div></div></div>` : ''}
@@ -4626,7 +4742,7 @@ function safetyBlock(p){
         : `<button class="sh-row" onclick="shareWithContacts('${p.id}')">${ico('send')}<span>Compartir el plan con mis contactos de confianza</span>${ico('chevR')}</button>`)
       : `<button class="sh-row" onclick="go('contactos-confianza')">${ico('user')}<span>Añade un contacto de confianza</span>${ico('chevR')}</button>`}
     <div class="trust-row"><span class="trust">${ico('pin')} Punto de encuentro en la app</span><span class="trust">${ico('chat')} Sin dar tu teléfono</span></div>
-    <button class="link-btn dim" onclick="reportPlan('${p.id}')">${ico('alert')} Reportar este plan</button>
+    ${reportLink(p)}
   </div>`;
 }
 function rerenderSafety(planId){ if (location.hash === '#/plan/' + planId) renderDetail(planId); }
@@ -4991,7 +5107,7 @@ function renderPayments(){
       ${PAYMENT_METHODS.map(m => `<div class="set-row static"><span class="sr-ic">${ico('card')}</span><span class="sr-l">${escapeHtml(m.brand)} ···· ${escapeHtml(m.last4)}<span class="or-s">Caduca ${escapeHtml(m.exp)}${m.isDefault ? ' · principal' : ''}</span></span>
         ${m.isDefault ? '' : `<button class="ph-btn sm" onclick="setDefaultMethod('${m.id}')">Principal</button>`}<button class="ph-btn sm" onclick="removeMethod('${m.id}')">Quitar</button></div>`).join('')
         || '<p class="hint">No tienes tarjetas guardadas. Se guardan al pagar, si quieres.</p>'}
-      <p class="hint">Apple Pay y Google Pay se eligen al pagar. Los datos de las tarjetas los guarda Stripe, no planes.</p></div>
+      <p class="hint">Apple Pay y Google Pay se eligen al pagar. Los datos de las tarjetas los guarda Stripe, no Plannet.</p></div>
     <div class="set-group"><div class="set-title">Tus pagos</div>
       ${mine.map(x => `<div class="mod-card pay-card"><div class="mod-top"><b>${escapeHtml(x.planTitle)}</b><span class="st st-pay-${x.status}">${PAY_STATUS[x.status]}</span></div>
         <div class="mod-meta">${money2(x.amount)}${x.refunded ? ` · reembolsado ${money2(x.refunded)}` : ''} · ${escapeHtml(x.method || '')} · ${dayLabel(x.at)}</div>
@@ -5208,8 +5324,8 @@ function renderIdeas(){
   const view = document.getElementById('view-page');
   const list = visibleIdeas(), mine = IDEAS.filter(x => x.authorId === 'me' && ideaState(x) !== 'abierta');
   view.innerHTML = pageHead('Chispas') + `<div class="page-body">
-    <p class="hint">Planes que alguien está pensando hacer. Si se anima suficiente gente, se convierten en plan.</p>
-    <button class="btn-primary" onclick="go('crear-chispa')">${ico('spark')} Lanzar una chispa</button>
+    <p class="hint ideas-intro">Planes que alguien está pensando hacer. Si se anima suficiente gente, se convierten en plan.</p>
+    <button class="btn-primary ideas-cta" onclick="go('crear-chispa')">${ico('spark')} Lanzar una chispa</button>
     <div class="ideas-list">${list.map(ideaCard).join('') || `<div class="empty-tab"><span class="empty-ic">${ico('spark')}</span><p>No hay chispas ahora mismo. Lanza la primera.</p></div>`}</div>
     ${mine.length ? `<div class="set-title" style="margin-top:16px">Tus chispas anteriores</div><div class="ideas-list">${mine.map(ideaCard).join('')}</div>` : ''}
   </div>`;
@@ -5243,7 +5359,7 @@ function renderIdea(id){
       ${x.auto ? `<p class="hint">${ico('check')} Se hace plan en cuanto lleguen al mínimo.</p>` : ''}</div>`;
   }
   view.innerHTML = `<div class="page-bar"><button class="pb-back" onclick="history.back()" aria-label="Atrás">${ico('chevL')}</button><span class="pb-title">Chispa</span>
-      ${mine ? '<span style="width:34px"></span>' : `<button class="pb-back" onclick="openReport('${x.authorId}', null, { objectType:'chispa', ideaId:'${x.id}' })" aria-label="Reportar la chispa">${ico('alert')}</button>`}</div>
+      ${mine ? '<span style="width:34px"></span>' : `<button class="pb-back" onclick="openIdeaMenu('${x.id}')" aria-label="Más opciones">${ico('dots')}</button>`}</div>
     <div class="page-body idea-page">
       ${banner}
       <div class="idea-who big"><button class="avatar" onclick="go('${mine ? 'perfil' : 'u/' + x.authorId}')">${escapeHtml(u.initials || initials(u.name))}</button>
@@ -5538,6 +5654,17 @@ function inviteHostBlock(p){
     ${p.ideaInvites.map(v => { const u = getUser(v.userId) || { name:'' };
       return `<div class="here-row"><span class="avatar conv-av">${escapeHtml(u.initials || initials(u.name))}</span><span class="conv-main"><b>${escapeHtml(u.name)}</b><span>${lab[v.status]}</span></span></div>`; }).join('')}
     ${pend ? `<p class="hint">Tienen ${INVITE_HOURS} h para confirmar.</p><button class="link-btn dim" onclick="expirePlanInvites('${p.id}')">Demo: pasan 24 h</button>` : ''}</div>`;
+}
+
+// Menú "···" de una chispa ajena: reportar, sin un aviso rojo a la vista de todos.
+function openIdeaMenu(id){
+  const x = getIdea(id); if (!x) return;
+  showOverlay('ov-sheet', `<div class="sheet-bg" onclick="closeOverlay()"></div><div class="sheet" role="dialog" aria-label="Opciones de la chispa">
+    <div class="sheet-h"><span>Chispa</span><button class="sv-x" onclick="closeOverlay()" aria-label="Cerrar">${ico('close')}</button></div>
+    <div class="sheet-list">
+      <button class="sh-row" onclick="closeOverlay();go('u/${x.authorId}')">${ico('user')}<span>Ver el perfil de quien la lanza</span>${ico('chevR')}</button>
+      <button class="sh-row danger" onclick="closeOverlay();openReport('${x.authorId}', null, { objectType:'chispa', ideaId:'${x.id}' })">${ico('alert')}<span>Reportar la chispa</span>${ico('chevR')}</button>
+    </div></div>`);
 }
 
 
@@ -5983,9 +6110,22 @@ function agDayView(items){
 function agWeekView(items){
   const a = startOfWeek(state.agDate), days = Array.from({ length: 7 }, (_, k) => addDays(a, k));
   const ad = pickAgendaAd(days, items);   // como mucho un anuncio por semana (publicidad.js)
-  return `<div class="ag-week">${days.map(d => { const list = itemsOn(items, d), adHere = ad && dayKey(ad.day) === dayKey(d) ? adCard(ad) : '';
-    return `<div class="ag-wd ${isToday(d) ? 'today' : ''}"><button class="ag-wd-h" onclick="agSet('dia','${dayKey(d)}')" aria-label="Ver el ${escapeHtml(dayTitle(d))}"><b>${d.getDate()}</b><span>${DIAS_LARGOS[d.getDay()].slice(0, 3)}</span></button>
-      <div class="ag-wd-items">${list.map(agRow).join('') || (adHere ? '' : '<span class="ag-free">Libre</span>')}${adHere}</div></div>`; }).join('')}</div>`;
+  // Los días libres seguidos (sin planes, sin anuncio y que no son hoy) van juntos en una línea.
+  const free = (d) => !itemsOn(items, d).length && !(ad && dayKey(ad.day) === dayKey(d)) && !isToday(d);
+  const short = (d) => `${DIAS_LARGOS[d.getDay()].slice(0, 3)} ${d.getDate()}`;
+  const out = [];
+  for (let k = 0; k < days.length; k++){
+    const d = days[k];
+    if (free(d)){
+      let e = k; while (e + 1 < days.length && free(days[e + 1])) e++;
+      out.push(`<button class="ag-wd ag-free-run" onclick="agSet('dia','${dayKey(d)}')">${e > k ? `${short(d)} a ${short(days[e])}` : short(d)} · ${e > k ? 'libres' : 'libre'}</button>`);
+      k = e; continue;
+    }
+    const list = itemsOn(items, d), adHere = ad && dayKey(ad.day) === dayKey(d) ? adCard(ad) : '';
+    out.push(`<div class="ag-wd ${isToday(d) ? 'today' : ''}"><button class="ag-wd-h" onclick="agSet('dia','${dayKey(d)}')" aria-label="Ver el ${escapeHtml(dayTitle(d))}"><b>${d.getDate()}</b><span>${DIAS_LARGOS[d.getDay()].slice(0, 3)}</span></button>
+      <div class="ag-wd-items">${list.map(agRow).join('') || (adHere ? '' : '<span class="ag-free">Libre</span>')}${adHere}</div></div>`);
+  }
+  return `<div class="ag-week">${out.join('')}</div>`;
 }
 /* Mes: cuadrícula con un punto por plan; al tocar un día, sus planes debajo. */
 function agMonthView(items){
@@ -6137,7 +6277,7 @@ function enterCall(id, watch){
   const p = getPlan(id); if (!p) return;
   if (!callLive(p)){ toast(`La sala se abre ${CALL_OPEN_MIN} min antes de empezar`); return; }
   const role = !watch && inCall(p) ? 'participante' : 'espectador';
-  if (role === 'participante' && !requireVerified('Verifica tu identidad para entrar con cámara y micro', () => enterCall(id))) return;
+  if (role === 'participante' && !requireForPlan(p, 'Verifica tu identidad para entrar con cámara y micro', () => enterCall(id))) return;
   if (role === 'espectador' && isPrivateCall(p)){ toast('Es una videollamada privada: solo entra quien está apuntado'); return; }
   state.call = { planId: id, role, mic: true, cam: true, hand: false, asked: false, tick: 0, joinedAt: Date.now(), muted: [], kicked: [], admitted: [], lobby: [] };
   go('sala/' + id);
@@ -6220,7 +6360,7 @@ function toggleCall(k){
 // Quien mira pide unirse (o se une, si es libre y hay sitio). En la demo, el anfitrión acepta a los pocos segundos.
 function askJoinCall(id){
   const p = getPlan(id), c = state.call; if (!p || !c) return;
-  if (!requireVerified('Verifica tu identidad para entrar con cámara y micro', () => askJoinCall(id))) return;
+  if (!requireForPlan(p, 'Verifica tu identidad para entrar con cámara y micro', () => askJoinCall(id))) return;
   if ((p.joined || 0) >= p.groupMax){ toast('La llamada está completa'); return; }
   if (p.online.join === 'libre'){ admitMe(p); toast('Ya estás en la llamada'); return; }
   c.asked = true; renderCall(id); toast('Le hemos pedido al anfitrión que te deje entrar');
@@ -6405,21 +6545,22 @@ function clickAd(id){
 }
 function openAdWhy(id){
   const c = AD_CAMPAIGNS.find(x => x.id === id); if (!c) return;
-  const why = (state.adWhy || {})[id] || ['Es en Madrid, tu ciudad'], pr = adPrefs();
+  const why = (state.adWhy || {})[id] || ['Es en Madrid, tu ciudad'], pr = adPrefs(), surf = (state.adSurface || {})[id] || 'agenda';
   showOverlay('ov-sheet', `<div class="sheet-bg" onclick="closeOverlay()"></div><div class="sheet" role="dialog" aria-label="Por qué ves este anuncio">
     <div class="sheet-h"><span>Por qué lo ves</span><button class="sv-x" onclick="closeOverlay()" aria-label="Cerrar">${ico('close')}</button></div>
     <div class="sheet-list">
-      <p class="hint">${escapeHtml(c.advertiser)} paga para que su ${c.planId ? 'plan' : 'anuncio'} salga en la agenda de gente como tú:</p>
+      <p class="hint">${escapeHtml(c.advertiser)} paga para que su ${c.planId ? 'plan' : 'anuncio'} salga en ${AD_SURFACE_LABEL[surf] || 'tu agenda'}. Te sale por esto:</p>
       <ul class="ad-why">${why.map(w => `<li>${ico('check')}<span>${escapeHtml(w)}</span></li>`).join('')}</ul>
-      <p class="hint">No usamos lo que haces fuera de la app, ni píxeles de seguimiento, ni lo que hablas en los chats. Como mucho, un anuncio en cada vista de tu agenda.</p>
+      <p class="hint">No usamos lo que haces fuera de la app, ni píxeles de seguimiento, ni lo que hablas en los chats. ${{ agenda: 'Como mucho, un anuncio en cada vista de tu agenda.', muro: 'En Publicaciones, como mucho uno cada 10 publicaciones.', busqueda: 'En la búsqueda, como mucho uno, y solo si tiene que ver con lo que buscas.' }[surf]}</p>
       <button class="sh-row" onclick="hideAd('${id}')">${ico('eye')}<span>No me interesa este anuncio</span>${ico('chevR')}</button>
       <button class="sh-row" onclick="hideAdvertiser('${c.advertiserId}')">${ico('close')}<span>No ver anuncios de ${escapeHtml(c.advertiser)}</span>${ico('chevR')}</button>
       <div class="opt-row" onclick="setAdPrefs({ interests: !adPrefs().interests });openAdWhy('${id}')"><span class="or-ic">${ico('heartO')}</span><span class="or-l">Usar mis temas para elegir anuncios<span class="or-s">Si lo quitas, solo cuentan tu ciudad y tus días libres</span></span><span class="switch ${pr.interests ? 'on' : ''}"><span class="knob"></span></span></div>
       <button class="sh-row danger" onclick="closeOverlay();openReport('${c.advertiserId}', null, ${c.planId ? `{ objectType:'plan', planId:'${c.planId}' }` : 'null'})">${ico('alert')}<span>Reportar el anuncio</span>${ico('chevR')}</button>
     </div></div>`);
 }
-function hideAd(id){ setAdPrefs({ hidden: adPrefs().hidden.concat(id) }); closeOverlay(); toast('No volverás a ver este anuncio'); if (/^#\/agenda/.test(location.hash)) drawAgenda(); }
-function hideAdvertiser(uid){ setAdPrefs({ hiddenAdvertisers: adPrefs().hiddenAdvertisers.concat(uid) }); closeOverlay(); toast('No verás más anuncios de esta cuenta'); if (/^#\/agenda/.test(location.hash)) drawAgenda(); }
+function adRefresh(){ if (/^#\/agenda/.test(location.hash)) drawAgenda(); else if (typeof recoRefresh === 'function') recoRefresh(); }
+function hideAd(id){ setAdPrefs({ hidden: adPrefs().hidden.concat(id) }); closeOverlay(); toast('No volverás a ver este anuncio'); adRefresh(); }
+function hideAdvertiser(uid){ setAdPrefs({ hiddenAdvertisers: adPrefs().hiddenAdvertisers.concat(uid) }); closeOverlay(); toast('No verás más anuncios de esta cuenta'); adRefresh(); }
 
 /* ---------- el anfitrión promociona su plan ---------- */
 const myCampaign = (planId) => AD_CAMPAIGNS.find(c => c.planId === planId && c.advertiserId === 'me' && c.status !== 'terminada');
@@ -6428,10 +6569,11 @@ const adReach = (budget) => { const imp = Math.round(budget / AD_CPM * 1000); re
 function promoBlock(p){
   if (!isHost(p) || isCancelled(p) || isPrivateCall(p)) return '';
   const c = myCampaign(p.id);
-  if (!c) return `<button class="sh-row" onclick="openPromote('${p.id}')">${ico('spark')}<span>Promocionar este plan<span class="or-s">Que salga en la agenda de quien tiene libre y le gusta el tema</span></span>${ico('chevR')}</button>`;
+  if (!c) return `<button class="sh-row" onclick="openPromote('${p.id}')">${ico('spark')}<span>Promocionar este plan<span class="or-s">Que salga en la agenda, en Publicaciones y en la búsqueda de quien le gusta el tema</span></span>${ico('chevR')}</button>`;
   const st = { en_revision: 'En revisión por el equipo', activa: 'Activa', pausada: 'Pausada' }[c.status] || c.status;
   return `<div class="promo-box"><div class="promo-h">${ico('spark')}<b>Promoción · ${st}</b></div>
     <div class="promo-k"><span><b>${(c.impressions || 0).toLocaleString('es-ES')}</b>veces vista</span><span><b>${c.clicks || 0}</b>toques</span><span><b>${money2(c.spent || 0)}</b>de ${money(c.budget)}</span></div>
+    ${c.impressions ? `<p class="hint">Dónde la han visto: ${(c.surfaces || ['agenda']).map(sf => `${{ agenda: 'Agenda', muro: 'Publicaciones', busqueda: 'Búsqueda' }[sf]} ${((c.bySurface || {})[sf] || 0).toLocaleString('es-ES')}`).join(' · ')}. Sin saber quién: solo los totales.</p>` : ''}
     <div class="pl-actions">${c.status === 'activa' ? `<button class="link-btn" onclick="setCampaign('${c.id}','pausada')">Pausar</button>` : (c.status === 'pausada' ? `<button class="link-btn" onclick="setCampaign('${c.id}','activa')">Reanudar</button>` : '')}
       <button class="link-btn" onclick="setCampaign('${c.id}','terminada')">Terminar (se devuelve lo no gastado)</button>${c.status === 'activa' ? `<button class="link-btn dim" onclick="demoAdTraffic('${c.id}')">Demo: pasa un día</button>` : ''}</div></div>`;
 }
@@ -6442,7 +6584,7 @@ function openPromote(id){
   showOverlay('ov-sheet', `<div class="sheet-bg" onclick="closeOverlay()"></div><div class="sheet" role="dialog" aria-label="Promocionar el plan">
     <div class="sheet-h"><span>Promocionar el plan</span><button class="sv-x" onclick="closeOverlay()" aria-label="Cerrar">${ico('close')}</button></div>
     <div class="sheet-list form">
-      <p class="hint">Sale en la agenda, con la etiqueta "Patrocinado", de quien tiene libre el día del plan y le interesa ${escapeHtml(cat ? cat.label : 'el tema')}, en Madrid. Nunca en notificaciones.</p>
+      <p class="hint">Sale con la etiqueta "Patrocinado" a quien le interesa ${escapeHtml(cat ? cat.label : 'el tema')} en Madrid: en su agenda si tiene libre el día del plan, en Publicaciones y en la búsqueda cuando busca algo relacionado. Nunca en notificaciones.</p>
       <div class="field"><label>Presupuesto</label><div class="iseg">${AD_BUDGETS.map(b => `<button class="${d.budget === b ? 'active' : ''}" onclick="state.promo.budget=${b};openPromote('${id}')"><span>${b} €</span></button>`).join('')}</div></div>
       <div class="field"><label>Durante</label><div class="iseg">${AD_DAYS.map(n => `<button class="${d.days === n ? 'active' : ''}" onclick="state.promo.days=${n};openPromote('${id}')"><span>${n} días</span></button>`).join('')}</div>
         <p class="hint">Termina antes si llega el día del plan o se acaba el presupuesto.</p></div>
@@ -6454,7 +6596,7 @@ function openPromote(id){
 function confirmPromote(id){
   const p = getPlan(id), d = state.promo; if (!p || !d) return;
   if (!PAYMENT_METHODS.length){ toast('Añade una tarjeta en Pagos para promocionar'); return; }
-  const c = { id: newId('ad'), planId: id, advertiserId: 'me', advertiser: ME.name, surfaces: ['agenda'], budget: d.budget, days: d.days, bid: 1,
+  const c = { id: newId('ad'), planId: id, advertiserId: 'me', advertiser: ME.name, surfaces: ['agenda', 'muro', 'busqueda'], budget: d.budget, days: d.days, bid: 1,
     status: 'en_revision', createdAt: Date.now(), endsAt: Math.min(new Date(p.when).getTime(), Date.now() + d.days * 86400000), impressions: 0, clicks: 0, spent: 0 };
   AD_CAMPAIGNS.push(c); state.promo = null; saveState(); closeOverlay(); toast('Pagado · el equipo lo revisa antes de que salga'); renderDetail(id);
   setTimeout(() => { if (c.status === 'en_revision'){ c.status = 'activa'; notify('pago', `Tu promoción de ${p.title} ya está activa.`, { planId: id }); saveState(); if (location.hash === '#/plan/' + id) renderDetail(id); } }, 3000);
@@ -6470,6 +6612,8 @@ function setCampaign(cid, status){
 function demoAdTraffic(cid){
   const c = AD_CAMPAIGNS.find(x => x.id === cid); if (!c) return;
   const day = Math.round(adReach(c.budget).imp / c.days);
+  const sf = c.surfaces || ['agenda'], share = { agenda: 0.4, muro: 0.45, busqueda: 0.15 }, tot = sf.reduce((t, x) => t + (share[x] || 0), 0) || 1;
+  c.bySurface = Object.assign({}, c.bySurface); sf.forEach(x => { c.bySurface[x] = (c.bySurface[x] || 0) + Math.round(day * (share[x] || 0) / tot); });
   c.impressions = (c.impressions || 0) + day; c.clicks = (c.clicks || 0) + Math.round(day * 0.03); c.spent = Math.min(c.budget, (c.spent || 0) + day * AD_CPM / 1000);
   saveState(); renderDetail(c.planId);
 }
@@ -6656,6 +6800,268 @@ function exclusiveSold(p){ if (isExclusive(p)) p.exclusive.sold = (p.exclusive.s
 
 
 /* =========================================================================
+   Recomendación por intereses y anuncios en Descubrir, sin píxeles (issue #28).
+   Fase 1 (piloto): reglas y puntos a mano, con lo que pasa dentro de la app.
+   - Disponibles y Vividas se ordenan por lo que te interesa: los temas que elegiste,
+     los planes a los que fuiste, lo que guardas, buscas y miras, a quién sigues y
+     quién va. Cuentan también la fecha y la frescura; lo que pediste no ver, resta.
+   - Cada plan dice "Por qué ves este plan" y se puede quitar ("No me interesa") o
+     pedir menos de su tema. Todo se revisa en Ajustes ▸ Tus intereses.
+   - Si te opones a las recomendaciones (Tus datos), el orden es por fecha y no se
+     guarda nada para recomendarte.
+   - Anuncios: en Vividas, como mucho uno de cada dos huecos de plan inyectado; en la
+     búsqueda, uno arriba de los planes y solo si tiene que ver con lo que buscas.
+   En la app real: docs/recomendacion-y-anuncios.md.
+   ========================================================================= */
+const RECO_LOG_MAX = 200;   // eventos guardados en el móvil (en el servidor, 90 días)
+const RECO_DAYS = 30;       // las vistas cuentan durante 30 días
+const recoOn = () => typeof consentValue !== 'function' || consentValue('personalizacion');
+const recoPrefs = () => Object.assign({ hiddenPlans: [], lessCats: [], hiddenPosts: [] }, ME.reco || {});
+function setRecoPrefs(patch){ ME.reco = Object.assign(recoPrefs(), patch); saveState(); }
+const catLabel = (id) => (getCategory(id) || {}).label || 'este tema';
+
+// Registro de eventos propio: lo apunta la app, no un píxel. Solo tipo, plan o tema y hora.
+function recoEvent(type, data){
+  if (!recoOn()) return;   // si te opones, no se guarda nada para recomendarte
+  ME.recoLog = (ME.recoLog || []).concat([Object.assign({ type, at: Date.now() }, data || {})]).slice(-RECO_LOG_MAX);
+}
+function recoView(planId){ const p = getPlan(planId); if (p && !isHost(p)){ recoEvent('vista', { planId, cat: p.category }); saveState(); } }
+
+// Señales de una persona (todas de dentro de la app y visibles en Tus intereses).
+function recoSignals(){
+  const pr = recoPrefs(), since = Date.now() - RECO_DAYS * 86400000;
+  const chosen = new Set(ME.interests || []), went = new Set();
+  (ME.attendedPlanIds || []).forEach(id => { const p = getPlan(id); if (p) went.add(p.category); });
+  const views = {}, saved = {};
+  (ME.recoLog || []).filter(e => e.type === 'vista' && e.at >= since && e.cat).forEach(e => { views[e.cat] = (views[e.cat] || 0) + 1; });
+  POSTS.filter(po => po.savedByMe && po.planId).forEach(po => { const p = getPlan(po.planId); if (p) saved[p.category] = (saved[p.category] || 0) + 1; });
+  const searches = (ME.recentSearches || []).slice(0, 5).map(q => norm(q).replace(/^[#@]/, '').trim()).filter(q => q.length >= 3);
+  return { chosen, went, views, saved, searches, less: new Set(pr.lessCats) };
+}
+const hostUser = (p) => USERS.find(u => u.id === p.hostId) || USERS.find(u => u.name === (p.host || {}).name);
+// Personas a las que sigues que han dicho que van (solo las que se dejan ver).
+function friendsGoing(p){
+  return (PLAN_PRESENCE[p.id] || []).filter(e => follows('me', e.userId) && !(ME.blocked || []).includes(e.userId)
+    && (e.vis === 'todos' || (e.vis === 'amigos' && areFriends('me', e.userId)))).map(e => getUser(e.userId)).filter(Boolean);
+}
+const nameList = (l) => l.length === 1 ? l[0] : l.slice(0, -1).join(', ') + ' y ' + l[l.length - 1];
+
+// Puntos de un plan y sus motivos, de más a menos peso.
+function planScore(p, s){
+  const hours = (new Date(p.when) - Date.now()) / 3600000;
+  if (!recoOn()) return { score: (p.featured ? 1000 : 0) - hours, why: [p.featured ? 'Destacado por el equipo de Plannet' : 'Ordenado por fecha: tienes desactivadas las recomendaciones según tu actividad'] };
+  s = s || recoSignals();
+  const r = [], add = (pts, text) => r.push({ pts, text }), lab = catLabel(p.category);
+  if (p.featured) add(100, 'Destacado por el equipo de Plannet');
+  if (s.went.has(p.category)) add(4, `Has ido a planes de ${lab}`);
+  else if (s.chosen.has(p.category)) add(3, `Elegiste ${lab} entre tus temas`);
+  if (s.saved[p.category]) add(2, `Guardas publicaciones de planes de ${lab}`);
+  if ((s.views[p.category] || 0) >= 2) add(1.5, `Has mirado varios planes de ${lab}`);
+  const q = s.searches.find(x => [p.title, p.summary, lab, (getPlace(p.placeId) || {}).name].some(f => norm(f).includes(x)));
+  if (q) add(3, `Buscaste «${q}»`);
+  const fr = friendsGoing(p).map(u => u.name);
+  if (fr.length) add(2 * Math.min(2, fr.length), `Va ${nameList(fr.slice(0, 2))}${fr.length > 2 ? ' y más' : ''}, a quien sigues`);
+  const hu = hostUser(p);
+  if (hu && hu.id !== 'me' && follows('me', hu.id)) add(2, `Sigues a ${hu.name}`);
+  if (hours <= 48) add(2, 'Es en los próximos dos días');
+  else if (hours <= 168) add(1, 'Es esta semana');
+  else if (hours > 336) add(-1, '');
+  if ((p.host || {}).reliability >= 97) add(0.5, `Anfitrión con un ${p.host.reliability} % de fiabilidad`);
+  if (isFull(p)) add(-1, '');
+  if (s.less.has(p.category)) add(-6, `Pediste ver menos planes de ${lab}`);
+  // Arranque en frío o plan sin señales: lo que está eligiendo la gente.
+  add(Math.min(1, (p.joined || 0) / Math.max(1, p.groupMax || 1)), (p.joined || 0) > 0 && p.joinType !== 'libre' ? `Lo están eligiendo: ${p.joined} ${p.joined === 1 ? 'persona apuntada' : 'personas apuntadas'}` : '');
+  const why = r.filter(x => x.text && (x.pts > 0.5 || x.pts < 0)).sort((a, b) => Math.abs(b.pts) - Math.abs(a.pts)).map(x => x.text).filter(Boolean);
+  return { score: r.reduce((t, x) => t + x.pts, 0), why: why.length ? why : ['Es un plan público de Descubrir'] };
+}
+// Ordena una lista de planes. Para que no salga todo del mismo tema, no más de 2 seguidos.
+function rankPlans(plans){
+  const s = recoOn() ? recoSignals() : null;
+  const sorted = plans.map(p => ({ p, sc: planScore(p, s).score })).sort((a, b) => b.sc - a.sc).map(x => x.p);
+  if (!s) return sorted;
+  const out = [], rest = sorted.slice();
+  while (rest.length){
+    const n = out.length, run = n >= 2 && out[n - 1].category === out[n - 2].category ? out[n - 1].category : null;
+    const i = run ? rest.findIndex(p => p.category !== run && !p.featured) : -1;
+    out.push(rest.splice(i >= 0 ? i : 0, 1)[0]);
+  }
+  return out;
+}
+// Planes que se pueden enseñar fuera de los filtros (muro, búsqueda).
+const discoverable = (p) => !isCancelled(p) && !p.removed && !p.held && canSeeOnline(p) && new Date(p.when) > Date.now() && !recoPrefs().hiddenPlans.includes(p.id);
+
+/* ---------- Vividas ---------- */
+function postScore(po, s){
+  const fresh = -(po.ago || 0) / 24;   // un punto menos por día
+  if (!recoOn()) return { score: fresh, why: ['Ordenado por fecha: tienes desactivadas las recomendaciones según tu actividad'] };
+  s = s || recoSignals();
+  const r = [], add = (pts, text) => r.push({ pts, text }), u = getUser(po.authorId) || { name: '' }, p = po.planId && getPlan(po.planId);
+  if (po.authorId !== 'me' && follows('me', po.authorId)) add(2, `Sigues a ${u.name}`);
+  if (p && state.attended.has(p.id)) add(1.5, 'Es de un plan al que fuiste');
+  else if (p && (s.went.has(p.category) || s.chosen.has(p.category))) add(1.5, `Es de un plan de ${catLabel(p.category)}, un tema que te interesa`);
+  if (p && s.less.has(p.category)) add(-4, `Pediste ver menos planes de ${catLabel(p.category)}`);
+  add(Math.log10(1 + (po.likes || 0)) * 0.5, (po.likes || 0) >= 100 ? 'Está gustando mucho' : '');
+  if ((po.ago || 0) < 24) add(0.5, 'Es de hoy');
+  const why = r.filter(x => x.text).sort((a, b) => Math.abs(b.pts) - Math.abs(a.pts)).map(x => x.text);
+  return { score: fresh + r.reduce((t, x) => t + x.pts, 0), why: why.length ? why : ['Es una publicación reciente y pública'] };
+}
+function rankPosts(posts){
+  if (!recoOn()) return posts.slice().sort((a, b) => (a.ago || 0) - (b.ago || 0));
+  const s = recoSignals();
+  return posts.map(po => ({ po, sc: postScore(po, s).score })).sort((a, b) => b.sc - a.sc).map(x => x.po);
+}
+function openPostWhy(id){
+  const po = POSTS.find(p => p.id === id); if (!po) return;
+  const why = postScore(po).why, p = po.planId && getPlan(po.planId);
+  showOverlay('ov-sheet', `<div class="sheet-bg" onclick="closeOverlay()"></div><div class="sheet" role="dialog" aria-label="Por qué ves esta publicación">
+    <div class="sheet-h"><span>Por qué ves esto</span><button class="sv-x" onclick="closeOverlay()" aria-label="Cerrar">${ico('close')}</button></div>
+    <div class="sheet-list"><ul class="ad-why">${why.slice(0, 3).map(w => `<li>${ico('check')}<span>${escapeHtml(w)}</span></li>`).join('')}</ul>
+      <p class="hint">Solo usamos lo que haces dentro de Plannet. Nada de lo que haces en otras webs o apps, ni lo que hablas en los chats.</p>
+      <button class="sh-row" onclick="hidePost('${id}')">${ico('eye')}<span>No me interesa</span>${ico('chevR')}</button>
+      ${p ? `<button class="sh-row" onclick="closeOverlay();toggleLessCat('${p.category}')">${ico('close')}<span>Ver menos planes de ${escapeHtml(catLabel(p.category))}</span>${ico('chevR')}</button>` : ''}
+      <button class="sh-row" onclick="closeOverlay();go('intereses')">${ico('sliders')}<span>Tus intereses</span>${ico('chevR')}</button></div></div>`);
+}
+function hidePost(id){
+  const po = POSTS.find(p => p.id === id), p = po && po.planId && getPlan(po.planId);
+  setRecoPrefs({ hiddenPosts: recoPrefs().hiddenPosts.concat(id) });
+  recoEvent('no_interesa', { postId: id, cat: p ? p.category : null }); saveState();
+  closeOverlay(); toast('No volverás a ver esta publicación'); recoRefresh();
+}
+
+/* ---------- en la ficha del plan ---------- */
+function recoBlock(p){
+  if (isCancelled(p) || isHost(p) || (typeof planAgendaKind === 'function' && planAgendaKind(p))) return '';
+  const pr = recoPrefs(), lab = catLabel(p.category), less = pr.lessCats.includes(p.category), hidden = pr.hiddenPlans.includes(p.id);
+  return `<div class="block reco" id="reco"><h4>Por qué ves este plan</h4>
+    <ul class="ad-why">${planScore(p).why.slice(0, 3).map(w => `<li>${ico('check')}<span>${escapeHtml(w)}</span></li>`).join('')}</ul>
+    <div class="pl-actions"><button class="link-btn" onclick="notInterestedPlan('${p.id}')">${hidden ? 'Volver a enseñármelo' : 'No me interesa este plan'}</button>
+      <button class="link-btn" onclick="toggleLessCat('${p.category}','${p.id}')">${less ? `Ver otra vez planes de ${escapeHtml(lab)}` : `Ver menos planes de ${escapeHtml(lab)}`}</button>
+      <button class="link-btn dim" onclick="go('intereses')">Tus intereses</button></div></div>`;
+}
+function notInterestedPlan(id){
+  const pr = recoPrefs(), on = !pr.hiddenPlans.includes(id), p = getPlan(id);
+  setRecoPrefs({ hiddenPlans: on ? pr.hiddenPlans.concat(id) : pr.hiddenPlans.filter(x => x !== id) });
+  if (on){ recoEvent('no_interesa', { planId: id, cat: p ? p.category : null }); saveState(); }
+  toast(on ? 'No volverá a salir en Descubrir. Puedes deshacerlo en Tus intereses' : 'Vuelve a salir en Descubrir');
+  if (location.hash === '#/plan/' + id) renderDetail(id); else recoRefresh();
+}
+function toggleLessCat(cat, planId){
+  const pr = recoPrefs(), on = !pr.lessCats.includes(cat);
+  setRecoPrefs({ lessCats: on ? pr.lessCats.concat(cat) : pr.lessCats.filter(x => x !== cat) });
+  toast(on ? `Verás menos planes de ${catLabel(cat)}` : `Vuelves a ver planes de ${catLabel(cat)} como antes`);
+  if (planId && location.hash === '#/plan/' + planId) renderDetail(planId); else recoRefresh();
+}
+function recoRefresh(){
+  const h = location.hash || '';
+  if (h === '#/intereses') renderInterests();
+  else if (h.startsWith('#/buscar')) renderSearchResults();
+  else if (!h || h === '#' || h.startsWith('#/feed')) renderContent();
+}
+
+/* ---------- Ajustes ▸ Tus intereses (con los parámetros del sistema, DSA art. 27) ---------- */
+function renderInterests(){
+  const s = recoSignals(), pr = recoPrefs(), on = recoOn(), view = document.getElementById('view-page');
+  const chip = (c) => `<button class="tag-chip ${s.chosen.has(c.id) ? 'active' : ''}" aria-pressed="${s.chosen.has(c.id)}" onclick="toggleMyInterest('${c.id}')">${ico(ICON_FOR_CAT[c.id] || 'hash')} ${escapeHtml(c.label)}</button>`;
+  const went = [...s.went].map(catLabel), hidden = pr.hiddenPlans.map(getPlan).filter(Boolean), nLog = (ME.recoLog || []).length;
+  view.innerHTML = pageHead('Tus intereses') + `<div class="page-body">
+    <div class="set-group"><div class="set-title">Recomendaciones</div>
+      <div class="toggle-row set" onclick="toggleRecoConsent()"><span class="tg-ic">${ico('spark')}</span>
+        <span class="tg-info"><span class="tg-n">Recomendaciones según tu actividad</span><span class="tg-s">${on ? 'Descubrir se ordena por lo que te interesa' : 'Desactivadas: Planes y Publicaciones se ordenan por fecha'}</span></span>
+        <span class="switch ${on ? 'on' : ''}"><span class="knob"></span></span></div></div>
+    <div class="set-group"><div class="set-title">Tus temas</div>
+      <div class="set-box"><p class="hint">Los que elegiste al registrarte. Toca para añadir o quitar.</p><div class="tag-chips">${activeCategories().map(chip).join('')}</div>
+        ${went.length ? `<p class="hint">Por los planes a los que has ido también cuentan: ${escapeHtml(nameList(went))}.</p>` : ''}</div></div>
+    ${pr.lessCats.length ? `<div class="set-group"><div class="set-title">Ves menos de</div>${pr.lessCats.map(c => `<div class="set-row static"><span class="sr-ic">${ico(ICON_FOR_CAT[c] || 'hash')}</span><span class="sr-l">${escapeHtml(catLabel(c))}</span><button class="link-btn" onclick="toggleLessCat('${c}')">Quitar</button></div>`).join('')}</div>` : ''}
+    ${hidden.length ? `<div class="set-group"><div class="set-title">Planes que no te interesan</div>${hidden.map(p => `<div class="set-row static"><span class="sr-ic">${ico('eye')}</span><span class="sr-l">${escapeHtml(p.title)}</span><button class="link-btn" onclick="notInterestedPlan('${p.id}')">Volver a enseñar</button></div>`).join('')}</div>` : ''}
+    <div class="set-group"><div class="set-title">Qué tenemos en cuenta</div>
+      <div class="set-box"><ul class="ad-why">
+        <li>${ico('check')}<span>Los temas que eliges y los de los planes a los que vas</span></li>
+        <li>${ico('check')}<span>Lo que guardas, buscas y miras en Plannet (los últimos ${RECO_DAYS} días)</span></li>
+        <li>${ico('check')}<span>A quién sigues y quién de ellos va a un plan, si se deja ver</span></li>
+        <li>${ico('check')}<span>La fecha, lo reciente que es y la fiabilidad del anfitrión</span></li>
+        <li>${ico('check')}<span>Lo que pides no ver, que resta</span></li></ul>
+        <p class="hint">Nunca: lo que haces en otras webs o apps, píxeles de seguimiento, el contenido de tus chats, tu lista de contactos ni datos de salud, religión, orientación o política. Los anuncios llevan siempre "Patrocinado" y se eligen aparte (Por qué lo ves, en cada anuncio).</p></div></div>
+    <div class="set-group"><div class="set-title">Tu historial</div>
+      <div class="set-box"><p class="hint">${nLog ? `${nLog} ${nLog === 1 ? 'acción guardada' : 'acciones guardadas'} para recomendarte (vistas de planes y lo que no te interesa).` : 'No hay acciones guardadas para recomendarte.'}</p>
+        ${nLog ? `<button class="btn-ghost" onclick="clearRecoLog()">${ico('close')} Borrar mi historial de recomendación</button>` : ''}</div></div>
+  </div>`;
+}
+function toggleMyInterest(id){ const l = ME.interests = (ME.interests || []).slice(); const i = l.indexOf(id); if (i >= 0) l.splice(i, 1); else l.push(id); ME.interests = l; saveState(); renderInterests(); }
+function toggleRecoConsent(){
+  toggleConsent('personalizacion');   // queda en el registro de consentimientos (confianza.js)
+  if (!recoOn()) ME.recoLog = [];      // oponerse borra lo guardado para recomendar
+  saveState(); renderInterests();
+}
+function clearRecoLog(){ ME.recoLog = []; saveState(); toast('Historial de recomendación borrado'); renderInterests(); }
+
+/* ---------- anuncios en Descubrir (Vividas y búsqueda) ---------- */
+const AD_SURFACE_LABEL = { agenda: 'tu agenda', muro: 'Publicaciones', busqueda: 'la búsqueda' };
+// Cuenta una impresión una vez por vista (volver a pintar la misma pantalla no suma).
+function countAdView(c, viewKey, surface, why){
+  state.adWhy = Object.assign({}, state.adWhy, { [c.id]: why });
+  state.adSurface = Object.assign({}, state.adSurface, { [c.id]: surface });
+  state.adCounted = state.adCounted || {};
+  if (state.adCounted[viewKey]) return;
+  state.adCounted[viewKey] = true;
+  const pr = adPrefs(), k = c.id + ':' + dayKey(Date.now());
+  pr.seen[k] = (pr.seen[k] || 0) + 1; ME.adPrefs = pr;
+  c.impressions = (c.impressions || 0) + 1; c.spent = Math.min(c.budget, (c.spent || 0) + AD_CPM / 1000);
+  c.bySurface = Object.assign({}, c.bySurface, { [surface]: ((c.bySurface || {})[surface] || 0) + 1 });
+}
+// Elige un anuncio para una superficie. cats: los temas del contexto (lo que se ve o se busca).
+function pickFeedAd(surface, cats, opts){
+  opts = opts || {};
+  const pr = adPrefs(), topics = myTopics(), today = dayKey(Date.now()), q = opts.q ? norm(opts.q).replace(/^[#@]/, '').trim() : '';
+  let best = null;
+  AD_CAMPAIGNS.filter(c => (c.surfaces || []).includes(surface) && adLive(c) && !(opts.used && opts.used.has(c.planId || c.id))
+    && ((pr.seen[c.id + ':' + today] || 0) < AD_MAX_DAY || (state.adCounted || {})[opts.viewKey && opts.viewKey(c)])).forEach(c => {
+    const p = adPlan(c), cc = p ? [p.category] : (c.categories || []), why = [];
+    let pts = 0;
+    if (q){
+      const kw = (c.keywords || []).concat(p ? [p.title, catLabel(p.category)] : cc.map(catLabel)).map(norm);
+      if (kw.some(k => k.includes(q) || (q.length >= 4 && q.includes(k))) || (cats || []).some(x => cc.includes(x))){ pts += 3; why.push(`Buscaste «${opts.q.trim()}»`); }
+    } else if ((cats || []).some(x => cc.includes(x))){ pts += 2; why.push('Va con lo que estabas viendo'); }
+    if (pr.interests && cc.some(x => topics.has(x))){ pts += 1; why.push(`Te interesan los planes de ${catLabel(cc.find(x => topics.has(x)))}`); }
+    if (surface === 'busqueda' && !q) return;
+    if (surface === 'busqueda' && !why.some(w => w.startsWith('Buscaste'))) return;   // en la búsqueda, solo si tiene que ver
+    why.push('Es en Madrid, tu ciudad');
+    const score = pts * 2 + (c.bid || 1);
+    if (!best || score > best.score) best = { ad: c, why, score };
+  });
+  return best;
+}
+const sponsoredBar = (c) => `<div class="sp-bar"><em>Patrocinado</em><span>${escapeHtml(c.advertiser)}</span><button class="link-btn" onclick="openAdWhy('${c.id}')">Por qué lo ves</button></div>`;
+// Hueco del muro con un anuncio: el plan promocionado como los inyectados, o la campaña de marca.
+function sponsoredInject(pick, slot){
+  const c = pick.ad, p = adPlan(c);
+  countAdView(c, c.id + ':muro:' + slot, 'muro', pick.why);
+  if (p){
+    const place = getPlace(p.placeId), seats = p.joinType === 'libre' ? 'Plan libre' : `Quedan ${Math.max(0, p.groupMax - p.joined)} plazas`;
+    return `<div class="inject-wrap">${sponsoredBar(c)}<button class="inject sp ${p.gradient}" onclick="clickAd('${c.id}')">
+      ${coverImg(planCover(p), 700)}<span class="inject-scrim"></span>
+      <span class="inject-info"><span class="inject-t">${escapeHtml(p.title)}</span>
+        <span class="inject-m"><span>${ico('clock')} ${fmtCountdown(p.when)}</span><span>${ico('pin')} ${escapeHtml(isOnline(p) ? 'Videollamada' : (p.secret ? 'Zona aprox.' : (place ? place.name : 'Madrid')))}</span><span>${freeIcon(p)} ${p.paid ? p.price + ' €' : 'Gratis'}</span><span>${ico('users')} ${seats}</span></span>
+        <span class="inject-cta">Ver plan ${ico('chevR')}</span></span></button></div>`;
+  }
+  return `<div class="inject-wrap">${sponsoredBar(c)}<button class="inject sp g-dark" onclick="clickAd('${c.id}')">
+    ${coverImg(c.photo, 700)}<span class="inject-scrim"></span>
+    <span class="inject-info"><span class="inject-t">${escapeHtml(c.title)}</span><span class="inject-m"><span>${escapeHtml(c.text)}</span></span>
+      <span class="inject-cta">${escapeHtml(c.cta || 'Ver')} ${ico('chevR')}</span></span></button></div>`;
+}
+// Resultado patrocinado de la búsqueda (como mucho uno, encima de los planes).
+function searchAdRow(q, plans){
+  const cats = [...new Set(plans.map(p => p.category))];
+  const pick = pickFeedAd('busqueda', cats, { q, viewKey: (c) => c.id + ':busqueda:' + norm(q) });
+  if (!pick) return null;
+  const c = pick.ad, p = adPlan(c);
+  countAdView(c, c.id + ':busqueda:' + norm(q), 'busqueda', pick.why);
+  const pl = p && getPlace(p.placeId), sub = p ? `${fmtWhen(new Date(p.when))} · ${isOnline(p) ? 'Videollamada' : (p.secret ? 'Zona aproximada' : (pl ? pl.name : 'Madrid'))}${p.paid ? ' · ' + p.price + ' €' : ' · Gratis'}` : c.text;
+  return { planId: p ? p.id : null, html: `<div class="sr-ad">${sponsoredBar(c)}<button class="conv" onclick="saveRecentSearch(state.search.q);clickAd('${c.id}')"><span class="conv-av plan ${p ? p.gradient : 'g-dark'}">${coverImg(p ? planCover(p) : c.photo, 120)}</span>
+    <span class="conv-main"><b>${escapeHtml(p ? p.title : c.title)}</b><span>${escapeHtml(sub)}</span></span></button></div>` };
+}
+
+
+/* =========================================================================
    Prototipo visual — Plannet (plan + net), la app de planes. Modo oscuro tipo Instagram, sin emojis.
    Vistas: feed, mapa, grupos, perfil, detalle + creación (plan/post/grupo),
    solicitudes, ajustes. Datos mock en data.js.
@@ -6711,7 +7117,7 @@ const SVG = {
   image:'<svg viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M5 18.5l5-5 4 4 2.5-2.5 3 3"/></svg>',
   video:'<svg viewBox="0 0 24 24"><rect x="3" y="6.5" width="13" height="11" rx="2.5"/><path d="M16 10.5l5-2.8v8.6l-5-2.8z"/></svg>',
   stack:'<svg viewBox="0 0 24 24"><rect x="8" y="4" width="12" height="12" rx="2.5"/><path d="M4 8v9.5A2.5 2.5 0 0 0 6.5 20H16"/></svg>',
-  gear:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3.5v2.2M12 18.3v2.2M4.7 7.5l1.9 1.1M17.4 15.4l1.9 1.1M19.3 7.5l-1.9 1.1M6.6 15.4l-1.9 1.1"/></svg>',
+  gear:'<svg viewBox="0 0 24 24"><path d="M18.41 10.43 L20.87 10.48 L20.87 13.52 L18.41 13.57 L17.64 15.42 L19.35 17.20 L17.20 19.35 L15.42 17.64 L13.57 18.41 L13.52 20.87 L10.48 20.87 L10.43 18.41 L8.58 17.64 L6.80 19.35 L4.65 17.20 L6.36 15.42 L5.59 13.57 L3.13 13.52 L3.13 10.48 L5.59 10.43 L6.36 8.58 L4.65 6.80 L6.80 4.65 L8.58 6.36 L10.43 5.59 L10.48 3.13 L13.52 3.13 L13.57 5.59 L15.42 6.36 L17.20 4.65 L19.35 6.80 L17.64 8.58Z"/><circle cx="12" cy="12" r="2.8"/></svg>',
   briefcase:'<svg viewBox="0 0 24 24"><rect x="3.5" y="7.5" width="17" height="11" rx="2"/><path d="M8.5 7.5V6a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v1.5M3.5 12h17"/></svg>',
   close:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>',
   bell:'<svg viewBox="0 0 24 24"><path d="M6.5 10a5.5 5.5 0 0 1 11 0c0 4 1.5 5.5 1.5 5.5H5s1.5-1.5 1.5-5.5z"/><path d="M10 18.5a2 2 0 0 0 4 0"/></svg>',
@@ -6770,6 +7176,8 @@ function fmtWhen(date){
 }
 function sizeBucket(p){ if (p.groupMax<=8) return 'intimo'; if (p.groupMax<=20) return 'mediano'; return 'grande'; }
 function sizeLabel(p){ return {intimo:'Íntimo',mediano:'Mediano',grande:'Grande'}[sizeBucket(p)]; }
+const endDot = (t) => /\.$/.test(t) ? t : t + '.';   // "Marco T." no lleva otro punto
+const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 function initials(name){ return name.split(' ').slice(0,2).map(w=>w[0]).join('').toUpperCase(); }
 function rating(n){ return `<span class="rate">${ico('star')} ${n}</span>`; }
 function freeIcon(p){ return p.secret ? ico('lock') : (p.paid ? ico('euro') : ico('ticket')); }
@@ -6847,14 +7255,15 @@ const STORE_KEY = 'planes-proto-v6';
 // Cada cuenta guarda lo suyo por separado (la de demostración es Marina).
 function storeKey(){ return STORE_KEY + ':' + ((typeof sessionId === 'function' && sessionId()) || 'demo'); }
 function saveState(){
+  if (state.guest) return;   // mirando sin cuenta: no se guarda nada
   try {
     localStorage.setItem(storeKey(), JSON.stringify({
       plans: PLANS.map(p => ({ ...p, when: p.when instanceof Date ? p.when.toISOString() : p.when })),
       posts: POSTS, groups: GROUPS, requests: REQUESTS, stories: STORIES, ratings: RATINGS, follows: FOLLOWS, conversations: CONVERSATIONS, reports: REPORTS, followRequests: FOLLOW_REQUESTS,
       me: { profilePublic: ME.profilePublic, presencePublic: ME.presencePublic, attendedPlanIds: ME.attendedPlanIds,
             name: ME.name, handle: ME.handle, initials: ME.initials, bio: ME.bio, business: ME.business, ratings: ME.ratings, dmMode: ME.dmMode, blocked: ME.blocked, verified: ME.verified, profiles: ME.profiles,
-            city: ME.city, languages: ME.languages, stats: ME.stats, notifPrefs: ME.notifPrefs, mentions: ME.mentions, mentionPolicy: ME.mentionPolicy, recentSearches: ME.recentSearches, interests: ME.interests, radiusKm: ME.radiusKm, locationAllowed: ME.locationAllowed, rejectedFrom: ME.rejectedFrom,
-            trustedContacts: ME.trustedContacts, shareTrips: ME.shareTrips, safeCheck: ME.safeCheck, consents: ME.consents, consentLog: ME.consentLog, payouts: ME.payouts, planPresence: ME.planPresence, pinged: ME.pinged, calToken: ME.calToken, seenUpdates: ME.seenUpdates, remindersSent: ME.remindersSent, reminderPrefs: ME.reminderPrefs, adPrefs: ME.adPrefs, salesAlerts: ME.salesAlerts, salesSent: ME.salesSent },
+            city: ME.city, languages: ME.languages, stats: ME.stats, notifPrefs: ME.notifPrefs, mentions: ME.mentions, mentionPolicy: ME.mentionPolicy, recentSearches: ME.recentSearches, interests: ME.interests, radiusKm: ME.radiusKm, locationAllowed: ME.locationAllowed, rejectedFrom: ME.rejectedFrom, suggestHidden: ME.suggestHidden,
+            trustedContacts: ME.trustedContacts, shareTrips: ME.shareTrips, safeCheck: ME.safeCheck, consents: ME.consents, consentLog: ME.consentLog, payouts: ME.payouts, planPresence: ME.planPresence, pinged: ME.pinged, calToken: ME.calToken, seenUpdates: ME.seenUpdates, remindersSent: ME.remindersSent, reminderPrefs: ME.reminderPrefs, adPrefs: ME.adPrefs, reco: ME.reco, recoLog: ME.recoLog, salesAlerts: ME.salesAlerts, salesSent: ME.salesSent },
       modActions: MOD_ACTIONS, adCampaigns: AD_CAMPAIGNS, userMod: USER_MOD, safety: SAFETY_EVENTS, payments: PAYMENTS, paymentMethods: PAYMENT_METHODS, ideas: IDEAS,
       extraProfiles: USERS.filter(u => u.managedBy === 'me'),
       sets: { joined: [...state.joined], attended: [...state.attended], requested: [...state.requested], reconfirmed: [...state.reconfirmed] },
@@ -6920,28 +7329,38 @@ function filteredPlans(){
     if (isCancelled(p)) return false;
     if (p.removed || p.held) return false;   // retirado o en revisión (el anfitrión lo ve en su ficha)
     if (!canSeeOnline(p)) return false;      // videollamada privada: solo para quien está dentro
+    if (recoPrefs().hiddenPlans.includes(p.id)) return false;   // "No me interesa" (recomendacion.js)
     if (state.mode === 'online' && !isOnline(p)) return false;
     if (state.mode === 'presencial' && isOnline(p)) return false;
     return true;
   });
 }
+// Cuándo, en corto, para las tarjetas: "Ahora", "Hoy 22:00", "Mañana 20:30", "sáb 21:30" o "13 dic 20:00".
+function tileWhen(p){
+  const d = new Date(p.when), now = new Date(), start = d.getTime(), end = start + (p.durationMin || 180) * 60000;
+  if (Date.now() >= start && Date.now() <= end) return 'Ahora';
+  const tom = new Date(now); tom.setDate(now.getDate() + 1);
+  const dias = ['dom','lun','mar','mié','jue','vie','sáb'], meses = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+  const day = d.toDateString() === now.toDateString() ? 'Hoy' : d.toDateString() === tom.toDateString() ? 'Mañana'
+    : (start - Date.now() < 6 * 864e5 ? dias[d.getDay()] : `${d.getDate()} ${meses[d.getMonth()]}`);
+  return `${day} ${fmtHour(d)}`;
+}
 function gridCell(p){
-  const place = getPlace(p.placeId);
-  const loc = isOnline(p) ? 'Videollamada' : (p.secret ? 'Zona aprox.' : (place ? place.name : 'Madrid'));
   return `
   <button class="cell ${p.gradient}" onclick="go('plan/${p.id}')" aria-label="${escapeHtml(p.title)}">
     ${coverImg(planCover(p),500)}
     <span class="cell-scrim"></span>
-    <span class="cell-corner" title="${p.paid?'De pago':'Gratis'}">${freeIcon(p)}</span>${callLive(p) ? `<span class="cell-feat live">${ico('live')} En directo</span>` : (p.featured ? '<span class="cell-feat">Destacado</span>' : (isExclusive(p) ? `<span class="cell-feat">${ico('lock')} Solo en la app</span>` : (isOnline(p) ? `<span class="cell-feat">${ico('video')} Online</span>` : '')))}
+    ${callLive(p) ? `<span class="cell-feat live">${ico('live')} En directo</span>` : (p.featured ? '<span class="cell-feat">Destacado</span>' : (isExclusive(p) ? `<span class="cell-feat">${ico('lock')} Solo en la app</span>` : (isOnline(p) ? `<span class="cell-feat">${ico('video')} Online</span>` : '')))}
     <span class="cell-info">
       <span class="cell-title">${escapeHtml(p.title)}</span>
-      <span class="cell-meta">${escapeHtml(loc)} · ${ico('geo')} ${attendanceView(p).n}</span>
+      <span class="cell-when">${tileWhen(p)}</span>
+      <span class="cell-meta">${p.paid ? money(p.price) : 'Gratis'}${p.joined ? ` · ${p.joined} van` : ''}</span>
     </span>
   </button>`;
 }
 function renderFeed(){
   renderFilterState();
-  const plans = filteredPlans().sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));   // destacados por el equipo, primero
+  const plans = rankPlans(filteredPlans());   // destacados por el equipo primero y luego por intereses (recomendacion.js)
   const cont = document.getElementById('feed-list');
   cont.innerHTML = ideasStrip() + (plans.length ? `<div class="grid">${plans.map(gridCell).join('')}</div>`
     : emptyTab('grid','Sin planes con esos filtros','Prueba a ampliar el tamaño de grupo o el tema.'));
@@ -6949,10 +7368,15 @@ function renderFeed(){
 /* ======================= MURO (Vividas), STORIES Y DIRECTOS ======================= */
 function agoLabel(h){ if (h < 1) return 'ahora'; if (h < 24) return `hace ${Math.round(h)} h`; return `hace ${Math.round(h/24)} d`; }
 function minLabel(m){ return m < 1 ? 'ahora' : (m < 60 ? `hace ${m} min` : `hace ${Math.round(m/60)} h`); }
-function setContentTab(t){ stopMusic(); state.contentTab = t; renderContent(); scrollTop('feed'); }
+// Descubrir tiene dos pestañas: Planes y Publicaciones. Las stories y las menciones son pantallas
+// propias (#/stories, desde la fila de arriba de Publicaciones; #/menciones, desde Notificaciones).
+function setContentTab(t){
+  if (t === 'stories' || t === 'menciones') return go(t);
+  stopMusic(); state.contentTab = t; renderContent(); scrollTop('feed');
+}
 
-// Publicaciones del muro, de la más reciente a la más antigua.
-function wallPosts(){ return POSTS.filter(canSeePost).sort((a,b)=>(a.ago||0)-(b.ago||0)); }
+// Publicaciones del muro, de la más reciente a la más antigua (el orden final lo pone rankPosts).
+function wallPosts(){ const hid = recoPrefs().hiddenPosts; return POSTS.filter(po => canSeePost(po) && !hid.includes(po.id)).sort((a,b)=>(a.ago||0)-(b.ago||0)); }
 
 // Filtro por origen: experiencias de planes o momentos de la vida de cada uno.
 function byOrigin(posts, f){ return f === 'todo' ? posts : posts.filter(po => postOrigin(po) === f); }
@@ -6960,6 +7384,10 @@ function originFilter(posts, cur, call, vidaLabel){
   const opts = [['todo','Todo','layers'],['plan','Planes','ticket'],['vida',vidaLabel,'heartO']];
   return `<div class="iseg origin-seg" role="tablist">${opts.map(([v,l,n]) =>
     `<button class="${cur===v?'active':''}" role="tab" aria-selected="${cur===v}" onclick="${call(v)}">${ico(n)}<span>${l}</span><em>${byOrigin(posts, v).length}</em></button>`).join('')}</div>`;
+}
+function originChips(posts, cur, call, vidaLabel){
+  return `<div class="chip-filter" role="group" aria-label="Filtrar publicaciones">${[['todo','Todo'],['plan','De planes'],['vida',vidaLabel]].map(([v,l]) =>
+    `<button class="${cur===v?'active':''}" aria-pressed="${cur===v}" onclick="${call(v)}">${l} <em>${byOrigin(posts, v).length}</em></button>`).join('')}</div>`;
 }
 function setWallFilter(f){ stopMusic(); state.wallFilter = f; renderContent(); scrollTop('feed'); }
 
@@ -7037,11 +7465,16 @@ function postCard(po){
 }
 
 // Plan inyectado en el muro (regla de producto: 1 cada 5 publicaciones), de la
-// misma categoría que las publicaciones que se acaban de ver.
-function injectedPlan(seen, used){
+// misma categoría que las publicaciones que se acaban de ver. Uno de cada dos huecos
+// puede ser un plan patrocinado (recomendacion.js), nunca más densidad.
+function injectedPlan(seen, used, slot){
   let cat = null;
   for (let i = seen.length - 1; i >= 0; i--){ const p = seen[i].planId && getPlan(seen[i].planId); if (p){ cat = p.category; break; } }
-  const upcoming = PLANS.filter(p => p.when > new Date() && !used.has(p.id));
+  if (slot % 2 === 0){
+    const ad = pickFeedAd('muro', cat ? [cat] : [], { used, viewKey: (c) => c.id + ':muro:' + slot });
+    if (ad){ used.add(ad.ad.planId || ad.ad.id); return sponsoredInject(ad, slot); }
+  }
+  const upcoming = rankPlans(PLANS.filter(p => discoverable(p) && !used.has(p.id)));
   const pick = upcoming.find(p => p.category === cat) || upcoming[0];
   if (!pick) return '';
   used.add(pick.id);
@@ -7074,19 +7507,18 @@ function storiesStrip(){
     return `<button class="ss live" onclick="openLive('${l.id}')"><span class="ss-img">${coverImg(l.img,240)}<span class="ss-badge">En directo</span></span><span class="ss-n">${escapeHtml(u.name)}</span></button>`; }).join('');
   const st = storyGroups().map((g,i) => { const u = getUser(g.userId) || { name:'' }; const last = g.list[g.list.length-1];
     return `<button class="ss" onclick="openStory(${i})"><span class="ss-img">${coverImg(last.img,240)}</span><span class="ss-n">${escapeHtml(u.name)}</span></button>`; }).join('');
-  return `<section class="strip"><div class="strip-h">${ico('live')} Ahora mismo<button class="strip-all" onclick="setContentTab('stories')">Ver todo</button></div><div class="strip-row">${lives}${st}</div></section>`;
+  return `<section class="strip"><div class="strip-h">${ico('live')} Ahora mismo<button class="strip-all" onclick="go('stories')">Ver todo</button></div><div class="strip-row">${lives}${st}</div></section>`;
 }
 
 function renderWall(){
   const all = wallPosts();
-  const posts = byOrigin(all, state.wallFilter);
+  const posts = rankPosts(byOrigin(all, state.wallFilter));   // por intereses (recomendacion.js)
   const used = new Set();
-  let out = `<div class="wall-filter">${originFilter(all, state.wallFilter, v => `setWallFilter('${v}')`, 'Vida')}</div>`;
+  let out = storiesStrip() + suggestBlock(!posts.length) + `<div class="wall-filter">${originFilter(all, state.wallFilter, v => `setWallFilter('${v}')`, 'Vida')}</div>`;
   if (!posts.length) out += emptyTab('image', 'Nada por aquí todavía', 'Cuando la gente a la que sigues publique, lo verás aquí.');
   posts.forEach((po,i) => {
     out += postCard(po);
-    if (i === 1) out += storiesStrip();
-    if ((i + 1) % 5 === 0) out += injectedPlan(posts.slice(0, i + 1), used);
+    if ((i + 1) % 5 === 0) out += injectedPlan(posts.slice(0, i + 1), used, (i + 1) / 5);
   });
   return `<div class="wall">${out}</div>`;
 }
@@ -7106,6 +7538,8 @@ function renderStoriesTab(){
     <div class="st-grid"><button class="st-tile st-add" onclick="newStory()"><span class="st-plus">${ico('plus')}</span><span class="st-n">Tu story</span></button>${tiles}</div>
   </div>`;
 }
+function renderStoriesPage(){ document.getElementById('view-page').innerHTML = pageHead('Stories') + renderStoriesTab(); }
+function renderMentionsPage(){ document.getElementById('view-page').innerHTML = pageHead('Menciones') + renderMentionsTab(); updateMentionsDot(); }
 function newStory(){ state.draftPost = freshPostDraft(); state.draftPost.alsoStory = true; go('crear-post'); }
 
 /* ======================= MÚSICA ======================= */
@@ -7403,7 +7837,7 @@ function msgShareCard(key){
 }
 function renderChat(id){
   const c = getConversation(id), view = document.getElementById('view-page');
-  if (c && c.type === 'plan' && !isVerified()){
+  if (c && c.type === 'plan' && !isVerified() && !isOnline(getPlan(c.planId))){   // el chat de una videollamada, con cuenta basta
     view.innerHTML = pageHead('Chat del plan') + `<div class="empty-tab"><span class="empty-ic">${ico('shield')}</span><h3>Chat solo para personas verificadas</h3><p>${VERIFY_WHY}</p>
       <button class="btn-primary" style="margin-top:14px" onclick="requireVerified('Verifica tu identidad para entrar al chat del plan', () => renderChat('${id}'))">Verificar ahora</button></div>`;
     return;
@@ -8016,14 +8450,14 @@ function startLive(){
   const title = clip(val('f-livetitle'), 'liveTitle') || ('En directo desde ' + (p ? p.title : 'un plan'));
   const l = { id:'lme'+Date.now(), userId:'me', planId, img:(p && p.photo) || '', title, viewers:1, startedMin:0 };
   LIVES.unshift(l);
-  state.contentTab = 'stories'; go('feed');
+  go('stories');
   openLive(l.id, true);
 }
 function endLive(){
   const i = LIVES.findIndex(x => x.id===liveState.id && x.userId==='me');
   if (i >= 0) LIVES.splice(i, 1);
   closeOverlay(); toast('Directo finalizado');
-  if (state.contentTab==='stories') renderContent();
+  if (location.hash.startsWith('#/stories')) renderStoriesPage();
 }
 function emptyTab(icon,title,text){ return `<div class="empty-tab"><span class="empty-ic">${ico(icon)}</span><h3>${title}</h3><p>${text}</p></div>`; }
 function renderContent(){
@@ -8033,10 +8467,9 @@ function renderContent(){
   if (state.contentTab==='disponibles'){ filters.style.display='flex'; renderFeed(); }
   else {
     filters.style.display='none';
-    if (state.contentTab==='vividas') list.innerHTML = renderWall();
-    else if (state.contentTab==='stories') list.innerHTML = renderStoriesTab();
-    else list.innerHTML = renderMentionsTab();
+    list.innerHTML = renderWall();
   }
+  syncSearchBtn();
   updateMentionsDot();
 }
 
@@ -8107,7 +8540,7 @@ function registerArrival(id){
 }
 function requestAttendance(id){
   if (state.requested.has(id)) return;
-  if (!requireVerified('Verifica tu identidad para solicitar ir a este plan', () => requestAttendance(id))) return;
+  if (!requireForPlan(getPlan(id), 'Verifica tu identidad para solicitar ir a este plan', () => requestAttendance(id))) return;
   state.requested.add(id);
   REQUESTS.push({ id:'r'+Date.now(), planId:id, userId:'me', status:'pendiente', message:'Solicitud enviada desde el prototipo.' });
   saveState();
@@ -8124,9 +8557,9 @@ function canManage(p){ // ¿puede el usuario actual gestionar solicitudes de est
 
 /* ---------- detalle ---------- */
 function accessTag(p){
-  if (p.approval==='manual') return `<span class="tag tag-line">${ico('check')} Con aprobación</span>`;
+  if (p.approval==='manual') return `<span class="tag tag-line">${ico('hand')} Con aprobación</span>`;
   if (p.joinType==='libre') return `<span class="tag tag-line">${ico('globe')} Asistencia libre</span>`;
-  return `<span class="tag tag-line">${ico('check')} Apuntarse</span>`;
+  return `<span class="tag tag-line">${ico('ticket')} Apuntarse</span>`;
 }
 function renderDetail(id){
   const p = getPlan(id);
@@ -8148,9 +8581,12 @@ function renderDetail(id){
   else if (callCta(p)) cta = callCta(p);   // videollamada: entrar o ver en directo (videollamadas.js)
   else if (exclusiveCta(p)) cta = exclusiveCta(p);   // exclusivo de la app: aún no se puede comprar (lanzamiento.js)
   else if (isHost(p)) cta = `<button class="btn-join" onclick="openHostQr('${p.id}')">${ico('grid')} Mostrar QR de llegada</button>`;
-  else if (!isVerified() && !attended && !joined) cta = `<button class="btn-join" onclick="requireVerified('Verifica tu identidad para ir a este plan', () => renderDetail('${p.id}'))">${ico('shield')} Verifícate para ir</button>`;
+  else if (!isVerified() && !attended && !joined && !isOnline(p)) cta = `<button class="btn-join" onclick="requireVerified('Verifica tu identidad para ir a este plan', () => renderDetail('${p.id}'))">${ico('shield')} Verifícate para ir</button>`;
   else if (attended) cta = `<button class="btn-join done" disabled>${ico('check')} Asististe · verificado</button>`;
-  else if (libre || joined) cta = `<button class="btn-join" onclick="openCheckin('${p.id}')">${ico('geo')} Registrar mi llegada</button>`;
+  else if ((libre || joined) && arrivalWindow(p)) cta = `<button class="btn-join" onclick="openCheckin('${p.id}')">${ico('geo')} Registrar mi llegada</button>`;
+  // Antes de la hora no se registra la llegada: en un plan libre, se guarda en la agenda.
+  else if (joined) cta = `<button class="btn-join done" onclick="go('agenda')">${ico('calendar')} ${libre ? 'En tu agenda' : 'Tienes plaza'} · ${whenLabel(p)}</button>`;
+  else if (libre) cta = `<button class="btn-join" onclick="joinPlan('${p.id}')">${ico('calendar')} Me interesa · a mi agenda</button>`;
   else if (((p.ideaInvites || []).find(v => v.userId === 'me') || {}).status === 'pendiente') cta = `<button class="btn-join" onclick="answerPlanInvite('${p.id}','me',true)">${ico('check')} Sí, voy</button>`;
   else if (toPay) cta = `<button class="btn-join" onclick="openCheckout('${p.id}')">${ico('card')} Pagar ${money(p.price)} y confirmar</button>`;
   else if (waiting) cta = `<button class="btn-join done" disabled>${ico('clock')} Lista de espera · puesto ${waiting}</button>`;
@@ -8187,11 +8623,14 @@ function renderDetail(id){
         <button class="sh-row danger" onclick="openCancelPlan('${p.id}')">${ico('close')}<span>Cancelar el plan</span>${ico('chevR')}</button>` : ''}
       ${promoBlock(p)}</div>${ticketsHostLine(p)}${exclusiveHostLine(p)}${agendaActions(p)}</div>` : '';
 
-  const presence = isCancelled(p) ? '' : presenceBlock(p);   // quién te ve y si vas solo o en grupo (planes.js)
+  const presence = isCancelled(p) ? '' : presenceBlock(p);
+  // Lo que solo importa si vas (o lo organizas): presencia y seguridad completas. El SOS, a mano durante el plan.
+  const involved = joined || attended || requested || canRunPlan(p);
+  const safetyMode = (involved && arrivalWindow(p)) || activeSos(p.id) ? 'full' : (involved ? 'compact' : 'min');   // quién te ve y si vas solo o en grupo (planes.js)
 
   const pubList = p.publicAttendees.slice(0,6);
   const av = attendanceView(p);
-  const ver = isVerified();
+  const ver = isVerified() || isOnline(p);   // en una videollamada, quien va se ve en la llamada
   // Planes íntimos fuera de un negocio: la ubicación exacta solo para verificados.
   const hideExact = !ver && sizeBucket(p) === 'intimo' && !p.secret && !(place && place.kind === 'negocio');
   const whoBlock = !ver ? `
@@ -8230,33 +8669,34 @@ function renderDetail(id){
           ${isExclusive(p)?`<span class="tag tag-line">${ico('lock')} Solo en la app</span>`:''}
         </div>
         <h2>${escapeHtml(p.title)}</h2>
+        <div class="hero-when">${ico('calendar')} ${whenLabel(p)}</div>
         <div class="hero-loc">${isOnline(p) ? `${ico('video')} Videollamada · ${escapeHtml(onlineSummary(p))}` : `${ico('pin')} ${p.secret||hideExact?'Zona aprox. · Madrid':(place?place.name+' · '+place.city:escapeHtml(p.meetPoint||'Madrid'))}`}</div>
       </div>
     </div>
     <div class="detail-body">
       <div class="kpis">
-        <div class="kpi"><div class="v">${fmtCountdown(p.when)}</div><div class="k">${ico('clock')} empieza en</div></div>
+        <div class="kpi">${whenKpi(p)}</div>
         <div class="kpi"><div class="v">${libre?'Libre':(full?'Completo':sizeLabel(p))}</div><div class="k">${ico('users')} ${libre?'sin aforo':(full?(p.waitlist.length+' en espera'):(p.joined||0)+' de '+p.groupMax)}</div></div>
-        <div class="kpi"><div class="v">${av.n}</div><div class="k">${ico('geo')} ${av.below?'visibles':'asistentes'}</div></div>
+        <div class="kpi"><div class="v">${av.n}</div><div class="k">${ico('user')} ${av.below?'que se ven':'van'}</div></div>
       </div>
       ${p.secret?`<div class="secret-note"><span class="sn-ic">${ico('lock')}</span><p>La ubicación exacta se revela 2 horas antes del plan. El secreto es parte de la experiencia.</p></div>`:''}
-      <div class="block"><h4>El plan</h4><p>${escapeHtml(p.summary)}</p>
+      ${cancelBanner}${reconfirmBanner}${inviteBanner(p)}
+      ${p.held ? `<div class="pl-banner">${ico('clock')}<div><b>En revisión</b><p>El filtro automático ha retenido este plan: solo lo ves tú hasta que lo revise una persona del equipo. Puedes apelar en Ajustes ▸ Estado de tu cuenta.</p></div></div>` : ''}
+      <div class="block"><h4>El plan</h4>${p.summary ? `<p>${escapeHtml(p.summary)}</p>` : ""}
         ${p.meetPoint ? `<p class="hint">${ico('pin')} Punto de encuentro: <b>${escapeHtml(p.meetPoint)}</b></p>` : ''}
-        <p class="hint">${isOnline(p)?(manual?'Por videollamada, con aprobación: pide tu plaza en la llamada y decide el anfitrión. ':'Por videollamada: apúntate para entrar con cámara y micro. ')+'Cuentas como asistente al pasar 10 minutos en la llamada.':manual?'Plan con aprobación: envía una solicitud; el creador o los admins la aceptan o rechazan.':(libre?'Plan libre: no hace falta apuntarse. Al llegar, registras tu asistencia con el QR del anfitrión.':'Plan apuntado: hay que apuntarse. Al llegar, registras tu asistencia con el QR del anfitrión.')}</p>
+        <p class="hint">${isOnline(p)?(manual?'Por videollamada, con aprobación: pide tu plaza en la llamada y decide el anfitrión. ':'Por videollamada: apúntate para entrar con cámara y micro. ')+'Cuentas como asistente al pasar 10 minutos en la llamada.':manual?'Plan con aprobación: envía una solicitud; el creador o los admins la aceptan o rechazan.':(libre?'Plan libre: no hace falta reservar. Guárdalo en tu agenda y te avisamos antes; al llegar, registras tu asistencia con el QR del anfitrión.':'Plan apuntado: hay que apuntarse. Al llegar, registras tu asistencia con el QR del anfitrión.')}</p>
+        ${DEMO_CHECKIN_ANYTIME && !isOnline(p) && (libre || joined) && !attended && !isHost(p) && !arrivalWindow(p) && !isCancelled(p) ? `<button class="link-btn" onclick="openCheckin('${p.id}')">${ico('geo')} Demo: registrar la llegada ya</button>` : ''}
       </div>
       ${exclusiveBlock(p)}
       ${ticketsBlock(p)}
       ${callBlock(p)}
-      ${updatesBlock(p)}
-      ${p.held ? `<div class="pl-banner">${ico('clock')}<div><b>En revisión</b><p>El filtro automático ha retenido este plan: solo lo ves tú hasta que lo revise una persona del equipo. Puedes apelar en Ajustes ▸ Estado de tu cuenta.</p></div></div>` : ''}
-      ${cancelBanner}${reconfirmBanner}${inviteBanner(p)}
       ${myBlock}
       ${hostBlock}
       ${inviteHostBlock(p)}
       ${manageBlock}
-      ${isOnline(p) ? '' : hereNowBlock(p)}
+      ${updatesBlock(p)}
       ${whoBlock}
-      ${isOnline(p) ? '' : presence}
+      ${isOnline(p) || !(arrivalWindow(p) || attended) ? '' : hereNowBlock(p)}
       <div class="block"><h4>Anfitrión</h4>
         <button class="host-card linkable" onclick="go('u/${p.host.business?'azotea':'me'}')">
           <span class="avatar">${initials(p.host.name)}</span>
@@ -8273,7 +8713,9 @@ function renderDetail(id){
             <span class="pl-s">${place?place.city+' · '+(place.kind==='negocio'?'Negocio verificado':'Lugar público')+' · '+place.hashtag:''}</span></span>
           <span class="pl-arrow">${ico('chevR')}</span></button>
       </div>`}
-      ${isOnline(p) ? '' : safetyBlock(p)}
+      ${isOnline(p) || !involved ? '' : presence}
+      ${isOnline(p) ? (involved ? '' : `<div class="block slim">${reportLink(p)}</div>`) : safetyBlock(p, safetyMode)}
+      ${recoBlock(p)}
       <div class="block"><h4>Reseñas de ediciones anteriores</h4>
         ${REVIEWS.map(r=>`<div class="review"><div class="top"><span>${r.author}</span><span class="st">${Array(r.stars).fill(ico('star')).join('')}</span></div><p>${r.text}</p></div>`).join('')}
       </div>
@@ -8312,7 +8754,7 @@ function renderRequests(planId){
   view.innerHTML = pageHead('Solicitudes de asistencia') + `
     <div class="page-body">
       <div class="block"><h4>${escapeHtml(p.title)}</h4>
-        ${group?`<p class="hint">Aprueban los admins del grupo <b>${escapeHtml(group.name)}</b>: ${admins.map(a=>escapeHtml(a.name)).join(', ')}.</p>`
+        ${group?`<p class="hint">Aprueban los admins del grupo <b>${escapeHtml(group.name)}</b>: ${endDot(admins.map(a=>escapeHtml(a.name)).join(', '))}</p>`
                 :'<p class="hint">Las aprueba el creador del plan.</p>'}
       </div>
       <div class="block"><h4>Solicitudes (${reqs.filter(r=>r.status==='pendiente').length} pendientes)</h4>${rowsHtml}</div>
@@ -8338,7 +8780,8 @@ function profileGridPosts(uid){
   const all = postsByUser(uid).slice().sort((a,b)=>(a.ago||0)-(b.ago||0));
   const f = state.profileFilter;
   const posts = byOrigin(all, f);
-  const filter = all.length ? `<div class="prof-filter">${originFilter(all, f, v => `setProfileFilter('${v}','${uid}')`, me ? 'Tu vida' : 'Su vida')}</div>` : '';
+  // Dentro de Publicaciones, un filtro ligero (chips), no otra fila de pestañas.
+  const filter = all.length ? `<div class="prof-filter">${originChips(all, f, v => `setProfileFilter('${v}','${uid}')`, me ? 'Tu vida' : 'Su vida')}</div>` : '';
   const emptyText = { todo:'Aún no hay publicaciones.', plan:'Aún no hay publicaciones de planes.', vida: me ? 'Aún no has compartido nada de tu vida.' : 'Aún no ha compartido nada de su vida.' }[f];
   if (!posts.length) return `${filter}<div class="empty-tab"><span class="empty-ic">${ico('image')}</span><p>${emptyText}</p></div>`;
   return `${filter}<div class="grid">${posts.map(po=>{ const plan = po.planId && getPlan(po.planId);
@@ -8408,7 +8851,7 @@ function renderProfile(uid){
     ${me ? `<button class="ph-compose" onclick="newLifePost()"><span class="avatar">${u.initials||initials(u.name)}</span><span class="phc-t">Cuenta un plan que hayas vivido</span><span class="phc-ic">${ico('image')}</span></button>` : ''}
     ${(me && !u.profilePublic)?`<div class="priv-banner">${ico('lock')} Perfil privado: solo tus seguidores aprobados ven tu actividad.</div>`:''}
     ${!canSeeProfile(u) ? `<div class="empty-tab priv-block"><span class="empty-ic">${ico('lock')}</span><h3>Esta cuenta es privada</h3><p>Sigue a ${escapeHtml(u.name)} para ver sus publicaciones, planes y valoraciones.</p></div>` : `
-    <div class="prof-tabs" role="tablist">${[['posts','grid','Publicaciones'],['vividas','play','Vividas'],['valoraciones','star','Valoraciones'],['etiquetadas','tag','Etiquetadas']].concat(me ? [['guardados','bookmark','Guardados']] : []).map(([t,i,l])=>
+    <div class="prof-tabs" role="tablist">${[['posts','grid','Publicado'],['vividas','play','Vividos'],['valoraciones','star','Reseñas'],['etiquetadas','tag','Etiquetas']].concat(me ? [['guardados','bookmark','Guardado']] : []).map(([t,i,l])=>
       `<button class="${tab===t?'active':''}" role="tab" aria-selected="${tab===t}" aria-label="${l}" title="${l}" onclick="setProfileTab('${t}','${u.id}')">${ico(i)}<span class="pt-l">${l}</span></button>`).join('')}
     </div>
     <div id="profile-grid">${tab==='posts'?profileGridPosts(me?'me':u.id):(tab==='vividas'?profileGridVividas(u):(tab==='etiquetadas'?postGrid(taggedPosts(me?'me':u.id), me?'Aquí salen las publicaciones en las que te etiquetan y aceptas.':'Nadie le ha etiquetado todavía.'):(tab==='guardados'&&me?`<p class="hint saved-note">${ico('lock')} Solo tú ves lo que guardas.</p>`+postGrid(POSTS.filter(p=>p.savedByMe&&canSeePost(p)), 'Guarda publicaciones con el marcador para verlas aquí.'):profileRatings(u, me))))}</div>`}`;
@@ -8567,8 +9010,18 @@ function followButton(u){
 const MAX_PROFILES = 5;   // en total, contando el personal
 const VERIFY_WHY = 'Para que te sientas seguro al compartir y al ir a planes, todas las personas que asisten a un plan o lo organizan han verificado su identidad. Para mirar, seguir y publicar no hace falta, y tú decides en todo momento quién ve tus publicaciones.';
 function isVerified(){ return !!ME.verified; }
+// Planes por videollamada: no hay encuentro en persona, así que para unirse basta con tener
+// cuenta (sin documento ni selfie). Protegen el anfitrión (silencia, saca, cierra los
+// comentarios), los reportes y los bloqueos. Organizar uno sí pide la verificación.
+function requireForPlan(p, reason, after){
+  if (!isOnline(p)) return requireVerified(reason, after);
+  return state.guest ? askAccount('Crea tu cuenta para ' + verbFor(reason)) : true;
+}
 // Si no está verificado, abre la explicación y guarda la acción para hacerla al verificar.
+// "Verifica tu identidad para apuntarte" → "apuntarte": el mismo motivo sirve para pedir la cuenta.
+function verbFor(reason){ const m = /para (.+)$/.exec(reason || ''); return m ? m[1] : 'seguir'; }
 function requireVerified(reason, after){
+  if (state.guest) return askAccount('Crea tu cuenta para ' + verbFor(reason));
   if (isVerified()) return true;
   state.afterVerify = after || null;
   openVerifyGate(reason);
@@ -8699,7 +9152,7 @@ function saveProfile(){
 function renderSettings(){
   const view = document.getElementById('view-page');
   const row = (icon,label,extra='')=>`<button class="set-row" onclick="toast('Pendiente en el prototipo')"><span class="sr-ic">${ico(icon)}</span><span class="sr-l">${label}</span>${extra}<span class="pl-arrow">${ico('chevR')}</span></button>`;
-  view.innerHTML = pageHead('Configuración') + `
+  view.innerHTML = pageHead('Ajustes') + `
     <div class="page-body">
       <div class="set-group"><div class="set-title">Cuenta</div>
         <button class="set-row" onclick="go('editar-perfil')"><span class="sr-ic">${ico('user')}</span><span class="sr-l">Editar perfil</span><span class="pl-arrow">${ico('chevR')}</span></button>
@@ -8718,6 +9171,10 @@ function renderSettings(){
           <span class="tg-ic">${ico(ME.presencePublic?'globe':'lock')}</span>
           <span class="tg-info"><span class="tg-n">Presencia por defecto: ${ME.presencePublic?'pública':'privada'}</span><span class="tg-s">Cómo apareces al registrar tu llegada</span></span>
           <span class="switch ${ME.presencePublic?'on':''}"><span class="knob"></span></span></div>
+        <button class="set-row" onclick="go('intereses')"><span class="sr-ic">${ico('spark')}</span><span class="sr-l">Tus intereses y recomendaciones<span class="or-s">qué ves en Descubrir y por qué</span></span><span class="soon">${recoOn() ? 'Activadas' : 'Por fecha'}</span><span class="pl-arrow">${ico('chevR')}</span></button>
+        <div class="toggle-row set" onclick="toggleSuggestions()">
+          <span class="tg-ic">${ico('users')}</span><span class="tg-info"><span class="tg-n">Sugerencias de a quién seguir</span><span class="tg-s">Arriba de Publicaciones mientras sigues a pocas cuentas</span></span>
+          <span class="switch ${ME.suggestHidden ? '' : 'on'}"><span class="knob"></span></span></div>
       </div>
       <div class="set-group"><div class="set-title">Menciones y etiquetas</div>
         <div class="set-box"><span class="sb-l">Quién puede mencionarte o etiquetarte</span>
@@ -8753,6 +9210,7 @@ function renderSettings(){
         <button class="set-row" onclick="go('cobros')"><span class="sr-ic">${ico('euro')}</span><span class="sr-l">Cobros<span class="or-s">si organizas planes de pago</span></span><span class="soon">${payoutsReady() ? 'Activos' : (ME.payouts ? 'En revisión' : 'Sin configurar')}</span><span class="pl-arrow">${ico('chevR')}</span></button>
       </div>
       <div class="set-group"><div class="set-title">Prototipo</div>
+        <div class="set-row static"><span class="sr-ic">${ico('alert')}</span><span class="sr-l">Versión de prueba<span class="or-s">las personas, los planes y los pagos son de ejemplo</span></span></div>
         <div class="set-row static"><span class="sr-ic">${ico('image')}</span><span class="sr-l">Fotos de Unsplash (licencia Unsplash)</span></div>
         <div class="toggle-row set" onclick="setVerifiedSim(!ME.verified)">
           <span class="tg-ic">${ico('shield')}</span>
@@ -8785,7 +9243,7 @@ function renderGroups(){
     return `<button class="group-card" onclick="go('grupo/${g.id}')">
       <span class="group-cover ${g.gradient}">${ico('group')}</span>
       <span class="gc-info"><span class="gc-n">${escapeHtml(g.name)}</span>
-        <span class="gc-m">${g.members.length} miembros · ${g.planIds.length} planes</span></span>
+        <span class="gc-m">${plural(g.members.length, 'miembro', 'miembros')} · ${plural(g.planIds.length, 'plan', 'planes')}</span></span>
       ${mine?roleBadge(mine.role):''}<span class="pl-arrow">${ico('chevR')}</span></button>`;
   }).join('');
   view.innerHTML = `
@@ -8807,7 +9265,7 @@ function renderGroupDetail(id){
       <div class="group-hero ${g.gradient}">${ico('group')}</div>
       <p class="bio">${escapeHtml(g.about)}</p>
       <div class="block"><h4>Miembros (${g.members.length})</h4>${members}
-        <p class="hint">Las solicitudes de asistencia a los planes del grupo las aprueban los admins: <b>${admins.map(escapeHtml).join(', ')}</b>.</p></div>
+        <p class="hint">Las solicitudes de asistencia a los planes del grupo las aprueban los admins: <b>${admins.map(escapeHtml).join(', ')}</b>${/\.$/.test(admins[admins.length - 1] || '') ? '' : '.'}</p></div>
       <div class="block"><h4>Planes del grupo</h4>${plans}
         <button class="btn-ghost" onclick="state.pendingGroup='${g.id}';go('crear-plan')">${ico('plus')} Crear plan en el grupo</button></div>
     </div>`;
@@ -8851,19 +9309,21 @@ function renderCreateChooser(){
   const view = document.getElementById('view-page');
   const opt=(icon,t,s,route)=>`<button class="choose" onclick="go('${route}')"><span class="ch-ic">${ico(icon)}</span>
     <span class="ch-tx"><span class="ch-t">${t}</span><span class="ch-s">${s}</span></span><span class="pl-arrow">${ico('chevR')}</span></button>`;
+  // Lo principal de la app, grande y arriba; lo demás, debajo. Grupo y perfil profesional se crean
+  // desde Grupos y desde Ajustes (o el selector de perfiles), donde se buscan.
+  const big=(icon,t,s,route)=>`<button class="choose-big" onclick="go('${route}')"><span class="ch-ic">${ico(icon)}</span><span class="ch-t">${t}</span><span class="ch-s">${s}</span></button>`;
   view.innerHTML = pageHead('Crear') + `<div class="page-body">
-    ${opt('pin','Plan','Organiza una quedada: libre o con aprobación','crear-plan')}
-    ${opt('spark','Chispa','Un posible plan: "Estoy pensando… ¿alguien se anima?"','crear-chispa')}
+    <div class="choose-row">
+      ${big('pin','Plan','En persona o por videollamada: libre o con aprobación','crear-plan')}
+      ${big('spark','Chispa','"Estoy pensando… ¿alguien se anima?"','crear-chispa')}
+    </div>
     ${opt('image','Publicación','Foto, vídeo o carrusel para tu perfil','crear-post')}
-    ${opt('group','Grupo','Reúne gente con varios admins','crear-grupo')}
     ${opt('cast','Directo','Emite en vivo desde un plan en marcha','crear-directo')}
-    ${opt('briefcase','Perfil profesional','Para tu local, negocio o marca, gestionado desde tu cuenta','nuevo-perfil')}
   </div>`;
 }
 function renderCreatePlan(){
   const view = document.getElementById('view-page');
   const d = state.draft;
-  const covers = ['g-grape','g-wine','g-sunset','g-forest','g-dark'];
   const sizes=[['intimo','Íntimo','user'],['mediano','Mediano','users'],['grande','Grande','group']];
   const adminGroups = GROUPS.filter(g=>g.members.some(m=>m.userId==='me'&&m.role==='admin'));
   if (state.pendingGroup) d.group = state.pendingGroup;
@@ -8871,10 +9331,8 @@ function renderCreatePlan(){
   view.innerHTML = pageHead('Crear plan') + `
     <div class="page-body form">
       <div class="field"><label>Portada</label>
-        <div class="cover-pick" id="cover-pick">${covers.map(c=>`<button class="sw ${c} ${d.cover===c?'active':''}" data-v="${c}" onclick="setDraft('cover','${c}')"></button>`).join('')}
-          <label class="add-media">${ico('image')} ${d.photo ? 'Cambiar foto' : 'Subir foto'}<input type="file" accept="image/*" hidden onchange="pickPlanPhoto(this)"></label></div>
-        <div class="photo-prev" id="photo-prev">${d.photo ? `<img src="${d.photo}" alt="Portada del plan"><button class="sv-x pv-x" onclick="clearPlanPhoto()" aria-label="Quitar foto">${ico('close')}</button>` : ''}</div>
-        <p class="hint">Haz una foto o elígela de la galería. Si no subes ninguna, ponemos una del tema (o de videollamada).</p></div>
+        <div class="cover-prev" id="photo-prev">${coverPrevHtml(d)}</div>
+        <p class="hint">Haz una foto o elígela de la galería. Mientras no subas ninguna, va esta, la del tema del plan.</p></div>
       ${d.fromIdea ? `<div class="pl-banner">${ico('spark')}<div><b>Convirtiendo tu chispa en plan</b><p>Al publicarlo entran los que se animaron y su chat del plan.</p></div></div>` : ''}
       <div class="field"><label for="f-title">Título ${counter('f-title','planTitle',pf.title)}</label><input ${lim('f-title','planTitle')} placeholder="Ej. Atardecer en el mirador" value="${escapeHtml(pf.title || '')}" /></div>
       <div class="field"><label for="f-desc">Descripción ${counter('f-desc','planDesc',pf.desc)}</label><textarea ${lim('f-desc','planDesc')} rows="3" placeholder="¿En qué consiste el plan?">${escapeHtml(pf.desc || '')}</textarea></div>
@@ -8884,7 +9342,7 @@ function renderCreatePlan(){
       ${onlineFormFields(d)}
       <div class="field" id="place-field" ${d.mode==='online'?'hidden':''}><label>Lugar</label>
         <div class="mini-map">${ico('map')} Selecciona en el mapa</div>
-        <select id="f-place">${PLACES.map(pl=>`<option value="${pl.id}" ${pf.placeId===pl.id?'selected':''}>${pl.name} · ${pl.city}</option>`).join('')}</select></div>
+        <select id="f-place"><option value="" ${pf.placeId?'':'selected'} disabled>Elige un lugar</option>${PLACES.map(pl=>`<option value="${pl.id}" ${pf.placeId===pl.id?'selected':''}>${pl.name} · ${pl.city}</option>`).join('')}</select></div>
       <div class="field"><label>Fecha y hora</label><input id="f-date" type="datetime-local" value="${escapeHtml(pf.date || '')}" /></div>
       <div class="field" id="size-field" ${d.mode==='online'?'hidden':''}><label>Tamaño de grupo</label>
         <div class="iseg" id="d-size">${sizes.map(([v,l,n])=>`<button data-v="${v}" class="${d.size===v?'active':''}" onclick="setDraft('size','${v}')">${ico(n)}<span>${l}</span></button>`).join('')}</div></div>
@@ -8906,7 +9364,7 @@ function renderCreatePlan(){
       <div class="field" id="access-field" ${d.mode==='online'?'hidden':''}><label>Tipo de asistencia</label>
         <div class="iseg" id="d-access">
           <button data-v="libre" class="${d.access==='libre'?'active':''}" onclick="setDraft('access','libre')">${ico('globe')}<span>Libre</span></button>
-          <button data-v="aprobacion" class="${d.access==='aprobacion'?'active':''}" onclick="setDraft('access','aprobacion')">${ico('check')}<span>Con aprobación</span></button></div>
+          <button data-v="aprobacion" class="${d.access==='aprobacion'?'active':''}" onclick="setDraft('access','aprobacion')">${ico('hand')}<span>Con aprobación</span></button></div>
         <p class="hint" id="access-hint">${d.access==='aprobacion'?'Recibirás solicitudes de asistencia y decides a quién aceptas.':'Cualquiera puede asistir; al llegar, cada persona escanea tu QR de llegada.'}</p></div>
       <div class="field"><label>Grupo organizador (opcional)</label>
         <select id="f-group"><option value="">Ninguno</option>${adminGroups.map(g=>`<option value="${g.id}" ${d.group===g.id?'selected':''}>${g.name}</option>`).join('')}</select>
@@ -8914,11 +9372,20 @@ function renderCreatePlan(){
       <div class="form-actions"><button class="btn-primary" onclick="publishPlan()">${ico('check')} Publicar plan</button></div>
     </div>`;
 }
+// Portada al crear: se ve siempre la foto que tendrá el plan (la tuya o la del tema) y se cambia con un toque.
+function coverPrevHtml(d){
+  const own = !!d.photo, src = own ? d.photo : planCover({ category: d.cat, online: d.mode === 'online' ? {} : null });
+  return `${coverImg(src, 820)}${own ? '' : '<span class="cover-badge">Foto del tema</span>'}
+    <label class="cover-change">${ico('image')} ${own ? 'Cambiar' : 'Subir foto'}<input type="file" accept="image/*" hidden onchange="pickPlanPhoto(this)"></label>
+    ${own ? `<button class="sv-x pv-x" onclick="clearPlanPhoto()" aria-label="Quitar foto">${ico('close')}</button>` : ''}`;
+}
+function refreshCoverPrev(){ const pv = document.getElementById('photo-prev'); if (pv) pv.innerHTML = coverPrevHtml(state.draft); }
 function setDraft(key,v){
   state.draft[key]=v;
   const id={cover:'cover-pick',size:'d-size',cat:'d-cat',price:'d-price',access:'d-access',policy:'d-policy',mode:'d-mode',ovis:'d-ovis',ocom:'d-ocom',ojoin:'d-ojoin'}[key];
   const c=id&&document.getElementById(id);
   if(c) c.querySelectorAll('button').forEach(b=>b.classList.toggle('active', b.dataset.v===v));
+  if(key==='cat' || key==='mode') refreshCoverPrev();
   if(key==='price'){ const o=document.getElementById('paid-opts'); if(o) o.hidden = v!=='pago'; }
   if(key==='mode'){ ['place-field','size-field','access-field'].forEach(f=>{ const e=document.getElementById(f); if(e) e.hidden = v==='online'; }); const o=document.getElementById('online-opts'); if(o) o.hidden = v!=='online'; }
   if(key==='ovis'){ const e=document.getElementById('ocom-field'); if(e) e.hidden = v==='privada'; const h=document.getElementById('ovis-hint'); if(h) h.textContent = v==='privada' ? 'Solo quien está en la llamada. No sale en Descubrir: invita con el enlace.' : 'Cualquiera puede verla en directo, aunque no participe.'; }
@@ -8942,16 +9409,37 @@ function publishPlan(){
   const vipErr = vipDraftError(); if (vipErr){ toast(vipErr); return; }   // entrada especial (entradas.js)
   if (state.draft.vip && !payoutsReady()){ state.draft.priceValue = val('f-price'); toast('Para vender entradas, configura antes tus cobros'); go('cobros'); return; }
   if (!userMod('me').canHost){ toast('Moderación te ha retirado la opción de organizar planes. Mira Ajustes ▸ Estado de tu cuenta'); return; }
+  const bad = planFormError(); if (bad){ markInvalid(bad.id, bad.msg); return; }
   const pf = state.draft.prefill || {};   // si viene de una chispa y el campo llega vacío
-  const title = clip(val('f-title') || pf.title, 'planTitle') || 'Plan sin título';
-  const desc = clip(val('f-desc') || pf.desc, 'planDesc') || 'Plan creado desde el prototipo.';
+  const title = clip(val('f-title') || pf.title, 'planTitle');
+  const desc = clip(val('f-desc') || pf.desc, 'planDesc') || '';
   guardText(title + '\n' + desc, { kind:'plan' }, flag => commitPlan(title, desc, flag));
+}
+// Lo mínimo para publicar: título, lugar (si es en persona) y una fecha futura.
+// Si falta algo, se dice qué y se lleva al campo; nunca se rellena por su cuenta.
+function planFormError(){
+  const d = state.draft, pf = d.prefill || {};
+  if (String(val('f-title') || pf.title || '').trim().length < 3) return { id:'f-title', msg:'Ponle un título al plan' };
+  if (d.mode !== 'online' && !val('f-place')) return { id:'f-place', msg:'Elige dónde es el plan' };
+  const raw = val('f-date') || pf.date || '';
+  if (!raw) return { id:'f-date', msg:'Elige el día y la hora del plan' };
+  if (!(new Date(raw).getTime() > Date.now())) return { id:'f-date', msg:'La fecha del plan tiene que ser futura' };
+  return null;
+}
+function markInvalid(id, msg){
+  toast(msg);
+  const el = document.getElementById(id); if (!el) return;
+  const f = el.closest ? el.closest('.field') : null;
+  if (f && f.classList) f.classList.add('invalid');
+  if (el.setAttribute) el.setAttribute('aria-invalid', 'true');
+  if (el.addEventListener) el.addEventListener('input', () => { if (f && f.classList) f.classList.remove('invalid'); el.removeAttribute && el.removeAttribute('aria-invalid'); }, { once:true });
+  if (el.scrollIntoView) el.scrollIntoView({ block:'center', behavior:'smooth' });
+  if (el.focus) el.focus();
 }
 function commitPlan(title, desc, flag){
   const d = state.draft;
   const placeId = val('f-place') || PLACES[0].id;
-  const dateRaw = val('f-date');
-  const when = dateRaw ? new Date(dateRaw) : new Date(Date.now()+24*3600*1000);
+  const when = new Date(val('f-date') || (d.prefill || {}).date);
   const paid = d.price==='pago';
   const price = paid ? round2(parseFloat(String(val('f-price')).replace(',', '.')) || 10) : 0;
   const ranges = { intimo:[2,8], mediano:[6,20], grande:[15,60] }[d.size];
@@ -9189,12 +9677,12 @@ function go(path){ location.hash = '#/'+path; }
 const VIEWS = ['feed','mapa','grupos','perfil','detail','page'];
 function showView(name){
   VIEWS.forEach(v=> document.getElementById('view-'+v).classList.toggle('hidden', v!==name));
+  // Las pantallas interiores (ficha, chat, crear, ajustes…) llevan su propia barra con flecha:
+  // sin la cabecera de la app ni la barra inferior, que solo están en las cuatro secciones.
+  const ph = document.getElementById('phone'); if (ph && ph.classList) ph.classList.toggle('sub', name === 'page' || name === 'detail');
+  syncSearchBtn(name);
   document.getElementById('appbar-tabs').style.display = (name==='feed')?'block':'none';
   renderAppbarHero(name==='feed');
-  // Como en la referencia, cada pantalla interior lleva su propia cabecera: la barra de
-  // Plannet solo sale en las cuatro pestañas principales.
-  const ph = document.querySelector && document.querySelector('.phone');
-  if (ph && ph.classList) ph.classList.toggle('sub-view', name==='detail' || name==='page');
   const navFor = { feed:'feed', mapa:'mapa', grupos:'grupos', perfil:'perfil' };
   const active = navFor[name] || state.navTab;
   document.querySelectorAll('.tabbar button').forEach(b=> b.classList.toggle('active', b.dataset.nav===active));
@@ -9216,18 +9704,27 @@ function renderAppbarHero(on){
   if (sub.setAttribute) sub.setAttribute('aria-label', next ? `Tu próximo plan: ${p.title}, ${w}` : `Plan destacado: ${p.title}`);
   sub.onclick = () => go('plan/' + p.id);
 }
+// Un solo buscador a la vista: en Descubrir ▸ Planes ya está la barra, así que la lupa se esconde.
+function syncSearchBtn(view){
+  const b = document.getElementById('search-btn'); if (!b) return;
+  const onFeed = (view || (location.hash.replace(/^#\//, '').split('/')[0] || 'feed')) === 'feed';
+  b.hidden = onFeed && state.contentTab === 'disponibles';
+}
 function scrollTop(v){ const el=document.getElementById('view-'+v); if(el) el.scrollTop=0; }
+const GUEST_ASK = { perfil:'Crea tu cuenta para tener tu perfil', mensajes:'Crea tu cuenta para escribir a otras personas', notificaciones:'Crea tu cuenta para recibir avisos de tus planes',
+  crear:'Crea tu cuenta para crear planes y publicaciones', grupos:'Crea tu cuenta para unirte a grupos', agenda:'Crea tu cuenta para tener tu agenda' };
 function router(){
-  stopMusic(); checkReminders(); checkSalesAlerts(); updateDmBadge(); updateNotifBadge(); setChromeHidden(false);
+  stopMusic(); checkReminders(); checkSalesAlerts(); updateDmBadge(); updateNotifBadge(); updateMentionsDot(); setChromeHidden(false);
   const hash = location.hash.replace(/^#\//,'') || 'feed';
   const [route,arg] = hash.split('/');
+  if (state.guest && !GUEST_ROUTES.includes(route)){ askAccount(GUEST_ASK[route] || GUEST_ASK[route.split('-')[0]] || 'Crea tu cuenta para seguir'); return; }
   if (route !== 'plan'){ state.updVisit = null; state.updAll = null; }
   if (route !== 'sala' && state.call){ stopMyCamera(); clearInterval(callTimer); state.call = null; }   // al salir de la sala, se cuelga   // al volver a la ficha, se recalculan las novedades sin ver
   switch(route){
     case 'mapa':    state.navTab='mapa'; renderMap(); showView('mapa'); break;
     case 'grupos':  state.navTab='grupos'; renderGroups(); showView('grupos'); break;
     case 'perfil':  state.navTab='perfil'; renderProfile('me'); showView('perfil'); break;
-    case 'plan':    if (!getPlan(arg)){ renderGone('Este plan ya no está disponible'); break; } renderDetail(arg); showView('detail'); scrollTop('detail'); break;
+    case 'plan':    if (!getPlan(arg)){ renderGone('Este plan ya no está disponible'); break; } recoView(arg); renderDetail(arg); showView('detail'); scrollTop('detail'); break;
     case 'p':       state.navTab='feed'; renderContent(); showView('feed'); openLinkedPost(arg); break;   // enlace a una publicación
     case 'recibido': receiveShared(); break;   // lo que llega desde el menú de compartir del móvil
     case 'u':       renderProfile(arg); showView('page'); scrollTop('page'); break;
@@ -9238,6 +9735,8 @@ function router(){
     case 'tema':    renderTag(arg); showView('page'); scrollTop('page'); break;
     case 'seguidores': case 'seguidos': renderFollowList(route, arg || 'me'); showView('page'); scrollTop('page'); break;
     case 'notificaciones': renderNotifications(); showView('page'); scrollTop('page'); break;
+    case 'stories': renderStoriesPage(); showView('page'); scrollTop('page'); break;
+    case 'menciones': renderMentionsPage(); showView('page'); scrollTop('page'); break;
     case 'sala': renderCall(arg); showView('page'); scrollTop('page'); break;   // videollamada (videollamadas.js)
     case 'agenda': renderAgenda(hash.split('/').slice(1).join('/')); showView('page'); scrollTop('page'); break;
     case 'editar-plan': renderEditPlan(arg); showView('page'); scrollTop('page'); break;
@@ -9254,6 +9753,7 @@ function router(){
     case 'nuevo-perfil': renderNewProfile(); showView('page'); scrollTop('page'); break;
     case 'editar-perfil': renderEditProfile(); showView('page'); scrollTop('page'); break;
     case 'ajustes': renderSettings(); showView('page'); scrollTop('page'); break;
+    case 'intereses': renderInterests(); showView('page'); scrollTop('page'); break;
     case 'solicitudes': renderRequests(arg); showView('page'); scrollTop('page'); break;
     case 'crear':   renderCreateChooser(); showView('page'); scrollTop('page'); break;
     case 'crear-plan':  renderCreatePlan(); showView('page'); scrollTop('page'); break;
@@ -9280,7 +9780,17 @@ function openLinkedPost(id){
 }
 
 /* ---------- init ---------- */
+// Mirando sin cuenta: estas acciones con otras personas piden antes crear la cuenta.
+const GUEST_GATED = { likePost:'dar me gusta', savePost:'guardar publicaciones', toggleFollow:'seguir a gente y sitios', openComments:'comentar',
+  openDm:'escribir a otras personas', answerIdea:'apuntarte a una chispa', newStory:'subir stories' };
+function gateGuestActions(){
+  const g = typeof globalThis !== 'undefined' ? globalThis : window;
+  Object.keys(GUEST_GATED).forEach(fn => { const f = g[fn]; if (typeof f !== 'function' || f._gated) return;
+    const w = function(){ return state.guest ? askAccount('Crea tu cuenta para ' + GUEST_GATED[fn]) : f.apply(this, arguments); };
+    w._gated = true; g[fn] = w; });
+}
 function init(){
+  gateGuestActions();
   // Sin sesión: pantalla de bienvenida. Cuenta nueva: empieza sin el contenido de demostración.
   const acc = currentAccount();
   if (acc && acc.id !== 'demo') freshWorld();

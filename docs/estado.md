@@ -6,7 +6,8 @@ bloque.
 ## Dónde está todo
 
 - **Código y documentos**: este repositorio. Nada importante vive fuera.
-- **`main` tiene todo lo hecho hasta el PR #41** (se fusionó con todos los anteriores).
+- **`main` tiene todo lo hecho hasta el PR #48** (fusionados en orden: #42, #44 a #48; el #43
+  iba dentro del #44). No quedan PR abiertos.
   Las ramas nuevas salen de `main`; si hay PR abiertos sin fusionar, de la última rama.
 
 ## Qué está hecho (prototipo y especificación)
@@ -37,14 +38,25 @@ bloque.
 | Entradas especiales (zona VIP) y planes freemium | #39 | `docs/pagos.md` |
 | Planes exclusivos de la app (lanzamiento y promoción) | #40 | `docs/lanzamiento.md` |
 | Nombre: Plannet (plan + net) en la app, la web y los documentos | #41 | `PRODUCTO.md` |
+| Recomendación por intereses y anuncios en Vividas y en la búsqueda (issue #28) | #42 | `docs/recomendacion-y-anuncios.md` |
+| Revisión de experiencia, bloque 1: errores | #44 | `docs/revision-experiencia.md` |
+| Revisión de experiencia, bloque 2: navegación | #45 | `docs/revision-experiencia.md` |
+| Revisión de experiencia, bloque 3: Descubrir y ficha | #46 | `docs/revision-experiencia.md` |
+| Revisión de experiencia, bloque 4: crear y cuenta (mirar sin cuenta, alta corta) | #47 | `docs/revision-experiencia.md` |
+| Videollamadas: con cuenta basta, sin verificar la identidad | #48 | `docs/videollamadas.md` |
+| A quién seguir, arriba de Publicaciones | #50 | `docs/social.md` |
 | Interfaz de cristal: cabecera, filtros y barra inferior flotantes | — | `prototipo/README.md` |
 | Perfil agrupado: insignias, amigos recientes, tarjeta para publicar y pestañas fijas | — | `prototipo/README.md` |
 
 ## Pendiente
 
-- **Issue #28**: algoritmo de recomendación por intereses y anuncios por búsquedas sin
-  píxeles. La parte de anuncios en la agenda ya está (`docs/publicidad.md`); falta el
-  algoritmo del feed y la publicidad en Descubrir.
+- **Revisión de experiencia**: hecha (bloques 1 a 4, PR #44 a #47, y las sugerencias de a
+  quién seguir en Publicaciones, PR #50). Lista y estado en [`revision-experiencia.md`](revision-experiencia.md).
+
+- **Issue #28**: hecha la fase 1 (reglas a mano) y los anuncios en la agenda, Vividas y la
+  búsqueda (`docs/recomendacion-y-anuncios.md`). Falta: revisión legal de la base para
+  anuncios con temas propios, panel del anunciante para cuentas de negocio, atribución de
+  reservas y llegadas en el servidor, y la fase 2 (modelo aprendido) cuando haya datos.
 - **Bonos de descuento de marcas** como estrategia de captación: solo apuntado en
   `docs/lanzamiento.md` (§6).
 - **Marca Plannet**: comprobar dominio (`plannet.app` es provisional) y registro de la marca.

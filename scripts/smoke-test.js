@@ -11,13 +11,16 @@ const path = require('path');
 const vm = require('vm');
 
 const html = fs.readFileSync(path.join(__dirname, '..', 'prototipo', 'standalone.html'), 'utf8');
+const css = fs.readFileSync(path.join(__dirname, '..', 'prototipo', 'styles.css'), 'utf8');
 const code = (html.match(/<script>([\s\S]*?)<\/script>/) || [])[1];
 if (!code) { console.error('No se encuentra el <script> en standalone.html'); process.exit(1); }
 
 function makeEl() {
   return {
     _html: '', dataset: {}, style: {}, value: '', textContent: '', className: '', scrollTop: 0,
-    classList: { add() {}, remove() {}, toggle() {}, contains() { return false; } },
+    // Clases de verdad (sin relación con className): basta para comprobar estados como "sub".
+    classList: (() => { const c = new Set(); return { add: (...k) => k.forEach((x) => c.add(x)), remove: (...k) => k.forEach((x) => c.delete(x)),
+      toggle: (k, on) => { const v = on === undefined ? !c.has(k) : !!on; if (v) c.add(k); else c.delete(k); return v; }, contains: (k) => c.has(k) }; })(),
     set innerHTML(v) { this._html = v; }, get innerHTML() { return this._html; },
     set onclick(f) {}, querySelector() { return makeEl(); }, querySelectorAll() { return []; },
   };
@@ -62,6 +65,10 @@ function createEnv(store, opts = {}) {
   ctx.window = ctx;
   vm.createContext(ctx);
   vm.runInContext(code, ctx, { filename: 'standalone.html' });
+  // Para publicar un plan hacen falta lugar y fecha futura: las pruebas los rellenan con esto.
+  vm.runInContext(`function setFutureDate(){ const d = new Date(Date.now() + 3*864e5), p = (n) => String(n).padStart(2, '0');
+    document.getElementById('f-date').value = d.getFullYear() + '-' + p(d.getMonth()+1) + '-' + p(d.getDate()) + 'T20:30';
+    const pl = document.getElementById('f-place'); if (!pl.value) pl.value = PLACES[0].id; }`, ctx);
   return {
     run: (expr) => vm.runInContext(expr, ctx),
     nav: (hash) => { ctx.location.hash = '#/' + hash; ctx.router(); },
@@ -105,7 +112,8 @@ check('solicitudes: aceptar / rechazar', h.includes('ico-btn ok') && h.includes(
 a.nav('ajustes'); h = a.html('view-page'); rendered += h;
 check('ajustes: toggles y restablecer demo', h.includes('class="switch') && h.includes('Restablecer demo'));
 a.nav('crear'); h = a.html('view-page'); rendered += h;
-check('crear: selector plan / publicación / grupo', ['crear-plan', 'crear-post', 'crear-grupo'].every((r) => h.includes(r)));
+check('crear: plan y chispa arriba, publicación y directo debajo; grupo y perfil profesional, fuera', ['crear-plan', 'crear-chispa', 'crear-post', 'crear-directo'].every((r) => h.includes(r))
+  && h.indexOf('crear-chispa') < h.indexOf('crear-post') && !h.includes("go('crear-grupo')") && !h.includes("go('nuevo-perfil')"));
 a.nav('crear-plan'); h = a.html('view-page'); rendered += h;
 check('crear plan: tipo de asistencia', h.includes('Tipo de asistencia'));
 a.nav('crear-post'); h = a.html('view-page'); rendered += h;
@@ -138,7 +146,7 @@ check('muro: publicaciones vinculadas a su plan', h.includes('post-plan'));
 check('muro: toda imagen tiene fallback onerror', count(h, /class="cover-img"/g) === count(h, /onerror="this\.remove\(\)"/g));
 
 // --- Stories y directos ---
-a.run('setContentTab("stories")'); h = a.html('feed-list'); rendered += h;
+a.nav('stories'); h = a.html('view-page'); rendered += h;
 check('stories: directos y una tarjeta por persona', count(h, /class="live-card"/g) === a.run('LIVES.length') && count(h, /class="st-tile" /g) === a.run('storyGroups().length'));
 a.run('openStory(0)'); h = a.html('overlay'); rendered += h;
 check('visor de stories: barras de progreso y texto', h.includes('sv-bars') && h.includes('sv-text') && a.run('document.getElementById("overlay").hidden') === false);
@@ -180,7 +188,7 @@ a.run('setWallFilter("plan")'); h = a.html('feed-list');
 check('muro: filtro "Planes" muestra solo experiencias de planes', count(h, /class="post"/g) === nPlan);
 a.run('setWallFilter("todo")');
 a.nav('u/marco'); h = a.html('view-page'); rendered += h;
-check('perfil ajeno: filtro Todo / Planes / Su vida', h.includes('origin-seg') && h.includes('Su vida'));
+check('perfil ajeno: filtro en chips Todo / De planes / Su vida (un solo nivel de pestañas)', h.includes('chip-filter') && !h.includes('origin-seg') && h.includes('Su vida') && h.includes('De planes'));
 a.run('setProfileFilter("vida","marco")'); h = a.html('profile-grid');
 check('perfil ajeno: "Su vida" muestra solo sus publicaciones sin plan', count(h, /class="cell /g) === a.run('POSTS.filter(p => p.authorId === "marco" && !p.planId).length'));
 a.run('setProfileFilter("plan","marco")'); h = a.html('profile-grid');
@@ -409,7 +417,7 @@ check('sin verificar: hablar con quien ya te conoce funciona', a.html('view-page
 a.run('closeOverlay(); openDm("ana")');
 check('sin verificar: escribir a un desconocido pide verificarse', a.html('overlay').includes('escribir a quien no te conoce'));
 a.run('closeOverlay()');
-a.nav('crear-plan'); a.run('document.getElementById("f-title").value = "Plan sin verificar"; publishPlan()');
+a.nav('crear-plan'); a.run('document.getElementById("f-title").value = "Plan sin verificar"; setFutureDate(); publishPlan()');
 check('sin verificar: organizar un plan pide verificarse', a.run('PLANS[0].title') !== 'Plan sin verificar' && a.html('overlay').includes('organizar un plan'));
 a.run('closeOverlay()');
 a.nav('perfil'); h = a.html('view-perfil');
@@ -455,12 +463,12 @@ a.nav('crear-post'); h = a.html('view-page');
 check('crear publicación: pie y texto alternativo con límite', h.includes('maxlength="2200"') && h.includes('id="f-alt" maxlength="250"'));
 a.nav('crear-grupo'); h = a.html('view-page');
 check('crear grupo: nombre y descripción con límite', h.includes('id="f-gname" maxlength="50"') && h.includes('id="f-gabout" maxlength="300"'));
-a.nav('crear-plan'); a.run('document.getElementById("f-title").value = "t".repeat(100); publishPlan()');
+a.nav('crear-plan'); a.run('document.getElementById("f-title").value = "t".repeat(100); setFutureDate(); publishPlan()');
 check('publicar plan: el título se recorta a 60', a.run('PLANS[0].title.length') === 60);
 
 // --- Creación + persistencia tras "recargar" ---
 const nPlans = a.run('PLANS.length');
-a.run('publishPlan()');
+a.run('setFutureDate(); publishPlan()');
 const newId = a.run('PLANS[0].id');
 check('publicar plan añade un plan', a.run('PLANS.length') === nPlans + 1);
 a.run('publishPost(); publishGroup(); registerArrival("p2")');
@@ -534,7 +542,7 @@ check('llegada con el código del anfitrión', pl.run('state.attended.has("p12")
 check('el código cambia cada 10 min y vale el anterior', pl.run('validCheckinCode("p12", checkinCode("p12", Date.now() - 10*60*1000))') && !pl.run('validCheckinCode("p12", checkinCode("p12", Date.now() - 30*60*1000)) && checkinCode("p12", Date.now() - 30*60*1000) !== checkinCode("p12")'));
 pl.nav('crear-plan'); h = pl.html('view-page');
 check('crear plan: subir foto', h.includes('type="file"') && h.includes('accept="image/*"'));
-pl.run('state.draft.photo = "data:image/jpeg;base64,QUJD"; state.draft.access = "aprobacion"; document.getElementById("f-title").value = "Picnic en Madrid Río"; publishPlan()');
+pl.run('state.draft.photo = "data:image/jpeg;base64,QUJD"; state.draft.access = "aprobacion"; document.getElementById("f-title").value = "Picnic en Madrid Río"; setFutureDate(); publishPlan()');
 const npId = pl.run('PLANS[0].id');
 check('plan publicado con su foto, como anfitrión y con chat', pl.run('PLANS[0].photo').startsWith('data:image') && pl.run('PLANS[0].hostId') === 'me' && !!pl.run(`planChat("${npId}")`));
 pl.nav('plan/' + npId); h = pl.html('view-detail'); rendered += h;
@@ -650,7 +658,7 @@ so.run('saveRecentSearch("vino")');
 check('búsquedas recientes', so.run('ME.recentSearches[0]') === 'vino');
 so.nav('tema/atardecerdebod'); h = so.html('view-page'); rendered += h;
 check('página de un tema: publicaciones y planes', h.includes('#atardecerdebod') && h.includes("openPost('po8')") && h.includes('Planes aquí'));
-so.run('setContentTab("menciones")'); h = so.html('feed-list'); rendered += h;
+so.nav('menciones'); h = so.html('view-page'); rendered += h;
 const mm = so.run('myMentions().map(m => m.key)');
 check('menciones: etiqueta, mención en publicación y en comentario', mm.includes('tag:pv7') && mm.includes('post:po11') && mm.some(k => k.startsWith('com:po8')) && h.includes('Pendientes'));
 so.run('answerMention("tag:pv7", true)');
@@ -690,11 +698,7 @@ check('registro: envía un código (notificación simulada)', step(e) === 'codig
 set(e, 'f-otp', '000000'); e.run('submitCode()');
 check('código incorrecto: cuenta los intentos', authErrTxt(e).includes('Te quedan 4'));
 set(e, 'f-otp', e.run('state.otp.code')); e.run('submitCode()'); rendered += e.html('auth');
-check('código correcto: ofrece la verificación en dos pasos (opcional)', step(e) === '2fa' && e.html('auth').includes('Ahora no'));
-e.run("state.auth.data.twoMethod = 'sms'; startTwoFA()");
-check('2FA por SMS sin teléfono: lo explica', authErrTxt(e).includes('añade un teléfono'));
-e.run("state.auth.data.twoMethod = 'app'; startTwoFA()"); set(e, 'f-otp', e.run('state.otp.code')); e.run('submitCode()');
-check('2FA con app autenticadora activada en el alta', step(e) === 'edad' && e.run('state.auth.data.pending.twoFA') === 'app');
+check('código correcto: pasa a la edad (la verificación en dos pasos está en Ajustes, no en el alta)', step(e) === 'edad' && !e.html('auth').includes('Protege tu cuenta'));
 rendered += e.html('auth');
 set(e, 'f-birth', '1999-05-20'); e.run('submitAge()');
 check('18+: sin aceptar los términos no se crea la cuenta', authErrTxt(e).includes('aceptar los Términos') && e.run('accounts().length') === 1);
@@ -708,21 +712,19 @@ e.run('submitProfile()');
 check('perfil: el nombre es obligatorio', authErrTxt(e).includes('nombre'));
 set(e, 'f-pname', 'Lucas Gil'); set(e, 'f-puser', 'lucia'); e.run('submitProfile()');
 check('perfil: usuario cogido', authErrTxt(e).includes('cogido'));
-set(e, 'f-puser', 'lucas.gil'); set(e, 'f-pcity', 'Madrid'); e.run('submitProfile()');
+check('perfil del alta: solo nombre y usuario', !e.html('auth').includes('f-pbio') && !e.html('auth').includes('f-pcity') && !e.html('auth').includes('Añadir foto'));
+set(e, 'f-puser', 'lucas.gil'); e.run('submitProfile()');
 check('perfil guardado y paso a intereses', step(e) === 'intereses' && e.run('ME.handle') === '@lucas.gil' && e.run('ME.initials') === 'LG');
 check('intereses: hacen falta 3', e.html('auth').includes('disabled') && e.html('auth').includes('(0/3)'));
 e.run('toggleInterest("outdoor"); toggleInterest("gastro"); toggleInterest("fiesta")');
 check('intereses: con 3 se puede seguir', !e.html('auth').includes('(0/3)') && e.run('ME.interests.length') === 3);
-e.run("stepDone('ubicacion')"); rendered += e.html('auth');
-e.run("ME.locationAllowed = false; stepDone('seguir')"); h = e.html('auth'); rendered += h;
-const sug = e.run('followSuggestions().map(x => x.u.id)');
-check('a quién seguir: locales verificados primero', sug[0] === 'azotea' && h.includes('Seguir a todos'));
-e.run('followAllSuggested()');
-check('seguir a todos', e.run('FOLLOWS.filter(f => f[0] === "me").length') === sug.length);
+check('intereses: es el último paso del alta', e.html('auth').includes('finishOnboarding()') && e.run('ONBOARDING.length') === 2);
 e.run('finishOnboarding()');
-check('fin del onboarding: entra al muro', e.run('document.getElementById("auth").hidden') === true && e.run('getAccount(sessionId()).onboarded') === true && e.run('state.contentTab') === 'vividas');
+check('fin del onboarding: entra a los planes', e.run('document.getElementById("auth").hidden') === true && e.run('getAccount(sessionId()).onboarded') === true && e.run('state.contentTab') === 'disponibles');
+e.run("enableTwoFA('app')"); set(e, 'f-otp', e.run('state.otp.code')); e.run("confirmTwoFA('app')");
+check('verificación en dos pasos activada desde Ajustes', e.run('getAccount(sessionId()).twoFA.method') === 'app');
 let e2 = createEnv(ast);
-check('al recargar sigue la sesión de la cuenta nueva con su perfil', e2.run('ME.name') === 'Lucas Gil' && e2.run('POSTS.filter(p => p.authorId === "me").length') === 0 && e2.run('follows("me","azotea")') && e2.run('document.getElementById("auth").hidden') !== false);
+check('al recargar sigue la sesión de la cuenta nueva con su perfil', e2.run('ME.name') === 'Lucas Gil' && e2.run('POSTS.filter(p => p.authorId === "me").length') === 0 && e2.run('document.getElementById("auth").hidden') !== false);
 e2.run('logout()');
 check('cerrar sesión', !('planes-sesion' in ast));
 let e3 = createEnv(ast, { sinSesion: true });
@@ -872,14 +874,18 @@ t.run('renderModeration("historial")'); check('panel: historial de decisiones', 
 // Bio y planes
 t.nav('editar-perfil'); set(t, 'f-pbio', 'Te voy a matar'); const bio0 = t.run('ME.bio'); t.run('saveProfile()');
 check('descripción con amenaza: no se guarda', t.run('ME.bio') === bio0);
-t.nav('crear-plan'); set(t, 'f-title', 'Quedada'); set(t, 'f-desc', 'Os mato a todos'); t.run('publishPlan()');
+t.nav('crear-plan'); set(t, 'f-title', 'Quedada'); set(t, 'f-desc', 'Os mato a todos'); t.run('setFutureDate(); publishPlan()');
 check('plan con amenaza: retenido, fuera del feed, con aviso en la ficha', t.run('PLANS[0].held') === true && !t.run('filteredPlans().some(p => p.id === PLANS[0].id)') && (t.run('renderDetail(PLANS[0].id)'), t.html('view-detail').includes('En revisión')));
-t.run('setUserMod("me", { canHost:false })'); const nPl = t.run('PLANS.length'); t.nav('crear-plan'); set(t, 'f-title', 'Paseo'); t.run('publishPlan()');
+t.run('setUserMod("me", { canHost:false })'); const nPl = t.run('PLANS.length'); t.nav('crear-plan'); set(t, 'f-title', 'Paseo'); t.run('setFutureDate(); publishPlan()');
 check('sin permiso para organizar: no se publica', t.run('PLANS.length') === nPl);
 t.run('setUserMod("me", { canHost:true })');
 // Contactos de confianza y SOS
 t.nav('plan/p9'); h = t.html('view-detail'); rendered += h;
-check('ficha: botón SOS y propuesta de añadir contacto de confianza', h.includes('class="sos-btn"') && h.includes('Añade un contacto de confianza') && h.includes('Reportar este plan'));
+check('ficha antes del plan: contactos de confianza y reportar, el SOS aún no', !h.includes('class="sos-btn"') && h.includes('Añade un contacto de confianza') && h.includes('tendrás aquí el botón SOS') && h.includes('Reportar este plan'));
+t.run('getPlan("p9").when = new Date(Date.now() + 20 * 60000)'); t.nav('plan/p9'); h = t.html('view-detail');
+check('ficha durante el plan: botón SOS y propuesta de añadir contacto de confianza', h.includes('class="sos-btn"') && h.includes('Añade un contacto de confianza') && h.includes('Reportar este plan'));
+t.nav('plan/p3'); h = t.html('view-detail');
+check('ficha de un plan al que no vas: sin SOS ni presencia, solo reportar', !h.includes('class="sos-btn"') && !h.includes('Voy en grupo') && h.includes('Reportar este plan'));
 t.nav('contactos-confianza'); h = t.html('view-page'); rendered += h;
 check('contactos de confianza: explicación y formulario', h.includes('Hasta 3 personas') && h.includes('f-tphone'));
 set(t, 'f-tname', 'Luis'); set(t, 'f-tphone', '12'); t.run('addTrusted()'); check('teléfono no válido: no se añade', t.run('trustedContacts().length') === 0);
@@ -959,7 +965,7 @@ check('panel: la reclamación con su pago y "Reembolsar"', h.includes('Reclamaci
 py.run(`applyModAction("${claimRep.id}", "reembolsar")`);
 check('reclamación aceptada: reembolso completo y aviso', py.run('PAYMENTS.find(x => x.id === "pay1").status') === 'reembolsado' && py.run('NOTIFICATIONS.some(n => n.text.startsWith("Reclamación aceptada"))'));
 // Cobros del anfitrión
-py.nav('crear-plan'); py.run('setDraft("price", "pago")'); set(py, 'f-price', '20'); set(py, 'f-title', 'Taller de cerámica'); py.run('publishPlan()');
+py.nav('crear-plan'); py.run('setDraft("price", "pago")'); set(py, 'f-price', '20'); set(py, 'f-title', 'Taller de cerámica'); py.run('setFutureDate(); publishPlan()');
 check('plan de pago sin cobros configurados: no se publica y lleva a configurarlos', py.run('PLANS[0].title') !== 'Taller de cerámica' && py.run('location.hash') === '#/cobros');
 py.nav('cobros'); h = py.html('view-page'); rendered += h;
 check('alta de cobros: tipo, datos fiscales e IBAN', h.includes('Configura tus cobros') && h.includes('Particular') && h.includes('Autónomo o empresa') && h.includes('f-iban') && h.includes('85 %'));
@@ -970,7 +976,7 @@ check('alta de cobros: en revisión (Stripe verifica)', py.run('ME.payouts.statu
 py.run('ME.payouts.status = "activa"');
 py.nav('crear-plan'); h = py.html('view-page'); rendered += h;
 check('crear plan de pago: lo que te llega y política de cancelación', h.includes('Política de cancelación') && h.includes('d-policy') && py.run('priceHint("20")').includes('te llegan 17,00 €'));
-py.run('setDraft("price", "pago"); setDraft("policy", "estricta"); state.draft.access = "libre"'); set(py, 'f-price', '20'); set(py, 'f-title', 'Taller de cerámica'); py.run('publishPlan()');
+py.run('setDraft("price", "pago"); setDraft("policy", "estricta"); state.draft.access = "libre"'); set(py, 'f-price', '20'); set(py, 'f-title', 'Taller de cerámica'); py.run('setFutureDate(); publishPlan()');
 const tp = py.run('PLANS[0]');
 check('plan de pago publicado: precio, política elegida y con reserva', tp.title === 'Taller de cerámica' && tp.paid && tp.price === 20 && tp.cancelPolicy === 'estricta' && tp.joinType === 'apuntado');
 py.run(`demoSales("${tp.id}", 3)`); py.nav('cobros'); h = py.html('view-page'); rendered += h;
@@ -1013,6 +1019,7 @@ check('al cambiar de pantalla vuelven a verse', ui.run('chromeState.hidden') ===
 // --- Quién está en el plan: visibilidad, chinchetas en el plan y en el mapa, y saludos ---
 const prs = {};
 const pr = createEnv(prs);
+pr.run('getPlan("p2").when = new Date(Date.now() + 20 * 60000); joinPlan("p2")');   // presencia y "aquí ahora": si vas y es la hora
 pr.nav('plan/p2'); h = pr.html('view-detail'); rendered += h;
 check('antes de llegar: no ves a nadie, solo el aviso', pr.run('peopleHere("p2").length') === 0 && h.includes('Cuando registres tu llegada verás quién más está'));
 check('tu presencia: quién te ve (todos, amigos, nadie) y si vas solo o en grupo', ['Todos los del plan', 'Amigos', 'Nadie', 'Voy solo', 'Voy en grupo', 'No decirlo'].every((x) => h.includes(x)));
@@ -1089,7 +1096,7 @@ ch.run(`getIdea("${myIdea.id}").people.push({ userId:"nora", status:"si" }, { us
 check('quien la lanza: llega al mínimo y puede confirmar el plan', h.includes('Ya sois 3') && h.includes('Confirmar el plan') && h.includes('Descartar'));
 ch.run(`convertIdea("${myIdea.id}")`); ch.nav('crear-plan'); h = ch.html('view-page');
 check('convertir: el plan sale relleno con la chispa', h.includes('Convirtiendo tu chispa en plan') && h.includes('value="Ir a pescar al pantano"'));
-ch.run('publishPlan()');
+ch.run('setFutureDate(); publishPlan()');
 const fromIdea = ch.run('PLANS[0]');
 check('plan publicado (más opciones): con reserva; los apuntados, pendientes de confirmar', fromIdea.title === 'Ir a pescar al pantano' && fromIdea.joinType === 'apuntado' && fromIdea.joined === 0
   && ch.run(`getPlan("${fromIdea.id}").ideaInvites.filter(v => v.status === "pendiente").length`) === 2);
@@ -1226,7 +1233,12 @@ const ag = createEnv(ags);
 ag.nav('notificaciones'); h = ag.html('view-page'); rendered += h;
 check('notificaciones: acceso a la agenda (tarjeta y botón)', h.includes('Tu agenda') && h.includes("go('agenda')") && h.includes('Próximo: ') && h.includes('aria-label="Agenda"'));
 ag.nav('agenda'); h = ag.html('view-page'); rendered += h;
-check('agenda: vistas de día, semana, mes y año (semana por defecto)', ['Día','Semana','Mes','Año'].every(t => h.includes(`<span>${t}</span>`)) && h.includes('aria-selected="true" onclick="agSet(\'semana\')"') && count(h, /class="ag-wd /g) === 7 && h.includes('>Hoy<'));
+check('agenda: vistas de día, semana, mes y año (semana por defecto)', ['Día','Semana','Mes','Año'].every(t => h.includes(`<span>${t}</span>`)) && h.includes('aria-selected="true" onclick="agSet(\'semana\')"') && h.includes('>Hoy<'));
+// Semana: cada día con algo tiene su fila y los libres seguidos van juntos; entre todos, los 7 días.
+const agDays = ag.run(`(() => { const a = startOfWeek(state.agDate), its = agendaItems(); let n = 0, runs = 0, prevFree = false;
+  for (let k = 0; k < 7; k++){ const d = addDays(a, k), f = !itemsOn(its, d).length && !isToday(d); if (!f) n++; else if (!prevFree) runs++; prevFree = f; }
+  return { n, runs }; })()`);
+check('agenda semana: días libres seguidos en una línea', count(h, /class="ag-wd ag-free-run"/g) <= agDays.runs && count(h, /class="ag-wd (today)?\s*"/g) + count(h, /class="ag-wd ag-free-run"/g) >= agDays.n);
 const k9 = ag.run('dayKey(getPlan("p9").when)');
 ag.nav('agenda/dia/' + k9); h = ag.html('view-page'); rendered += h;
 check('agenda ▸ día: el plan al que vas, en su hora, con lugar y estado', h.includes('class="ag-day"') && h.includes('Cata de vinos naturales') && h.includes('<em>Vas</em>') && h.includes('class="ag-hr"'));
@@ -1292,7 +1304,7 @@ check('novedades: se muestran 3 y "Ver todas"', count(h, /class="upd /g) === 3 &
 nv.run('state.updAll = "p9"; renderDetail("p9")');
 check('ver todas', count(nv.html('view-detail'), /class="upd /g) === nv.run('planUpdates(getPlan("p9")).length'));
 // El anfitrión publica una novedad
-nv.nav('crear'); nv.run("setDraft('access','libre')"); set(nv, 'f-title', 'Paseo nocturno por el Retiro'); set(nv, 'f-desc', 'Ruta tranquila.'); nv.run('publishPlan()');
+nv.nav('crear'); nv.run("setDraft('access','libre')"); set(nv, 'f-title', 'Paseo nocturno por el Retiro'); set(nv, 'f-desc', 'Ruta tranquila.'); nv.run('setFutureDate(); publishPlan()');
 const hp = nv.run('PLANS[0].id');
 nv.nav('plan/' + hp); h = nv.html('view-detail');
 check('anfitrión: Novedades vacía con "Publicar una novedad"', h.includes('Aún no hay novedades') && h.includes('Publicar una novedad'));
@@ -1344,7 +1356,7 @@ check('persiste qué recordatorios se han enviado', rm2.run('ME.remindersSent.p1
 const vcs = {};
 const vc = createEnv(vcs);
 vc.nav('feed'); vc.run("setContentTab('disponibles')"); h = vc.html('feed-list');
-check('feed: planes por videollamada, con "En directo" el que está en marcha', h.includes('Videollamada') && h.includes('En directo') && h.includes('Online'));
+check('feed: planes por videollamada, con "En directo" el que está en marcha', h.includes('En directo') && h.includes('Online'));
 check('privada: la ves porque estás apuntada', vc.run('filteredPlans().some(p => p.id === "p15")'));
 vc.run('state.joined.delete("p15")');
 check('privada: si no estás dentro, no sale en Descubrir ni en la búsqueda', !vc.run('filteredPlans().some(p => p.id === "p15")') && !vc.run('JSON.stringify(searchAll("lectura"))').includes('p15'));
@@ -1386,7 +1398,7 @@ check('recordatorios y agenda de una videollamada', vc.run('reminderText(getPlan
 vc.run("state.draft = Object.assign(state.draft, { mode:'presencial', ovis:'publica', ocom:'si', ojoin:'libre' })"); vc.nav('crear-plan'); h = vc.html('view-page');
 check('crear: "Dónde" (en persona o videollamada) y sus opciones', h.includes('En persona') && h.includes('Videollamada') && h.includes('Quién la ve') && h.includes('Comentarios de quien mira') && h.includes('Quién se une a la llamada') && h.includes('Límite de personas en la llamada'));
 vc.run("setDraft('mode','online'); setDraft('ovis','privada'); setDraft('ojoin','aprobacion')"); set(vc, 'f-olimit', '5'); set(vc, 'f-odur', '45'); set(vc, 'f-title', 'Tertulia de cine'); set(vc, 'f-desc', 'Hablamos de pelis.');
-vc.run('publishPlan()'); const vp = vc.run('PLANS[0]');
+vc.run('setFutureDate(); publishPlan()'); const vp = vc.run('PLANS[0]');
 check('publicar: privada, sin comentarios, con aprobación, límite y duración', vp.title === 'Tertulia de cine' && vp.placeId === null && vp.online.visibility === 'privada' && vp.online.comments === false && vp.online.join === 'aprobacion' && vp.groupMax === 5 && vp.approval === 'manual' && vp.durationMin === 45);
 check('portada: las videollamadas de ejemplo tienen foto; sin foto, una de videollamada o del tema', vc.run('["p13","p14","p15"].every(id => !!getPlan(id).photo)') && vc.run(`planCover(getPlan("${vp.id}"))`) === vc.run('ONLINE_COVER')
   && vc.run('planCover({ category:"gastro" })') === vc.run('getPlan("p1").photo') && vc.run('planCover({ category:"nueva" })') === vc.run('DEFAULT_COVER'));
@@ -1475,9 +1487,9 @@ check('agotada', tk.html('view-detail').includes('Agotada') && (tk.run('closeOve
 tk.run('ME.payouts = { status:"activa", iban:"ES9121000418450200051332" }; state.draft.price = "gratis"; state.draft.vip = false'); tk.nav('crear-plan'); h = tk.html('view-page');
 check('crear plan: "Entrada especial (zona VIP)" opcional', h.includes('Entrada especial (zona VIP)') && h.includes('El plan sigue gratis'));
 tk.run('toggleVipDraft()'); set(tk, 'f-title', 'Concierto en el parque'); set(tk, 'f-desc', 'Música en directo.');
-const nTk = tk.run('PLANS.length'); tk.run('publishPlan()');
+const nTk = tk.run('PLANS.length'); tk.run('setFutureDate(); publishPlan()');
 check('sin precio para la VIP no se publica', tk.run('PLANS.length') === nTk);
-set(tk, 'f-vipname', 'Primera fila'); set(tk, 'f-vipprice', '20'); set(tk, 'f-vipcap', '10'); set(tk, 'f-vipperks', 'Primera fila\nUna consumición'); tk.run('publishPlan()');
+set(tk, 'f-vipname', 'Primera fila'); set(tk, 'f-vipprice', '20'); set(tk, 'f-vipcap', '10'); set(tk, 'f-vipperks', 'Primera fila\nUna consumición'); tk.run('setFutureDate(); publishPlan()');
 const tkp = tk.run('PLANS[0]');
 check('publicado: gratis con su entrada especial', tkp.title === 'Concierto en el parque' && !tkp.paid && tkp.tickets.length === 1 && tkp.tickets[0].name === 'Primera fila' && tkp.tickets[0].price === 20 && tkp.tickets[0].cap === 10 && tkp.tickets[0].perks.length === 2);
 tk.run(`demoSales("${tkp.id}", 3)`);
@@ -1586,6 +1598,210 @@ let mf = null; try { mf = JSON.parse(fs.readFileSync(path.join(pdir0, 'manifest.
 check('PWA: sale en el menú de compartir (share_target con fotos y vídeos) y captura los enlaces', !!mf && mf.share_target.method === 'POST' && mf.share_target.params.files[0].accept.includes('image/*') && mf.handle_links === 'preferred'
   && fs.readFileSync(path.join(pdir0, 'sw.js'), 'utf8').includes('recibir-compartido'));
 
+// --- Recomendación por intereses y anuncios en Descubrir (issue #28) ---
+const rcs = {};
+const rc = createEnv(rcs);
+check('recomendación: cada plan dice por qué sale, con señales de la app', rc.run('planScore(getPlan("p4")).why').includes('Has ido a planes de Gastronomía'));
+check('recomendación: los destacados por el equipo siguen primero', (() => { rc.run('getPlan("p7").featured = true'); const first = rc.run('rankPlans(filteredPlans())[0].id'); rc.run('getPlan("p7").featured = false'); return first === 'p7'; })());
+const rcCats = rc.run('rankPlans(filteredPlans()).map(p => p.category)');
+check('recomendación: no más de 2 planes seguidos del mismo tema (salvo que no quede otro)', !rcCats.some((c, i) => i >= 2 && c === rcCats[i - 1] && c === rcCats[i - 2] && rcCats.slice(i).some(x => x !== c)), rcCats.join(' '));
+const rcBefore = rc.run('planScore(getPlan("p4")).score');
+rc.run('toggleLessCat("gastro")');
+check('ver menos de un tema: resta y lo explica', rc.run('planScore(getPlan("p4")).score') < rcBefore && rc.run('planScore(getPlan("p4")).why[0]').startsWith('Pediste ver menos planes de Gastronomía'));
+rc.run('toggleLessCat("gastro")');
+rc.nav('plan/p10'); h = rc.html('view-detail'); rendered += h;
+check('ficha: "Por qué ves este plan", "No me interesa" y "Ver menos"', h.includes('Por qué ves este plan') && h.includes('No me interesa este plan') && h.includes('Ver menos planes de Deporte'));
+check('abrir un plan queda en el registro propio (tipo, plan, tema y hora)', rc.run('ME.recoLog.slice(-1)[0].type') === 'vista' && rc.run('ME.recoLog.slice(-1)[0].planId') === 'p10' && rc.run('Object.keys(ME.recoLog.slice(-1)[0]).sort().join()') === 'at,cat,planId,type');
+rc.run('notInterestedPlan("p10")');
+check('no me interesa: el plan sale de Disponibles', !rc.run('filteredPlans().some(p => p.id === "p10")') && (rc.nav('feed'), rc.run('state.contentTab = "disponibles"; renderContent()'), !rc.html('feed-list').includes("plan/p10'")));
+rc.nav('intereses'); h = rc.html('view-page'); rendered += h;
+check('Tus intereses: temas, lo descartado, los parámetros y lo que nunca se usa', h.includes('Tus temas') && h.includes('Running club al anochecer') && h.includes('Qué tenemos en cuenta') && h.includes('píxeles de seguimiento') && h.includes('Borrar mi historial'));
+rc.run('notInterestedPlan("p10")');
+check('se puede deshacer desde Tus intereses', rc.run('filteredPlans().some(p => p.id === "p10")'));
+rc.run('toggleMyInterest("cultura")');
+check('editar tus temas cuenta para recomendar', rc.run('ME.interests').includes('cultura') && rc.run('planScore(getPlan("p11")).why').includes('Elegiste Cultura entre tus temas'));
+rc.nav('ajustes'); check('Ajustes: "Tus intereses y recomendaciones"', rc.html('view-page').includes("go('intereses')"));
+// Vividas
+rc.nav('feed'); rc.run('state.contentTab = "vividas"; renderContent()'); h = rc.html('feed-list'); rendered += h;
+const rcInj = count(h, /class="inject /g), rcAds = count(h, /class="inject sp /g);
+check('Vividas: anuncios en uno de cada dos huecos, nunca más densidad, con "Patrocinado"', rcAds >= 1 && rcAds <= Math.ceil(rcInj / 2) && rcInj === Math.floor(rc.run('wallPosts().length') / 5) && h.includes('<em>Patrocinado</em>') && h.includes('Por qué lo ves'));
+const rcAd = rc.run('Object.keys(state.adSurface).find(k => state.adSurface[k] === "muro")');
+rc.run(`openAdWhy("${rcAd}")`); check('por qué lo ves en Vividas: dice dónde y la densidad', rc.html('overlay').includes('salga en Publicaciones') && rc.html('overlay').includes('uno cada 10 publicaciones'));
+check('Vividas: lo que sigues y te interesa sube; el orden no es solo por fecha', rc.run('postScore(wallPosts().find(p => follows("me", p.authorId))).why').some(w => w.startsWith('Sigues a')));
+const rcPost = rc.run('wallPosts().find(p => p.authorId !== "me").id');
+rc.run(`openPostMenu("${rcPost}")`); h = rc.html('overlay');
+check('publicación ajena (⋯): "Por qué veo esto" y "No me interesa"', h.includes(`openPostWhy('${rcPost}')`) && h.includes(`hidePost('${rcPost}')`));
+rc.run(`openPostWhy("${rcPost}")`); check('por qué veo esta publicación: motivos y opciones', rc.html('overlay').includes('Solo usamos lo que haces dentro de Plannet') && rc.html('overlay').includes('Tus intereses'));
+rc.run(`hidePost("${rcPost}")`); check('no me interesa una publicación: sale del muro', !rc.run(`wallPosts().some(p => p.id === "${rcPost}")`));
+// Búsqueda
+rc.run('getPlan("p12").when = new Date(Date.now() + 26 * 3600000)');
+rc.nav('buscar'); rc.run('state.search.q = "cine"; state.search.tab = "todo"; renderSearchResults()'); h = rc.html('sr-res'); rendered += h;
+check('búsqueda: un resultado patrocinado relacionado, sin repetirlo abajo', count(h, /class="sr-ad"/g) === 1 && h.includes('<em>Patrocinado</em>') && count(h, /Cine de verano en azotea/g) === 1);
+rc.run('openAdWhy("ad1")'); check('por qué lo ves en la búsqueda: lo que buscaste', rc.html('overlay').includes('Buscaste «cine»') && rc.html('overlay').includes('salga en la búsqueda'));
+rc.run('state.search.q = "vermut"; renderSearchResults()'); check('búsqueda sin relación: sin anuncio', !rc.html('sr-res').includes('Patrocinado'));
+rc.run('state.search.q = "bici"; renderSearchResults()'); check('anuncio solo donde se ha pedido salir (marca sin búsqueda: no)', !rc.html('sr-res').includes('Ruta Verde'));
+check('el anunciante ve dónde se vio, en totales', rc.run('AD_CAMPAIGNS.find(c => c.id === "ad1").bySurface.busqueda') >= 1);
+// Oponerse
+rc.run('toggleRecoConsent()');
+check('oponerse: orden por fecha y se borra lo guardado', !rc.run('recoOn()') && rc.run('(ME.recoLog || []).length') === 0 && (() => { const l = rc.run('rankPlans(filteredPlans()).filter(p => !p.featured).map(p => new Date(p.when).getTime())'); return l.every((t, i) => !i || t >= l[i - 1]); })());
+rc.run('recoView("p2")'); check('sin recomendaciones no se registra nada', rc.run('(ME.recoLog || []).length') === 0 && rc.html('view-page').includes('se ordenan por fecha'));
+rc.run('toggleRecoConsent()');
+check('los cambios quedan en el registro de consentimientos', rc.run('ME.consentLog.filter(e => e.key === "personalizacion").length') === 2);
+rc.run('toggleLessCat("fiesta")');
+const rc2 = createEnv(rcs);
+check('persisten tus intereses, lo descartado y el registro', rc2.run('recoPrefs().lessCats').includes('fiesta') && rc2.run('recoPrefs().hiddenPosts').includes(rcPost) && rc2.run('ME.interests').includes('cultura'));
+// Promoción: sale en las tres superficies
+rc.run('getPlan("p10").hostId = "me"; state.promo = { planId:"p10", budget:10, days:3 }; confirmPromote("p10"); myCampaign("p10").status = "activa"; demoAdTraffic(myCampaign("p10").id)');
+check('promocionar: agenda, Vividas y búsqueda, con lo visto en cada sitio', rc.run('myCampaign("p10").surfaces.join()') === 'agenda,muro,busqueda' && rc.html('view-detail').includes('Dónde la han visto'));
+
+// --- Revisión de experiencia, bloque 1: errores ---
+const uxs = {};
+const ux = createEnv(uxs);
+const uxToast = () => ux.run('document.getElementById("toast").textContent');
+// Crear un plan: título, lugar y fecha futura obligatorios; nada se rellena solo.
+const uxN = ux.run('PLANS.length');
+ux.nav('crear-plan'); ux.run('["f-title","f-desc","f-date","f-place"].forEach(i => document.getElementById(i).value = ""); publishPlan()');
+check('crear plan vacío: no se publica y pide el título', ux.run('PLANS.length') === uxN && uxToast().includes('título'));
+set(ux, 'f-title', 'Paseo por Madrid Río'); ux.run('publishPlan()');
+check('crear plan sin lugar: lo pide', ux.run('PLANS.length') === uxN && uxToast().includes('dónde'));
+ux.run('document.getElementById("f-place").value = PLACES[1].id; publishPlan()');
+check('crear plan sin fecha: la pide', ux.run('PLANS.length') === uxN && uxToast().includes('día y la hora'));
+set(ux, 'f-date', '2020-01-01T20:00'); ux.run('publishPlan()');
+check('crear plan con fecha pasada: no se publica', ux.run('PLANS.length') === uxN && uxToast().includes('futura'));
+ux.run('setFutureDate(); publishPlan()');
+check('crear plan completo: se publica sin textos de relleno', ux.run('PLANS.length') === uxN + 1 && ux.run('PLANS[0].title') === 'Paseo por Madrid Río' && ux.run('PLANS[0].summary') === '' && ux.run('PLANS[0].when.getHours()') === 20);
+check('crear plan: el lugar empieza sin elegir', ux.html('view-page').includes('<option value="" selected disabled>Elige un lugar</option>') || (ux.nav('crear-plan'), ux.html('view-page').includes('Elige un lugar')));
+// Ficha: día y hora a la vista; un plan en marcha no "empieza".
+ux.nav('plan/p4'); h = ux.html('view-detail'); rendered += h;
+check('ficha: día y hora del plan en la cabecera', h.includes('class="hero-when"') && h.includes(ux.run('whenLabel(getPlan("p4"))')) && /· 21:30/.test(ux.run('whenLabel(getPlan("p4"))')));
+ux.nav('plan/p13'); h = ux.html('view-detail');
+check('ficha de un plan en directo: "termina en", no "empieza en"', h.includes('termina en') && !h.includes('empieza en'));
+// Planes de ejemplo a horas creíbles.
+check('planes de ejemplo: cena 21:30, himno 22:00 y ninguno de madrugada', ux.run('getPlan("p4").when.getHours()') === 21 && ux.run('getPlan("p1").when.getHours()') === 22
+  && ux.run('PLANS.filter(p => !p.callEnded && p.id !== "p13").every(p => { const h = new Date(p.when).getHours(); return h >= 7 && h <= 22; })'));
+// Plan libre antes de la hora: a la agenda, no "registrar la llegada".
+ux.run('getPlan("p2").when = new Date(Date.now() + 30 * 3600000)'); ux.nav('plan/p2'); h = ux.html('view-detail');
+check('plan libre antes de la hora: "Me interesa · a mi agenda"', h.includes('Me interesa · a mi agenda') && !h.includes('btn-join" onclick="openCheckin'));
+ux.run('joinPlan("p2")'); h = ux.html('view-detail');
+check('plan libre guardado: "En tu agenda" con su día y hora', uxToast().includes('En tu agenda') && h.includes('En tu agenda ·') && h.includes('Demo: registrar la llegada ya'));
+ux.run('getPlan("p2").when = new Date(Date.now() + 20 * 60000)'); ux.nav('plan/p2');
+check('plan libre a la hora: "Registrar mi llegada"', ux.html('view-detail').includes('Registrar mi llegada'));
+// Marca: sin restos del nombre antiguo.
+ux.nav('pagos');
+check('marca: Pagos y el plan de lanzamiento dicen Plannet', ux.html('view-page').includes('Stripe, no Plannet') && ux.run('getPlan("p16").title') === 'Fiesta de lanzamiento de Plannet');
+// Notificaciones de la más reciente a la más antigua.
+ux.nav('notificaciones'); h = ux.html('view-page');
+check('notificaciones: "Anteriores" por orden de tiempo', h.indexOf('El jueves repetimos') < h.indexOf('Lucía y Ana quieren ir'));
+// Registro: el aviso con el código desaparece al usarlo.
+const uxr = createEnv({}, { sinSesion: true });
+uxr.run('showAuth("registro", {})'); set(uxr, 'f-id', 'nueva@plannet.app'); set(uxr, 'f-pass', 'clave1234'); uxr.run('submitRegister()');
+check('registro: el aviso con el código se ve mientras hace falta', uxr.run('document.getElementById("sim-note").hidden') === false);
+uxr.run('document.getElementById("f-otp").value = state.otp.code; submitCode()');
+check('registro: el aviso con el código se va al usarlo', uxr.run('document.getElementById("sim-note").hidden') === true && uxr.html('auth').includes('Plannet') === true);
+// Textos: plurales y puntos.
+ux.nav('grupos'); h = ux.html('view-grupos');
+check('grupos: "1 plan", no "1 planes"', !/\b1 planes\b/.test(h) && /\b1 plan\b/.test(h));
+check('nombres acabados en punto no llevan otro', ux.run('endDot("Marina, Marco T.")') === 'Marina, Marco T.' && ux.run('endDot("Marina")') === 'Marina.');
+
+// --- Revisión de experiencia, bloque 2: navegación ---
+const nvg = createEnv({});
+const isSub = () => nvg.run('document.getElementById("phone").classList.contains("sub")');
+nvg.nav('feed'); const subFeed = isSub();
+nvg.nav('plan/p1'); const subPlan = isSub();
+nvg.nav('notificaciones'); const subNotif = isSub();
+nvg.nav('perfil'); const subPerfil = isSub();
+check('pantallas interiores sin cabecera de la app ni barra inferior; las secciones, con ellas', !subFeed && subPlan && subNotif && !subPerfil);
+check('la cabecera ya no lleva la etiqueta "prototipo"', !html.includes('<span class="tag">prototipo</span>'));
+nvg.nav('ajustes'); check('Ajustes dice que es una versión de prueba', nvg.html('view-page').includes('Versión de prueba'));
+check('barras fijas opacas y zonas de toque de 44 px', css.includes('.appbar{position:sticky;top:0;z-index:20;background:var(--bg);') && css.includes('width:44px;height:44px') && css.includes('.link-btn::after'));
+
+// --- Revisión de experiencia, bloque 3: Descubrir y ficha ---
+const dsc = createEnv({});
+check('Descubrir: dos pestañas, Planes y Publicaciones', count(html, /<button data-tab="/g) === 2 && html.includes('<span>Planes</span>') && html.includes('<span>Publicaciones</span>') && !html.includes('<span>Vividas</span>'));
+dsc.nav('feed'); dsc.run("setContentTab('disponibles')"); h = dsc.html('feed-list');
+check('tarjetas: día y hora, precio en texto y cuántos van', h.includes('class="cell-when"') && h.includes('>' + dsc.run('tileWhen(getPlan("p4"))') + '<') && h.includes('>35 € · 6 van<') && h.includes('>Gratis · ') && !h.includes('cell-corner'));
+check('tarjetas: "Hoy", "Mañana" o el día, con la hora', /^(Hoy|Mañana|lun|mar|mié|jue|vie|sáb|dom|\d+ [a-z]{3}) \d\d:\d\d$/.test(dsc.run('tileWhen(getPlan("p4"))')));
+check('un solo buscador en Planes: la lupa se esconde', dsc.run('document.getElementById("search-btn").hidden') === true);
+dsc.run("setContentTab('vividas')");
+check('en Publicaciones vuelve la lupa y arriba salen stories y directos', dsc.run('document.getElementById("search-btn").hidden') === false && dsc.html('feed-list').indexOf('class="strip"') < dsc.html('feed-list').indexOf('class="wall-filter"'));
+dsc.nav('notificaciones'); h = dsc.html('view-page');
+check('las menciones están en Notificaciones', h.includes("go('menciones')") && h.includes('Menciones'));
+dsc.nav('menciones'); check('pantalla de menciones con su flecha', dsc.html('view-page').includes('Menciones') && dsc.html('view-page').includes('pb-back'));
+dsc.nav('stories'); check('pantalla de stories', dsc.html('view-page').includes('class="st-tile'));
+dsc.nav('plan/p4'); h = dsc.html('view-detail');
+check('ficha: "Con aprobación" con la mano, no con una marca', h.includes(dsc.run("ico('hand')") + ' Con aprobación'));
+check('ficha: "van" o "que se ven", no "visibles"', /que se ven|> ?van</.test(h) && !h.includes('</i> visibles</div>'));
+check('ficha: lo primero es el plan; presencia y SOS no salen si no vas', h.indexOf('<h4>El plan</h4>') < h.indexOf('<h4>Anfitrión</h4>') && !h.includes('class="sos-btn"'));
+
+// --- Revisión de experiencia, bloque 4: crear y cuenta ---
+// Mirar sin cuenta
+const gst = {};
+const gs = createEnv(gst, { sinSesion: true });
+check('bienvenida: "Ver planes sin cuenta"', gs.html('auth').includes('browseAsGuest()') && gs.html('auth').includes('Ver planes sin cuenta'));
+const gsKeys = Object.keys(gst).length;
+gs.run('browseAsGuest()');
+check('sin cuenta: se ven los planes, sin datos de la demo', gs.run('document.getElementById("auth").hidden') === true && gs.run('state.guest') === true && gs.run('NOTIFICATIONS.length') === 0 && gs.run('ME.name') === '');
+gs.nav('plan/p1'); check('sin cuenta: la ficha de un plan se abre', gs.html('view-detail').includes('El himno de la Victoria'));
+gs.run('joinPlan("p2")');
+check('sin cuenta: apuntarse pide crear la cuenta, con el motivo', gs.run('state.auth && state.auth.step') === 'registro' && gs.html('auth').includes('Crea tu cuenta para apuntarte') && !gs.run('state.joined.has("p2")'));
+check('sin cuenta: se puede seguir mirando', gs.html('auth').includes('keepBrowsing()'));
+gs.run('keepBrowsing()');
+gs.nav('perfil'); check('sin cuenta: el perfil pide la cuenta', gs.run('state.auth && state.auth.step') === 'registro' && gs.html('auth').includes('tener tu perfil'));
+gs.run('keepBrowsing()'); gs.run('likePost(POSTS[0].id)');
+check('sin cuenta: dar me gusta pide la cuenta', gs.html('auth').includes('dar me gusta'));
+gs.run('keepBrowsing(); saveState()');
+check('sin cuenta: no se guarda nada en el navegador', Object.keys(gst).length === gsKeys && !Object.keys(gst).some(k => k.startsWith('planes-proto')));
+gs.run('joinPlan("p2")'); set(gs, 'f-id', 'invitada@plannet.app'); set(gs, 'f-pass', 'clave1234'); gs.run('submitRegister()');
+gs.run('document.getElementById("f-otp").value = state.otp.code; submitCode()'); set(gs, 'f-birth', '1998-03-03'); gs.run('document.getElementById("f-legal").checked = true; submitAge()');
+check('de mirar sin cuenta a crearla: ya se guarda', gs.run('state.guest') === false && Object.keys(gst).some(k => k.startsWith('planes-proto')));
+// Crear: portada a la vista, menú corto
+const c4 = createEnv({});
+c4.nav('crear-plan'); h = c4.html('view-page');
+check('crear plan: se ve la portada que tendrá, sin muestras de color', h.includes('class="cover-prev"') && h.includes('Foto del tema') && !h.includes('class="sw '));
+c4.run("setDraft('mode','online')"); check('crear plan: por videollamada, la portada de videollamada', c4.html('photo-prev').includes(c4.run('ONLINE_COVER')));
+c4.run('state.draft.photo = "data:image/jpeg;base64,QUJD"; refreshCoverPrev()');
+check('crear plan: con foto propia, "Cambiar" y quitarla', c4.html('photo-prev').includes('Cambiar') && c4.html('photo-prev').includes('clearPlanPhoto()') && !c4.html('photo-prev').includes('Foto del tema'));
+// Ajustes, perfil, avisos y chispas
+c4.nav('ajustes'); check('Ajustes se llama Ajustes', c4.html('view-page').includes('<span class="pb-title">Ajustes</span>') || c4.html('view-page').includes('>Ajustes<'));
+c4.nav('perfil'); h = c4.html('view-perfil');
+check('perfil: un nivel de pestañas con nombres', ['Publicado','Vividos','Reseñas','Etiquetas','Guardado'].every((x) => h.includes(`<span class="pt-l">${x}</span>`)) && !h.includes('origin-seg'));
+check('avisos emergentes arriba, sin tapar el botón principal', /\.toast\{position:absolute;left:50%;top:/.test(css));
+c4.nav('chispa/ch1'); h = c4.html('view-page');
+check('chispa ajena: reportar dentro del menú "···"', h.includes("openIdeaMenu('ch1')") && !h.includes('aria-label="Reportar la chispa"'));
+c4.run('openIdeaMenu("ch1")'); check('menú de la chispa: reportar', c4.html('overlay').includes('Reportar la chispa'));
+
+// --- Videollamadas: con cuenta basta (sin verificar la identidad) ---
+const vsv = createEnv({});
+vsv.run('setVerifiedSim(false)');
+vsv.nav('plan/p14'); h = vsv.html('view-detail');
+check('videollamada sin verificar: no pide verificarse para ir', !h.includes('Verifícate para ir') && !h.includes('Verifícate para ver quién va'));
+vsv.run('joinPlan("p14")');
+check('videollamada sin verificar: se apunta con su cuenta', vsv.run('state.joined.has("p14")') && !vsv.html('overlay').includes('Verifica tu identidad'));
+check('videollamada sin verificar: entra al chat del plan', (vsv.nav('chat/' + vsv.run('planChat("p14").id')), !vsv.html('view-page').includes('Chat solo para personas verificadas')));
+vsv.nav('plan/p2'); check('plan en persona sin verificar: sigue pidiendo verificarse', vsv.html('view-detail').includes('Verifícate para ir'));
+vsv.run('closeOverlay(); joinPlan("p6")'); check('plan en persona: apuntarse pide la verificación', !vsv.run('state.joined.has("p6")'));
+const vgs = createEnv({}, { sinSesion: true }); vgs.run('browseAsGuest(); joinPlan("p14")');
+check('videollamada sin cuenta: pide crear la cuenta', vgs.html('auth').includes('Crea tu cuenta para apuntarte') && !vgs.run('state.joined.has("p14")'));
+
+// --- A quién seguir (arriba de Publicaciones) ---
+const sgs = {};
+const sg = createEnv(sgs);
+sg.run('freshWorld(); ME.interests = ["fiesta","cultura","gastro"]'); sg.nav('feed'); sg.run("setContentTab('vividas')"); h = sg.html('feed-list'); rendered += h;
+check('a quién seguir: sale arriba de Publicaciones si sigues a pocas cuentas', h.includes('A quién seguir') && h.indexOf('class="suggest"') < h.indexOf('class="wall-filter"'));
+const sgList = sg.run('followSuggestions().map(x => x.u.id)');
+check('a quién seguir: primero los locales verificados', sg.run(`getUser("${sgList[0]}").type`) === 'profesional' && sgList.length > 3);
+sg.run(`followSuggested("${sgList[0]}")`);
+check('seguir desde la sugerencia: deja de sugerirse', sg.run(`follows("me","${sgList[0]}")`) && !sg.run('followSuggestions().map(x => x.u.id)').includes(sgList[0]));
+sg.run('followAllSuggested()'); h = sg.html('feed-list');
+check('seguir a varios de golpe; con 5 o más, la sugerencia se va', sg.run('myFollowCount()') >= 5 && !h.includes('A quién seguir'));
+const sg2s = {}; const sg2 = createEnv(sg2s);
+sg2.run('freshWorld(); renderContent()'); sg2.run("setContentTab('vividas'); hideSuggestions()");
+check('ocultar sugerencias: no salen y se recuerda', !sg2.html('feed-list').includes('A quién seguir') && createEnv(sg2s).run('ME.suggestHidden') === true);
+sg2.run('toggleSuggestions()'); check('Ajustes: volver a ver las sugerencias', sg2.run('ME.suggestHidden') === false);
+sg2.nav('ajustes'); check('Ajustes: interruptor de sugerencias', sg2.html('view-page').includes('Sugerencias de a quién seguir'));
+const sgg = createEnv({}, { sinSesion: true }); sgg.run("browseAsGuest(); setContentTab('vividas')");
+check('sin cuenta: se ven las sugerencias y seguir pide la cuenta', sgg.html('feed-list').includes('A quién seguir') && (sgg.run('followSuggested(followSuggestions()[0].u.id)'), sgg.html('auth').includes('Crea tu cuenta para seguir')) && sgg.run('myFollowCount()') === 0);
+
 // --- Perfil con insignias, amigos recientes y tarjeta para publicar ---
 sh.nav('perfil'); const pfh = sh.html('view-perfil'); rendered += pfh;
 check('perfil: tres insignias (identidad, fiabilidad, perfil público)', (pfh.match(/class="ph-badge[ "]/g) || []).length === 3 && pfh.includes('Identidad verificada') && pfh.includes('Perfil público'));
@@ -1604,6 +1820,9 @@ check('cabecera de Descubrir: foto y línea con el próximo plan', !!abNext && a
 sh.nav('perfil'); const pfc = sh.html('view-perfil');
 check('perfil: portada con la foto de su última publicación y "Sobre mí" con los botones', pfc.includes('class="ph-cover') && pfc.includes('cover-img') && pfc.includes('Sobre mí') && pfc.indexOf('Sobre mí') < pfc.indexOf("go('editar-perfil')"));
 sh.run('renderProfile("irene")'); check('perfil privado: la portada no enseña sus fotos', sh.html('view-page').includes('ph-cover g-dark') && !sh.html('view-page').includes('ph-cover"><img'));
+
+// --- Estilos: ningún comentario sin cerrar (se tragaría todo lo que viene después) ---
+check('estilos: todos los comentarios se cierran', (() => { let i = 0; while ((i = css.indexOf('/*', i)) >= 0) { const e = css.indexOf('*/', i + 2), n = css.indexOf('/*', i + 2); if (e < 0 || (n >= 0 && n < e)) return false; i = e + 2; } return true; })());
 
 // --- Web instalable (PWA) ---
 const pdir = path.join(__dirname, '..', 'prototipo');

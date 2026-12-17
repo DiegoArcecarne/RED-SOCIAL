@@ -54,7 +54,7 @@ const SVG = {
   image:'<svg viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M5 18.5l5-5 4 4 2.5-2.5 3 3"/></svg>',
   video:'<svg viewBox="0 0 24 24"><rect x="3" y="6.5" width="13" height="11" rx="2.5"/><path d="M16 10.5l5-2.8v8.6l-5-2.8z"/></svg>',
   stack:'<svg viewBox="0 0 24 24"><rect x="8" y="4" width="12" height="12" rx="2.5"/><path d="M4 8v9.5A2.5 2.5 0 0 0 6.5 20H16"/></svg>',
-  gear:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3.5v2.2M12 18.3v2.2M4.7 7.5l1.9 1.1M17.4 15.4l1.9 1.1M19.3 7.5l-1.9 1.1M6.6 15.4l-1.9 1.1"/></svg>',
+  gear:'<svg viewBox="0 0 24 24"><path d="M18.41 10.43 L20.87 10.48 L20.87 13.52 L18.41 13.57 L17.64 15.42 L19.35 17.20 L17.20 19.35 L15.42 17.64 L13.57 18.41 L13.52 20.87 L10.48 20.87 L10.43 18.41 L8.58 17.64 L6.80 19.35 L4.65 17.20 L6.36 15.42 L5.59 13.57 L3.13 13.52 L3.13 10.48 L5.59 10.43 L6.36 8.58 L4.65 6.80 L6.80 4.65 L8.58 6.36 L10.43 5.59 L10.48 3.13 L13.52 3.13 L13.57 5.59 L15.42 6.36 L17.20 4.65 L19.35 6.80 L17.64 8.58Z"/><circle cx="12" cy="12" r="2.8"/></svg>',
   briefcase:'<svg viewBox="0 0 24 24"><rect x="3.5" y="7.5" width="17" height="11" rx="2"/><path d="M8.5 7.5V6a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v1.5M3.5 12h17"/></svg>',
   close:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>',
   bell:'<svg viewBox="0 0 24 24"><path d="M6.5 10a5.5 5.5 0 0 1 11 0c0 4 1.5 5.5 1.5 5.5H5s1.5-1.5 1.5-5.5z"/><path d="M10 18.5a2 2 0 0 0 4 0"/></svg>',
@@ -113,6 +113,8 @@ function fmtWhen(date){
 }
 function sizeBucket(p){ if (p.groupMax<=8) return 'intimo'; if (p.groupMax<=20) return 'mediano'; return 'grande'; }
 function sizeLabel(p){ return {intimo:'Íntimo',mediano:'Mediano',grande:'Grande'}[sizeBucket(p)]; }
+const endDot = (t) => /\.$/.test(t) ? t : t + '.';   // "Marco T." no lleva otro punto
+const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 function initials(name){ return name.split(' ').slice(0,2).map(w=>w[0]).join('').toUpperCase(); }
 function rating(n){ return `<span class="rate">${ico('star')} ${n}</span>`; }
 function freeIcon(p){ return p.secret ? ico('lock') : (p.paid ? ico('euro') : ico('ticket')); }
@@ -190,14 +192,15 @@ const STORE_KEY = 'planes-proto-v6';
 // Cada cuenta guarda lo suyo por separado (la de demostración es Marina).
 function storeKey(){ return STORE_KEY + ':' + ((typeof sessionId === 'function' && sessionId()) || 'demo'); }
 function saveState(){
+  if (state.guest) return;   // mirando sin cuenta: no se guarda nada
   try {
     localStorage.setItem(storeKey(), JSON.stringify({
       plans: PLANS.map(p => ({ ...p, when: p.when instanceof Date ? p.when.toISOString() : p.when })),
       posts: POSTS, groups: GROUPS, requests: REQUESTS, stories: STORIES, ratings: RATINGS, follows: FOLLOWS, conversations: CONVERSATIONS, reports: REPORTS, followRequests: FOLLOW_REQUESTS,
       me: { profilePublic: ME.profilePublic, presencePublic: ME.presencePublic, attendedPlanIds: ME.attendedPlanIds,
             name: ME.name, handle: ME.handle, initials: ME.initials, bio: ME.bio, business: ME.business, ratings: ME.ratings, dmMode: ME.dmMode, blocked: ME.blocked, verified: ME.verified, profiles: ME.profiles,
-            city: ME.city, languages: ME.languages, stats: ME.stats, notifPrefs: ME.notifPrefs, mentions: ME.mentions, mentionPolicy: ME.mentionPolicy, recentSearches: ME.recentSearches, interests: ME.interests, radiusKm: ME.radiusKm, locationAllowed: ME.locationAllowed, rejectedFrom: ME.rejectedFrom,
-            trustedContacts: ME.trustedContacts, shareTrips: ME.shareTrips, safeCheck: ME.safeCheck, consents: ME.consents, consentLog: ME.consentLog, payouts: ME.payouts, planPresence: ME.planPresence, pinged: ME.pinged, calToken: ME.calToken, seenUpdates: ME.seenUpdates, remindersSent: ME.remindersSent, reminderPrefs: ME.reminderPrefs, adPrefs: ME.adPrefs, salesAlerts: ME.salesAlerts, salesSent: ME.salesSent },
+            city: ME.city, languages: ME.languages, stats: ME.stats, notifPrefs: ME.notifPrefs, mentions: ME.mentions, mentionPolicy: ME.mentionPolicy, recentSearches: ME.recentSearches, interests: ME.interests, radiusKm: ME.radiusKm, locationAllowed: ME.locationAllowed, rejectedFrom: ME.rejectedFrom, suggestHidden: ME.suggestHidden,
+            trustedContacts: ME.trustedContacts, shareTrips: ME.shareTrips, safeCheck: ME.safeCheck, consents: ME.consents, consentLog: ME.consentLog, payouts: ME.payouts, planPresence: ME.planPresence, pinged: ME.pinged, calToken: ME.calToken, seenUpdates: ME.seenUpdates, remindersSent: ME.remindersSent, reminderPrefs: ME.reminderPrefs, adPrefs: ME.adPrefs, reco: ME.reco, recoLog: ME.recoLog, salesAlerts: ME.salesAlerts, salesSent: ME.salesSent },
       modActions: MOD_ACTIONS, adCampaigns: AD_CAMPAIGNS, userMod: USER_MOD, safety: SAFETY_EVENTS, payments: PAYMENTS, paymentMethods: PAYMENT_METHODS, ideas: IDEAS,
       extraProfiles: USERS.filter(u => u.managedBy === 'me'),
       sets: { joined: [...state.joined], attended: [...state.attended], requested: [...state.requested], reconfirmed: [...state.reconfirmed] },
@@ -263,28 +266,38 @@ function filteredPlans(){
     if (isCancelled(p)) return false;
     if (p.removed || p.held) return false;   // retirado o en revisión (el anfitrión lo ve en su ficha)
     if (!canSeeOnline(p)) return false;      // videollamada privada: solo para quien está dentro
+    if (recoPrefs().hiddenPlans.includes(p.id)) return false;   // "No me interesa" (recomendacion.js)
     if (state.mode === 'online' && !isOnline(p)) return false;
     if (state.mode === 'presencial' && isOnline(p)) return false;
     return true;
   });
 }
+// Cuándo, en corto, para las tarjetas: "Ahora", "Hoy 22:00", "Mañana 20:30", "sáb 21:30" o "13 dic 20:00".
+function tileWhen(p){
+  const d = new Date(p.when), now = new Date(), start = d.getTime(), end = start + (p.durationMin || 180) * 60000;
+  if (Date.now() >= start && Date.now() <= end) return 'Ahora';
+  const tom = new Date(now); tom.setDate(now.getDate() + 1);
+  const dias = ['dom','lun','mar','mié','jue','vie','sáb'], meses = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+  const day = d.toDateString() === now.toDateString() ? 'Hoy' : d.toDateString() === tom.toDateString() ? 'Mañana'
+    : (start - Date.now() < 6 * 864e5 ? dias[d.getDay()] : `${d.getDate()} ${meses[d.getMonth()]}`);
+  return `${day} ${fmtHour(d)}`;
+}
 function gridCell(p){
-  const place = getPlace(p.placeId);
-  const loc = isOnline(p) ? 'Videollamada' : (p.secret ? 'Zona aprox.' : (place ? place.name : 'Madrid'));
   return `
   <button class="cell ${p.gradient}" onclick="go('plan/${p.id}')" aria-label="${escapeHtml(p.title)}">
     ${coverImg(planCover(p),500)}
     <span class="cell-scrim"></span>
-    <span class="cell-corner" title="${p.paid?'De pago':'Gratis'}">${freeIcon(p)}</span>${callLive(p) ? `<span class="cell-feat live">${ico('live')} En directo</span>` : (p.featured ? '<span class="cell-feat">Destacado</span>' : (isExclusive(p) ? `<span class="cell-feat">${ico('lock')} Solo en la app</span>` : (isOnline(p) ? `<span class="cell-feat">${ico('video')} Online</span>` : '')))}
+    ${callLive(p) ? `<span class="cell-feat live">${ico('live')} En directo</span>` : (p.featured ? '<span class="cell-feat">Destacado</span>' : (isExclusive(p) ? `<span class="cell-feat">${ico('lock')} Solo en la app</span>` : (isOnline(p) ? `<span class="cell-feat">${ico('video')} Online</span>` : '')))}
     <span class="cell-info">
       <span class="cell-title">${escapeHtml(p.title)}</span>
-      <span class="cell-meta">${escapeHtml(loc)} · ${ico('geo')} ${attendanceView(p).n}</span>
+      <span class="cell-when">${tileWhen(p)}</span>
+      <span class="cell-meta">${p.paid ? money(p.price) : 'Gratis'}${p.joined ? ` · ${p.joined} van` : ''}</span>
     </span>
   </button>`;
 }
 function renderFeed(){
   renderFilterState();
-  const plans = filteredPlans().sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));   // destacados por el equipo, primero
+  const plans = rankPlans(filteredPlans());   // destacados por el equipo primero y luego por intereses (recomendacion.js)
   const cont = document.getElementById('feed-list');
   cont.innerHTML = ideasStrip() + (plans.length ? `<div class="grid">${plans.map(gridCell).join('')}</div>`
     : emptyTab('grid','Sin planes con esos filtros','Prueba a ampliar el tamaño de grupo o el tema.'));
@@ -292,10 +305,15 @@ function renderFeed(){
 /* ======================= MURO (Vividas), STORIES Y DIRECTOS ======================= */
 function agoLabel(h){ if (h < 1) return 'ahora'; if (h < 24) return `hace ${Math.round(h)} h`; return `hace ${Math.round(h/24)} d`; }
 function minLabel(m){ return m < 1 ? 'ahora' : (m < 60 ? `hace ${m} min` : `hace ${Math.round(m/60)} h`); }
-function setContentTab(t){ stopMusic(); state.contentTab = t; renderContent(); scrollTop('feed'); }
+// Descubrir tiene dos pestañas: Planes y Publicaciones. Las stories y las menciones son pantallas
+// propias (#/stories, desde la fila de arriba de Publicaciones; #/menciones, desde Notificaciones).
+function setContentTab(t){
+  if (t === 'stories' || t === 'menciones') return go(t);
+  stopMusic(); state.contentTab = t; renderContent(); scrollTop('feed');
+}
 
-// Publicaciones del muro, de la más reciente a la más antigua.
-function wallPosts(){ return POSTS.filter(canSeePost).sort((a,b)=>(a.ago||0)-(b.ago||0)); }
+// Publicaciones del muro, de la más reciente a la más antigua (el orden final lo pone rankPosts).
+function wallPosts(){ const hid = recoPrefs().hiddenPosts; return POSTS.filter(po => canSeePost(po) && !hid.includes(po.id)).sort((a,b)=>(a.ago||0)-(b.ago||0)); }
 
 // Filtro por origen: experiencias de planes o momentos de la vida de cada uno.
 function byOrigin(posts, f){ return f === 'todo' ? posts : posts.filter(po => postOrigin(po) === f); }
@@ -303,6 +321,10 @@ function originFilter(posts, cur, call, vidaLabel){
   const opts = [['todo','Todo','layers'],['plan','Planes','ticket'],['vida',vidaLabel,'heartO']];
   return `<div class="iseg origin-seg" role="tablist">${opts.map(([v,l,n]) =>
     `<button class="${cur===v?'active':''}" role="tab" aria-selected="${cur===v}" onclick="${call(v)}">${ico(n)}<span>${l}</span><em>${byOrigin(posts, v).length}</em></button>`).join('')}</div>`;
+}
+function originChips(posts, cur, call, vidaLabel){
+  return `<div class="chip-filter" role="group" aria-label="Filtrar publicaciones">${[['todo','Todo'],['plan','De planes'],['vida',vidaLabel]].map(([v,l]) =>
+    `<button class="${cur===v?'active':''}" aria-pressed="${cur===v}" onclick="${call(v)}">${l} <em>${byOrigin(posts, v).length}</em></button>`).join('')}</div>`;
 }
 function setWallFilter(f){ stopMusic(); state.wallFilter = f; renderContent(); scrollTop('feed'); }
 
@@ -380,11 +402,16 @@ function postCard(po){
 }
 
 // Plan inyectado en el muro (regla de producto: 1 cada 5 publicaciones), de la
-// misma categoría que las publicaciones que se acaban de ver.
-function injectedPlan(seen, used){
+// misma categoría que las publicaciones que se acaban de ver. Uno de cada dos huecos
+// puede ser un plan patrocinado (recomendacion.js), nunca más densidad.
+function injectedPlan(seen, used, slot){
   let cat = null;
   for (let i = seen.length - 1; i >= 0; i--){ const p = seen[i].planId && getPlan(seen[i].planId); if (p){ cat = p.category; break; } }
-  const upcoming = PLANS.filter(p => p.when > new Date() && !used.has(p.id));
+  if (slot % 2 === 0){
+    const ad = pickFeedAd('muro', cat ? [cat] : [], { used, viewKey: (c) => c.id + ':muro:' + slot });
+    if (ad){ used.add(ad.ad.planId || ad.ad.id); return sponsoredInject(ad, slot); }
+  }
+  const upcoming = rankPlans(PLANS.filter(p => discoverable(p) && !used.has(p.id)));
   const pick = upcoming.find(p => p.category === cat) || upcoming[0];
   if (!pick) return '';
   used.add(pick.id);
@@ -417,19 +444,18 @@ function storiesStrip(){
     return `<button class="ss live" onclick="openLive('${l.id}')"><span class="ss-img">${coverImg(l.img,240)}<span class="ss-badge">En directo</span></span><span class="ss-n">${escapeHtml(u.name)}</span></button>`; }).join('');
   const st = storyGroups().map((g,i) => { const u = getUser(g.userId) || { name:'' }; const last = g.list[g.list.length-1];
     return `<button class="ss" onclick="openStory(${i})"><span class="ss-img">${coverImg(last.img,240)}</span><span class="ss-n">${escapeHtml(u.name)}</span></button>`; }).join('');
-  return `<section class="strip"><div class="strip-h">${ico('live')} Ahora mismo<button class="strip-all" onclick="setContentTab('stories')">Ver todo</button></div><div class="strip-row">${lives}${st}</div></section>`;
+  return `<section class="strip"><div class="strip-h">${ico('live')} Ahora mismo<button class="strip-all" onclick="go('stories')">Ver todo</button></div><div class="strip-row">${lives}${st}</div></section>`;
 }
 
 function renderWall(){
   const all = wallPosts();
-  const posts = byOrigin(all, state.wallFilter);
+  const posts = rankPosts(byOrigin(all, state.wallFilter));   // por intereses (recomendacion.js)
   const used = new Set();
-  let out = `<div class="wall-filter">${originFilter(all, state.wallFilter, v => `setWallFilter('${v}')`, 'Vida')}</div>`;
+  let out = storiesStrip() + suggestBlock(!posts.length) + `<div class="wall-filter">${originFilter(all, state.wallFilter, v => `setWallFilter('${v}')`, 'Vida')}</div>`;
   if (!posts.length) out += emptyTab('image', 'Nada por aquí todavía', 'Cuando la gente a la que sigues publique, lo verás aquí.');
   posts.forEach((po,i) => {
     out += postCard(po);
-    if (i === 1) out += storiesStrip();
-    if ((i + 1) % 5 === 0) out += injectedPlan(posts.slice(0, i + 1), used);
+    if ((i + 1) % 5 === 0) out += injectedPlan(posts.slice(0, i + 1), used, (i + 1) / 5);
   });
   return `<div class="wall">${out}</div>`;
 }
@@ -449,6 +475,8 @@ function renderStoriesTab(){
     <div class="st-grid"><button class="st-tile st-add" onclick="newStory()"><span class="st-plus">${ico('plus')}</span><span class="st-n">Tu story</span></button>${tiles}</div>
   </div>`;
 }
+function renderStoriesPage(){ document.getElementById('view-page').innerHTML = pageHead('Stories') + renderStoriesTab(); }
+function renderMentionsPage(){ document.getElementById('view-page').innerHTML = pageHead('Menciones') + renderMentionsTab(); updateMentionsDot(); }
 function newStory(){ state.draftPost = freshPostDraft(); state.draftPost.alsoStory = true; go('crear-post'); }
 
 /* ======================= MÚSICA ======================= */
@@ -746,7 +774,7 @@ function msgShareCard(key){
 }
 function renderChat(id){
   const c = getConversation(id), view = document.getElementById('view-page');
-  if (c && c.type === 'plan' && !isVerified()){
+  if (c && c.type === 'plan' && !isVerified() && !isOnline(getPlan(c.planId))){   // el chat de una videollamada, con cuenta basta
     view.innerHTML = pageHead('Chat del plan') + `<div class="empty-tab"><span class="empty-ic">${ico('shield')}</span><h3>Chat solo para personas verificadas</h3><p>${VERIFY_WHY}</p>
       <button class="btn-primary" style="margin-top:14px" onclick="requireVerified('Verifica tu identidad para entrar al chat del plan', () => renderChat('${id}'))">Verificar ahora</button></div>`;
     return;
@@ -1359,14 +1387,14 @@ function startLive(){
   const title = clip(val('f-livetitle'), 'liveTitle') || ('En directo desde ' + (p ? p.title : 'un plan'));
   const l = { id:'lme'+Date.now(), userId:'me', planId, img:(p && p.photo) || '', title, viewers:1, startedMin:0 };
   LIVES.unshift(l);
-  state.contentTab = 'stories'; go('feed');
+  go('stories');
   openLive(l.id, true);
 }
 function endLive(){
   const i = LIVES.findIndex(x => x.id===liveState.id && x.userId==='me');
   if (i >= 0) LIVES.splice(i, 1);
   closeOverlay(); toast('Directo finalizado');
-  if (state.contentTab==='stories') renderContent();
+  if (location.hash.startsWith('#/stories')) renderStoriesPage();
 }
 function emptyTab(icon,title,text){ return `<div class="empty-tab"><span class="empty-ic">${ico(icon)}</span><h3>${title}</h3><p>${text}</p></div>`; }
 function renderContent(){
@@ -1376,10 +1404,9 @@ function renderContent(){
   if (state.contentTab==='disponibles'){ filters.style.display='flex'; renderFeed(); }
   else {
     filters.style.display='none';
-    if (state.contentTab==='vividas') list.innerHTML = renderWall();
-    else if (state.contentTab==='stories') list.innerHTML = renderStoriesTab();
-    else list.innerHTML = renderMentionsTab();
+    list.innerHTML = renderWall();
   }
+  syncSearchBtn();
   updateMentionsDot();
 }
 
@@ -1450,7 +1477,7 @@ function registerArrival(id){
 }
 function requestAttendance(id){
   if (state.requested.has(id)) return;
-  if (!requireVerified('Verifica tu identidad para solicitar ir a este plan', () => requestAttendance(id))) return;
+  if (!requireForPlan(getPlan(id), 'Verifica tu identidad para solicitar ir a este plan', () => requestAttendance(id))) return;
   state.requested.add(id);
   REQUESTS.push({ id:'r'+Date.now(), planId:id, userId:'me', status:'pendiente', message:'Solicitud enviada desde el prototipo.' });
   saveState();
@@ -1467,9 +1494,9 @@ function canManage(p){ // ¿puede el usuario actual gestionar solicitudes de est
 
 /* ---------- detalle ---------- */
 function accessTag(p){
-  if (p.approval==='manual') return `<span class="tag tag-line">${ico('check')} Con aprobación</span>`;
+  if (p.approval==='manual') return `<span class="tag tag-line">${ico('hand')} Con aprobación</span>`;
   if (p.joinType==='libre') return `<span class="tag tag-line">${ico('globe')} Asistencia libre</span>`;
-  return `<span class="tag tag-line">${ico('check')} Apuntarse</span>`;
+  return `<span class="tag tag-line">${ico('ticket')} Apuntarse</span>`;
 }
 function renderDetail(id){
   const p = getPlan(id);
@@ -1491,9 +1518,12 @@ function renderDetail(id){
   else if (callCta(p)) cta = callCta(p);   // videollamada: entrar o ver en directo (videollamadas.js)
   else if (exclusiveCta(p)) cta = exclusiveCta(p);   // exclusivo de la app: aún no se puede comprar (lanzamiento.js)
   else if (isHost(p)) cta = `<button class="btn-join" onclick="openHostQr('${p.id}')">${ico('grid')} Mostrar QR de llegada</button>`;
-  else if (!isVerified() && !attended && !joined) cta = `<button class="btn-join" onclick="requireVerified('Verifica tu identidad para ir a este plan', () => renderDetail('${p.id}'))">${ico('shield')} Verifícate para ir</button>`;
+  else if (!isVerified() && !attended && !joined && !isOnline(p)) cta = `<button class="btn-join" onclick="requireVerified('Verifica tu identidad para ir a este plan', () => renderDetail('${p.id}'))">${ico('shield')} Verifícate para ir</button>`;
   else if (attended) cta = `<button class="btn-join done" disabled>${ico('check')} Asististe · verificado</button>`;
-  else if (libre || joined) cta = `<button class="btn-join" onclick="openCheckin('${p.id}')">${ico('geo')} Registrar mi llegada</button>`;
+  else if ((libre || joined) && arrivalWindow(p)) cta = `<button class="btn-join" onclick="openCheckin('${p.id}')">${ico('geo')} Registrar mi llegada</button>`;
+  // Antes de la hora no se registra la llegada: en un plan libre, se guarda en la agenda.
+  else if (joined) cta = `<button class="btn-join done" onclick="go('agenda')">${ico('calendar')} ${libre ? 'En tu agenda' : 'Tienes plaza'} · ${whenLabel(p)}</button>`;
+  else if (libre) cta = `<button class="btn-join" onclick="joinPlan('${p.id}')">${ico('calendar')} Me interesa · a mi agenda</button>`;
   else if (((p.ideaInvites || []).find(v => v.userId === 'me') || {}).status === 'pendiente') cta = `<button class="btn-join" onclick="answerPlanInvite('${p.id}','me',true)">${ico('check')} Sí, voy</button>`;
   else if (toPay) cta = `<button class="btn-join" onclick="openCheckout('${p.id}')">${ico('card')} Pagar ${money(p.price)} y confirmar</button>`;
   else if (waiting) cta = `<button class="btn-join done" disabled>${ico('clock')} Lista de espera · puesto ${waiting}</button>`;
@@ -1530,11 +1560,14 @@ function renderDetail(id){
         <button class="sh-row danger" onclick="openCancelPlan('${p.id}')">${ico('close')}<span>Cancelar el plan</span>${ico('chevR')}</button>` : ''}
       ${promoBlock(p)}</div>${ticketsHostLine(p)}${exclusiveHostLine(p)}${agendaActions(p)}</div>` : '';
 
-  const presence = isCancelled(p) ? '' : presenceBlock(p);   // quién te ve y si vas solo o en grupo (planes.js)
+  const presence = isCancelled(p) ? '' : presenceBlock(p);
+  // Lo que solo importa si vas (o lo organizas): presencia y seguridad completas. El SOS, a mano durante el plan.
+  const involved = joined || attended || requested || canRunPlan(p);
+  const safetyMode = (involved && arrivalWindow(p)) || activeSos(p.id) ? 'full' : (involved ? 'compact' : 'min');   // quién te ve y si vas solo o en grupo (planes.js)
 
   const pubList = p.publicAttendees.slice(0,6);
   const av = attendanceView(p);
-  const ver = isVerified();
+  const ver = isVerified() || isOnline(p);   // en una videollamada, quien va se ve en la llamada
   // Planes íntimos fuera de un negocio: la ubicación exacta solo para verificados.
   const hideExact = !ver && sizeBucket(p) === 'intimo' && !p.secret && !(place && place.kind === 'negocio');
   const whoBlock = !ver ? `
@@ -1573,33 +1606,34 @@ function renderDetail(id){
           ${isExclusive(p)?`<span class="tag tag-line">${ico('lock')} Solo en la app</span>`:''}
         </div>
         <h2>${escapeHtml(p.title)}</h2>
+        <div class="hero-when">${ico('calendar')} ${whenLabel(p)}</div>
         <div class="hero-loc">${isOnline(p) ? `${ico('video')} Videollamada · ${escapeHtml(onlineSummary(p))}` : `${ico('pin')} ${p.secret||hideExact?'Zona aprox. · Madrid':(place?place.name+' · '+place.city:escapeHtml(p.meetPoint||'Madrid'))}`}</div>
       </div>
     </div>
     <div class="detail-body">
       <div class="kpis">
-        <div class="kpi"><div class="v">${fmtCountdown(p.when)}</div><div class="k">${ico('clock')} empieza en</div></div>
+        <div class="kpi">${whenKpi(p)}</div>
         <div class="kpi"><div class="v">${libre?'Libre':(full?'Completo':sizeLabel(p))}</div><div class="k">${ico('users')} ${libre?'sin aforo':(full?(p.waitlist.length+' en espera'):(p.joined||0)+' de '+p.groupMax)}</div></div>
-        <div class="kpi"><div class="v">${av.n}</div><div class="k">${ico('geo')} ${av.below?'visibles':'asistentes'}</div></div>
+        <div class="kpi"><div class="v">${av.n}</div><div class="k">${ico('user')} ${av.below?'que se ven':'van'}</div></div>
       </div>
       ${p.secret?`<div class="secret-note"><span class="sn-ic">${ico('lock')}</span><p>La ubicación exacta se revela 2 horas antes del plan. El secreto es parte de la experiencia.</p></div>`:''}
-      <div class="block"><h4>El plan</h4><p>${escapeHtml(p.summary)}</p>
+      ${cancelBanner}${reconfirmBanner}${inviteBanner(p)}
+      ${p.held ? `<div class="pl-banner">${ico('clock')}<div><b>En revisión</b><p>El filtro automático ha retenido este plan: solo lo ves tú hasta que lo revise una persona del equipo. Puedes apelar en Ajustes ▸ Estado de tu cuenta.</p></div></div>` : ''}
+      <div class="block"><h4>El plan</h4>${p.summary ? `<p>${escapeHtml(p.summary)}</p>` : ""}
         ${p.meetPoint ? `<p class="hint">${ico('pin')} Punto de encuentro: <b>${escapeHtml(p.meetPoint)}</b></p>` : ''}
-        <p class="hint">${isOnline(p)?(manual?'Por videollamada, con aprobación: pide tu plaza en la llamada y decide el anfitrión. ':'Por videollamada: apúntate para entrar con cámara y micro. ')+'Cuentas como asistente al pasar 10 minutos en la llamada.':manual?'Plan con aprobación: envía una solicitud; el creador o los admins la aceptan o rechazan.':(libre?'Plan libre: no hace falta apuntarse. Al llegar, registras tu asistencia con el QR del anfitrión.':'Plan apuntado: hay que apuntarse. Al llegar, registras tu asistencia con el QR del anfitrión.')}</p>
+        <p class="hint">${isOnline(p)?(manual?'Por videollamada, con aprobación: pide tu plaza en la llamada y decide el anfitrión. ':'Por videollamada: apúntate para entrar con cámara y micro. ')+'Cuentas como asistente al pasar 10 minutos en la llamada.':manual?'Plan con aprobación: envía una solicitud; el creador o los admins la aceptan o rechazan.':(libre?'Plan libre: no hace falta reservar. Guárdalo en tu agenda y te avisamos antes; al llegar, registras tu asistencia con el QR del anfitrión.':'Plan apuntado: hay que apuntarse. Al llegar, registras tu asistencia con el QR del anfitrión.')}</p>
+        ${DEMO_CHECKIN_ANYTIME && !isOnline(p) && (libre || joined) && !attended && !isHost(p) && !arrivalWindow(p) && !isCancelled(p) ? `<button class="link-btn" onclick="openCheckin('${p.id}')">${ico('geo')} Demo: registrar la llegada ya</button>` : ''}
       </div>
       ${exclusiveBlock(p)}
       ${ticketsBlock(p)}
       ${callBlock(p)}
-      ${updatesBlock(p)}
-      ${p.held ? `<div class="pl-banner">${ico('clock')}<div><b>En revisión</b><p>El filtro automático ha retenido este plan: solo lo ves tú hasta que lo revise una persona del equipo. Puedes apelar en Ajustes ▸ Estado de tu cuenta.</p></div></div>` : ''}
-      ${cancelBanner}${reconfirmBanner}${inviteBanner(p)}
       ${myBlock}
       ${hostBlock}
       ${inviteHostBlock(p)}
       ${manageBlock}
-      ${isOnline(p) ? '' : hereNowBlock(p)}
+      ${updatesBlock(p)}
       ${whoBlock}
-      ${isOnline(p) ? '' : presence}
+      ${isOnline(p) || !(arrivalWindow(p) || attended) ? '' : hereNowBlock(p)}
       <div class="block"><h4>Anfitrión</h4>
         <button class="host-card linkable" onclick="go('u/${p.host.business?'azotea':'me'}')">
           <span class="avatar">${initials(p.host.name)}</span>
@@ -1616,7 +1650,9 @@ function renderDetail(id){
             <span class="pl-s">${place?place.city+' · '+(place.kind==='negocio'?'Negocio verificado':'Lugar público')+' · '+place.hashtag:''}</span></span>
           <span class="pl-arrow">${ico('chevR')}</span></button>
       </div>`}
-      ${isOnline(p) ? '' : safetyBlock(p)}
+      ${isOnline(p) || !involved ? '' : presence}
+      ${isOnline(p) ? (involved ? '' : `<div class="block slim">${reportLink(p)}</div>`) : safetyBlock(p, safetyMode)}
+      ${recoBlock(p)}
       <div class="block"><h4>Reseñas de ediciones anteriores</h4>
         ${REVIEWS.map(r=>`<div class="review"><div class="top"><span>${r.author}</span><span class="st">${Array(r.stars).fill(ico('star')).join('')}</span></div><p>${r.text}</p></div>`).join('')}
       </div>
@@ -1655,7 +1691,7 @@ function renderRequests(planId){
   view.innerHTML = pageHead('Solicitudes de asistencia') + `
     <div class="page-body">
       <div class="block"><h4>${escapeHtml(p.title)}</h4>
-        ${group?`<p class="hint">Aprueban los admins del grupo <b>${escapeHtml(group.name)}</b>: ${admins.map(a=>escapeHtml(a.name)).join(', ')}.</p>`
+        ${group?`<p class="hint">Aprueban los admins del grupo <b>${escapeHtml(group.name)}</b>: ${endDot(admins.map(a=>escapeHtml(a.name)).join(', '))}</p>`
                 :'<p class="hint">Las aprueba el creador del plan.</p>'}
       </div>
       <div class="block"><h4>Solicitudes (${reqs.filter(r=>r.status==='pendiente').length} pendientes)</h4>${rowsHtml}</div>
@@ -1681,7 +1717,8 @@ function profileGridPosts(uid){
   const all = postsByUser(uid).slice().sort((a,b)=>(a.ago||0)-(b.ago||0));
   const f = state.profileFilter;
   const posts = byOrigin(all, f);
-  const filter = all.length ? `<div class="prof-filter">${originFilter(all, f, v => `setProfileFilter('${v}','${uid}')`, me ? 'Tu vida' : 'Su vida')}</div>` : '';
+  // Dentro de Publicaciones, un filtro ligero (chips), no otra fila de pestañas.
+  const filter = all.length ? `<div class="prof-filter">${originChips(all, f, v => `setProfileFilter('${v}','${uid}')`, me ? 'Tu vida' : 'Su vida')}</div>` : '';
   const emptyText = { todo:'Aún no hay publicaciones.', plan:'Aún no hay publicaciones de planes.', vida: me ? 'Aún no has compartido nada de tu vida.' : 'Aún no ha compartido nada de su vida.' }[f];
   if (!posts.length) return `${filter}<div class="empty-tab"><span class="empty-ic">${ico('image')}</span><p>${emptyText}</p></div>`;
   return `${filter}<div class="grid">${posts.map(po=>{ const plan = po.planId && getPlan(po.planId);
@@ -1751,7 +1788,7 @@ function renderProfile(uid){
     ${me ? `<button class="ph-compose" onclick="newLifePost()"><span class="avatar">${u.initials||initials(u.name)}</span><span class="phc-t">Cuenta un plan que hayas vivido</span><span class="phc-ic">${ico('image')}</span></button>` : ''}
     ${(me && !u.profilePublic)?`<div class="priv-banner">${ico('lock')} Perfil privado: solo tus seguidores aprobados ven tu actividad.</div>`:''}
     ${!canSeeProfile(u) ? `<div class="empty-tab priv-block"><span class="empty-ic">${ico('lock')}</span><h3>Esta cuenta es privada</h3><p>Sigue a ${escapeHtml(u.name)} para ver sus publicaciones, planes y valoraciones.</p></div>` : `
-    <div class="prof-tabs" role="tablist">${[['posts','grid','Publicaciones'],['vividas','play','Vividas'],['valoraciones','star','Valoraciones'],['etiquetadas','tag','Etiquetadas']].concat(me ? [['guardados','bookmark','Guardados']] : []).map(([t,i,l])=>
+    <div class="prof-tabs" role="tablist">${[['posts','grid','Publicado'],['vividas','play','Vividos'],['valoraciones','star','Reseñas'],['etiquetadas','tag','Etiquetas']].concat(me ? [['guardados','bookmark','Guardado']] : []).map(([t,i,l])=>
       `<button class="${tab===t?'active':''}" role="tab" aria-selected="${tab===t}" aria-label="${l}" title="${l}" onclick="setProfileTab('${t}','${u.id}')">${ico(i)}<span class="pt-l">${l}</span></button>`).join('')}
     </div>
     <div id="profile-grid">${tab==='posts'?profileGridPosts(me?'me':u.id):(tab==='vividas'?profileGridVividas(u):(tab==='etiquetadas'?postGrid(taggedPosts(me?'me':u.id), me?'Aquí salen las publicaciones en las que te etiquetan y aceptas.':'Nadie le ha etiquetado todavía.'):(tab==='guardados'&&me?`<p class="hint saved-note">${ico('lock')} Solo tú ves lo que guardas.</p>`+postGrid(POSTS.filter(p=>p.savedByMe&&canSeePost(p)), 'Guarda publicaciones con el marcador para verlas aquí.'):profileRatings(u, me))))}</div>`}`;
@@ -1910,8 +1947,18 @@ function followButton(u){
 const MAX_PROFILES = 5;   // en total, contando el personal
 const VERIFY_WHY = 'Para que te sientas seguro al compartir y al ir a planes, todas las personas que asisten a un plan o lo organizan han verificado su identidad. Para mirar, seguir y publicar no hace falta, y tú decides en todo momento quién ve tus publicaciones.';
 function isVerified(){ return !!ME.verified; }
+// Planes por videollamada: no hay encuentro en persona, así que para unirse basta con tener
+// cuenta (sin documento ni selfie). Protegen el anfitrión (silencia, saca, cierra los
+// comentarios), los reportes y los bloqueos. Organizar uno sí pide la verificación.
+function requireForPlan(p, reason, after){
+  if (!isOnline(p)) return requireVerified(reason, after);
+  return state.guest ? askAccount('Crea tu cuenta para ' + verbFor(reason)) : true;
+}
 // Si no está verificado, abre la explicación y guarda la acción para hacerla al verificar.
+// "Verifica tu identidad para apuntarte" → "apuntarte": el mismo motivo sirve para pedir la cuenta.
+function verbFor(reason){ const m = /para (.+)$/.exec(reason || ''); return m ? m[1] : 'seguir'; }
 function requireVerified(reason, after){
+  if (state.guest) return askAccount('Crea tu cuenta para ' + verbFor(reason));
   if (isVerified()) return true;
   state.afterVerify = after || null;
   openVerifyGate(reason);
@@ -2042,7 +2089,7 @@ function saveProfile(){
 function renderSettings(){
   const view = document.getElementById('view-page');
   const row = (icon,label,extra='')=>`<button class="set-row" onclick="toast('Pendiente en el prototipo')"><span class="sr-ic">${ico(icon)}</span><span class="sr-l">${label}</span>${extra}<span class="pl-arrow">${ico('chevR')}</span></button>`;
-  view.innerHTML = pageHead('Configuración') + `
+  view.innerHTML = pageHead('Ajustes') + `
     <div class="page-body">
       <div class="set-group"><div class="set-title">Cuenta</div>
         <button class="set-row" onclick="go('editar-perfil')"><span class="sr-ic">${ico('user')}</span><span class="sr-l">Editar perfil</span><span class="pl-arrow">${ico('chevR')}</span></button>
@@ -2061,6 +2108,10 @@ function renderSettings(){
           <span class="tg-ic">${ico(ME.presencePublic?'globe':'lock')}</span>
           <span class="tg-info"><span class="tg-n">Presencia por defecto: ${ME.presencePublic?'pública':'privada'}</span><span class="tg-s">Cómo apareces al registrar tu llegada</span></span>
           <span class="switch ${ME.presencePublic?'on':''}"><span class="knob"></span></span></div>
+        <button class="set-row" onclick="go('intereses')"><span class="sr-ic">${ico('spark')}</span><span class="sr-l">Tus intereses y recomendaciones<span class="or-s">qué ves en Descubrir y por qué</span></span><span class="soon">${recoOn() ? 'Activadas' : 'Por fecha'}</span><span class="pl-arrow">${ico('chevR')}</span></button>
+        <div class="toggle-row set" onclick="toggleSuggestions()">
+          <span class="tg-ic">${ico('users')}</span><span class="tg-info"><span class="tg-n">Sugerencias de a quién seguir</span><span class="tg-s">Arriba de Publicaciones mientras sigues a pocas cuentas</span></span>
+          <span class="switch ${ME.suggestHidden ? '' : 'on'}"><span class="knob"></span></span></div>
       </div>
       <div class="set-group"><div class="set-title">Menciones y etiquetas</div>
         <div class="set-box"><span class="sb-l">Quién puede mencionarte o etiquetarte</span>
@@ -2096,6 +2147,7 @@ function renderSettings(){
         <button class="set-row" onclick="go('cobros')"><span class="sr-ic">${ico('euro')}</span><span class="sr-l">Cobros<span class="or-s">si organizas planes de pago</span></span><span class="soon">${payoutsReady() ? 'Activos' : (ME.payouts ? 'En revisión' : 'Sin configurar')}</span><span class="pl-arrow">${ico('chevR')}</span></button>
       </div>
       <div class="set-group"><div class="set-title">Prototipo</div>
+        <div class="set-row static"><span class="sr-ic">${ico('alert')}</span><span class="sr-l">Versión de prueba<span class="or-s">las personas, los planes y los pagos son de ejemplo</span></span></div>
         <div class="set-row static"><span class="sr-ic">${ico('image')}</span><span class="sr-l">Fotos de Unsplash (licencia Unsplash)</span></div>
         <div class="toggle-row set" onclick="setVerifiedSim(!ME.verified)">
           <span class="tg-ic">${ico('shield')}</span>
@@ -2128,7 +2180,7 @@ function renderGroups(){
     return `<button class="group-card" onclick="go('grupo/${g.id}')">
       <span class="group-cover ${g.gradient}">${ico('group')}</span>
       <span class="gc-info"><span class="gc-n">${escapeHtml(g.name)}</span>
-        <span class="gc-m">${g.members.length} miembros · ${g.planIds.length} planes</span></span>
+        <span class="gc-m">${plural(g.members.length, 'miembro', 'miembros')} · ${plural(g.planIds.length, 'plan', 'planes')}</span></span>
       ${mine?roleBadge(mine.role):''}<span class="pl-arrow">${ico('chevR')}</span></button>`;
   }).join('');
   view.innerHTML = `
@@ -2150,7 +2202,7 @@ function renderGroupDetail(id){
       <div class="group-hero ${g.gradient}">${ico('group')}</div>
       <p class="bio">${escapeHtml(g.about)}</p>
       <div class="block"><h4>Miembros (${g.members.length})</h4>${members}
-        <p class="hint">Las solicitudes de asistencia a los planes del grupo las aprueban los admins: <b>${admins.map(escapeHtml).join(', ')}</b>.</p></div>
+        <p class="hint">Las solicitudes de asistencia a los planes del grupo las aprueban los admins: <b>${admins.map(escapeHtml).join(', ')}</b>${/\.$/.test(admins[admins.length - 1] || '') ? '' : '.'}</p></div>
       <div class="block"><h4>Planes del grupo</h4>${plans}
         <button class="btn-ghost" onclick="state.pendingGroup='${g.id}';go('crear-plan')">${ico('plus')} Crear plan en el grupo</button></div>
     </div>`;
@@ -2194,19 +2246,21 @@ function renderCreateChooser(){
   const view = document.getElementById('view-page');
   const opt=(icon,t,s,route)=>`<button class="choose" onclick="go('${route}')"><span class="ch-ic">${ico(icon)}</span>
     <span class="ch-tx"><span class="ch-t">${t}</span><span class="ch-s">${s}</span></span><span class="pl-arrow">${ico('chevR')}</span></button>`;
+  // Lo principal de la app, grande y arriba; lo demás, debajo. Grupo y perfil profesional se crean
+  // desde Grupos y desde Ajustes (o el selector de perfiles), donde se buscan.
+  const big=(icon,t,s,route)=>`<button class="choose-big" onclick="go('${route}')"><span class="ch-ic">${ico(icon)}</span><span class="ch-t">${t}</span><span class="ch-s">${s}</span></button>`;
   view.innerHTML = pageHead('Crear') + `<div class="page-body">
-    ${opt('pin','Plan','Organiza una quedada: libre o con aprobación','crear-plan')}
-    ${opt('spark','Chispa','Un posible plan: "Estoy pensando… ¿alguien se anima?"','crear-chispa')}
+    <div class="choose-row">
+      ${big('pin','Plan','En persona o por videollamada: libre o con aprobación','crear-plan')}
+      ${big('spark','Chispa','"Estoy pensando… ¿alguien se anima?"','crear-chispa')}
+    </div>
     ${opt('image','Publicación','Foto, vídeo o carrusel para tu perfil','crear-post')}
-    ${opt('group','Grupo','Reúne gente con varios admins','crear-grupo')}
     ${opt('cast','Directo','Emite en vivo desde un plan en marcha','crear-directo')}
-    ${opt('briefcase','Perfil profesional','Para tu local, negocio o marca, gestionado desde tu cuenta','nuevo-perfil')}
   </div>`;
 }
 function renderCreatePlan(){
   const view = document.getElementById('view-page');
   const d = state.draft;
-  const covers = ['g-grape','g-wine','g-sunset','g-forest','g-dark'];
   const sizes=[['intimo','Íntimo','user'],['mediano','Mediano','users'],['grande','Grande','group']];
   const adminGroups = GROUPS.filter(g=>g.members.some(m=>m.userId==='me'&&m.role==='admin'));
   if (state.pendingGroup) d.group = state.pendingGroup;
@@ -2214,10 +2268,8 @@ function renderCreatePlan(){
   view.innerHTML = pageHead('Crear plan') + `
     <div class="page-body form">
       <div class="field"><label>Portada</label>
-        <div class="cover-pick" id="cover-pick">${covers.map(c=>`<button class="sw ${c} ${d.cover===c?'active':''}" data-v="${c}" onclick="setDraft('cover','${c}')"></button>`).join('')}
-          <label class="add-media">${ico('image')} ${d.photo ? 'Cambiar foto' : 'Subir foto'}<input type="file" accept="image/*" hidden onchange="pickPlanPhoto(this)"></label></div>
-        <div class="photo-prev" id="photo-prev">${d.photo ? `<img src="${d.photo}" alt="Portada del plan"><button class="sv-x pv-x" onclick="clearPlanPhoto()" aria-label="Quitar foto">${ico('close')}</button>` : ''}</div>
-        <p class="hint">Haz una foto o elígela de la galería. Si no subes ninguna, ponemos una del tema (o de videollamada).</p></div>
+        <div class="cover-prev" id="photo-prev">${coverPrevHtml(d)}</div>
+        <p class="hint">Haz una foto o elígela de la galería. Mientras no subas ninguna, va esta, la del tema del plan.</p></div>
       ${d.fromIdea ? `<div class="pl-banner">${ico('spark')}<div><b>Convirtiendo tu chispa en plan</b><p>Al publicarlo entran los que se animaron y su chat del plan.</p></div></div>` : ''}
       <div class="field"><label for="f-title">Título ${counter('f-title','planTitle',pf.title)}</label><input ${lim('f-title','planTitle')} placeholder="Ej. Atardecer en el mirador" value="${escapeHtml(pf.title || '')}" /></div>
       <div class="field"><label for="f-desc">Descripción ${counter('f-desc','planDesc',pf.desc)}</label><textarea ${lim('f-desc','planDesc')} rows="3" placeholder="¿En qué consiste el plan?">${escapeHtml(pf.desc || '')}</textarea></div>
@@ -2227,7 +2279,7 @@ function renderCreatePlan(){
       ${onlineFormFields(d)}
       <div class="field" id="place-field" ${d.mode==='online'?'hidden':''}><label>Lugar</label>
         <div class="mini-map">${ico('map')} Selecciona en el mapa</div>
-        <select id="f-place">${PLACES.map(pl=>`<option value="${pl.id}" ${pf.placeId===pl.id?'selected':''}>${pl.name} · ${pl.city}</option>`).join('')}</select></div>
+        <select id="f-place"><option value="" ${pf.placeId?'':'selected'} disabled>Elige un lugar</option>${PLACES.map(pl=>`<option value="${pl.id}" ${pf.placeId===pl.id?'selected':''}>${pl.name} · ${pl.city}</option>`).join('')}</select></div>
       <div class="field"><label>Fecha y hora</label><input id="f-date" type="datetime-local" value="${escapeHtml(pf.date || '')}" /></div>
       <div class="field" id="size-field" ${d.mode==='online'?'hidden':''}><label>Tamaño de grupo</label>
         <div class="iseg" id="d-size">${sizes.map(([v,l,n])=>`<button data-v="${v}" class="${d.size===v?'active':''}" onclick="setDraft('size','${v}')">${ico(n)}<span>${l}</span></button>`).join('')}</div></div>
@@ -2249,7 +2301,7 @@ function renderCreatePlan(){
       <div class="field" id="access-field" ${d.mode==='online'?'hidden':''}><label>Tipo de asistencia</label>
         <div class="iseg" id="d-access">
           <button data-v="libre" class="${d.access==='libre'?'active':''}" onclick="setDraft('access','libre')">${ico('globe')}<span>Libre</span></button>
-          <button data-v="aprobacion" class="${d.access==='aprobacion'?'active':''}" onclick="setDraft('access','aprobacion')">${ico('check')}<span>Con aprobación</span></button></div>
+          <button data-v="aprobacion" class="${d.access==='aprobacion'?'active':''}" onclick="setDraft('access','aprobacion')">${ico('hand')}<span>Con aprobación</span></button></div>
         <p class="hint" id="access-hint">${d.access==='aprobacion'?'Recibirás solicitudes de asistencia y decides a quién aceptas.':'Cualquiera puede asistir; al llegar, cada persona escanea tu QR de llegada.'}</p></div>
       <div class="field"><label>Grupo organizador (opcional)</label>
         <select id="f-group"><option value="">Ninguno</option>${adminGroups.map(g=>`<option value="${g.id}" ${d.group===g.id?'selected':''}>${g.name}</option>`).join('')}</select>
@@ -2257,11 +2309,20 @@ function renderCreatePlan(){
       <div class="form-actions"><button class="btn-primary" onclick="publishPlan()">${ico('check')} Publicar plan</button></div>
     </div>`;
 }
+// Portada al crear: se ve siempre la foto que tendrá el plan (la tuya o la del tema) y se cambia con un toque.
+function coverPrevHtml(d){
+  const own = !!d.photo, src = own ? d.photo : planCover({ category: d.cat, online: d.mode === 'online' ? {} : null });
+  return `${coverImg(src, 820)}${own ? '' : '<span class="cover-badge">Foto del tema</span>'}
+    <label class="cover-change">${ico('image')} ${own ? 'Cambiar' : 'Subir foto'}<input type="file" accept="image/*" hidden onchange="pickPlanPhoto(this)"></label>
+    ${own ? `<button class="sv-x pv-x" onclick="clearPlanPhoto()" aria-label="Quitar foto">${ico('close')}</button>` : ''}`;
+}
+function refreshCoverPrev(){ const pv = document.getElementById('photo-prev'); if (pv) pv.innerHTML = coverPrevHtml(state.draft); }
 function setDraft(key,v){
   state.draft[key]=v;
   const id={cover:'cover-pick',size:'d-size',cat:'d-cat',price:'d-price',access:'d-access',policy:'d-policy',mode:'d-mode',ovis:'d-ovis',ocom:'d-ocom',ojoin:'d-ojoin'}[key];
   const c=id&&document.getElementById(id);
   if(c) c.querySelectorAll('button').forEach(b=>b.classList.toggle('active', b.dataset.v===v));
+  if(key==='cat' || key==='mode') refreshCoverPrev();
   if(key==='price'){ const o=document.getElementById('paid-opts'); if(o) o.hidden = v!=='pago'; }
   if(key==='mode'){ ['place-field','size-field','access-field'].forEach(f=>{ const e=document.getElementById(f); if(e) e.hidden = v==='online'; }); const o=document.getElementById('online-opts'); if(o) o.hidden = v!=='online'; }
   if(key==='ovis'){ const e=document.getElementById('ocom-field'); if(e) e.hidden = v==='privada'; const h=document.getElementById('ovis-hint'); if(h) h.textContent = v==='privada' ? 'Solo quien está en la llamada. No sale en Descubrir: invita con el enlace.' : 'Cualquiera puede verla en directo, aunque no participe.'; }
@@ -2285,16 +2346,37 @@ function publishPlan(){
   const vipErr = vipDraftError(); if (vipErr){ toast(vipErr); return; }   // entrada especial (entradas.js)
   if (state.draft.vip && !payoutsReady()){ state.draft.priceValue = val('f-price'); toast('Para vender entradas, configura antes tus cobros'); go('cobros'); return; }
   if (!userMod('me').canHost){ toast('Moderación te ha retirado la opción de organizar planes. Mira Ajustes ▸ Estado de tu cuenta'); return; }
+  const bad = planFormError(); if (bad){ markInvalid(bad.id, bad.msg); return; }
   const pf = state.draft.prefill || {};   // si viene de una chispa y el campo llega vacío
-  const title = clip(val('f-title') || pf.title, 'planTitle') || 'Plan sin título';
-  const desc = clip(val('f-desc') || pf.desc, 'planDesc') || 'Plan creado desde el prototipo.';
+  const title = clip(val('f-title') || pf.title, 'planTitle');
+  const desc = clip(val('f-desc') || pf.desc, 'planDesc') || '';
   guardText(title + '\n' + desc, { kind:'plan' }, flag => commitPlan(title, desc, flag));
+}
+// Lo mínimo para publicar: título, lugar (si es en persona) y una fecha futura.
+// Si falta algo, se dice qué y se lleva al campo; nunca se rellena por su cuenta.
+function planFormError(){
+  const d = state.draft, pf = d.prefill || {};
+  if (String(val('f-title') || pf.title || '').trim().length < 3) return { id:'f-title', msg:'Ponle un título al plan' };
+  if (d.mode !== 'online' && !val('f-place')) return { id:'f-place', msg:'Elige dónde es el plan' };
+  const raw = val('f-date') || pf.date || '';
+  if (!raw) return { id:'f-date', msg:'Elige el día y la hora del plan' };
+  if (!(new Date(raw).getTime() > Date.now())) return { id:'f-date', msg:'La fecha del plan tiene que ser futura' };
+  return null;
+}
+function markInvalid(id, msg){
+  toast(msg);
+  const el = document.getElementById(id); if (!el) return;
+  const f = el.closest ? el.closest('.field') : null;
+  if (f && f.classList) f.classList.add('invalid');
+  if (el.setAttribute) el.setAttribute('aria-invalid', 'true');
+  if (el.addEventListener) el.addEventListener('input', () => { if (f && f.classList) f.classList.remove('invalid'); el.removeAttribute && el.removeAttribute('aria-invalid'); }, { once:true });
+  if (el.scrollIntoView) el.scrollIntoView({ block:'center', behavior:'smooth' });
+  if (el.focus) el.focus();
 }
 function commitPlan(title, desc, flag){
   const d = state.draft;
   const placeId = val('f-place') || PLACES[0].id;
-  const dateRaw = val('f-date');
-  const when = dateRaw ? new Date(dateRaw) : new Date(Date.now()+24*3600*1000);
+  const when = new Date(val('f-date') || (d.prefill || {}).date);
   const paid = d.price==='pago';
   const price = paid ? round2(parseFloat(String(val('f-price')).replace(',', '.')) || 10) : 0;
   const ranges = { intimo:[2,8], mediano:[6,20], grande:[15,60] }[d.size];
@@ -2532,12 +2614,12 @@ function go(path){ location.hash = '#/'+path; }
 const VIEWS = ['feed','mapa','grupos','perfil','detail','page'];
 function showView(name){
   VIEWS.forEach(v=> document.getElementById('view-'+v).classList.toggle('hidden', v!==name));
+  // Las pantallas interiores (ficha, chat, crear, ajustes…) llevan su propia barra con flecha:
+  // sin la cabecera de la app ni la barra inferior, que solo están en las cuatro secciones.
+  const ph = document.getElementById('phone'); if (ph && ph.classList) ph.classList.toggle('sub', name === 'page' || name === 'detail');
+  syncSearchBtn(name);
   document.getElementById('appbar-tabs').style.display = (name==='feed')?'block':'none';
   renderAppbarHero(name==='feed');
-  // Como en la referencia, cada pantalla interior lleva su propia cabecera: la barra de
-  // Plannet solo sale en las cuatro pestañas principales.
-  const ph = document.querySelector && document.querySelector('.phone');
-  if (ph && ph.classList) ph.classList.toggle('sub-view', name==='detail' || name==='page');
   const navFor = { feed:'feed', mapa:'mapa', grupos:'grupos', perfil:'perfil' };
   const active = navFor[name] || state.navTab;
   document.querySelectorAll('.tabbar button').forEach(b=> b.classList.toggle('active', b.dataset.nav===active));
@@ -2559,18 +2641,27 @@ function renderAppbarHero(on){
   if (sub.setAttribute) sub.setAttribute('aria-label', next ? `Tu próximo plan: ${p.title}, ${w}` : `Plan destacado: ${p.title}`);
   sub.onclick = () => go('plan/' + p.id);
 }
+// Un solo buscador a la vista: en Descubrir ▸ Planes ya está la barra, así que la lupa se esconde.
+function syncSearchBtn(view){
+  const b = document.getElementById('search-btn'); if (!b) return;
+  const onFeed = (view || (location.hash.replace(/^#\//, '').split('/')[0] || 'feed')) === 'feed';
+  b.hidden = onFeed && state.contentTab === 'disponibles';
+}
 function scrollTop(v){ const el=document.getElementById('view-'+v); if(el) el.scrollTop=0; }
+const GUEST_ASK = { perfil:'Crea tu cuenta para tener tu perfil', mensajes:'Crea tu cuenta para escribir a otras personas', notificaciones:'Crea tu cuenta para recibir avisos de tus planes',
+  crear:'Crea tu cuenta para crear planes y publicaciones', grupos:'Crea tu cuenta para unirte a grupos', agenda:'Crea tu cuenta para tener tu agenda' };
 function router(){
-  stopMusic(); checkReminders(); checkSalesAlerts(); updateDmBadge(); updateNotifBadge(); setChromeHidden(false);
+  stopMusic(); checkReminders(); checkSalesAlerts(); updateDmBadge(); updateNotifBadge(); updateMentionsDot(); setChromeHidden(false);
   const hash = location.hash.replace(/^#\//,'') || 'feed';
   const [route,arg] = hash.split('/');
+  if (state.guest && !GUEST_ROUTES.includes(route)){ askAccount(GUEST_ASK[route] || GUEST_ASK[route.split('-')[0]] || 'Crea tu cuenta para seguir'); return; }
   if (route !== 'plan'){ state.updVisit = null; state.updAll = null; }
   if (route !== 'sala' && state.call){ stopMyCamera(); clearInterval(callTimer); state.call = null; }   // al salir de la sala, se cuelga   // al volver a la ficha, se recalculan las novedades sin ver
   switch(route){
     case 'mapa':    state.navTab='mapa'; renderMap(); showView('mapa'); break;
     case 'grupos':  state.navTab='grupos'; renderGroups(); showView('grupos'); break;
     case 'perfil':  state.navTab='perfil'; renderProfile('me'); showView('perfil'); break;
-    case 'plan':    if (!getPlan(arg)){ renderGone('Este plan ya no está disponible'); break; } renderDetail(arg); showView('detail'); scrollTop('detail'); break;
+    case 'plan':    if (!getPlan(arg)){ renderGone('Este plan ya no está disponible'); break; } recoView(arg); renderDetail(arg); showView('detail'); scrollTop('detail'); break;
     case 'p':       state.navTab='feed'; renderContent(); showView('feed'); openLinkedPost(arg); break;   // enlace a una publicación
     case 'recibido': receiveShared(); break;   // lo que llega desde el menú de compartir del móvil
     case 'u':       renderProfile(arg); showView('page'); scrollTop('page'); break;
@@ -2581,6 +2672,8 @@ function router(){
     case 'tema':    renderTag(arg); showView('page'); scrollTop('page'); break;
     case 'seguidores': case 'seguidos': renderFollowList(route, arg || 'me'); showView('page'); scrollTop('page'); break;
     case 'notificaciones': renderNotifications(); showView('page'); scrollTop('page'); break;
+    case 'stories': renderStoriesPage(); showView('page'); scrollTop('page'); break;
+    case 'menciones': renderMentionsPage(); showView('page'); scrollTop('page'); break;
     case 'sala': renderCall(arg); showView('page'); scrollTop('page'); break;   // videollamada (videollamadas.js)
     case 'agenda': renderAgenda(hash.split('/').slice(1).join('/')); showView('page'); scrollTop('page'); break;
     case 'editar-plan': renderEditPlan(arg); showView('page'); scrollTop('page'); break;
@@ -2597,6 +2690,7 @@ function router(){
     case 'nuevo-perfil': renderNewProfile(); showView('page'); scrollTop('page'); break;
     case 'editar-perfil': renderEditProfile(); showView('page'); scrollTop('page'); break;
     case 'ajustes': renderSettings(); showView('page'); scrollTop('page'); break;
+    case 'intereses': renderInterests(); showView('page'); scrollTop('page'); break;
     case 'solicitudes': renderRequests(arg); showView('page'); scrollTop('page'); break;
     case 'crear':   renderCreateChooser(); showView('page'); scrollTop('page'); break;
     case 'crear-plan':  renderCreatePlan(); showView('page'); scrollTop('page'); break;
@@ -2623,7 +2717,17 @@ function openLinkedPost(id){
 }
 
 /* ---------- init ---------- */
+// Mirando sin cuenta: estas acciones con otras personas piden antes crear la cuenta.
+const GUEST_GATED = { likePost:'dar me gusta', savePost:'guardar publicaciones', toggleFollow:'seguir a gente y sitios', openComments:'comentar',
+  openDm:'escribir a otras personas', answerIdea:'apuntarte a una chispa', newStory:'subir stories' };
+function gateGuestActions(){
+  const g = typeof globalThis !== 'undefined' ? globalThis : window;
+  Object.keys(GUEST_GATED).forEach(fn => { const f = g[fn]; if (typeof f !== 'function' || f._gated) return;
+    const w = function(){ return state.guest ? askAccount('Crea tu cuenta para ' + GUEST_GATED[fn]) : f.apply(this, arguments); };
+    w._gated = true; g[fn] = w; });
+}
 function init(){
+  gateGuestActions();
   // Sin sesión: pantalla de bienvenida. Cuenta nueva: empieza sin el contenido de demostración.
   const acc = currentAccount();
   if (acc && acc.id !== 'demo') freshWorld();

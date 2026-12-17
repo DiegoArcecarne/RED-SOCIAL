@@ -251,7 +251,7 @@ function renderPayments(){
       ${PAYMENT_METHODS.map(m => `<div class="set-row static"><span class="sr-ic">${ico('card')}</span><span class="sr-l">${escapeHtml(m.brand)} ···· ${escapeHtml(m.last4)}<span class="or-s">Caduca ${escapeHtml(m.exp)}${m.isDefault ? ' · principal' : ''}</span></span>
         ${m.isDefault ? '' : `<button class="ph-btn sm" onclick="setDefaultMethod('${m.id}')">Principal</button>`}<button class="ph-btn sm" onclick="removeMethod('${m.id}')">Quitar</button></div>`).join('')
         || '<p class="hint">No tienes tarjetas guardadas. Se guardan al pagar, si quieres.</p>'}
-      <p class="hint">Apple Pay y Google Pay se eligen al pagar. Los datos de las tarjetas los guarda Stripe, no planes.</p></div>
+      <p class="hint">Apple Pay y Google Pay se eligen al pagar. Los datos de las tarjetas los guarda Stripe, no Plannet.</p></div>
     <div class="set-group"><div class="set-title">Tus pagos</div>
       ${mine.map(x => `<div class="mod-card pay-card"><div class="mod-top"><b>${escapeHtml(x.planTitle)}</b><span class="st st-pay-${x.status}">${PAY_STATUS[x.status]}</span></div>
         <div class="mod-meta">${money2(x.amount)}${x.refunded ? ` · reembolsado ${money2(x.refunded)}` : ''} · ${escapeHtml(x.method || '')} · ${dayLabel(x.at)}</div>

@@ -197,7 +197,7 @@ En la app real es una web aparte para el equipo, **no una pantalla de la app**. 
 
 **Botón SOS**:
 
-- Está en la ficha del plan y en su chat.
+- Está en el chat del plan y, en la ficha, durante el plan (desde 1 h antes hasta 4 h después) o mientras haya una alerta activa. Antes, si vas, la ficha muestra los contactos de confianza y avisa de que el SOS saldrá ahí; si no vas, solo "Reportar este plan". Así no asusta a quien solo está mirando planes.
 - Abre dos opciones: *Llamar al 112* y *Enviar alerta con mi ubicación*.
 - **Llamar al 112** usa la llamada del propio móvil. En España, Android e iPhone mandan la ubicación al 112 automáticamente (AML). La app no llama en tu nombre.
 - **La alerta** crea un `EVENTO_SEGURIDAD` de tipo `sos`, activo, con:

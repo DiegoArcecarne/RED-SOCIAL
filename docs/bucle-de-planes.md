@@ -26,6 +26,7 @@ Mensajería, Alcance del MVP), [`cuentas-y-acceso.md`](cuentas-y-acceso.md)
 - **Crear plan**:
   - Foto de la cámara o de la galería. Se reduce a 1.200 px de lado mayor en JPEG, y el servidor genera miniaturas y la pasa por la moderación automática.
   - Título (máx. 60), descripción (máx. 1.000), lugar, fecha, tamaño, tema, precio, tipo de asistencia (libre, apuntarse o con aprobación) y grupo organizador.
+  - **Obligatorios**: título (mínimo 3 caracteres), lugar (si es en persona; el selector empieza sin elegir) y una fecha futura. El servidor rechaza el plan si falta alguno (`422` con el campo); la app marca el campo y lleva hasta él. Nada se rellena por su cuenta: la descripción puede quedar vacía.
   - Al publicarlo se crea su chat, con el anfitrión dentro.
 - **Editar** (solo el anfitrión): si cambian la fecha, la hora o el lugar, queda en las **Novedades** del plan con el antes y el después, se avisa a todos los apuntados, se escribe el cambio en el chat del plan y se pide **reconfirmar** otra vez. El anfitrión también puede publicar avisos en Novedades: ver [`novedades.md`](novedades.md).
 
@@ -92,6 +93,8 @@ Estados de la inscripción: `solicitada` → `aprobada` / `rechazada`; `confirma
 (apuntado); `lista_espera`; `cancelada` / `cancelada_tarde`; `asistio` / `no_show`.
 
 - **Apuntarse**: requiere identidad verificada (regla del servidor). En los de pago, el importe queda retenido hasta el plan.
+- **Plan libre: "Me interesa"**: no hay plaza que reservar, pero se puede guardar en la agenda (inscripción `interesado`). Así llega a la agenda, recibe los recordatorios y las novedades. No cuenta para el aforo ni para la fiabilidad (no hay no-show).
+- **Registrar la llegada** solo se ofrece como botón principal en su ventana (de 1 h antes a 4 h después del inicio). Antes, la ficha muestra "Me interesa · a mi agenda", "En tu agenda" o "Tienes plaza", con el día y la hora. En el prototipo hay un enlace "Demo: registrar la llegada ya" para probarlo a cualquier hora.
 - **Con aprobación**: la persona envía una solicitud. La deciden el anfitrión o los admins del grupo, y el resultado se notifica.
 - **Lista de espera**: si el plan está completo, se entra en la lista por orden de llegada. Cuando se libera una plaza, la recibe la **primera persona** de la lista y se le avisa.
   - En el prototipo se le apunta directamente.

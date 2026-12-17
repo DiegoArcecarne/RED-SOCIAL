@@ -84,7 +84,7 @@ Antes de un plan muchas veces hay solo una idea: "Estoy pensando ir a pescar el 
   Con "Más opciones" se abre el formulario completo (foto, precio, grupo). No es automático por defecto: quien la confirma pasa a ser anfitrión, responde del plan y cuenta para su fiabilidad.
 - **Opción automática**: al lanzarla, "Hacerlo plan automáticamente". Solo con día concreto y zona; al llegar al mínimo, el plan se crea solo.
 - **Los apuntados confirman**: dijeron sí a algo vago ("este finde"), así que, cuando ya es plan con día, hora y punto de encuentro, reciben "Ya es plan: ¿vas?". Tienen 24 h para confirmar ("Sí, voy" o "No puedo"); si no, su plaza queda libre. Así el recuento del plan es honesto.
-- **Dónde se ven**: en una tira "Chispas · ¿quién se anima?" arriba de Disponibles, y en Crear ▸ Chispa.
+- **Dónde se ven**: en una tira "Chispas · ¿quién se anima?" arriba de Planes, y en Crear ▸ Chispa.
 - **Seguridad**: pasan por los mismos filtros automáticos, se pueden reportar y respetan bloqueos y suspensiones. No llevan dirección exacta ni pago.
 - **Caducidad**: en la fecha elegida o, sin fecha, a los 7 días.
 
@@ -104,11 +104,11 @@ Nivel 3 — Experiencias de pago curadas. La oferta de calidad: vía API de Feve
 
 Principio de interfaz: el contenido manda. La cabecera (marca, avisos, mensajes y pestañas) y la barra de navegación de abajo se esconden al deslizar hacia abajo y vuelven al deslizar hacia arriba, como en Instagram. Arriba del todo, al cambiar de pantalla y en los chats siempre se ven. Los filtros de Disponibles van plegados tras un botón "Filtros" con el número de filtros puestos; los activos se ven como chips que se quitan con un toque.
 
-La app organiza el contenido en pestañas diferenciadas, no en una sola superficie mezclada. El eje estratégico son las dos primeras —Vividas y Disponibles—, que resuelven la tensión entre alma social y transacción: lo social y lo comercial en una misma superficie se canibalizan; separados, cada uno respira. Stories y Menciones son superficies de apoyo. Esta estructura, y en concreto sacar las stories de los círculos de arriba para darles pestaña propia, diferencia el producto de Instagram.
+La app organiza el contenido en pestañas diferenciadas, no en una sola superficie mezclada. Descubrir tiene dos: **Planes** (lo que antes se llamaba Disponibles) y **Publicaciones** (antes Vividas). Así se resuelve la tensión entre alma social y transacción: lo social y lo comercial en una misma superficie se canibalizan; separados, cada uno respira. Las stories y los directos van en una fila "Ahora mismo" arriba de Publicaciones, con su pantalla completa en "Ver todo". Las menciones están en Notificaciones. (Cambio tras la revisión de experiencia de diciembre de 2026: cuatro pestañas con nombres propios se entendían peor que dos con nombres claros.)
 
-Pestaña "Vividas". El muro: feed evergreen de lo que la gente publica de los planes —fotos, carruseles, vídeos y aftermovies—, cada publicación ligada a su plan, ordenado por algoritmo de afinidad. Es la superficie de retención, adicción y viralidad. Cada 5-6 publicaciones se inyectan 1-2 planes disponibles, al estilo de los anuncios de Instagram, con dos reglas: emparejamiento contextual (si vienes de tres aftermovies de surf, el plan inyectado es de surf, así no se siente publicidad sino "esto puedo hacerlo yo") y densidad dinámica (más planes cuando estás físicamente en un destino con inventario vivo, menos cuando navegas desde casa por inspiración). La tarjeta inyectada lleva los disparadores de conversión: cuenta atrás, plazas restantes, quién va. Las stories destacadas y los directos en curso también aparecen integrados en este feed, en una tira "Ahora mismo", no como círculos en la cabecera.
+Pestaña "Publicaciones" (antes "Vividas"). El muro: feed evergreen de lo que la gente publica de los planes —fotos, carruseles, vídeos y aftermovies—, cada publicación ligada a su plan, ordenado por algoritmo de afinidad. Es la superficie de retención, adicción y viralidad. Cada 5-6 publicaciones se inyectan 1-2 planes disponibles, al estilo de los anuncios de Instagram, con dos reglas: emparejamiento contextual (si vienes de tres aftermovies de surf, el plan inyectado es de surf, así no se siente publicidad sino "esto puedo hacerlo yo") y densidad dinámica (más planes cuando estás físicamente en un destino con inventario vivo, menos cuando navegas desde casa por inspiración). La tarjeta inyectada lleva los disparadores de conversión: cuenta atrás, plazas restantes, quién va. Las stories y los directos en curso abren este feed, en una fila "Ahora mismo".
 
-Pestaña "Disponibles". Inventario perecedero, filtrable. Es la superficie de descubrimiento y conversión. Filtros: tamaño de grupo, tema, ubicación, edad, fecha, precio.
+Pestaña "Planes" (antes "Disponibles"). Inventario perecedero, filtrable. Cada tarjeta dice cuándo es ("Hoy 22:00"), el precio ("Gratis" o "12 €") y cuántos van. Es la superficie de descubrimiento y conversión. Filtros: tamaño de grupo, tema, ubicación, edad, fecha, precio.
 
 Pestaña "Stories". Las stories tienen pestaña propia en lugar de la fila de círculos de Instagram. Es el espacio del "ahora mismo": contenido efímero (24 h) de planes en marcha, ambiente en vivo, gente que ya está en el sitio. Arriba, los directos que se están emitiendo; debajo, las stories del día, una tarjeta por persona.
 
@@ -121,6 +121,8 @@ Organización del histórico por hashtags. Los planes pasados se mantienen en fe
 No hay emparejamiento persona-persona. Nada de swipe ni de parejas. La compatibilidad para los planes íntimos pequeños la dan los filtros (edad, intereses, tamaño de grupo) y la reputación visible, no un algoritmo que empareja gente.
 
 Sí hay ranking de planes por afinidad. El feed ordena planes según intereses declarados en el onboarding y comportamiento (qué planes ves, a cuáles te apuntas). Esto es relevancia de contenido, no matching de citas.
+
+Sin píxeles ni datos de fuera. El orden sale solo de lo que pasa dentro de la app: los temas que eliges, los planes a los que vas (llegada con QR), lo que guardas, buscas y miras, a quién sigues y quién de ellos va, la fecha y la fiabilidad del anfitrión. Lo que pides no ver resta. En el piloto son reglas con puntos fijos; más adelante, un modelo aprendido. Cada plan explica "Por qué ves este plan" y se puede descartar ("No me interesa", "Ver menos planes de X"). En Ajustes ▸ Tus intereses se ven los parámetros, se editan los temas y se puede desactivar la personalización: entonces el orden es por fecha. Para que el feed no se llene de un solo tema, no salen más de dos planes seguidos del mismo. Los anuncios llevan siempre "Patrocinado": en Vividas, como mucho uno cada 10 publicaciones (ocupan uno de cada dos huecos de plan inyectado), y en la búsqueda, uno, solo si tiene que ver con lo buscado. Detalle en [docs/recomendacion-y-anuncios.md](docs/recomendacion-y-anuncios.md).
 
 Taxonomía actualizable. Las categorías no se hard-codean. Estructura propuesta de arranque, revisable: outdoor y aventura, fiesta y vida nocturna, gastronomía, cultura, deporte, bienestar, social y networking, planes para viajeros. Las categorías se añaden, fusionan o jubilan según los datos de uso real.
 
@@ -274,7 +276,7 @@ El funcionamiento detallado del bucle (lista de espera, reconfirmación, cancela
 
 Apuntarse y asistir son cosas distintas. Apuntarse es reservar plaza —solo en planes apuntados—; asistir es estar físicamente en el plan. La app verifica la asistencia real por geolocalización: cuando el usuario está en el lugar y la hora del plan, su presencia se detecta y se registra como asistencia real. Funciona igual en planes libres y apuntados, gratuitos o de pago.
 
-Planes apuntados y planes libres. Un plan apuntado requiere apuntarse —aforo limitado o de pago— y mantiene su lista de apuntados, lista de espera y reconfirmación. Un plan libre no requiere apuntarse (un atardecer abierto, una quedada de ancla recurrente): no hay inscripción previa, solo asistencia real al llegar. En ambos casos, la asistencia verificada por ubicación es lo que cuenta como "estuvo allí".
+Planes apuntados y planes libres. Un plan apuntado requiere apuntarse —aforo limitado o de pago— y mantiene su lista de apuntados, lista de espera y reconfirmación. Un plan libre no requiere apuntarse (un atardecer abierto, una quedada de ancla recurrente): no hay inscripción previa, solo asistencia real al llegar. Quien quiera puede pulsar "Me interesa" para guardarlo en su agenda y recibir los recordatorios y las novedades, sin ocupar plaza. En ambos casos, la asistencia verificada por ubicación es lo que cuenta como "estuvo allí".
 
 Dónde se refleja la asistencia. En dos sitios: como número de asistentes reales del plan (recuento honesto, no estimado), y en el perfil del usuario, como historial de planes a los que ha asistido, que alimenta sus Vividas.
 
@@ -349,7 +351,7 @@ Cada vez que se comparte se registra el destino (chat, story, WhatsApp, Telegram
 
 Stories y aftermovies son dos formatos con funciones distintas y complementarias, y van en pestañas separadas.
 
-Stories: efímeras (24 h), en su propia pestaña y no en círculos de cabecera. Sirven para la inmediatez y el FOMO. Su mejor uso aquí es el tiempo real: "hay gente en el atardecer de Torimbia ahora mismo", "el rooftop está a tope". Una story desde un plan en marcha es prueba social en vivo que atrae a gente cercana en ese momento. Encaja con el alma "ahora mismo" del producto. Las destacadas pueden aflorar dentro del feed de Vividas.
+Stories: efímeras (24 h), en la fila "Ahora mismo" de Publicaciones y en su pantalla propia. Sirven para la inmediatez y el FOMO. Su mejor uso aquí es el tiempo real: "hay gente en el atardecer de Torimbia ahora mismo", "el rooftop está a tope". Una story desde un plan en marcha es prueba social en vivo que atrae a gente cercana en ese momento. Encaja con el alma "ahora mismo" del producto. 
 
 Aftermovies: permanentes, en la pestaña Vividas y organizados por hashtags. Prueba social acumulada que vende la siguiente edición del plan.
 
@@ -505,21 +507,21 @@ Señales proactivas que reducen la necesidad de moderar a posteriori: identidad 
 
 El principio rector es fricción mínima al entrar y verificación donde de verdad importa. Registrarse, navegar y seguir no exigen verificar identidad; esa barrera se levanta justo antes del primer plan. Así no se ahuyenta al curioso en la puerta, pero se mantiene la confianza en el momento en que hay un encuentro real en juego.
 
-Paso 1 — Bienvenida sin pedir nada. La primera pantalla comunica el posicionamiento —planes y gente con quien vivirlos, no una app de ligar— y deja ver valor antes de pedir datos. Cero formularios por delante de la propuesta.
+Paso 1 — Bienvenida sin pedir nada. La primera pantalla comunica el posicionamiento —planes y gente con quien vivirlos, no una app de ligar— y deja ver valor antes de pedir datos. Cero formularios por delante de la propuesta. Ofrece crear cuenta, entrar y **ver planes sin cuenta**.
 
-Paso 2 — Registro y seguridad de acceso. Alta por email o teléfono con contraseña, o login social. Verificación de email y teléfono por código (OTP) en el alta. La verificación en dos pasos (2FA) se ofrece aquí pero no se obliga; vive en Seguridad y protege la cuenta, no a la comunidad. El detalle de cada pantalla (validaciones, códigos que caducan a los 10 minutos, bloqueo tras 5 intentos, recuperación de la contraseña sin desvelar qué cuentas existen) y lo que debe hacer el servidor está en [docs/cuentas-y-acceso.md](docs/cuentas-y-acceso.md).
+Mirar sin cuenta. Sin registrarse se ven los planes, el mapa, los perfiles públicos, las publicaciones y las chispas. La cuenta se pide en el primer gesto con otras personas —apuntarse, escribir, comentar, dar me gusta, seguir, publicar—, diciendo para qué ("Crea tu cuenta para apuntarte"), y se puede seguir mirando. En este modo no se guarda nada.
+
+Paso 2 — Registro. Alta por email o teléfono con contraseña, o login social, y código (OTP) para confirmar que es tuyo. La verificación en dos pasos (2FA) no se ofrece en el alta: vive en Ajustes ▸ Seguridad y protege la cuenta, no a la comunidad. El detalle de cada pantalla está en [docs/cuentas-y-acceso.md](docs/cuentas-y-acceso.md).
 
 Paso 3 — Edad y aceptación legal. Confirmación de edad (18+, no negociable) y aceptación en bloque de términos, política de privacidad y código de conducta. Los consentimientos sensibles —ubicación, datos de verificación de identidad, pagos— se piden separados y de forma contextual cuando se necesitan, no todos de golpe aquí.
 
-Paso 4 — Creación de perfil. Usuario y nombre, foto, biografía, idiomas y ciudad o ubicación actual (opcional). Es el perfil personal: público y sujeto a la configuración de privacidad. Aquí se explica, en una línea y sin pedir nada todavía, cómo funciona la confianza: "Para que te sientas seguro al compartir y al ir a planes, todas las personas que asisten a un plan o lo organizan han verificado su identidad. Para mirar, seguir y publicar no hace falta, y tú decides en todo momento quién ve tus publicaciones". La verificación se pide más tarde, en el primer gesto que la necesita (ver más abajo).
+Paso 4 — Perfil mínimo. Solo nombre y nombre de usuario. La foto, la biografía, la ciudad y los idiomas, cuando quiera, en Editar perfil.
 
-Paso 5 — Intereses y descubrimiento. El usuario elige sus categorías favoritas de la taxonomía y, opcionalmente, rango de edad preferido, radio geográfico e idioma de los planes. Esto alimenta el ranking por afinidad desde el primer scroll, para que el feed no arranque en frío.
+Paso 5 — Intereses. El usuario elige al menos tres categorías y el radio de los planes. Esto alimenta el ranking por afinidad desde el primer scroll, para que el feed no arranque en frío. Es el último paso.
 
-Paso 6 — Ubicación (contextual). Se pide permiso de ubicación explicando para qué: planes cerca de ti y densidad dinámica de inyección. Es un consentimiento separado y rechazable; sin él la app funciona, solo pierde la capa "cerca de mí".
+Aterrizaje. El usuario llega a Descubrir ▸ Planes, ordenados por sus intereses. La ubicación se pide cuando hace falta ("cerca de mí"), no en el alta. Las sugerencias de a quién seguir (locales y anfitriones verificados primero, después quien comparte planes de tus temas), que antes eran un paso del alta, salen arriba de Publicaciones mientras sigues a menos de cinco cuentas: seguir es de un toque y no necesita que te sigan de vuelta. Se pueden ocultar y volver a activar en Ajustes. La verificación de identidad todavía no se ha pedido: aparece en el siguiente gesto con consecuencia presencial.
 
-Paso 7 — Siembra del grafo asimétrico. Aquí el grafo asimétrico hace un trabajo que un modelo de amistad simétrica no podría: como seguir es unidireccional y no requiere aprobación, el onboarding sugiere a quién seguir —anclas recurrentes de tu ciudad, locales y anfitriones verificados, perfiles destacados— y el usuario sale ya siguiendo cosas, con un toque y sin esperar reciprocidad. El resultado es que la pestaña Vividas aterriza poblada desde el minuto cero. La siembra de anclas recurrentes y el grafo asimétrico se combinan justo aquí para matar la pantalla vacía.
-
-Paso 8 — Aterrizaje. El usuario llega a Vividas, ya con contenido afín y gente a la que sigue. La verificación de identidad todavía no se ha pedido: puede explorar, seguir, ver stories y planes públicos. La barrera aparece en el siguiente gesto con consecuencia presencial.
+(Cambio tras la revisión de experiencia de diciembre de 2026: el alta tenía ocho pantallas antes de ver un plan; ahora son cinco, y se puede mirar antes.)
 
 ## Verificación de identidad: la barrera del primer plan
 
@@ -541,6 +543,8 @@ Hace falta estar verificado para:
 - Ver la ubicación exacta de los planes íntimos (hasta 8 personas) que no son en un negocio; hasta entonces se ve la zona aproximada. Los planes secretos siguen su propia regla.
 - Escribir a quien no te conoce (solicitud de mensaje), que es el principal canal de acoso.
 - Crear perfiles profesionales.
+
+Excepción: los planes por videollamada. No hay encuentro en persona, así que para apuntarse, solicitar ir, entrar en la llamada con cámara y micro, ver quién va y usar su chat basta con tener cuenta. Protegen el anfitrión (deja entrar, silencia, saca, cierra los comentarios), los reportes y los bloqueos. Organizar una videollamada sí exige estar verificado, como cualquier plan.
 
 Cuando alguien sin verificar toca una de esas acciones, aparece una explicación breve, no un muro: el porqué (el texto del paso 4), qué se pide (documento y selfie, unos 2 minutos), que el documento no se enseña nunca (solo el distintivo) y que se hace una vez para siempre. Tiene dos botones, "Verificar ahora" y "Ahora no", y al verificarse se completa la acción que quería hacer.
 

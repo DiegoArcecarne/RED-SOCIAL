@@ -202,13 +202,52 @@ Estética en modo oscuro tipo Instagram, minimalista, sin emojis (iconos SVG de 
    Tu entrada lleva un código para entrar a la zona. Pruébalo en *El himno de la Victoria*
    (gratis con Barra VIP) o *Rooftop Sunset Sessions* (18 € y Zona VIP 45 €). Al crear un
    plan: *Precio ▸ Entrada especial (zona VIP)*. Ver [`docs/pagos.md`](../docs/pagos.md).
-26. **Planes exclusivos de la app (lanzamiento)** — *Fiesta de lanzamiento de planes*: las
+26. **Planes exclusivos de la app (lanzamiento)** — *Fiesta de lanzamiento de Plannet*: las
    entradas solo se venden en la app, con cuenta verificada, a tu nombre y una por persona.
    Antes de la venta, cuenta atrás y *Avísame* (acceso anticipado si estás verificada);
    *Demo: abre la venta* para comprar. La web pública del plan dice "Entradas solo en la app"
    y el registro que llega por su enlace queda contado. Ver
    [`docs/lanzamiento.md`](../docs/lanzamiento.md).
-27. **Interfaz de cristal** — capa de estilo flotante de aire iOS en toda la app: título
+27. **Recomendación por intereses y anuncios en Descubrir** — Disponibles y Vividas se
+   ordenan por lo que haces en la app (temas elegidos, planes a los que fuiste, lo que
+   guardas, buscas y miras, a quién sigues y quién va), sin más de 2 planes seguidos del
+   mismo tema. En la ficha, *Por qué ves este plan*, *No me interesa* y *Ver menos planes
+   de X*; en el menú de cada publicación, *Por qué veo esto*. *Ajustes ▸ Tus intereses*:
+   activar o no las recomendaciones (sin ellas, orden por fecha), tus temas, lo descartado,
+   qué se tiene en cuenta y borrar el historial. Anuncios con "Patrocinado" en Vividas (uno
+   cada 10 publicaciones) y en la búsqueda (busca *cine*). Ver
+   [`docs/recomendacion-y-anuncios.md`](../docs/recomendacion-y-anuncios.md).
+28. **Revisión de experiencia, bloque 1: errores** — Crear plan exige título, lugar y fecha
+   futura (marca el campo y lleva a él). La ficha dice el día y la hora; un plan en curso,
+   "termina en". Un plan libre antes de la hora se guarda con *Me interesa · a mi agenda*
+   (la llegada se registra en su ventana; para probar, *Demo: registrar la llegada ya*).
+   Horas creíbles en los planes de ejemplo, nombre Plannet en todo, notificaciones en orden,
+   el aviso del código ya no tapa el registro, mapa sin pines solapados y plurales bien. Ver
+   [`docs/revision-experiencia.md`](../docs/revision-experiencia.md).
+29. **Revisión de experiencia, bloque 2: navegación** — Las pantallas interiores (ficha, chat,
+   crear, notificaciones, ajustes, videollamada…) van sin la cabecera de la app ni la barra
+   inferior, solo con su barra con flecha; las cuatro secciones las conservan. Barras fijas
+   opacas, zonas de toque de 44 px, sin la etiqueta "prototipo" en la cabecera y la
+   videollamada a pantalla completa con los botones fijos abajo.
+30. **Revisión de experiencia, bloque 3: Descubrir y ficha** — Descubrir con dos pestañas,
+   *Planes* y *Publicaciones* (stories y directos en la fila de arriba; menciones en
+   Notificaciones). Tarjetas con día y hora, precio en texto y cuántos van; un solo buscador.
+   Ficha en orden, con presencia y seguridad solo si vas (el SOS, durante el plan). "Con
+   aprobación" con una mano, "van" en vez de "visibles" y la agenda junta los días libres.
+31. **Revisión de experiencia, bloque 4: crear y cuenta** — *Ver planes sin cuenta* desde la
+   bienvenida (la cuenta se pide al apuntarse, escribir, seguir o publicar). Alta corta:
+   cuenta, código, edad, nombre y usuario, e intereses; la verificación en dos pasos, en
+   Ajustes. Crear con Plan y Chispa arriba, portada a la vista al crear un plan, Ajustes con
+   engranaje, perfil con una fila de pestañas, avisos arriba y reportar chispas desde "···".
+32. **Videollamadas sin verificar la identidad** — Para apuntarse, entrar con cámara y micro,
+   ver quién va y usar el chat de un plan por videollamada basta con tener cuenta; organizarlo
+   sí pide verificarse. Prueba con *Ajustes ▸ Prototipo ▸ Simular cuenta sin verificar* y
+   el plan de ajedrez.
+33. **A quién seguir** — Arriba de Descubrir ▸ Publicaciones, mientras sigues a menos de cinco
+   cuentas: locales verificados primero, después quien comparte planes de tus temas. Seguir de
+   un toque o a varios a la vez, y ocultarlo (vuelve desde Ajustes). Prueba con una cuenta
+   nueva o con *Ver planes sin cuenta*.
+34. **Diseño de referencia (interfaz de cristal)** — capa de estilo flotante de aire iOS en toda la app: título
    grande, botones redondos de cristal, buscador y filtros en píldora (el activo, en azul),
    más aire entre filas, lo no leído (mensajes y avisos) en su propia tarjeta y la barra de
    abajo como un menú flotante con la pestaña activa en píldora. Respeta
@@ -220,7 +259,7 @@ Estética en modo oscuro tipo Instagram, minimalista, sin emojis (iconos SVG de 
    encima), títulos de sección normales en vez de mayúsculas, tarjetas rellenas sin borde,
    menús y hojas como tarjetas grandes con asa, y la ficha del plan con la portada a todo el
    ancho fundida con el negro y el título fino. Está al final de `styles.css`.
-28. **Perfil agrupado** — foto, nombre y cifras en una sola tarjeta; los datos personales en
+35. **Perfil agrupado** — foto, nombre y cifras en una sola tarjeta; los datos personales en
    tres insignias (identidad, fiabilidad o cuenta profesional o amistad, y perfil público o
    privado); la presentación junto a *Editar* y *Compartir*; **amigos recientes** (os seguís
    los dos); en el tuyo, una tarjeta para contar un plan vivido; y las pestañas se quedan
@@ -235,7 +274,7 @@ condiciones de las cuentas profesionales están pendientes de decidir.
 
 ## Para desarrollar
 
-Edita **solo las fuentes** (`index.html`, `styles.css`, `data.js`, `cuentas.js`, `planes.js`, `social.js`, `confianza.js`, `pagos.js`, `chispas.js`, `admin.js`, `agenda.js`, `videollamadas.js`, `publicidad.js`, `entradas.js`, `lanzamiento.js`, `app.js`).
+Edita **solo las fuentes** (`index.html`, `styles.css`, `data.js`, `cuentas.js`, `planes.js`, `social.js`, `confianza.js`, `pagos.js`, `chispas.js`, `admin.js`, `agenda.js`, `videollamadas.js`, `publicidad.js`, `entradas.js`, `lanzamiento.js`, `recomendacion.js`, `app.js`).
 `standalone.html` y `web/` se generan; no los edites a mano. Desde la raíz del repositorio:
 
 ```bash
