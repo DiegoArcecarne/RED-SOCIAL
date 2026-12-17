@@ -1723,3 +1723,8 @@ button.ph-badge{cursor:pointer}
 .pcell .cell-title{font-size:14.5px;font-weight:600;line-height:1.28;letter-spacing:-.2px;color:var(--ink)}
 .pcell .cell-when{margin-top:5px;font-size:12.5px;font-weight:500;color:var(--ink)}
 .pcell .cell-meta{margin-top:1px;font-size:12.5px;font-weight:400;color:var(--ink-soft)}
+/* Rejillas del perfil: las mismas tarjetas; el texto de debajo, en una sola línea, y el icono de
+   vídeo o carrusel en un círculo pequeño de cristal. */
+.pcell .cell-title.one{-webkit-line-clamp:1}
+.pcell .cell-meta{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pcell .cell-corner{top:10px;right:10px;width:28px;height:28px;font-size:14px;color:#fff;border-radius:50%;background:rgba(20,20,22,.45);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--glass-line)}

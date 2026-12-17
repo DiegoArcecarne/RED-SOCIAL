@@ -193,6 +193,7 @@ a.run('setProfileFilter("vida","marco")'); h = a.html('profile-grid');
 check('perfil ajeno: "Su vida" muestra solo sus publicaciones sin plan', count(h, /class="cell /g) === a.run('POSTS.filter(p => p.authorId === "marco" && !p.planId).length'));
 a.run('setProfileFilter("plan","marco")'); h = a.html('profile-grid');
 check('perfil ajeno: "Planes" muestra solo sus experiencias de planes', count(h, /class="cell /g) === a.run('POSTS.filter(p => p.authorId === "marco" && p.planId).length'));
+check('perfil: rejilla limpia, foto sola y texto debajo', h.includes('class="grid pgrid"') && !h.includes('cell-scrim') && h.includes('me gusta'));
 a.nav('u/lucia');
 check('cada perfil empieza en "Todo"', a.run('state.profileFilter') === 'todo');
 a.nav('crear-post'); a.run('setPostField("origin","vida")'); h = a.html('view-page');

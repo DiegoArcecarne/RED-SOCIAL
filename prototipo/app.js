@@ -1711,6 +1711,19 @@ function resolveRequest(reqId, decision, planId){
 }
 
 /* ---------- perfil ---------- */
+// Tarjeta de publicación en las rejillas del perfil: la foto sola (con un icono pequeño si es
+// vídeo o carrusel) y debajo el plan o el texto, y los me gusta con lo que hace que se publicó.
+function postCell(po){
+  const plan = po.planId && getPlan(po.planId);
+  const line = plan ? plan.title : (po.caption || '');
+  const kind = po.kind && po.kind !== 'foto' ? `<span class="cell-corner">${ico(POST_ICON[po.kind] || 'image')}</span>` : '';
+  return `
+    <button class="cell pcell" onclick="openPost('${po.id}')" aria-label="${escapeHtml(po.caption || '')}">
+      <span class="cell-pic ${(po.media || [])[0] || 'g-dark'}">${coverImg((po.imgs || [])[0], 500)}${kind}</span>
+      <span class="cell-info">${line ? `<span class="cell-title one">${escapeHtml(line)}</span>` : ''}
+        <span class="cell-meta">${po.likes || 0} me gusta${po.ago != null ? ` · ${agoLabel(po.ago)}` : ''}</span></span>
+    </button>`;
+}
 function profileGridPosts(uid){
   const me = uid === 'me';
   const all = postsByUser(uid).slice().sort((a,b)=>(a.ago||0)-(b.ago||0));
@@ -1720,23 +1733,17 @@ function profileGridPosts(uid){
   const filter = all.length ? `<div class="prof-filter">${originChips(all, f, v => `setProfileFilter('${v}','${uid}')`, me ? 'Tu vida' : 'Su vida')}</div>` : '';
   const emptyText = { todo:'Aún no hay publicaciones.', plan:'Aún no hay publicaciones de planes.', vida: me ? 'Aún no has compartido nada de tu vida.' : 'Aún no ha compartido nada de su vida.' }[f];
   if (!posts.length) return `${filter}<div class="empty-tab"><span class="empty-ic">${ico('image')}</span><p>${emptyText}</p></div>`;
-  return `${filter}<div class="grid">${posts.map(po=>{ const plan = po.planId && getPlan(po.planId);
-    return `
-    <button class="cell ${po.media[0]}" onclick="openPost('${po.id}')" aria-label="${escapeHtml(po.caption)}">
-      ${coverImg((po.imgs||[])[0],500)}
-      <span class="cell-scrim"></span><span class="cell-corner">${ico(POST_ICON[po.kind]||'image')}</span>
-      <span class="cell-info"><span class="cell-meta">${plan ? `${ico('ticket')} <span class="cm-t">${escapeHtml(plan.title)}</span>` : `${ico('heart')} ${po.likes}`}</span></span>
-    </button>`; }).join('')}</div>`;
+  return `${filter}<div class="grid pgrid">${posts.map(postCell).join('')}</div>`;
 }
 function setProfileFilter(f, uid){ stopMusic(); state.profileFilter = f; const g = document.getElementById('profile-grid'); if (g) g.innerHTML = profileGridPosts(uid); }
 function profileGridVividas(u){
   const plans = (u.attendedPlanIds||[]).map(getPlan).filter(Boolean);
   if (!plans.length) return `<div class="empty-tab"><span class="empty-ic">${ico('play')}</span><p>Aún no hay Vividas.</p></div>`;
-  return `<div class="grid">${plans.map(p=>`
-    <button class="cell" onclick="go('plan/${p.id}')" aria-label="${escapeHtml(p.title)}">
-      ${coverImg(planCover(p),500)}
-      <span class="cell-scrim"></span><span class="cell-corner">${freeIcon(p)}</span>
-      <span class="cell-info"><span class="cell-title">${escapeHtml(p.title)}</span></span></button>`).join('')}</div>`;
+  return `<div class="grid pgrid">${plans.map(p=>`
+    <button class="cell pcell" onclick="go('plan/${p.id}')" aria-label="${escapeHtml(p.title)}">
+      <span class="cell-pic ${p.gradient || 'g-dark'}">${coverImg(planCover(p),500)}</span>
+      <span class="cell-info"><span class="cell-title">${escapeHtml(p.title)}</span>
+        <span class="cell-meta">${escapeHtml(isOnline(p) ? 'Videollamada' : (p.secret ? 'Zona aproximada' : ((getPlace(p.placeId) || {}).name || '')))}</span></span></button>`).join('')}</div>`;
 }
 function renderProfile(uid){
   const me = (uid==='me' || !uid);

@@ -262,7 +262,9 @@ Estética en modo oscuro tipo Instagram, minimalista, sin emojis (iconos SVG de 
    `#85CED1`, color del año 2027) con el texto oscuro encima; los botones son grandes
    píldoras de cristal (el principal, en el acento) y los de volver o cerrar, círculos de
    cristal. Los planes de Descubrir van en dos columnas: la foto sola, con las esquinas
-   redondeadas y como mucho una etiqueta, y el título, el día y el precio debajo. Está al
+   redondeadas y como mucho una etiqueta, y el título, el día y el precio debajo. Las rejillas del perfil
+   (publicaciones, vividos, etiquetadas y guardadas) usan las mismas tarjetas, con el plan o
+   el texto y los me gusta debajo. Está al
    final de `styles.css`.
 35. **Perfil agrupado** — foto, nombre y cifras en una sola tarjeta; los datos personales en
    tres insignias (identidad, fiabilidad o cuenta profesional o amistad, y perfil público o
