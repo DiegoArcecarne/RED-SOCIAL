@@ -1,0 +1,1600 @@
+{
+  "fecha": "2026-12-17",
+  "agentes": 13,
+  "acciones": 420,
+  "bien": 369,
+  "porTipo": {
+    "registrarse": {
+      "total": 13,
+      "bien": 13
+    },
+    "mirar Descubrir": {
+      "total": 15,
+      "bien": 15
+    },
+    "filtrar": {
+      "total": 22,
+      "bien": 9
+    },
+    "abrir plan": {
+      "total": 47,
+      "bien": 47
+    },
+    "apuntarse a un plan": {
+      "total": 23,
+      "bien": 9
+    },
+    "verificar identidad": {
+      "total": 7,
+      "bien": 7
+    },
+    "lanzar chispa": {
+      "total": 23,
+      "bien": 23
+    },
+    "animarse a una chispa": {
+      "total": 21,
+      "bien": 18
+    },
+    "mapa": {
+      "total": 13,
+      "bien": 13
+    },
+    "comentar": {
+      "total": 26,
+      "bien": 26
+    },
+    "me gusta": {
+      "total": 28,
+      "bien": 28
+    },
+    "publicar": {
+      "total": 24,
+      "bien": 24
+    },
+    "mensaje": {
+      "total": 27,
+      "bien": 11
+    },
+    "seguir": {
+      "total": 22,
+      "bien": 22
+    },
+    "buscar": {
+      "total": 20,
+      "bien": 20
+    },
+    "editar perfil": {
+      "total": 11,
+      "bien": 11
+    },
+    "ver pantalla": {
+      "total": 56,
+      "bien": 56
+    },
+    "abrir ajustes privacidad": {
+      "total": 1,
+      "bien": 1
+    },
+    "perfil privado": {
+      "total": 2,
+      "bien": 1
+    },
+    "quien me menciona": {
+      "total": 1,
+      "bien": 1
+    },
+    "reportar perfil": {
+      "total": 1,
+      "bien": 0
+    },
+    "enviar reporte": {
+      "total": 1,
+      "bien": 0
+    },
+    "bloquear": {
+      "total": 2,
+      "bien": 1
+    },
+    "confirmar bloqueo": {
+      "total": 1,
+      "bien": 0
+    },
+    "stories": {
+      "total": 1,
+      "bien": 1
+    },
+    "menciones solo quien sigo": {
+      "total": 1,
+      "bien": 1
+    },
+    "abrir menu perfil": {
+      "total": 1,
+      "bien": 1
+    },
+    "reportar": {
+      "total": 1,
+      "bien": 1
+    },
+    "motivo reporte": {
+      "total": 1,
+      "bien": 1
+    },
+    "crear grupo": {
+      "total": 1,
+      "bien": 1
+    },
+    "configurar cobros": {
+      "total": 1,
+      "bien": 1
+    },
+    "crear plan": {
+      "total": 1,
+      "bien": 1
+    },
+    "ficha plan propio": {
+      "total": 1,
+      "bien": 1
+    },
+    "aviso de cambio": {
+      "total": 1,
+      "bien": 1
+    },
+    "cobros": {
+      "total": 1,
+      "bien": 1
+    },
+    "agenda": {
+      "total": 1,
+      "bien": 1
+    },
+    "notificaciones": {
+      "total": 1,
+      "bien": 1
+    }
+  },
+  "porAgente": {
+    "nerea": {
+      "total": 21,
+      "bien": 19,
+      "origen": "ia"
+    },
+    "rocio": {
+      "total": 22,
+      "bien": 16,
+      "origen": "ia"
+    },
+    "rocio2": {
+      "total": 7,
+      "bien": 7,
+      "origen": "ia"
+    },
+    "tomas": {
+      "total": 12,
+      "bien": 12,
+      "origen": "ia"
+    },
+    "ana_ruiz": {
+      "total": 41,
+      "bien": 34,
+      "origen": "simulado"
+    },
+    "lupardo": {
+      "total": 39,
+      "bien": 33,
+      "origen": "simulado"
+    },
+    "javi_mena": {
+      "total": 39,
+      "bien": 32,
+      "origen": "simulado"
+    },
+    "pablosoto": {
+      "total": 40,
+      "bien": 37,
+      "origen": "simulado"
+    },
+    "omarh": {
+      "total": 39,
+      "bien": 35,
+      "origen": "simulado"
+    },
+    "carmenvidal": {
+      "total": 41,
+      "bien": 40,
+      "origen": "simulado"
+    },
+    "irenegil": {
+      "total": 42,
+      "bien": 39,
+      "origen": "simulado"
+    },
+    "martaleon": {
+      "total": 39,
+      "bien": 33,
+      "origen": "simulado"
+    },
+    "daniortega": {
+      "total": 38,
+      "bien": 32,
+      "origen": "simulado"
+    }
+  },
+  "contenidoTotal": {
+    "publicaciones": 24,
+    "comentarios": 26,
+    "me_gusta": 18,
+    "chispas": 23,
+    "mensajes": 11,
+    "sigue": 19,
+    "planes_apuntado": 8,
+    "planes_creados": 1
+  },
+  "contenido": {
+    "nerea": {
+      "yo": {
+        "nombre": "Nerea Campos",
+        "usuario": "@nerea_cm",
+        "intereses": [
+          "social",
+          "fiesta",
+          "cultura"
+        ],
+        "verificado": true,
+        "bio": "Recién llegada a Madrid. Busco planes tranquilos y gente sin postureo."
+      },
+      "publicaciones": [
+        {
+          "id": "npo1797543845621",
+          "texto": "Mi primera semana en Madrid: perdida en el metro pero con ganas de conocer gente de verdad.",
+          "plan": null,
+          "me_gusta": 0,
+          "comentarios": 0
+        }
+      ],
+      "comentarios": [
+        {
+          "en": "po7",
+          "texto": "Qué pinta tan buena, ¿hay sitio para uno más?"
+        },
+        {
+          "en": "po7",
+          "texto": "Me apunto a la próxima, soy nueva por aquí."
+        },
+        {
+          "en": "po11",
+          "texto": "Gracias por el consejo, lo apunto."
+        }
+      ],
+      "me_gusta": [
+        "po7"
+      ],
+      "guardadas": [],
+      "planes_creados": [],
+      "planes_apuntado": [],
+      "chispas": [
+        {
+          "id": "chmxs36nlcss1tn",
+          "titulo": "Vermut y paseo por Lavapiés",
+          "texto": "Acabo de llegar a Madrid y no conozco a nadie. Me apetece un vermut tranquilo y pasear por Lavapiés el sábado. Sin rollo, solo gente maja."
+        }
+      ],
+      "sigue": [
+        "marco"
+      ],
+      "mensajes": [
+        {
+          "conv": "c1797543846754lucia",
+          "texto": "Hola Lucía, soy Nerea, me acabo de mudar. ¿Me recomiendas algún plan para este finde?"
+        }
+      ],
+      "busquedas": [],
+      "origen": "ia",
+      "tanda": "ia/nerea"
+    },
+    "rocio": {
+      "yo": {
+        "nombre": "Rocío Belmonte",
+        "usuario": "@rociobel",
+        "intereses": [
+          "gastro",
+          "bienestar",
+          "social"
+        ],
+        "verificado": true,
+        "bio": ""
+      },
+      "publicaciones": [
+        {
+          "id": "npo1797543829571",
+          "texto": "Probando el mercado de San Fernando con el grupo del taller de ceramica. Muy recomendable.",
+          "plan": null,
+          "me_gusta": 0,
+          "comentarios": 0
+        },
+        {
+          "id": "npo1797543827694",
+          "texto": "Cafe de las ocho en el metro y ya con ganas de plan para el sabado. Quien se apunta a un vermut por Malasana?",
+          "plan": null,
+          "me_gusta": 0,
+          "comentarios": 0
+        }
+      ],
+      "comentarios": [
+        {
+          "en": "po7",
+          "texto": "Alguien sabe a que hora abren?"
+        },
+        {
+          "en": "po10",
+          "texto": "Que pintaza, me apunto a la proxima!"
+        },
+        {
+          "en": "po10",
+          "texto": "Jaja totalmente de acuerdo, gracias por compartir"
+        }
+      ],
+      "me_gusta": [
+        "po7",
+        "po10"
+      ],
+      "guardadas": [],
+      "planes_creados": [],
+      "planes_apuntado": [],
+      "chispas": [],
+      "sigue": [
+        "lucia"
+      ],
+      "mensajes": [
+        {
+          "conv": "c1797543843871lucia",
+          "texto": "Hola Lucia! Vi tu plan de yoga, voy contigo?"
+        }
+      ],
+      "busquedas": [],
+      "origen": "ia",
+      "tanda": "ia/rocio"
+    },
+    "rocio2": {
+      "yo": {
+        "nombre": "Rocío Belmonte",
+        "usuario": "@rociobel",
+        "intereses": [
+          "gastro",
+          "bienestar",
+          "social"
+        ],
+        "verificado": false,
+        "bio": ""
+      },
+      "publicaciones": [],
+      "comentarios": [],
+      "me_gusta": [],
+      "guardadas": [],
+      "planes_creados": [],
+      "planes_apuntado": [],
+      "chispas": [],
+      "sigue": [],
+      "mensajes": [],
+      "busquedas": [],
+      "origen": "ia",
+      "tanda": "ia/rocio"
+    },
+    "tomas": {
+      "yo": {
+        "nombre": "Tomás Arribas",
+        "usuario": "@tomas_rutas",
+        "intereses": [
+          "outdoor",
+          "deporte",
+          "viajeros"
+        ],
+        "verificado": true,
+        "bio": ""
+      },
+      "publicaciones": [
+        {
+          "id": "npo1797543914885",
+          "texto": "Jornada estupenda en Peñalara: 14 personas, buen tiempo y laguna casi para nosotros. Gracias a todos.",
+          "plan": "np1797543908769",
+          "me_gusta": 0,
+          "comentarios": 0
+        }
+      ],
+      "comentarios": [],
+      "me_gusta": [],
+      "guardadas": [],
+      "planes_creados": [
+        {
+          "id": "np1797543908769",
+          "titulo": "Ruta a la Laguna de Peñalara",
+          "cuando": "2026-12-20T20:00:00.000Z"
+        }
+      ],
+      "planes_apuntado": [],
+      "chispas": [],
+      "sigue": [],
+      "mensajes": [],
+      "busquedas": [],
+      "origen": "ia",
+      "tanda": "ia/tomas"
+    },
+    "ana_ruiz": {
+      "yo": {
+        "nombre": "Ana Ruiz",
+        "usuario": "@ana_ruiz",
+        "intereses": [
+          "outdoor",
+          "viajeros",
+          "deporte"
+        ],
+        "verificado": false,
+        "bio": ""
+      },
+      "publicaciones": [],
+      "comentarios": [
+        {
+          "en": "po8",
+          "texto": "Gracias por organizarlo"
+        },
+        {
+          "en": "po8",
+          "texto": "Qué buena pinta, me apunto la próxima"
+        },
+        {
+          "en": "po9",
+          "texto": "¿A qué hora quedáis?"
+        }
+      ],
+      "me_gusta": [],
+      "guardadas": [],
+      "planes_creados": [],
+      "planes_apuntado": [],
+      "chispas": [
+        {
+          "id": "chmxs3dnwcphot9",
+          "titulo": "Partido de pádel",
+          "texto": "Busco dos personas para un partido el jueves por la tarde"
+        },
+        {
+          "id": "chmxs3dgz944uqi",
+          "titulo": "Ruta fácil el domingo",
+          "texto": "Algo de dos o tres horas, sin prisas. ¿Quién se anima?"
+        }
+      ],
+      "sigue": [
+        "lucia"
+      ],
+      "mensajes": [],
+      "busquedas": [],
+      "origen": "simulado",
+      "tanda": "simulados"
+    },
+    "carmenvidal": {
+      "yo": {
+        "nombre": "Carmen Vidal",
+        "usuario": "@carmenvidal",
+        "intereses": [
+          "viajeros",
+          "fiesta",
+          "cultura"
+        ],
+        "verificado": true,
+        "bio": "Siempre con un plan en la cabeza"
+      },
+      "publicaciones": [
+        {
+          "id": "npo1797544235838",
+          "texto": "Primera vez en este bar y no será la última",
+          "plan": null,
+          "me_gusta": 0,
+          "comentarios": 0
+        },
+        {
+          "id": "npo1797544225255",
+          "texto": "Domingo de mercado y vermú",
+          "plan": null,
+          "me_gusta": 0,
+          "comentarios": 0
+        },
+        {
+          "id": "npo1797544210323",
+          "texto": "Café, libro y nadie con prisa",
+          "plan": null,
+          "me_gusta": 0,
+          "comentarios": 0
+        }
+      ],
+      "comentarios": [
+        {
+          "en": "po7",
+          "texto": "Gracias por organizarlo"
+        },
+        {
+          "en": "po8",
+          "texto": "Qué buena pinta, me apunto la próxima"
+        }
+      ],
+      "me_gusta": [
+        "po7"
+      ],
+      "guardadas": [],
+      "planes_creados": [],
+      "planes_apuntado": [
+        "p3",
+        "p5",
+        "p1"
+      ],
+      "chispas": [
+        {
+          "id": "chmxs3fb3q43blv",
+          "titulo": "Cena de tapas",
+          "texto": "Ruta de tapas por La Latina el viernes"
+        },
+        {
+          "id": "chmxs3f9bd5eqea",
+          "titulo": "Ruta fácil el domingo",
+          "texto": "Algo de dos o tres horas, sin prisas. ¿Quién se anima?"
+        },
+        {
+          "id": "chmxs3exx7buv4a",
+          "titulo": "Cine de verano esta semana",
+          "texto": "Hay sesión al aire libre. ¿Vamos?"
+        },
+        {
+          "id": "chmxs3emclnyvfz",
+          "titulo": "Vermú el sábado en Lavapiés",
+          "texto": "Me apetece un vermú tranquilo antes de comer. ¿Alguien?"
+        }
+      ],
+      "sigue": [
+        "marco",
+        "sara"
+      ],
+      "mensajes": [
+        {
+          "conv": "c1797544229281lucia",
+          "texto": "Vi tu publicación, ¡qué sitio tan bonito!"
+        }
+      ],
+      "busquedas": [],
+      "origen": "simulado",
+      "tanda": "simulados"
+    },
+    "daniortega": {
+      "yo": {
+        "nombre": "Dani Ortega",
+        "usuario": "@daniortega",
+        "intereses": [
+          "deporte",
+          "cultura",
+          "gastro"
+        ],
+        "verificado": false,
+        "bio": ""
+      },
+      "publicaciones": [
+        {
+          "id": "npo1797544288404",
+          "texto": "Domingo de mercado y vermú",
+          "plan": null,
+          "me_gusta": 0,
+          "comentarios": 0
+        },
+        {
+          "id": "npo1797544265938",
+          "texto": "Probando la carta nueva con amigos",
+          "plan": null,
+          "me_gusta": 0,
+          "comentarios": 0
+        },
+        {
+          "id": "npo1797544263206",
+          "texto": "Ruta corta por la sierra y vuelta antes de comer",
+          "plan": null,
+          "me_gusta": 0,
+          "comentarios": 0
+        }
+      ],
+      "comentarios": [
+        {
+          "en": "po8",
+          "texto": "¿A qué hora quedáis?"
+        },
+        {
+          "en": "po8",
+          "texto": "¿Hace falta llevar algo?"
+        },
+        {
+          "en": "po9",
+          "texto": "¿Es apto para principiantes?"
+        },
+        {
+          "en": "po10",
+          "texto": "¿Hace falta llevar algo?"
+        },
+        {
+          "en": "po10",
+          "texto": "¿Es apto para principiantes?"
+        }
+      ],
+      "me_gusta": [
+        "po7",
+        "po10"
+      ],
+      "guardadas": [],
+      "planes_creados": [],
+      "planes_apuntado": [],
+      "chispas": [
+        {
+          "id": "chmxs3gc3m0skuz",
+          "titulo": "Partido de pádel",
+          "texto": "Busco dos personas para un partido el jueves por la tarde"
+        },
+        {
+          "id": "chmxs3frbzivfjn",
+          "titulo": "Ruta fácil el domingo",
+          "texto": "Algo de dos o tres horas, sin prisas. ¿Quién se anima?"
+        }
+      ],
+      "sigue": [
+        "marco",
+        "lucia",
+        "david"
+      ],
+      "mensajes": [],
+      "busquedas": [],
+      "origen": "simulado",
+      "tanda": "simulados"
+    },
+    "irenegil": {
+      "yo": {
+        "nombre": "Irene Gil",
+        "usuario": "@irenegil",
+        "intereses": [
+          "fiesta",
+          "outdoor",
+          "deporte"
+        ],
+        "verificado": true,
+        "bio": "Me gusta caminar y probar bares nuevos"
+      },
+      "publicaciones": [
+        {
+          "id": "npo1797544277204",
+          "texto": "Café, libro y nadie con prisa",
+          "plan": null,
+          "me_gusta": 0,
+          "comentarios": 0
+        },
+        {
+          "id": "npo1797544275338",
+          "texto": "Café, libro y nadie con prisa",
+          "plan": null,
+          "me_gusta": 0,
+          "comentarios": 0
+        }
+      ],
+      "comentarios": [
+        {
+          "en": "po7",
+          "texto": "¿Hace falta llevar algo?"
+        },
+        {
+          "en": "po9",
+          "texto": "Me encanta este sitio"
+        }
+      ],
+      "me_gusta": [
+        "po11",
+        "pv1"
+      ],
+      "guardadas": [],
+      "planes_creados": [],
+      "planes_apuntado": [
+        "p5",
+        "p9"
+      ],
+      "chispas": [],
+      "sigue": [],
+      "mensajes": [
+        {
+          "conv": "c1797544279454nora",
+          "texto": "¿Conoces algún plan para este finde?"
+        },
+        {
+          "conv": "c1797544278287david",
+          "texto": "¿Conoces algún plan para este finde?"
+        }
+      ],
+      "busquedas": [],
+      "origen": "simulado",
+      "tanda": "simulados"
+    },
+    "javi_mena": {
+      "yo": {
+        "nombre": "Javier Mena",
+        "usuario": "@javi_mena",
+        "intereses": [
+          "fiesta",
+          "gastro",
+          "bienestar"
+        ],
+        "verificado": true,
+        "bio": ""
+      },
+      "publicaciones": [
+        {
+          "id": "npo1797544184040",
+          "texto": "Probando la carta nueva con amigos",
+          "plan": null,
+          "me_gusta": 0,
+          "comentarios": 0
+        },
+        {
+          "id": "npo1797544172908",
+          "texto": "Primera vez en este bar y no será la última",
+          "plan": null,
+          "me_gusta": 0,
+          "comentarios": 0
+        }
+      ],
+      "comentarios": [
+        {
+          "en": "po7",
+          "texto": "Me encanta este sitio"
+        },
+        {
+          "en": "po10",
+          "texto": "Qué buena pinta, me apunto la próxima"
+        },
+        {
+          "en": "po12",
+          "texto": "Yo fui la semana pasada y repetiría"
+        },
+        {
+          "en": "po12",
+          "texto": "Yo fui la semana pasada y repetiría"
+        }
+      ],
+      "me_gusta": [
+        "po9"
+      ],
+      "guardadas": [],
+      "planes_creados": [],
+      "planes_apuntado": [
+        "np1797544175475"
+      ],
+      "chispas": [],
+      "sigue": [
+        "ana",
+        "lucia",
+        "sara"
+      ],
+      "mensajes": [
+        {
+          "conv": "c1797544157709ana",
+          "texto": "¿Conoces algún plan para este finde?"
+        },
+        {
+          "conv": "c1797544149408david",
+          "texto": "Hola, ¿vas al plan del sábado?"
+        },
+        {
+          "conv": "c1797544148259lucia",
+          "texto": "Vi tu publicación, ¡qué sitio tan bonito!"
+        }
+      ],
+      "busquedas": [],
+      "origen": "simulado",
+      "tanda": "simulados"
+    },
+    "lupardo": {
+      "yo": {
+        "nombre": "Lucía Pardo",
+        "usuario": "@lupardo",
+        "intereses": [
+          "fiesta",
+          "outdoor",
+          "cultura"
+        ],
+        "verificado": false,
+        "bio": "Me gusta caminar y probar bares nuevos"
+      },
+      "publicaciones": [
+        {
+          "id": "npo1797544178258",
+          "texto": "Probando la carta nueva con amigos",
+          "plan": null,
+          "me_gusta": 0,
+          "comentarios": 0
+        },
+        {
+          "id": "npo1797544176391",
+          "texto": "Probando la carta nueva con amigos",
+          "plan": null,
+          "me_gusta": 0,
+          "comentarios": 0
+        },
+        {
+          "id": "npo1797544173691",
+          "texto": "Primera vez en este bar y no será la última",
+          "plan": null,
+          "me_gusta": 0,
+          "comentarios": 0
+        },
+        {
+          "id": "npo1797544165592",
+          "texto": "Ruta corta por la sierra y vuelta antes de comer",
+          "plan": null,
+          "me_gusta": 0,
+          "comentarios": 0
+        }
+      ],
+      "comentarios": [],
+      "me_gusta": [
+        "po14"
+      ],
+      "guardadas": [],
+      "planes_creados": [],
+      "planes_apuntado": [],
+      "chispas": [
+        {
+          "id": "chmxs3dz8na0lo8",
+          "titulo": "Cine de verano esta semana",
+          "texto": "Hay sesión al aire libre. ¿Vamos?"
+        },
+        {
+          "id": "chmxs3dy3xjarhf",
+          "titulo": "Partido de pádel",
+          "texto": "Busco dos personas para un partido el jueves por la tarde"
+        },
+        {
+          "id": "chmxs3djlp603zh",
+          "titulo": "Vermú el sábado en Lavapiés",
+          "texto": "Me apetece un vermú tranquilo antes de comer. ¿Alguien?"
+        },
+        {
+          "id": "chmxs3dhi8h6n0x",
+          "titulo": "Cine de verano esta semana",
+          "texto": "Hay sesión al aire libre. ¿Vamos?"
+        },
+        {
+          "id": "chmxs3dfr9koje4",
+          "titulo": "Vermú el sábado en Lavapiés",
+          "texto": "Me apetece un vermú tranquilo antes de comer. ¿Alguien?"
+        },
+        {
+          "id": "chmxs3demmv8gf1",
+          "titulo": "Vermú el sábado en Lavapiés",
+          "texto": "Me apetece un vermú tranquilo antes de comer. ¿Alguien?"
+        }
+      ],
+      "sigue": [
+        "david",
+        "marco"
+      ],
+      "mensajes": [],
+      "busquedas": [],
+      "origen": "simulado",
+      "tanda": "simulados"
+    },
+    "martaleon": {
+      "yo": {
+        "nombre": "Marta León",
+        "usuario": "@martaleon",
+        "intereses": [
+          "bienestar",
+          "cultura",
+          "social"
+        ],
+        "verificado": false,
+        "bio": "Siempre con un plan en la cabeza"
+      },
+      "publicaciones": [
+        {
+          "id": "npo1797544280787",
+          "texto": "Probando la carta nueva con amigos",
+          "plan": null,
+          "me_gusta": 0,
+          "comentarios": 0
+        },
+        {
+          "id": "npo1797544269687",
+          "texto": "Domingo de mercado y vermú",
+          "plan": null,
+          "me_gusta": 0,
+          "comentarios": 0
+        },
+        {
+          "id": "npo1797544259622",
+          "texto": "Atardecer con gente que conocí ayer",
+          "plan": null,
+          "me_gusta": 0,
+          "comentarios": 0
+        }
+      ],
+      "comentarios": [
+        {
+          "en": "po7",
+          "texto": "Yo fui la semana pasada y repetiría"
+        }
+      ],
+      "me_gusta": [
+        "po8",
+        "po10",
+        "po11"
+      ],
+      "guardadas": [],
+      "planes_creados": [],
+      "planes_apuntado": [],
+      "chispas": [
+        {
+          "id": "chmxs3g0533058f",
+          "titulo": "Cine de verano esta semana",
+          "texto": "Hay sesión al aire libre. ¿Vamos?"
+        },
+        {
+          "id": "chmxs3fwo2lqgv5",
+          "titulo": "Partido de pádel",
+          "texto": "Busco dos personas para un partido el jueves por la tarde"
+        },
+        {
+          "id": "chmxs3fog86gpw2",
+          "titulo": "Partido de pádel",
+          "texto": "Busco dos personas para un partido el jueves por la tarde"
+        },
+        {
+          "id": "chmxs3fncg77a4b",
+          "titulo": "Partido de pádel",
+          "texto": "Busco dos personas para un partido el jueves por la tarde"
+        }
+      ],
+      "sigue": [
+        "david"
+      ],
+      "mensajes": [],
+      "busquedas": [],
+      "origen": "simulado",
+      "tanda": "simulados"
+    },
+    "omarh": {
+      "yo": {
+        "nombre": "Omar Haddad",
+        "usuario": "@omarh",
+        "intereses": [
+          "gastro",
+          "bienestar",
+          "viajeros"
+        ],
+        "verificado": false,
+        "bio": "Nueva en Madrid, con ganas de conocer gente"
+      },
+      "publicaciones": [],
+      "comentarios": [],
+      "me_gusta": [
+        "po7",
+        "po13",
+        "pv3"
+      ],
+      "guardadas": [],
+      "planes_creados": [],
+      "planes_apuntado": [],
+      "chispas": [
+        {
+          "id": "chmxs3eo550v6cy",
+          "titulo": "Cena de tapas",
+          "texto": "Ruta de tapas por La Latina el viernes"
+        }
+      ],
+      "sigue": [
+        "nora",
+        "sara"
+      ],
+      "mensajes": [],
+      "busquedas": [],
+      "origen": "simulado",
+      "tanda": "simulados"
+    },
+    "pablosoto": {
+      "yo": {
+        "nombre": "Pablo Soto",
+        "usuario": "@pablosoto",
+        "intereses": [
+          "outdoor",
+          "fiesta",
+          "viajeros"
+        ],
+        "verificado": true,
+        "bio": "Siempre con un plan en la cabeza"
+      },
+      "publicaciones": [
+        {
+          "id": "npo1797544226822",
+          "texto": "Ruta corta por la sierra y vuelta antes de comer",
+          "plan": null,
+          "me_gusta": 0,
+          "comentarios": 0
+        },
+        {
+          "id": "npo1797544204790",
+          "texto": "Atardecer con gente que conocí ayer",
+          "plan": null,
+          "me_gusta": 0,
+          "comentarios": 0
+        },
+        {
+          "id": "npo1797544200407",
+          "texto": "Café, libro y nadie con prisa",
+          "plan": null,
+          "me_gusta": 0,
+          "comentarios": 0
+        }
+      ],
+      "comentarios": [
+        {
+          "en": "po8",
+          "texto": "¿Es apto para principiantes?"
+        },
+        {
+          "en": "po8",
+          "texto": "Yo fui la semana pasada y repetiría"
+        },
+        {
+          "en": "po11",
+          "texto": "Gracias por organizarlo"
+        }
+      ],
+      "me_gusta": [
+        "po8",
+        "po13"
+      ],
+      "guardadas": [],
+      "planes_creados": [],
+      "planes_apuntado": [
+        "p3",
+        "p2"
+      ],
+      "chispas": [
+        {
+          "id": "chmxs3ff1uimfma",
+          "titulo": "Cine de verano esta semana",
+          "texto": "Hay sesión al aire libre. ¿Vamos?"
+        },
+        {
+          "id": "chmxs3fdxkl6b58",
+          "titulo": "Vermú el sábado en Lavapiés",
+          "texto": "Me apetece un vermú tranquilo antes de comer. ¿Alguien?"
+        },
+        {
+          "id": "chmxs3exvcl13or",
+          "titulo": "Cena de tapas",
+          "texto": "Ruta de tapas por La Latina el viernes"
+        }
+      ],
+      "sigue": [
+        "david",
+        "ana",
+        "nora"
+      ],
+      "mensajes": [
+        {
+          "conv": "c1797544224889marco",
+          "texto": "¿Te apetece quedar para la ruta?"
+        },
+        {
+          "conv": "c1797544205873nora",
+          "texto": "Hola, ¿vas al plan del sábado?"
+        },
+        {
+          "conv": "c1797544198478david",
+          "texto": "¿Conoces algún plan para este finde?"
+        }
+      ],
+      "busquedas": [],
+      "origen": "simulado",
+      "tanda": "simulados"
+    }
+  },
+  "fallos": [
+    {
+      "que": "filtrar · sin detalle",
+      "veces": 13,
+      "agentes": [
+        "ana_ruiz",
+        "javi_mena",
+        "pablosoto",
+        "carmenvidal",
+        "omarh",
+        "irenegil",
+        "daniortega",
+        "martaleon"
+      ],
+      "ruta": "#/feed"
+    },
+    {
+      "que": "apuntarse a un plan · pulsado \"Verifícate para ir\" pero no queda apuntado",
+      "veces": 11,
+      "agentes": [
+        "nerea",
+        "lupardo",
+        "ana_ruiz",
+        "omarh",
+        "martaleon",
+        "daniortega"
+      ],
+      "ruta": "#/plan/p3"
+    },
+    {
+      "que": "mensaje · no se abre el chat ()",
+      "veces": 9,
+      "agentes": [
+        "lupardo",
+        "ana_ruiz",
+        "javi_mena",
+        "omarh",
+        "daniortega",
+        "martaleon"
+      ],
+      "ruta": "#/u/lucia"
+    },
+    {
+      "que": "mensaje · no se abre el chat (Publicación creada)",
+      "veces": 3,
+      "agentes": [
+        "lupardo",
+        "martaleon"
+      ],
+      "ruta": "#/u/marco"
+    },
+    {
+      "que": "animarse a una chispa · no hay chispas",
+      "veces": 3,
+      "agentes": [
+        "javi_mena"
+      ],
+      "ruta": "#/chispas"
+    },
+    {
+      "que": "mensaje · no se abre el chat (Siguiendo a Marco T.)",
+      "veces": 2,
+      "agentes": [
+        "daniortega"
+      ],
+      "ruta": "#/u/nora"
+    },
+    {
+      "que": "apuntarse a un plan · pulsado \"Reservar · N €\" pero no queda apuntado",
+      "veces": 1,
+      "agentes": [
+        "nerea"
+      ],
+      "ruta": "#/plan/p3"
+    },
+    {
+      "que": "mensaje · no hay botón Mensaje",
+      "veces": 1,
+      "agentes": [
+        "rocio"
+      ],
+      "ruta": "#/u/marina"
+    },
+    {
+      "que": "perfil privado · no encuentro Perfil privado; switches=N",
+      "veces": 1,
+      "agentes": [
+        "rocio"
+      ],
+      "ruta": "#/ajustes/privacidad"
+    },
+    {
+      "que": "reportar perfil · no hay Reportar",
+      "veces": 1,
+      "agentes": [
+        "rocio"
+      ],
+      "ruta": "#/u/marina"
+    },
+    {
+      "que": "enviar reporte · no hay Enviar",
+      "veces": 1,
+      "agentes": [
+        "rocio"
+      ],
+      "ruta": "#/u/marina"
+    },
+    {
+      "que": "bloquear · no hay Bloquear",
+      "veces": 1,
+      "agentes": [
+        "rocio"
+      ],
+      "ruta": "#/u/marina"
+    },
+    {
+      "que": "confirmar bloqueo · sin confirmación",
+      "veces": 1,
+      "agentes": [
+        "rocio"
+      ],
+      "ruta": "#/u/marina"
+    },
+    {
+      "que": "mensaje · no se abre el chat (Confirmado: ¡te esperamos!)",
+      "veces": 1,
+      "agentes": [
+        "javi_mena"
+      ],
+      "ruta": "#/chat/c1797544157709ana"
+    },
+    {
+      "que": "apuntarse a un plan · pulsado \"Ver en directo\" pero no queda apuntado",
+      "veces": 1,
+      "agentes": [
+        "ana_ruiz"
+      ],
+      "ruta": "#/sala/p13"
+    },
+    {
+      "que": "apuntarse a un plan · pulsado \"Avísame cuando abra\" pero no queda apuntado",
+      "veces": 1,
+      "agentes": [
+        "irenegil"
+      ],
+      "ruta": "#/plan/p16"
+    }
+  ],
+  "hallazgosAuto": [
+    {
+      "tipo": "toque-pequeno",
+      "grave": 1,
+      "pantalla": "#/feed",
+      "el": "#appbar-sub.ab-sub",
+      "ejemplos": [
+        "\"Destacado: El himno de la Victoria\" mide 356x23 px"
+      ],
+      "captura": "ia/nerea/capturas/nerea-001.png",
+      "veces": 5
+    },
+    {
+      "tipo": "toque-pequeno",
+      "grave": 1,
+      "pantalla": "#/perfil",
+      "el": ".ph-handle.ph-switch",
+      "ejemplos": [
+        "\"@nerea_cm\" mide 104x20 px",
+        "\"@rociobel\" mide 91x20 px",
+        "\"@tomas_rutas\" mide 123x20 px"
+      ],
+      "captura": "ia/nerea/capturas/nerea-002.png",
+      "veces": 4
+    },
+    {
+      "tipo": "toque-pequeno",
+      "grave": 1,
+      "pantalla": "#/perfil",
+      "el": ".ph-stat",
+      "ejemplos": [
+        "\"0 seguidores\" mide 82x17 px"
+      ],
+      "captura": "ia/nerea/capturas/nerea-002.png",
+      "veces": 4
+    },
+    {
+      "tipo": "toque-pequeno",
+      "grave": 1,
+      "pantalla": "#/feed",
+      "el": ".strip-all",
+      "ejemplos": [
+        "\"Ver todo\" mide 52x15 px"
+      ],
+      "captura": "simulados/capturas/ana_ruiz-002.png",
+      "veces": 1
+    },
+    {
+      "tipo": "toque-pequeno",
+      "grave": 1,
+      "pantalla": "#/perfil",
+      "el": ".vg-chip",
+      "ejemplos": [
+        "\"Sin verificar\" mide 101x22 px"
+      ],
+      "captura": "simulados/capturas/lupardo-001.png",
+      "veces": 1
+    },
+    {
+      "tipo": "toque-pequeno",
+      "grave": 1,
+      "pantalla": "#/perfil",
+      "el": ".ph-badge.warn",
+      "ejemplos": [
+        "\"Sin verificar\" mide 106x26 px"
+      ],
+      "captura": "simulados/capturas/lupardo-001.png",
+      "veces": 1
+    }
+  ],
+  "hallazgosIA": [
+    {
+      "pantalla": "Ficha de plan / apuntarse",
+      "tipo": "error",
+      "gravedad": 3,
+      "que": "Tras verificarme, pulsar 'Reservar · 18 €' (y antes 'Verifícate para ir') no dejó el plan en state.joined: la acción se registró como fallida dos veces.",
+      "por_que_importa": "No se puede confirmar que apuntarse funcione de principio a fin; sin mensaje claro de qué ha pasado, la usuaria se queda sin saber si está dentro.",
+      "sugerencia": "Tras verificar volver a la ficha con la acción pendiente ya hecha o con confirmación clara; mostrar estado 'Apuntada' o error explícito. Revisar si es un fallo real o el pago simulado exige pasos extra.",
+      "captura": "ia/nerea/capturas/actividad.jsonl (acciones 'apuntarse a un plan')",
+      "tanda": "ia/nerea"
+    },
+    {
+      "pantalla": "Reportar perfil",
+      "tipo": "usabilidad",
+      "gravedad": 3,
+      "que": "'Bloquear también' viene activado por defecto; envié el reporte sin tocarlo y Lucía quedó bloqueada (toast: 'has bloqueado a Lucía'). Además el botón 'Enviar reporte' queda cortado por el borde inferior.",
+      "por_que_importa": "Una acción con consecuencias (bloqueo) se aplica sin que la usuaria lo decida; con una mano cuesta alcanzar el botón cortado.",
+      "sugerencia": "Desactivar por defecto el bloqueo, o dejar claro el resultado en el botón; que el botón de enviar quede fijo y completo sobre el borde.",
+      "captura": "ia/rocio/capturas/rocio2-23-reportar.png",
+      "tanda": "ia/rocio"
+    },
+    {
+      "pantalla": "Menú de perfil ajeno",
+      "tipo": "usabilidad",
+      "gravedad": 3,
+      "que": "Con la usuaria ya bloqueada, la opción sigue diciendo 'Bloquear' y al tocarla se desbloquea al instante ('Desbloqueado'), sin confirmación ni cambio de etiqueta.",
+      "por_que_importa": "Un toque accidental revierte una medida de seguridad sin aviso previo.",
+      "sugerencia": "Mostrar 'Desbloquear' cuando proceda y pedir confirmación en ambos sentidos, explicando qué pasa.",
+      "captura": "ia/rocio/capturas/rocio2-22-menu.png",
+      "tanda": "ia/rocio"
+    },
+    {
+      "pantalla": "Crear plan → Cobros",
+      "tipo": "usabilidad",
+      "gravedad": 3,
+      "que": "Para publicar un plan de pago hay que salir a Cobros (formulario de 4 datos: nombre, DNI, dirección, IBAN) a mitad de la creación; no se avisa antes en el paso de precio, solo al publicar en el paso 4. Pide de nuevo nombre y DNI aunque la identidad ya está verificada.",
+      "por_que_importa": "Rellenar lo mismo dos veces y descubrir el requisito al final; riesgo de abandonar.",
+      "sugerencia": "Avisar en el paso de precio con enlace a Cobros, precargar nombre y datos de la verificación, y volver al borrador del plan al terminar.",
+      "captura": "ia/tomas/capturas/tomas-cobros-ok.png",
+      "tanda": "ia/tomas"
+    },
+    {
+      "pantalla": "Descubrir",
+      "tipo": "diseño",
+      "gravedad": 2,
+      "que": "Los toasts (Te damos la bienvenida, Te apuntas...) se quedan visibles mucho rato y tapan la cabecera y los botones de arriba; en la captura de Descubrir tapan el icono superior.",
+      "por_que_importa": "Tapa controles y persiste en pantallas ajenas (aparece 'Publicación creada' en el chat con Lucía y 'Te apuntas' en el mapa).",
+      "sugerencia": "Acortar duración, limpiar al cambiar de ruta y colocarlo sin cubrir la barra superior.",
+      "captura": "ia/nerea/nerea-02-descubrir.png / nerea-11-mensaje.png / nerea-09-mapa.png",
+      "tanda": "ia/nerea"
+    },
+    {
+      "pantalla": "Ficha de plan",
+      "tipo": "usabilidad",
+      "gravedad": 2,
+      "que": "El botón principal 'Verifícate para ir' se superpone al texto de 'Quién asiste' y tapa contenido; además un plan gratuito y libre pide verificar antes de poder apuntarse, sin explicar el motivo antes de pulsar.",
+      "por_que_importa": "Una persona nueva choca con un muro de verificación sin saber cuánto lleva ni por qué.",
+      "sugerencia": "Fondo sólido/degradado bajo el botón fijo y una línea explicando 'Verificar tarda 1 minuto, es para que todos sean reales'.",
+      "captura": "ia/nerea/capturas/nerea-04-plan.png",
+      "tanda": "ia/nerea"
+    },
+    {
+      "pantalla": "Verificación",
+      "tipo": "usabilidad",
+      "gravedad": 2,
+      "que": "Flujo de 5 pasos con 'Hacer foto' como único botón del paso 3 ('Parte de atrás'); no se sabe cuánto falta ni se ofrece subir desde la galería; la comprobación final tarda y no hay estado de espera claro.",
+      "por_que_importa": "Es el paso donde más gente abandona y está en el camino de apuntarse.",
+      "sugerencia": "Barra de progreso, tiempo estimado al inicio y texto de espera explícito al terminar.",
+      "captura": "ia/nerea/capturas/nerea-05-apuntarse.png",
+      "tanda": "ia/nerea"
+    },
+    {
+      "pantalla": "Chat con Lucía",
+      "tipo": "usabilidad",
+      "gravedad": 2,
+      "que": "El primer mensaje a un usuario que no sigo queda como 'Solicitud enviada. Podrás escribir más cuando Lucía la acepte', texto pequeño y gris al pie; el botón Mensaje no avisaba de esa limitación antes.",
+      "por_que_importa": "Quien llega nueva y quiere preguntar algo queda bloqueada tras un mensaje; sorprende.",
+      "sugerencia": "Avisar antes de enviar ('Solo podrás mandar 1 mensaje hasta que te acepte') y dar más peso visual a ese estado.",
+      "captura": "ia/nerea/capturas/nerea-11-mensaje.png",
+      "tanda": "ia/nerea"
+    },
+    {
+      "pantalla": "Perfil de ruta inexistente (#/u/marina)",
+      "tipo": "usabilidad",
+      "gravedad": 2,
+      "que": "Pantalla casi negra con solo 'Perfil no encontrado.' sin cabecera, sin botón atrás ni acción.",
+      "por_que_importa": "Callejón sin salida; en móvil no hay forma visible de volver.",
+      "sugerencia": "Mantener la cabecera con flecha atrás y un botón 'Volver a Descubrir'.",
+      "captura": "ia/rocio/capturas/rocio-11-menu.png",
+      "tanda": "ia/rocio"
+    },
+    {
+      "pantalla": "Ajustes > Privacidad",
+      "tipo": "texto",
+      "gravedad": 2,
+      "que": "El ajuste se llama 'Perfil público' (activo = público); para volverlo privado hay que apagar un interruptor, y el aviso dice 'Perfil privado: quien quiera seguirte tendrá que pedirlo'. Las consecuencias solo se ven en un toast tras cambiar.",
+      "por_que_importa": "Con la privacidad como prioridad, el interruptor en negativo confunde y no avisa antes de qué ocurre con seguidores actuales.",
+      "sugerencia": "Un ajuste 'Perfil privado' con texto explicativo fijo debajo (qué ve quien no te sigue, qué pasa con tus seguidores).",
+      "captura": "ia/rocio/capturas/rocio-08-privacidad.png",
+      "tanda": "ia/rocio"
+    },
+    {
+      "pantalla": "Ajustes > Privacidad (mensajes)",
+      "tipo": "diseño",
+      "gravedad": 2,
+      "que": "El selector 'No recibir / Como solicitud / Directamente' queda apretado: 'Directamente' toca el borde derecho y 'Como solicitud' parte en dos líneas; los tres selectores tienen distinta altura de texto.",
+      "por_que_importa": "Rompe el margen de 16 px y se lee como desordenado en una pantalla clave de privacidad.",
+      "sugerencia": "Textos más cortos (Nadie / Solicitud / Todos) para que quepan en una línea con margen igual.",
+      "captura": "ia/rocio/capturas/rocio-08-privacidad.png",
+      "tanda": "ia/rocio"
+    },
+    {
+      "pantalla": "Toasts (global)",
+      "tipo": "diseño",
+      "gravedad": 2,
+      "que": "El aviso emergente se superpone a la cabecera y corta el título ('Crea', 'Planne', 'Notificaciones'); en Cobros tapó el botón atrás con un texto cortado.",
+      "por_que_importa": "Tomás encadena pasos y el aviso tapa dónde está y el botón de volver.",
+      "sugerencia": "Mostrar el toast bajo la cabecera o abajo sobre la barra, o con ancho máximo y sin tapar el título.",
+      "captura": "ia/tomas/capturas/tomas-paso2.png",
+      "tanda": "ia/tomas"
+    },
+    {
+      "pantalla": "Crear plan · paso 4 Revisa",
+      "tipo": "usabilidad",
+      "gravedad": 2,
+      "que": "El resumen no incluye Cancelación ni el Grupo organizador elegido; y la fila 'Grupo' muestra el tamaño (Mediano), no el grupo.",
+      "por_que_importa": "Un organizador metódico no puede comprobar lo que más le importa (cancelación, grupo) antes de publicar; 'Grupo' es ambiguo.",
+      "sugerencia": "Añadir filas Cancelación y Organiza, y renombrar la fila de tamaño a 'Tamaño'.",
+      "captura": "ia/tomas/capturas/tomas-revisa.png",
+      "tanda": "ia/tomas"
+    },
+    {
+      "pantalla": "Crear plan · paso 3, precio",
+      "tipo": "usabilidad",
+      "gravedad": 2,
+      "que": "Al elegir 'De pago' aparece un campo numérico sin etiqueta visible (solo '8', placeholder desaparece) ni símbolo €.",
+      "por_que_importa": "Se pierde el significado del número al escribirlo; el texto explicativo va debajo, lejos.",
+      "sugerencia": "Etiqueta 'Precio por plaza' fija y sufijo € dentro del campo.",
+      "captura": "ia/tomas/capturas/tomas-paso3.png",
+      "tanda": "ia/tomas"
+    },
+    {
+      "pantalla": "Ficha del plan propio",
+      "tipo": "diseño",
+      "gravedad": 2,
+      "que": "La barra inferior fija (8 € + 'Mostrar QR de llegada') tapa la sección 'QR de llegada'/'Marcar llegadas' del contenido, y el anfitrión ve un precio como si fuera a comprar.",
+      "por_que_importa": "Se solapan textos y acciones del anfitrión quedan ocultas al hacer scroll.",
+      "sugerencia": "Añadir padding inferior igual a la barra; para el anfitrión mostrar solo las acciones de gestión.",
+      "captura": "ia/tomas/capturas/tomas-ficha.png",
+      "tanda": "ia/tomas"
+    },
+    {
+      "pantalla": "Descubrir",
+      "tipo": "diseño",
+      "gravedad": 1,
+      "que": "Cabecera con subtítulo 'Destacado: El himno de la Victoria' pegado bajo 'Plannet', sin clara jerarquía; el buscador y los atajos (Hoy, Mañana, Este finde, Gratis, Vi...) están cortados en el borde derecho; el placeholder del buscador se corta ('personas o ...').",
+      "por_que_importa": "Con el texto cortado parece un fallo y no se entiende que la fila se desliza.",
+      "sugerencia": "Acortar el placeholder ('Buscar planes o personas') y dejar una pista de scroll en los atajos.",
+      "captura": "ia/nerea/capturas/nerea-02-descubrir.png",
+      "tanda": "ia/nerea"
+    },
+    {
+      "pantalla": "Mapa",
+      "tipo": "diseño",
+      "gravedad": 1,
+      "que": "Al tocar una chincheta el panel muestra el lugar y un plan, pero la leyenda y los rótulos de los lugares (Vermutería Victoria, Parque del Retiro) tienen poco contraste y varios nodos están atenuados sin explicación; el icono del candado con '·····' no se entiende.",
+      "por_que_importa": "No queda claro qué lugares se pueden pulsar ni qué significa el secreto.",
+      "sugerencia": "Subir contraste de los rótulos atenuados y explicar 'Secreto' al tocarlo.",
+      "captura": "ia/nerea/capturas/nerea-09-mapa.png",
+      "tanda": "ia/nerea"
+    },
+    {
+      "pantalla": "Buscar",
+      "tipo": "usabilidad",
+      "gravedad": 1,
+      "que": "Buscar 'senderismo' devolvió 0 resultados sin indicar sugerencias, aunque hay planes de trail/montaña.",
+      "por_que_importa": "Estado vacío sin salida: no sugiere categorías ni limpia la búsqueda.",
+      "sugerencia": "Búsqueda por categorías afines y mensaje de vacío con atajos.",
+      "captura": "ia/nerea/capturas/actividad.jsonl (accion buscar)",
+      "tanda": "ia/nerea"
+    },
+    {
+      "pantalla": "Perfil",
+      "tipo": "diseño",
+      "gravedad": 1,
+      "que": "El detector marca toques pequeños en el perfil: '@nerea_cm' (104x20 px) y '0 seguidores' (82x17 px).",
+      "por_que_importa": "Zonas de toque inferiores a 32 px, difíciles de pulsar con el dedo.",
+      "sugerencia": "Ampliar el área táctil a 44 px de alto con padding.",
+      "captura": "ia/nerea/capturas/nerea-10-perfil.png (hallazgos.jsonl, nerea-002.png)",
+      "tanda": "ia/nerea"
+    },
+    {
+      "pantalla": "Descubrir",
+      "tipo": "diseño",
+      "gravedad": 1,
+      "que": "El subtítulo 'Destacado: El himno de la Victoria' es un elemento tocable de 23 px de alto.",
+      "por_que_importa": "Zona de toque pequeña para algo que parece texto.",
+      "sugerencia": "Hacerlo claramente un enlace o ampliar su área.",
+      "captura": "ia/nerea/capturas/hallazgos.jsonl (toque-pequeno, #appbar-sub)",
+      "tanda": "ia/nerea"
+    },
+    {
+      "pantalla": "Perfil ajeno",
+      "tipo": "diseño",
+      "gravedad": 1,
+      "que": "El toast 'Siguiendo a Lucía R.' se queda sobre la cabecera y tapa el @usuario y parte del botón atrás; sigue visible al navegar a otras pantallas (notificaciones, ajustes).",
+      "por_que_importa": "Tapa información de contexto y persiste más de lo necesario.",
+      "sugerencia": "Colocar el toast sobre la barra inferior y acortar su duración al cambiar de pantalla.",
+      "captura": "ia/rocio/capturas/rocio-05-perfil-ajeno.png",
+      "tanda": "ia/rocio"
+    },
+    {
+      "pantalla": "Perfil propio / Descubrir",
+      "tipo": "diseño",
+      "gravedad": 1,
+      "que": "Zonas de toque pequeñas: '@rociobel' 91x20, '0 seguidores' 82x17, 'Destacado' 356x23 px.",
+      "por_que_importa": "Difícil acertar con el pulgar en el metro.",
+      "sugerencia": "Ampliar el área táctil a 44 px con relleno invisible.",
+      "captura": "ia/rocio/capturas/rocio-001.png",
+      "tanda": "ia/rocio"
+    },
+    {
+      "pantalla": "Mensajes (cuenta nueva)",
+      "tipo": "usabilidad",
+      "gravedad": 1,
+      "que": "En la cuenta nueva no hay contactos ni contenido: mensajes y comentarios solo funcionan con perfiles de ejemplo (lucia); mensaje a marina no existe.",
+      "por_que_importa": "Primera impresión de red vacía; sin guía de a quién escribir.",
+      "sugerencia": "Sugerir personas y un primer paso en la bandeja vacía.",
+      "captura": "ia/rocio/capturas/rocio-04-mensaje.png",
+      "tanda": "ia/rocio"
+    },
+    {
+      "pantalla": "Perfil · pestañas",
+      "tipo": "diseño",
+      "gravedad": 1,
+      "que": "Las pestañas se cortan: 'Publica…' y 'Guarda…' (texto truncado) y el segundo filtro duplica el nivel de chips.",
+      "por_que_importa": "Dos filas de pestañas y chips seguidas con texto cortado dan sensación de ruido.",
+      "sugerencia": "Acortar etiquetas (Posts, Guardado) o hacer la fila deslizable con indicador.",
+      "captura": "ia/tomas/capturas/tomas-publicar.png",
+      "tanda": "ia/tomas"
+    },
+    {
+      "pantalla": "Aviso de cambio",
+      "tipo": "usabilidad",
+      "gravedad": 1,
+      "que": "Dice 'Publicar y avisar' y 'avisamos a las 0 personas apuntadas' en un plan recién creado; toast 'avisamos a 0 personas'. Cambiar fecha/lugar obliga a ir a Editar plan, no desde el aviso.",
+      "por_que_importa": "Mensaje confuso cuando no hay apuntados; el flujo de cambio de hora está partido en dos.",
+      "sugerencia": "Si hay 0 apuntados, botón 'Publicar' y texto 'Lo verá quien abra el plan'; enlace directo 'Cambiar fecha o lugar'.",
+      "captura": "ia/tomas/capturas/tomas-aviso.png",
+      "tanda": "ia/tomas"
+    },
+    {
+      "pantalla": "Crear plan · lugar nuevo",
+      "tipo": "usabilidad",
+      "gravedad": 1,
+      "que": "Al añadir un sitio nuevo el buscador de arriba y el campo 'Nombre del sitio' repiten el mismo texto; dirección vacía permite 'Usar este sitio' sin validar.",
+      "por_que_importa": "Duplica la entrada y permite lugares sin dirección, importante para quedar con desconocidos.",
+      "sugerencia": "Ocultar el buscador en el formulario y exigir dirección.",
+      "captura": "ia/tomas/capturas/tomas-lugar-nuevo.png",
+      "tanda": "ia/tomas"
+    },
+    {
+      "pantalla": "Agenda",
+      "tipo": "diseño",
+      "gravedad": 1,
+      "que": "La agenda del anfitrión muestra una tarjeta 'Patrocinado' (bicis de alquiler) entre los días y planes.",
+      "por_que_importa": "Mezcla publicidad con la agenda personal y desordena una vista que debería ser limpia.",
+      "sugerencia": "Quitar publicidad de la agenda o separarla claramente al final.",
+      "captura": "ia/tomas/capturas/tomas-agenda.png",
+      "tanda": "ia/tomas"
+    },
+    {
+      "pantalla": "Crear grupo",
+      "tipo": "usabilidad",
+      "gravedad": 1,
+      "que": "La lista de miembros es larga (10+ filas con 'Hacer admin') sin buscador; el título 'Crear grupo' queda cortado por el toast.",
+      "por_que_importa": "Con muchos contactos es difícil encontrar a la gente de la sierra.",
+      "sugerencia": "Añadir buscador y ordenar por seguidos/recientes.",
+      "captura": "ia/tomas/capturas/tomas-grupo.png",
+      "tanda": "ia/tomas"
+    }
+  ],
+  "erroresJS": 0
+}

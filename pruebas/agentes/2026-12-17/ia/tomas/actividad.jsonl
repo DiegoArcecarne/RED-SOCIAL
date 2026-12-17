@@ -1,0 +1,12 @@
+{"t":"2026-12-17T21:44:49.898Z","agente":"tomas","accion":"registrarse","datos":{"email":"tomas@ejemplo.com"},"ok":true,"detalle":"","toast":"Te damos la bienvenida, Tomás","ruta":"#/feed","errores":[]}
+{"t":"2026-12-17T21:44:54.271Z","agente":"tomas","accion":"verificar identidad","datos":{},"ok":true,"detalle":"","toast":"Identidad verificada","ruta":"#/ajustes/seguridad","errores":[]}
+{"t":"2026-12-17T21:44:55.034Z","agente":"tomas","accion":"mirar Descubrir","datos":{},"ok":true,"detalle":"","toast":"Identidad verificada","ruta":"#/feed","errores":[]}
+{"t":"2026-12-17T21:44:56.861Z","agente":"tomas","accion":"crear grupo","datos":{},"ok":true,"detalle":"","toast":"Grupo creado","ruta":"#/grupo/g1797543896002","errores":[]}
+{"t":"2026-12-17T21:45:00.793Z","agente":"tomas","accion":"configurar cobros","datos":{},"ok":true,"detalle":"","toast":"","ruta":"#/cobros","errores":[]}
+{"t":"2026-12-17T21:45:09.728Z","agente":"tomas","accion":"crear plan","datos":{"titulo":"Ruta a la Laguna de Peñalara"},"ok":true,"detalle":"","toast":"Plan publicado","ruta":"#/plan/np1797543908769","errores":[]}
+{"t":"2026-12-17T21:45:10.624Z","agente":"tomas","accion":"ficha plan propio","datos":{},"ok":true,"detalle":"","toast":"Plan publicado","ruta":"#/plan/np1797543908769","errores":[]}
+{"t":"2026-12-17T21:45:12.214Z","agente":"tomas","accion":"aviso de cambio","datos":{},"ok":true,"detalle":"","toast":"Publicado · avisamos a 0 personas","ruta":"#/plan/np1797543908769","errores":[]}
+{"t":"2026-12-17T21:45:12.674Z","agente":"tomas","accion":"cobros","datos":{},"ok":true,"detalle":"","toast":"Publicado · avisamos a 0 personas","ruta":"#/cobros","errores":[]}
+{"t":"2026-12-17T21:45:13.145Z","agente":"tomas","accion":"agenda","datos":{},"ok":true,"detalle":"","toast":"Publicado · avisamos a 0 personas","ruta":"#/agenda","errores":[]}
+{"t":"2026-12-17T21:45:13.626Z","agente":"tomas","accion":"notificaciones","datos":{},"ok":true,"detalle":"","toast":"","ruta":"#/notificaciones","errores":[]}
+{"t":"2026-12-17T21:45:15.496Z","agente":"tomas","accion":"publicar","datos":{"texto":"Jornada estupenda en Peñalara: 14 personas, buen tiempo y laguna casi para nosotros. Gracias a todos.","origen":"plan"},"ok":true,"detalle":"","toast":"Publicación creada","ruta":"#/perfil","errores":[]}

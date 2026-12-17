@@ -1,0 +1,10 @@
+{"t":"2026-12-17T21:43:42.101Z","agente":"rocio","tipo":"toque-pequeno","grave":1,"que":"\"Destacado: El himno de la Victoria\" mide 356x23 px","el":"#appbar-sub.ab-sub","ruta":"#/feed","contexto":"registrarse","captura":"rocio-001.png"}
+{"t":"2026-12-17T21:43:48.327Z","agente":"rocio","tipo":"toque-pequeno","grave":1,"que":"\"@rociobel\" mide 91x20 px","el":".ph-handle.ph-switch","ruta":"#/perfil","contexto":"publicar","captura":"rocio-002.png"}
+{"t":"2026-12-17T21:43:48.327Z","agente":"rocio","tipo":"toque-pequeno","grave":1,"que":"\"0 seguidores\" mide 82x17 px","el":".ph-stat","ruta":"#/perfil","contexto":"publicar","captura":"rocio-002.png"}
+{"t":"2026-12-17T21:44:05.009Z","agente":"rocio","tipo":"accion-fallida","grave":2,"que":"No se pudo: mensaje (no hay botón Mensaje)","ruta":"#/u/marina","contexto":"mensaje"}
+{"t":"2026-12-17T21:44:08.105Z","agente":"rocio","tipo":"accion-fallida","grave":2,"que":"No se pudo: perfil privado (no encuentro Perfil privado; switches=3)","ruta":"#/ajustes/privacidad","contexto":"perfil privado"}
+{"t":"2026-12-17T21:44:09.412Z","agente":"rocio","tipo":"accion-fallida","grave":2,"que":"No se pudo: reportar perfil (no hay Reportar)","ruta":"#/u/marina","contexto":"reportar perfil"}
+{"t":"2026-12-17T21:44:09.456Z","agente":"rocio","tipo":"accion-fallida","grave":2,"que":"No se pudo: enviar reporte (no hay Enviar)","ruta":"#/u/marina","contexto":"enviar reporte"}
+{"t":"2026-12-17T21:44:09.944Z","agente":"rocio","tipo":"accion-fallida","grave":2,"que":"No se pudo: bloquear (no hay Bloquear)","ruta":"#/u/marina","contexto":"bloquear"}
+{"t":"2026-12-17T21:44:09.949Z","agente":"rocio","tipo":"accion-fallida","grave":2,"que":"No se pudo: confirmar bloqueo (sin confirmación)","ruta":"#/u/marina","contexto":"confirmar bloqueo"}
+{"t":"2026-12-17T21:44:25.693Z","agente":"rocio2","tipo":"toque-pequeno","grave":1,"que":"\"Destacado: El himno de la Victoria\" mide 356x23 px","el":"#appbar-sub.ab-sub","ruta":"#/feed","contexto":"registrarse","captura":"rocio2-001.png"}
