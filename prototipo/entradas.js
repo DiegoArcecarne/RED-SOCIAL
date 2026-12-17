@@ -65,9 +65,11 @@ function ticketsHostLine(p){
 }
 
 /* ---------- al crear el plan ---------- */
+// El texto depende del precio del plan y se actualiza al cambiarlo (setDraft).
+function vipSub(price){ return price === 'pago' ? 'Una entrada más cara, con extras, además de la plaza general' : 'El plan sigue gratis; quien quiera, paga la zona VIP'; }
 function ticketFormFields(d){
   const on = !!d.vip;
-  return `<div id="d-tickets"><div class="opt-row" onclick="toggleVipDraft()"><span class="or-ic">${ico('star')}</span><span class="or-l">Entrada especial (zona VIP)<span class="or-s">${d.price === 'pago' ? 'Además de la general' : 'El plan sigue gratis; quien quiera, paga la zona VIP'}</span></span><span class="switch ${on ? 'on' : ''}"><span class="knob"></span></span></div></div>
+  return `<div id="d-tickets"><div class="opt-row" onclick="toggleVipDraft()"><span class="or-ic">${ico('star')}</span><span class="or-l">Entrada especial (zona VIP)<span class="or-s" id="vip-sub">${vipSub(d.price)}</span></span><span class="switch ${on ? 'on' : ''}"><span class="knob"></span></span></div></div>
     <div id="vip-opts" ${on ? '' : 'hidden'}>
       <div class="field"><label for="f-vipname">Nombre</label><input id="f-vipname" maxlength="30" value="${escapeHtml(d.vipName || 'Zona VIP')}"></div>
       <div class="ck-two"><div class="field"><label for="f-vipprice">Precio (€)</label><input id="f-vipprice" type="number" min="1" max="500" step="0.5" value="${escapeHtml(String(d.vipPrice || ''))}" placeholder="25"></div>

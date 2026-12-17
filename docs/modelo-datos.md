@@ -187,11 +187,15 @@ erDiagram
         uuid id PK
         string tipo "negocio|publico"
         string nombre
-        point coordenadas
+        string direccion "calle y número"
+        string ciudad
+        point coordenadas "geocodificadas desde la dirección"
         string categoria
         string hashtag
         bool reclamado
         uuid propietario_id FK "cuenta_empresa, nullable"
+        uuid creado_por FK "usuario que lo añadió al crear un plan, nullable"
+        string estado "activo|en_revision|fusionado"
     }
     PLAN {
         uuid id PK

@@ -55,14 +55,6 @@ function ideaCard(x){
     <span class="idea-m">${ico('users')} ${seatsText(x)}${reached ? '' : ` · faltan ${x.min - n}`}</span>
     <span class="idea-q">${ico('spark')} ¿Quién se anima?</span></button>`;
 }
-// Tira de chispas arriba de Disponibles.
-function ideasStrip(){
-  const list = visibleIdeas();
-  return `<div class="ideas"><div class="ideas-h"><span>${ico('spark')} Chispas · ¿quién se anima?</span>
-      <button class="link-btn" onclick="go('chispas')">Ver todas</button></div>
-    <div class="ideas-row">${list.slice(0, 8).map(ideaCard).join('')}
-      <button class="idea-card idea-new" onclick="go('crear-chispa')">${ico('plus')}<b class="idea-t">Lanza una chispa</b><span class="idea-m">"Estoy pensando… ¿alguien se anima?"</span></button></div></div>`;
-}
 function renderIdeas(){
   const view = document.getElementById('view-page');
   const list = visibleIdeas(), mine = IDEAS.filter(x => x.authorId === 'me' && ideaState(x) !== 'abierta');

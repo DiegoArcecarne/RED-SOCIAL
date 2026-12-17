@@ -127,16 +127,6 @@ function hidePost(id){
   closeOverlay(); toast('No volverás a ver esta publicación'); recoRefresh();
 }
 
-/* ---------- en la ficha del plan ---------- */
-function recoBlock(p){
-  if (isCancelled(p) || isHost(p) || (typeof planAgendaKind === 'function' && planAgendaKind(p))) return '';
-  const pr = recoPrefs(), lab = catLabel(p.category), less = pr.lessCats.includes(p.category), hidden = pr.hiddenPlans.includes(p.id);
-  return `<div class="block reco" id="reco"><h4>Por qué ves este plan</h4>
-    <ul class="ad-why">${planScore(p).why.slice(0, 3).map(w => `<li>${ico('check')}<span>${escapeHtml(w)}</span></li>`).join('')}</ul>
-    <div class="pl-actions"><button class="link-btn" onclick="notInterestedPlan('${p.id}')">${hidden ? 'Volver a enseñármelo' : 'No me interesa este plan'}</button>
-      <button class="link-btn" onclick="toggleLessCat('${p.category}','${p.id}')">${less ? `Ver otra vez planes de ${escapeHtml(lab)}` : `Ver menos planes de ${escapeHtml(lab)}`}</button>
-      <button class="link-btn dim" onclick="go('intereses')">Tus intereses</button></div></div>`;
-}
 function notInterestedPlan(id){
   const pr = recoPrefs(), on = !pr.hiddenPlans.includes(id), p = getPlan(id);
   setRecoPrefs({ hiddenPlans: on ? pr.hiddenPlans.concat(id) : pr.hiddenPlans.filter(x => x !== id) });

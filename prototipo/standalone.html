@@ -86,7 +86,7 @@ body{background:#000;color:var(--ink);display:flex;justify-content:center;-webki
 .chips button .ico,.iseg button .ico{font-size:18px}
 .chips button span,.iseg button span{font-size:10px;font-weight:600;white-space:nowrap}
 .chips button.active,.iseg button.active{background:var(--ink);color:#000;border-color:var(--ink)}
-.seg-row{display:flex;gap:8px}
+
 .iseg{display:flex;gap:5px;flex:1;background:var(--surface-2);border:1px solid var(--line);border-radius:13px;padding:4px}
 .iseg button{flex:1;border:none;background:none;min-width:0;border-radius:9px;padding:7px 4px}
 .iseg button.active{background:var(--surface-3);color:var(--ink);border:none}
@@ -270,7 +270,6 @@ body{background:#000;color:var(--ink);display:flex;justify-content:center;-webki
 .sw.active{border-color:var(--ink)}
 .add-media{font-size:12.5px;color:var(--ink-soft);display:inline-flex;align-items:center;gap:6px;border:1px dashed var(--line);padding:11px 13px;border-radius:11px}
 .add-media.center{justify-content:center;width:100%;margin-top:10px}
-.mini-map{display:flex;align-items:center;gap:8px;justify-content:center;height:78px;background:var(--surface);border:1px solid var(--line);border-radius:12px;color:var(--ink-soft);font-size:13px;margin-bottom:8px}
 
 /* Chooser de creación */
 .choose{display:flex;align-items:center;gap:14px;width:100%;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:15px;margin-bottom:12px;cursor:pointer;font-family:inherit;color:var(--ink);text-align:left}
@@ -303,9 +302,6 @@ body{background:#000;color:var(--ink);display:flex;justify-content:center;-webki
 .mem-n{flex:1;font-size:14px;font-weight:600}
 .pick-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
 .pick-n{flex:1;font-size:13.5px;font-weight:600;display:flex;align-items:center;gap:6px;min-width:0}
-.role-seg{display:flex;gap:3px;background:var(--surface-2);border:1px solid var(--line);border-radius:9px;padding:3px}
-.role-seg button{border:none;background:none;color:var(--ink-soft);font-size:11px;font-weight:700;padding:5px 8px;border-radius:7px;cursor:pointer;font-family:inherit}
-.role-seg button.active{background:var(--surface-3);color:var(--ink)}
 
 /* Solicitudes */
 .req{display:flex;align-items:center;gap:11px;padding:11px 0;border-bottom:1px solid var(--line)}
@@ -829,10 +825,7 @@ button.pm-mute{border:none;cursor:pointer;font:inherit}
 @media (prefers-reduced-motion: reduce){ .sim-in,.vf-spin{animation:none} }
 
 /* ======================= Bucle de planes ======================= */
-.when-seg{margin-top:8px}
-.when-seg button{flex-direction:row;justify-content:center;gap:5px;padding:7px 4px}
-.when-seg button span{font-size:11.5px}
-.when-seg button .ico{font-size:14px}
+
 .photo-prev{position:relative;margin-top:10px}
 .cover-prev{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--surface-2)}
 .cover-prev img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -1024,11 +1017,6 @@ a.ph-btn{text-decoration:none;display:flex;align-items:center;justify-content:ce
 .filter-active::-webkit-scrollbar{display:none}
 .f-chip{flex:none;display:inline-flex;align-items:center;gap:5px;background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:5px 9px 5px 11px;color:var(--ink);font:inherit;font-size:12px;font-weight:600;cursor:pointer}
 .f-chip .ico{font-size:12px;color:var(--ink-soft)}
-.filter-panel{display:flex;flex-direction:column;gap:10px;animation:fpanel .18s ease}
-.filter-panel[hidden]{display:none}
-.filter-foot{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.filter-foot .ph-btn{flex:0 0 auto;padding:8px 18px}
-@keyframes fpanel{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 
 /* Cabecera y barra inferior que se esconden al bajar y vuelven al subir. */
 .appbar{transition:margin-top .22s ease}
@@ -1036,8 +1024,7 @@ a.ph-btn{text-decoration:none;display:flex;align-items:center;justify-content:ce
 .phone.chrome-hidden{--tbo:0px}
 .phone.chrome-hidden .appbar{position:relative;margin-top:calc(-1 * var(--ah, 140px))}
 .phone.chrome-hidden .tabbar{transform:translateY(100%)}
-@media (prefers-reduced-motion: reduce){ .appbar,.tabbar,.action-bar{transition:none} .filter-panel{animation:none} }
-.filter-foot .link-btn{font-size:13px}
+@media (prefers-reduced-motion: reduce){ .appbar,.tabbar,.action-bar{transition:none}  }
 
 /* ======================= Aquí ahora: chinchetas y saludos ======================= */
 .ping-ic{position:relative;display:inline-grid;place-items:center;width:30px;height:30px;flex:none;color:var(--accent);font-size:17px}
@@ -1082,8 +1069,7 @@ a.ph-btn{text-decoration:none;display:flex;align-items:center;justify-content:ce
 .ideas-h{display:flex;justify-content:space-between;align-items:center;padding:0 12px 8px;font-size:12px;font-weight:700;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.4px}
 .ideas-h > span{display:inline-flex;align-items:center;gap:6px}
 .ideas-h .link-btn{font-size:12.5px;text-transform:none;letter-spacing:0;text-decoration:none;color:var(--accent)}
-.ideas-row{display:flex;gap:8px;overflow-x:auto;padding:0 12px;scroll-snap-type:x mandatory;scrollbar-width:none}
-.ideas-row::-webkit-scrollbar{display:none}
+
 .idea-card{flex:0 0 200px;scroll-snap-align:start;display:flex;flex-direction:column;gap:5px;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:11px 12px;color:var(--ink);font:inherit;cursor:pointer}
 .ideas-list .idea-card{flex:none;width:100%;margin-bottom:8px}
 .idea-who{display:flex;align-items:center;gap:7px;font-size:11.5px;color:var(--ink-soft)}
@@ -1093,8 +1079,7 @@ a.ph-btn{text-decoration:none;display:flex;align-items:center;justify-content:ce
 .idea-t{font-size:14px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .idea-m{display:flex;align-items:center;gap:5px;font-size:11.5px;color:var(--ink-soft)}
 .idea-q{display:flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;color:var(--accent);margin-top:2px}
-.idea-new{border-style:dashed;justify-content:center;align-items:flex-start}
-.idea-new > .ico{font-size:20px;color:var(--ink-soft)}
+
 .idea-title{font-size:22px;line-height:1.25;margin:2px 0 6px}
 .idea-text{font-size:15px;line-height:1.5;color:var(--ink);margin-bottom:10px}
 .idea-page .trust-row{margin-bottom:14px}
@@ -1110,7 +1095,7 @@ a.ph-btn{text-decoration:none;display:flex;align-items:center;justify-content:ce
 .opt-row.off{opacity:.55}
 
 /* ---------- herramientas internas (admin.js) ---------- */
-.cell-feat{position:absolute;top:7px;left:7px;z-index:2;font-size:10.5px;font-weight:700;letter-spacing:.2px;color:#fff;background:rgba(0,0,0,.5);backdrop-filter:blur(3px);border-radius:7px;padding:4px 7px}
+
 .adm-tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px 2px}
 .adm-tabs::-webkit-scrollbar{display:none}
 .adm-tabs button{flex:none;display:flex;align-items:center;gap:6px;background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:7px 12px;color:var(--ink-soft);font:inherit;font-size:13px;font-weight:600;cursor:pointer}
@@ -1266,8 +1251,7 @@ a.ph-btn{text-decoration:none;display:flex;align-items:center;justify-content:ce
 #novedades > .btn-ghost{margin-top:6px}
 
 /* ---------- planes por videollamada (videollamadas.js) ---------- */
-.cell-feat .ico{font-size:11px;vertical-align:-1px}
-.cell-feat.live{background:var(--live)}
+
 .call-live{display:flex;align-items:center;gap:10px;background:var(--surface-2);border:1px solid var(--live);border-radius:12px;padding:9px 11px;margin-bottom:10px;font-size:13px}
 .call-live > .ico{color:var(--live);font-size:17px}
 .call-live > span{flex:1;color:var(--ink-soft)}
@@ -1410,6 +1394,218 @@ a.ph-btn{text-decoration:none;display:flex;align-items:center;justify-content:ce
 .phone.sub .action-bar,.phone.sub .chat-foot{padding-bottom:calc(13px + env(safe-area-inset-bottom,0px))}
 .dm-btn[hidden]{display:none}
 .phone.sub .detail-hero{padding-top:calc(66px + env(safe-area-inset-top,0px))}
+
+/* =========================================================================
+   Revisión de experiencia 2 (interfaz.js). Lo que antes eran opciones a elegir ya es fijo:
+   ":root" delante de un selector solo mantiene la prioridad que tenía cuando era una opción.
+   ========================================================================= */
+
+/* --- Selectores, chips y textos: lo elegido en blanco con texto negro, 13 px --- */
+:root{--ink-dim:#8d8d95}
+:root .iseg button{flex-direction:row;justify-content:center;gap:6px;padding:9px 6px;min-height:42px}
+:root .iseg button span{font-size:13px;font-weight:600}
+:root .iseg button .ico{font-size:16px}
+/* Con cuatro opciones o más, solo el texto: no caben icono y palabra. */
+:root .iseg button:first-child:nth-last-child(n+4) .ico,:root .iseg button:first-child:nth-last-child(n+4) ~ button .ico{display:none}
+:root .iseg button em{font-style:normal;font-size:12px;opacity:.7}
+:root .chips button{flex-direction:row;gap:6px;border-radius:999px;padding:8px 14px;min-height:40px;min-width:0;color:var(--ink)}
+:root .chips button span{font-size:13.5px}
+:root .chips button .ico{font-size:16px}
+:root .iseg button.active,:root .chips button.active,:root .chip-filter button.active{background:var(--ink);color:#000;border-color:var(--ink)}
+
+:root .chip-filter button{font-size:13.5px;min-height:38px;color:var(--ink)}
+
+:root .field label{text-transform:none;letter-spacing:0;font-size:14.5px;color:var(--ink)}
+:root .field .hint{font-size:13px}
+:root .set-box .iseg button span{font-size:13px}
+
+/* --- Pestañas: solo la palabra, con la línea debajo de la elegida --- */
+:root .content-tabs button .ico{display:none}
+:root .content-tabs button{padding:12px 4px 13px;color:var(--ink-soft)}
+:root .content-tabs button span{font-size:15px;font-weight:700}
+:root .content-tabs button.active{color:var(--ink)}
+:root .content-tabs button.active::after{left:22%;right:22%;height:3px}
+
+/* --- Filtros: atajos y hoja --- */
+.filter-active.fq{padding-bottom:2px}
+.f-chip.on{background:var(--ink);color:#000;border-color:var(--ink)}
+.f-chip.on .ico{color:#000}
+.filter-active.fq .f-chip{font-size:13.5px;padding:8px 14px;min-height:38px;gap:6px}
+.filter-active.fq .f-chip .ico{font-size:14px}
+.fsheet{max-height:88%}
+.fsheet .sheet-list{gap:20px;padding:16px 16px 8px}
+.fs-sec h3{font-size:15px;font-weight:700;margin-bottom:10px}
+.fs-opts{display:flex;gap:8px}
+.fs-opts.wrap{flex-wrap:wrap}
+.fs-opts:not(.wrap) .fs-o{flex:1}
+.fs-o{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.fs-o .ico{font-size:16px}
+.fs-o.on{background:var(--ink);color:#000;border-color:var(--ink)}
+
+.fs-foot{display:flex;align-items:center;gap:16px;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:var(--surface)}
+.fs-foot .link-btn{flex:none;font-size:14px}
+.fs-foot .link-btn:disabled{color:var(--ink-dim);text-decoration:none;cursor:default}
+.fs-foot .btn-primary{flex:1;padding:14px}
+
+/* --- Tarjetas de planes en dos columnas --- */
+.pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 10px;padding:4px 12px 16px}
+.pcard{display:flex;background:none;border:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer;padding:0;min-width:0}
+.pcard{flex-direction:column}
+.pc-img{position:relative;display:block;aspect-ratio:4/5;border-radius:14px;overflow:hidden;margin-bottom:9px;background:var(--surface-2)}
+.pc-img .cover-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pc-badge{position:absolute;left:8px;top:8px;display:inline-flex;align-items:center;gap:4px;padding:4px 8px;border-radius:999px;background:rgba(0,0,0,.72);color:#fff;font-size:11.5px;font-weight:700}
+.pc-badge.live{background:var(--live)}
+.pc-when{display:block;font-size:13px;font-weight:700;color:#7fa6dc;margin-bottom:2px}
+.pc-title{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:15px;font-weight:700;line-height:1.25;margin-bottom:3px}
+.pc-meta{display:flex;align-items:center;gap:5px;font-size:13px;color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.4}
+.pc-meta .ico{flex:none;font-size:14px}
+
+/* --- Crear plan por pasos --- */
+.cform .wp-days{flex-wrap:nowrap}
+.wp-days button{min-width:0}
+.cform #wp-other{margin-top:10px}
+.wp-hour{display:flex;align-items:center;gap:12px;margin-top:12px}
+.wp-hour .sub-l{margin:0;flex:none}
+.wp-hour select{flex:1}
+.cs-prog{margin:-2px 0 18px}
+.cs-prog span{display:block;font-size:14px;font-weight:700;margin-bottom:8px}
+.cs-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.cs-bar i{height:4px;border-radius:2px;background:var(--surface-3)}
+.cs-bar i.on{background:var(--accent)}
+.steps .cstep{display:none}
+.steps[data-step="1"] .cstep[data-s="1"],.steps[data-step="2"] .cstep[data-s="2"],.steps[data-step="3"] .cstep[data-s="3"],.steps[data-step="4"] .cstep[data-s="4"]{display:block}
+.cs-nav{position:sticky;bottom:0;display:flex;gap:10px;margin:20px -16px 0;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line)}
+.cs-nav .ph-btn{flex:0 0 96px;font-size:15px}
+.cs-nav .btn-primary{flex:1}
+.rv-cover{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:var(--surface-2)}
+.rv-cover .cover-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.rv-title{font-size:21px;font-weight:800;margin:14px 0 10px;line-height:1.2}
+.rv-list{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:12px}
+.rv-row{display:flex;align-items:center;gap:10px;min-height:52px;padding:10px 14px;background:var(--surface);border:none;border-bottom:1px solid var(--line);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.rv-row:last-child{border-bottom:none}
+.rv-k{flex:0 0 92px;font-size:13.5px;color:var(--ink-soft)}
+.rv-v{flex:1;min-width:0;font-size:14.5px;font-weight:600}
+.rv-e{flex:none;font-size:13px;color:#7fa6dc;font-weight:600}
+
+/* --- Menús de acciones: lista limpia --- */
+:root .sheet-list:has(> .sh-row){gap:0;padding:4px 0}
+:root .sh-row{background:none;border:none;border-radius:0;border-bottom:1px solid var(--line);min-height:54px;padding:14px 18px;font-size:15px;gap:14px}
+:root .sh-row > .ico:first-child{font-size:20px}
+:root .sh-row > span + .ico:last-child{display:none}
+:root .sh-row.danger{order:10;border-top:6px solid var(--surface-2)}
+:root .sheet-list:has(> .sh-row)::after{content:"";order:11}
+
+/* --- Ajustes de los selectores y de crear plan --- */
+
+:root .iseg button span{white-space:normal;line-height:1.15;text-align:center}
+.cform .chips{flex-wrap:wrap;overflow:visible}
+#view-page:has(.cform.steps){padding-bottom:0}
+.steps .cstep{min-height:calc(var(--app-h,100dvh) - 250px)}
+.cs-nav .ph-btn[hidden]{display:none}
+/* Títulos de sección en texto normal y legible (no en mayúsculas pequeñas). */
+:root :is(.block h4,.set-title,.strip-h,.sec-h,.sh-sec,.notif-h,.ideas-h,.adv-title){text-transform:none;letter-spacing:0;font-size:15px;color:var(--ink)}
+.cstep .hint{font-size:13px;color:var(--ink-soft);line-height:1.45;margin-top:4px}
+
+/* --- Ficha limpia: botón "···" junto a compartir --- */
+.back-btn.more-btn{left:auto;right:60px}
+/* --- Notificaciones con texto --- */
+.pb-txt{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
+.pb-txt .ico{font-size:16px}
+.pb-btns:has(.pb-txt){display:flex;gap:6px}
+/* --- Mapa con filtros --- */
+.map-f{display:flex;gap:8px;align-items:center;margin:0 0 12px}
+.map-f .filter-active{flex:1;min-width:0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.map-f .filter-btn{min-height:38px}
+.pin.dim{opacity:.28}
+.set-sec .set-title{margin-top:6px}
+.set-sec .set-group:first-child > .set-title{display:none}
+/* Pestañas del perfil: solo texto, como las de Descubrir. */
+:root .prof-tabs button .ico{display:none}
+:root .prof-tabs button{font-size:13.5px;padding:14px 2px;color:var(--ink-soft)}
+:root .prof-tabs button.active{color:var(--ink)}
+/* --- Registro más claro --- */
+.bd-row{display:grid;grid-template-columns:.8fr 1.4fr 1fr;gap:8px}
+.pw-wrap{position:relative}
+.pw-wrap input{padding-right:84px}
+.pw-show{position:absolute;right:6px;top:50%;transform:translateY(-50%);min-height:38px;padding:0 12px;border:none;border-radius:9px;background:var(--surface-3);color:var(--ink);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.au-stepl{font-size:13px;font-weight:700;color:var(--ink-soft);margin-right:8px}
+/* --- Videollamada: textos de los botones legibles --- */
+:root .rb{font-size:12px;min-width:66px;text-align:center}
+:root .call-role{font-size:13.5px;color:var(--ink);background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:9px 11px}
+/* --- Formularios: los chips en varias filas, todos a la vista --- */
+:root .form .chips{flex-wrap:wrap;overflow:visible}
+.au-steps{align-items:center}
+
+/* Revisión de pantallas interiores: notas al pie sin estilo y textos de menos de 12 px */
+.page-body > p.hint{font-size:12.5px;color:var(--ink-soft);line-height:1.5;margin-top:12px}
+.page-body > p.hint:first-child{margin-top:0;margin-bottom:14px}
+:root .sev,:root .mod-age,:root .soon,:root .or-s,:root .st,:root .st-count,:root .st-m,:root .st-ring{font-size:12.5px}
+:root .adm-sec th,:root .adm-sec em{font-size:12px}
+
+/* Crear grupo: selector de miembros */
+.gp-count{font-size:13px;color:var(--ink-soft);margin:10px 0 4px}
+.gp-row{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line)}
+.gp-main{flex:1;display:flex;align-items:center;gap:12px;min-height:52px;background:none;border:none;color:var(--ink);font:inherit;font-size:14.5px;text-align:left;cursor:pointer;padding:6px 0}
+.gp-main .pick-n{flex:1}
+.gp-ck{width:24px;height:24px;border-radius:50%;border:1.5px solid var(--ink-dim);display:grid;place-items:center;flex:none}
+.gp-row.on .gp-ck{background:var(--accent);border-color:var(--accent);color:#fff}
+.gp-ck .ico svg{width:14px;height:14px}
+.gp-role{flex:none;font:inherit;font-size:13px;font-weight:600;color:var(--ink-soft);background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:7px 12px;cursor:pointer;display:flex;gap:5px;align-items:center}
+.gp-role.on{color:var(--ink);border-color:var(--ink-soft)}
+.gp-role .ico svg{width:13px;height:13px}
+.page-body.form > .pay-note{margin-bottom:16px}
+:root .adm-kpis span,:root .adm-kpis em,:root .pay-kpis span,:root .adm-docs span,:root .adm-table th{font-size:12.5px}
+
+/* Lugar del plan: buscador con "Añadir" */
+.pp-btn,.pp-chosen{width:100%;display:flex;align-items:center;gap:10px;min-height:52px;padding:10px 14px;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;color:var(--ink-soft);font:inherit;font-size:15px;text-align:left;cursor:pointer}
+.pp-chosen{color:var(--ink)}
+.pp-btn .ico svg,.pp-chosen .ico svg,.pp-row .ico svg{width:18px;height:18px}
+.pp-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.pp-tx b{font-size:15px;font-weight:600;color:var(--ink)}
+.pp-tx span{font-size:13px;color:var(--ink-soft);line-height:1.35}
+.pp-chg{font-size:13.5px;font-weight:600;color:var(--accent);flex:none}
+.ppsheet{height:86vh;display:flex;flex-direction:column}
+.ppsheet .sheet-list{flex:1;overflow-y:auto}
+.pp-search{display:flex;align-items:center;gap:8px;margin:4px 16px 8px;padding:0 12px;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;color:var(--ink-soft)}
+.pp-search input{flex:1;min-width:0;height:46px;background:none;border:none;outline:none;color:var(--ink);font:inherit;font-size:16px}
+.pp-h{font-size:13px;font-weight:600;color:var(--ink-soft);margin:12px 0 2px}
+.pp-row{width:100%;display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 0;background:none;border:none;border-bottom:1px solid var(--line);color:var(--ink-soft);font:inherit;text-align:left;cursor:pointer}
+.pp-add{color:var(--accent);border-bottom:none}
+.pp-add .pp-tx b{color:var(--accent)}
+.pp-note{font-size:13px;color:var(--ink-soft);line-height:1.45;margin:12px 0}
+.pp-new{padding-top:6px}
+.pp-new .btn-primary{width:100%;margin-top:6px}
+.pp-back{display:block;margin:12px auto 0}
+.pp-new .hint{font-size:13px;color:var(--ink-soft);line-height:1.45;margin:2px 0 10px}
+
+/* Crear plan: filas que dicen lo elegido y abren las opciones en una hoja */
+.pick-row2{width:100%;display:flex;align-items:center;gap:10px;min-height:52px;padding:10px 14px;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;color:var(--ink);font:inherit;font-size:15px;text-align:left;cursor:pointer}
+.pick-row2 .pr-v{flex:1;min-width:0}
+.pick-row2.empty{color:var(--ink-soft)}
+.pick-row2 .ico svg{width:18px;height:18px}
+.pick-row2 > .ico:last-child{color:var(--ink-dim)}
+.field.invalid .pick-row2{border-color:var(--like)}
+.wsheet .wp-days{margin:4px 0 6px}
+.wsheet #wp-other{margin:6px 0}
+.wsheet #wp-hour{width:100%}
+.pp-row.on .pp-tx b{color:var(--ink)}
+.pp-ok{color:var(--accent);flex:none}
+.pp-ok .ico svg{width:18px;height:18px}
+.sheet .sheet-list > .pp-row:last-child{border-bottom:none}
+/* Portada más baja en crear plan: que no empuje lo importante */
+.cform .cover-prev{aspect-ratio:3/1}
+
+/* Chispas en Descubrir: una sola fila */
+.ideas-bar{display:flex;align-items:center;gap:12px;width:calc(100% - 24px);margin:4px 12px 12px;padding:12px 14px;background:var(--surface-2);border:1px solid var(--line);border-radius:14px;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.ib-ic{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--surface-3);color:var(--accent);flex:none}
+.ib-ic .ico svg{width:18px;height:18px}
+.ib-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.ib-tx b{font-size:15px;font-weight:600}
+.ib-tx span{font-size:13px;color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ideas-bar > .ico:last-child{color:var(--ink-dim)}
+
+.wsheet .wp-days{flex-wrap:wrap;overflow:visible}
+.wsheet #wp-hour,.wsheet #wp-other{width:100%;height:48px;padding:0 12px;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;color:var(--ink);font:inherit;font-size:16px;color-scheme:dark}
 
   </style>
 </head>
@@ -2310,7 +2506,7 @@ const ONBOARDING = ['perfil','intereses'];   // registro corto: lo demás, cuand
 function authHead(title, back, sub){
   const i = ONBOARDING.indexOf(state.auth.step);
   return `<div class="au-top">${back ? `<button class="pb-back" onclick="${back}" aria-label="Atrás">${ico('chevL')}</button>` : '<span></span>'}
-    ${i >= 0 ? `<div class="au-steps" aria-label="Paso ${i+1} de ${ONBOARDING.length}">${ONBOARDING.map((_, k) => `<i class="${k <= i ? 'on' : ''}"></i>`).join('')}</div>` : '<span class="au-brand">Plannet</span>'}
+    ${i >= 0 ? `<div class="au-steps" aria-label="Paso ${i+1} de ${ONBOARDING.length}"><span class="au-stepl">Paso ${i+1} de ${ONBOARDING.length}</span>${ONBOARDING.map((_, k) => `<i class="${k <= i ? 'on' : ''}"></i>`).join('')}</div>` : '<span class="au-brand">Plannet</span>'}
     <span style="width:34px"></span></div>
     <h2 class="au-h">${title}</h2>${sub ? `<p class="au-sub">${sub}</p>` : ''}
     ${state.auth.err ? `<p class="au-err" role="alert">${ico('alert')} ${escapeHtml(state.auth.err)}</p>` : ''}`;
@@ -2322,6 +2518,7 @@ function renderAuth(){
     entrar: auLogin, recuperar: auRecover, 'nueva-clave': auNewPass, perfil: auProfile, intereses: auInterests,
   }[s];
   el.innerHTML = `<div class="au">${R ? R(d) : ''}</div>`;
+  addShowPassword(el);   // botón "Mostrar" en las contraseñas (interfaz.js)
 }
 
 /* ---------- pantallas ---------- */
@@ -2433,7 +2630,7 @@ function startTwoFA(){
 function auAge(d){
   return `${authHead('Antes de empezar', '', 'Plannet es solo para mayores de 18 años.')}
     <div class="au-form">
-      <div class="field"><label for="f-birth">Fecha de nacimiento</label><input id="f-birth" type="date" value="${escapeHtml(d.birth||'')}" max="${new Date().toISOString().slice(0,10)}" /></div>
+      ${birthPicker(d.birth)}
       <label class="au-check"><input id="f-legal" type="checkbox" ${d.legal?'checked':''} />
         <span>He leído y acepto los <button class="link-btn" onclick="event.preventDefault();openLegal('terminos')">Términos</button>, la <button class="link-btn" onclick="event.preventDefault();openLegal('privacidad')">Política de privacidad</button> y el <button class="link-btn" onclick="event.preventDefault();openLegal('conducta')">Código de conducta</button>.</span></label>
       <label class="au-check"><input id="f-mkt" type="checkbox" ${d.marketing?'checked':''} /><span>Quiero recibir novedades y planes destacados por email (opcional).</span></label>
@@ -3310,7 +3507,7 @@ function renderNotifications(){
   const byAge = (a, b) => notifAge(a) - notifAge(b);   // de la más reciente a la más antigua
   const fresh = NOTIFICATIONS.filter(n => !n.read).sort(byAge), old = NOTIFICATIONS.filter(n => n.read).sort(byAge);
   view.innerHTML = `<div class="page-bar"><button class="pb-back" onclick="history.back()" aria-label="Atrás">${ico('chevL')}</button>
-      <span class="pb-title">Notificaciones</span><span class="pb-btns"><button class="pb-back" onclick="go('agenda')" aria-label="Agenda">${ico('calendar')}</button><button class="pb-back" onclick="openNotifPrefs()" aria-label="Preferencias">${ico('gear')}</button></span></div>
+      <span class="pb-title">Notificaciones</span><span class="pb-btns"><button class="pb-txt" onclick="go('agenda')">${ico('calendar')} Agenda</button><button class="pb-txt" onclick="openNotifPrefs()">${ico('gear')} Avisos</button></span></div>
     <div class="page-body inbox">
       ${agendaEntry()}
       ${mentionsEntry()}
@@ -4452,7 +4649,8 @@ function reportLink(p){ return `<button class="link-btn dim" onclick="reportPlan
 // y garantías, sin el SOS) o 'min' (aún no vas: solo reportar).
 function safetyBlock(p, mode){
   mode = mode || 'full';
-  if (mode === 'min') return `<div class="block slim">${reportLink(p)}</div>`;
+  if (mode === 'min') return '';   // reportar, en el menú "···" de la ficha (interfaz.js)
+
   const sos = activeSos(p.id), list = trustedContacts();
   if (mode === 'compact') return `<div class="block" id="safety-${p.id}"><h4>Seguridad</h4>
     ${list.length ? (planShared(p.id) ? `<div class="safe-row">${ico('check')}<span>Compartido con ${escapeHtml(contactNames().join(' y '))}</span></div>`
@@ -5039,14 +5237,6 @@ function ideaCard(x){
     <span class="idea-m">${ico('clock')} ${escapeHtml(whenText(x))}</span>
     <span class="idea-m">${ico('users')} ${seatsText(x)}${reached ? '' : ` · faltan ${x.min - n}`}</span>
     <span class="idea-q">${ico('spark')} ¿Quién se anima?</span></button>`;
-}
-// Tira de chispas arriba de Disponibles.
-function ideasStrip(){
-  const list = visibleIdeas();
-  return `<div class="ideas"><div class="ideas-h"><span>${ico('spark')} Chispas · ¿quién se anima?</span>
-      <button class="link-btn" onclick="go('chispas')">Ver todas</button></div>
-    <div class="ideas-row">${list.slice(0, 8).map(ideaCard).join('')}
-      <button class="idea-card idea-new" onclick="go('crear-chispa')">${ico('plus')}<b class="idea-t">Lanza una chispa</b><span class="idea-m">"Estoy pensando… ¿alguien se anima?"</span></button></div></div>`;
 }
 function renderIdeas(){
   const view = document.getElementById('view-page');
@@ -6038,11 +6228,11 @@ function renderCall(id){
     ${c.role === 'espectador' ? `<p class="call-role">${ico('eye')} Estás mirando. ${o.join === 'aprobacion' ? 'Para hablar, pide unirte: decide el anfitrión.' : `Para hablar, únete (quedan ${Math.max(0, p.groupMax - (p.joined || 0))} plazas).`}</p>` : ''}
     ${comments}
     <div class="room-bar">${part ? `
-      <button class="rb ${c.mic ? '' : 'off'}" onclick="toggleCall('mic')" aria-pressed="${!c.mic}" aria-label="${c.mic ? 'Silenciar micro' : 'Activar micro'}">${ico(c.mic ? 'mic' : 'micOff')}<span>Micro</span></button>
-      <button class="rb ${c.cam ? '' : 'off'}" onclick="toggleCall('cam')" aria-pressed="${!c.cam}" aria-label="${c.cam ? 'Apagar cámara' : 'Encender cámara'}">${ico(c.cam ? 'video' : 'videoOff')}<span>Cámara</span></button>
-      <button class="rb ${c.hand ? 'on' : ''}" onclick="toggleCall('hand')" aria-pressed="${c.hand}" aria-label="Levantar la mano">${ico('hand')}<span>Mano</span></button>
+      <button class="rb ${c.mic ? '' : 'off'}" onclick="toggleCall('mic')" aria-pressed="${!c.mic}" aria-label="${c.mic ? 'Silenciar micro' : 'Activar micro'}">${ico(c.mic ? 'mic' : 'micOff')}<span>${c.mic ? 'Silenciar' : 'Activar micro'}</span></button>
+      <button class="rb ${c.cam ? '' : 'off'}" onclick="toggleCall('cam')" aria-pressed="${!c.cam}" aria-label="${c.cam ? 'Apagar cámara' : 'Encender cámara'}">${ico(c.cam ? 'video' : 'videoOff')}<span>${c.cam ? 'Apagar cámara' : 'Encender cámara'}</span></button>
+      <button class="rb ${c.hand ? 'on' : ''}" onclick="toggleCall('hand')" aria-pressed="${c.hand}" aria-label="Levantar la mano">${ico('hand')}<span>${c.hand ? 'Bajar la mano' : 'Pedir turno'}</span></button>
       ${isHost(p) ? `<button class="rb" onclick="openCallManage('${id}')" aria-label="Gestionar">${ico('users')}<span>Gestionar${c.lobby.length ? ` (${c.lobby.length})` : ''}</span></button>` : ''}` : viewerAct}
-      <button class="rb end" onclick="leaveCall()" aria-label="Salir de la llamada">${ico('close')}<span>Salir</span></button></div>
+      <button class="rb end" onclick="leaveCall()" aria-label="Salir de la llamada">${ico('logout')}<span>Salir</span></button></div>
   </div>`;
   if (part && c.cam) startMyCamera();
   const cm = document.getElementById('call-cm'); if (cm) cm.scrollTop = 1e6;
@@ -6414,9 +6604,11 @@ function ticketsHostLine(p){
 }
 
 /* ---------- al crear el plan ---------- */
+// El texto depende del precio del plan y se actualiza al cambiarlo (setDraft).
+function vipSub(price){ return price === 'pago' ? 'Una entrada más cara, con extras, además de la plaza general' : 'El plan sigue gratis; quien quiera, paga la zona VIP'; }
 function ticketFormFields(d){
   const on = !!d.vip;
-  return `<div id="d-tickets"><div class="opt-row" onclick="toggleVipDraft()"><span class="or-ic">${ico('star')}</span><span class="or-l">Entrada especial (zona VIP)<span class="or-s">${d.price === 'pago' ? 'Además de la general' : 'El plan sigue gratis; quien quiera, paga la zona VIP'}</span></span><span class="switch ${on ? 'on' : ''}"><span class="knob"></span></span></div></div>
+  return `<div id="d-tickets"><div class="opt-row" onclick="toggleVipDraft()"><span class="or-ic">${ico('star')}</span><span class="or-l">Entrada especial (zona VIP)<span class="or-s" id="vip-sub">${vipSub(d.price)}</span></span><span class="switch ${on ? 'on' : ''}"><span class="knob"></span></span></div></div>
     <div id="vip-opts" ${on ? '' : 'hidden'}>
       <div class="field"><label for="f-vipname">Nombre</label><input id="f-vipname" maxlength="30" value="${escapeHtml(d.vipName || 'Zona VIP')}"></div>
       <div class="ck-two"><div class="field"><label for="f-vipprice">Precio (€)</label><input id="f-vipprice" type="number" min="1" max="500" step="0.5" value="${escapeHtml(String(d.vipPrice || ''))}" placeholder="25"></div>
@@ -6656,16 +6848,6 @@ function hidePost(id){
   closeOverlay(); toast('No volverás a ver esta publicación'); recoRefresh();
 }
 
-/* ---------- en la ficha del plan ---------- */
-function recoBlock(p){
-  if (isCancelled(p) || isHost(p) || (typeof planAgendaKind === 'function' && planAgendaKind(p))) return '';
-  const pr = recoPrefs(), lab = catLabel(p.category), less = pr.lessCats.includes(p.category), hidden = pr.hiddenPlans.includes(p.id);
-  return `<div class="block reco" id="reco"><h4>Por qué ves este plan</h4>
-    <ul class="ad-why">${planScore(p).why.slice(0, 3).map(w => `<li>${ico('check')}<span>${escapeHtml(w)}</span></li>`).join('')}</ul>
-    <div class="pl-actions"><button class="link-btn" onclick="notInterestedPlan('${p.id}')">${hidden ? 'Volver a enseñármelo' : 'No me interesa este plan'}</button>
-      <button class="link-btn" onclick="toggleLessCat('${p.category}','${p.id}')">${less ? `Ver otra vez planes de ${escapeHtml(lab)}` : `Ver menos planes de ${escapeHtml(lab)}`}</button>
-      <button class="link-btn dim" onclick="go('intereses')">Tus intereses</button></div></div>`;
-}
 function notInterestedPlan(id){
   const pr = recoPrefs(), on = !pr.hiddenPlans.includes(id), p = getPlan(id);
   setRecoPrefs({ hiddenPlans: on ? pr.hiddenPlans.concat(id) : pr.hiddenPlans.filter(x => x !== id) });
@@ -6786,6 +6968,452 @@ function searchAdRow(q, plans){
   const pl = p && getPlace(p.placeId), sub = p ? `${fmtWhen(new Date(p.when))} · ${isOnline(p) ? 'Videollamada' : (p.secret ? 'Zona aproximada' : (pl ? pl.name : 'Madrid'))}${p.paid ? ' · ' + p.price + ' €' : ' · Gratis'}` : c.text;
   return { planId: p ? p.id : null, html: `<div class="sr-ad">${sponsoredBar(c)}<button class="conv" onclick="saveRecentSearch(state.search.q);clickAd('${c.id}')"><span class="conv-av plan ${p ? p.gradient : 'g-dark'}">${coverImg(p ? planCover(p) : c.photo, 120)}</span>
     <span class="conv-main"><b>${escapeHtml(p ? p.title : c.title)}</b><span>${escapeHtml(sub)}</span></span></button></div>` };
+}
+
+
+/* =========================================================================
+   Interfaz (revisión de experiencia 2): las piezas que hacen la app fácil de usar.
+   Tarjetas de planes en dos columnas, filtros con atajos y hoja, crear plan por pasos con
+   filas que abren hojas, lugar con buscador, menú "···" de la ficha, Ajustes por secciones,
+   mapa con filtros, registro (fecha en desplegables, "Mostrar" contraseña), chispas en una
+   fila y selector de miembros de un grupo. Detalle en docs/revision-experiencia-2.md.
+   ========================================================================= */
+
+/* ---------- tarjetas de planes ---------- */
+// Dos columnas: foto grande y, debajo, cuándo, título, lugar y precio con letra legible.
+function planTiles(plans){ return `<div class="pgrid">${plans.map(planCard).join('')}</div>`; }
+function planBadge(p){
+  if (callLive(p)) return `<span class="pc-badge live">${ico('live')} En directo</span>`;
+  if (p.featured) return '<span class="pc-badge">Destacado</span>';
+  if (typeof isExclusive === 'function' && isExclusive(p)) return `<span class="pc-badge">${ico('lock')} Solo en la app</span>`;
+  if (isOnline(p)) return `<span class="pc-badge">${ico('video')} Videollamada</span>`;
+  return '';
+}
+function planWhere(p){
+  if (isOnline(p)) return 'Por videollamada';
+  const pl = getPlace(p.placeId); if (!pl) return '';
+  return pl.secret ? 'Lugar por desvelar' : pl.name;
+}
+function planPrice(p){ return (p.paid ? money(p.price) : 'Gratis') + (p.joined ? ` · ${p.joined} van` : ''); }
+function planCard(p){
+  return `<button class="pcard" onclick="go('plan/${p.id}')">
+    <span class="pc-img ${p.gradient}">${coverImg(planCover(p), 500)}${planBadge(p)}</span>
+    <span class="pc-when">${tileWhen(p)}</span>
+    <span class="pc-title">${escapeHtml(p.title)}</span>
+    <span class="pc-meta">${escapeHtml(planWhere(p))}</span>
+    <span class="pc-meta">${planPrice(p)}</span>
+  </button>`;
+}
+/* ---------- filtros: atajos de un toque y el resto en una hoja desde abajo ---------- */
+const FILTER_QUICK = [['when','hoy','Hoy'],['when','manana','Mañana'],['when','finde','Este finde'],['price','gratis','Gratis'],['mode','online','Videollamada']];
+const FILTER_DEF = { category:'todas', size:'todos', price:'todos', when:'todo', mode:'todos' };
+function buildFiltersUx(){
+  const cont = document.getElementById('feed-filters'); if (!cont) return;
+  cont.innerHTML = `
+    <div class="filter-bar">
+      <button class="search-entry" onclick="go('buscar')">${ico('search')}<span>Busca planes, personas o #temas</span></button>
+      <button class="filter-btn" id="filter-btn" aria-haspopup="dialog" onclick="openFilterSheet()">${ico('sliders')}<span>Filtros</span><em id="filter-count" hidden></em></button>
+    </div>
+    <div class="filter-active fq" id="filter-active"></div>`;
+  renderFilterStateUx();
+}
+function renderFilterStateUx(){
+  const act = activeFilters();
+  const n = document.getElementById('filter-count'), btn = document.getElementById('filter-btn'), box = document.getElementById('filter-active');
+  if (n){ n.textContent = String(act.length); n.hidden = !act.length; }
+  if (btn && btn.classList) btn.classList.toggle('on', act.length > 0);
+  if (box){
+    // Los puestos que no son atajos salen primero, con su aspa para quitarlos.
+    const extra = act.filter(([k]) => !FILTER_QUICK.some(q => q[0] === k && q[1] === state[k]));
+    box.innerHTML = extra.map(([k, def, l]) => `<button class="f-chip on" onclick="clearFilter('${k}','${def}')" aria-label="Quitar el filtro ${escapeHtml(l)}">${escapeHtml(l)}${ico('close')}</button>`).join('')
+      + FILTER_QUICK.map(([k, v, l]) => `<button class="f-chip ${state[k] === v ? 'on' : ''}" aria-pressed="${state[k] === v}" onclick="toggleQuickFilter('${k}','${v}')">${state[k] === v ? ico('check') : ''}${l}</button>`).join('');
+  }
+  const sb = document.getElementById('fs-apply');
+  if (sb){ const c = filteredPlans().length; sb.textContent = c ? `Ver ${c} ${c === 1 ? 'plan' : 'planes'}` : 'Ningún plan con estos filtros'; sb.disabled = !c; }
+  const sc = document.getElementById('fs-clear'); if (sc) sc.disabled = !act.length;
+}
+function toggleQuickFilter(k, v){ state[k] = state[k] === v ? FILTER_DEF[k] : v; renderFeed(); }
+function openFilterSheet(){
+  const sec = (t, k, opts, wrap) => `<section class="fs-sec"><h3>${t}</h3><div class="fs-opts ${wrap ? 'wrap' : ''}" role="radiogroup" aria-label="${t}">${opts.map(([v, l, i]) =>
+    `<button class="fs-o ${state[k] === v ? 'on' : ''}" role="radio" aria-checked="${state[k] === v}" data-k="${k}" data-v="${v}" onclick="setSheetFilter('${k}','${v}')">${i ? ico(i) : ''}<span>${l}</span></button>`).join('')}</div></section>`;
+  showOverlay('ov-sheet', `<div class="sheet-bg" onclick="closeOverlay()"></div><div class="sheet fsheet" role="dialog" aria-label="Filtros">
+    <div class="sheet-h"><span>Filtros</span><button class="sv-x" onclick="closeOverlay()" aria-label="Cerrar">${ico('close')}</button></div>
+    <div class="sheet-list">
+      ${sec('Cuándo', 'when', [['todo','Cuando sea'],['hoy','Hoy'],['manana','Mañana'],['finde','Este finde'],['semana','Próximos 7 días']], true)}
+      ${sec('Tema', 'category', [['todas','Todos','hash']].concat(activeCategories().map(c => [c.id, c.label, ICON_FOR_CAT[c.id] || 'hash'])), true)}
+      ${sec('Precio', 'price', [['todos','Cualquiera'],['gratis','Gratis'],['pago','De pago']])}
+      ${sec('Cómo', 'mode', [['todos','Los dos'],['presencial','En persona'],['online','Videollamada']])}
+      ${sec('Tamaño del grupo', 'size', [['todos','Cualquiera'],['intimo','Íntimo'],['mediano','Mediano'],['grande','Grande']], true)}
+    </div>
+    <div class="fs-foot"><button class="link-btn" id="fs-clear" onclick="clearFilters();openFilterSheet()">Borrar todo</button><button class="btn-primary" id="fs-apply" onclick="closeOverlay()">Ver planes</button></div>
+  </div>`);
+  renderFilterStateUx();
+}
+function setSheetFilter(k, v){
+  state[k] = v;
+  document.querySelectorAll(`.fs-o[data-k="${k}"]`).forEach(b => { const on = b.dataset.v === v; b.classList.toggle('on', on); b.setAttribute('aria-checked', String(on)); });
+  renderFeed();
+  if (/^#\/mapa/.test(location.hash || '')) renderMap();
+}
+
+/* ---------- crear plan por pasos: Qué, Cuándo y dónde, Cómo es y Revisa ---------- */
+const CREATE_STEPS = ['Qué', 'Cuándo y dónde', 'Cómo es', 'Revisa'];
+function createPlanSteps(f){
+  const s = state.cstep || 1;
+  return `<div class="page-body form cform steps" data-step="${s}">
+    <div class="cs-prog" aria-live="polite"><span id="cs-label">Paso ${s} de 4 · ${CREATE_STEPS[s - 1]}</span><div class="cs-bar">${CREATE_STEPS.map((_, i) => `<i class="${i < s ? 'on' : ''}"></i>`).join('')}</div></div>
+    <section class="cstep" data-s="1">${f.banner}${f.title}${f.cat}${f.desc}${f.cover}</section>
+    <section class="cstep" data-s="2">${f.date}${f.mode}${f.online}${f.place}</section>
+    <section class="cstep" data-s="3">${f.size}${f.price}${f.access}${f.group}</section>
+    <section class="cstep" data-s="4"><div id="cs-review"></div></section>
+    <div class="cs-nav"><button class="ph-btn" id="cs-back" onclick="createStep(-1)">Atrás</button><button class="btn-primary" id="cs-next" onclick="createStep(1)">Siguiente</button></div>
+  </div>`;
+}
+function showCreateStep(s){
+  state.cstep = s;
+  if (s === 4){ const r = document.getElementById('cs-review'); if (r) r.innerHTML = planReview(); }
+  const box = document.querySelector && document.querySelector('.cform.steps'); if (!box) return;
+  box.dataset.step = String(s);
+  const l = document.getElementById('cs-label'); if (l) l.textContent = `Paso ${s} de 4 · ${CREATE_STEPS[s - 1]}`;
+  box.querySelectorAll('.cs-bar i').forEach((i, n) => i.classList.toggle('on', n < s));
+  const back = document.getElementById('cs-back'), next = document.getElementById('cs-next');
+  if (back) back.hidden = s === 1;
+  if (next){ next.innerHTML = s === 4 ? `${ico('check')} Publicar plan` : 'Siguiente'; }
+  const v = document.getElementById('view-page'); if (v) v.scrollTop = 0;
+}
+// Al pasar de paso se comprueba solo lo de ese paso; al publicar, publishPlan lo comprueba todo.
+function createStep(dir){
+  const s = state.cstep || 1;
+  if (dir > 0 && s === 4) return publishPlan();
+  if (dir > 0){
+    const bad = planFormError();
+    if (bad && stepOf(bad.id) <= s) return markInvalid(bad.id, bad.msg);
+  }
+  showCreateStep(Math.min(4, Math.max(1, s + dir)));
+}
+function stepOf(id){ const el = document.getElementById(id), sec = el && el.closest ? el.closest('.cstep') : null; return sec ? Number(sec.dataset.s) : 1; }
+// Si falta un dato al publicar, se abre el paso donde está.
+function uxRevealField(el){
+  if (el && el.closest){ const sec = el.closest('.cstep'); if (sec && Number(sec.dataset.s) !== state.cstep) showCreateStep(Number(sec.dataset.s)); }
+}
+function planReview(){
+  const d = state.draft, pl = getPlace(val('f-place')), raw = val('f-date');
+  const when = raw ? new Date(raw) : null, cat = getCategory(d.cat);
+  const row = (k, v, step) => `<button class="rv-row" onclick="showCreateStep(${step})"><span class="rv-k">${k}</span><span class="rv-v">${v}</span><span class="rv-e">Cambiar</span></button>`;
+  return `<div class="rv-cover">${coverImg(d.photo || planCover({ category: d.cat, online: d.mode === 'online' ? {} : null }), 820)}</div>
+    <h2 class="rv-title">${escapeHtml(val('f-title') || 'Sin título')}</h2>
+    <div class="rv-list">
+      ${row('Tema', escapeHtml(cat ? cat.label : ''), 1)}
+      ${row('Cuándo', when ? escapeHtml(whenLong(when)) : 'Sin elegir', 2)}
+      ${row('Dónde', d.mode === 'online' ? 'Por videollamada' : escapeHtml(pl ? pl.name : 'Sin elegir'), 2)}
+      ${row('Precio', d.price === 'pago' ? escapeHtml(money(parseFloat(String(val('f-price') || 0).replace(',', '.')) || 0)) + ' por plaza' : 'Gratis', 3)}
+      ${d.mode === 'online' ? '' : row('Grupo', escapeHtml({ intimo:'Íntimo', mediano:'Mediano', grande:'Grande' }[d.size] || ''), 3)}
+      ${d.mode === 'online' ? '' : row('Asistencia', d.access === 'aprobacion' ? 'Con aprobación' : 'Libre', 3)}
+    </div>
+    <p class="hint">Al publicarlo sale en Descubrir. Después puedes cambiarlo desde su ficha.</p>`;
+}
+function whenLong(d){
+  const dias = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'], meses = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+  return `${dias[d.getDay()]} ${d.getDate()} de ${meses[d.getMonth()]} · ${fmtHour(d)}`;
+}
+
+/* ---------- elegir el día y la hora ---------- */
+// Escribe en #f-date (oculto) el mismo valor que el campo de fecha del sistema: AAAA-MM-DDTHH:MM.
+// Cuándo: una fila que dice lo elegido; al tocarla, los días y la hora en una hoja desde abajo.
+function whenPicker(pre){
+  const pd = pre ? new Date(pre) : null;
+  return `<div class="field" id="when-field"><label>Cuándo</label>
+    <input id="f-date" type="hidden" value="${escapeHtml(pre || '')}" />
+    ${pickRow('when-row', 'clock', pd ? whenLong(pd) : '', 'Elige día y hora', 'openWhenSheet()')}</div>`;
+}
+// Fila de formulario que abre una hoja: lo elegido a la vista, sin ocupar la pantalla.
+function pickRow(id, icon, value, empty, onclick){
+  return `<button type="button" class="pick-row2${value ? '' : ' empty'}" id="${id}" onclick="${onclick}">${ico(icon)}<span class="pr-v">${escapeHtml(value || empty)}</span>${ico('chevR')}</button>`;
+}
+function setPickRow(id, value){ const r = document.getElementById(id); if (!r) return; const v = r.querySelector && r.querySelector('.pr-v'); if (v) v.textContent = value; r.classList && r.classList.remove('empty'); }
+function openWhenSheet(){
+  const p2 = (n) => String(n).padStart(2, '0'), iso = (d) => `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}`;
+  const pre = val('f-date'), pd = pre ? new Date(pre) : null, now = new Date();
+  const dayV = state.wpDay || (pd ? iso(pd) : ''), hourV = pd ? fmtHour(pd) : '20:00';
+  const dias = ['dom','lun','mar','mié','jue','vie','sáb'];
+  const days = Array.from({ length: 7 }, (_, i) => { const d = new Date(now); d.setDate(now.getDate() + i); return [iso(d), i === 0 ? 'Hoy' : i === 1 ? 'Mañana' : `${dias[d.getDay()]} ${d.getDate()}`]; });
+  const other = dayV && !days.some(x => x[0] === dayV);
+  const hours = []; for (let h = 0; h < 24; h++) for (const m of [0, 30]) hours.push(`${p2(h)}:${p2(m)}`);
+  showOverlay('ov-sheet', `<div class="sheet-bg" onclick="closeOverlay()"></div><div class="sheet wsheet" role="dialog" aria-label="Cuándo">
+    <div class="sheet-h"><span>¿Cuándo es?</span><button class="sv-x" onclick="closeOverlay()" aria-label="Cerrar">${ico('close')}</button></div>
+    <div class="sheet-list">
+      <h3 class="pp-h">Día</h3>
+      <div class="chips wp-days" id="wp-days" role="radiogroup" aria-label="Día">${days.map(([v, l]) => `<button data-v="${v}" class="${dayV === v ? 'active' : ''}" role="radio" aria-checked="${dayV === v}" onclick="pickDay('${v}')"><span>${l}</span></button>`).join('')}
+        <button data-v="otro" class="${other ? 'active' : ''}" onclick="pickDay('otro')"><span>Otro día</span></button></div>
+      <input id="wp-other" type="date" ${other ? '' : 'hidden'} value="${other ? dayV : ''}" min="${iso(now)}" onchange="pickDay(this.value, true)" aria-label="Elige el día" />
+      <h3 class="pp-h">Hora</h3>
+      <select id="wp-hour" onchange="syncWhen()">${hours.map(h => `<option ${h === hourV ? 'selected' : ''}>${h}</option>`).join('')}</select>
+      <p class="pp-note" id="wp-hint">${pd ? escapeHtml(whenLong(pd)) : 'Elige el día; la hora es a las 20:00 si no la cambias.'}</p>
+    </div>
+    <div class="fs-foot"><button class="btn-primary" id="wp-ok" onclick="whenDone()">Listo</button></div></div>`);
+}
+function whenDone(){
+  if (!state.wpDay && !val('f-date')) return toast('Elige un día');
+  syncWhen(); closeOverlay();
+  if (state.cstep === 4) showCreateStep(4);
+}
+// Tema: fila con el tema elegido; la lista, en una hoja. Un toque elige y cierra.
+function catRow(d){
+  const c = (activeCategories().find(x => x.id === d.cat) || {});
+  return `<div class="field" id="cat-field"><label>Tema</label>${pickRow('cat-row', ICON_FOR_CAT[d.cat] || 'hash', c.label || '', 'Elige un tema', 'openCatSheet()')}</div>`;
+}
+function openCatSheet(){
+  const cur = state.draft.cat;
+  showOverlay('ov-sheet', `<div class="sheet-bg" onclick="closeOverlay()"></div><div class="sheet" role="dialog" aria-label="Tema">
+    <div class="sheet-h"><span>¿De qué va el plan?</span><button class="sv-x" onclick="closeOverlay()" aria-label="Cerrar">${ico('close')}</button></div>
+    <div class="sheet-list" role="radiogroup">${activeCategories().map(c => `<button class="pp-row${c.id === cur ? ' on' : ''}" role="radio" aria-checked="${c.id === cur}" onclick="pickCat('${c.id}')">${ico(ICON_FOR_CAT[c.id] || 'hash')}<span class="pp-tx"><b>${c.label}</b></span>${c.id === cur ? `<span class="pp-ok">${ico('check')}</span>` : ''}</button>`).join('')}</div></div>`);
+}
+function pickCat(id){
+  setDraft('cat', id);
+  const r = document.getElementById('cat-row'), c = activeCategories().find(x => x.id === id);
+  setPickRow('cat-row', c ? c.label : '');
+  const i = r && r.querySelector && r.querySelector('.ico'); if (i) i.innerHTML = SVG[ICON_FOR_CAT[id] || 'hash'] || '';
+  closeOverlay();
+}
+function pickDay(v, fromOther){
+  const other = document.getElementById('wp-other');
+  if (v === 'otro'){ if (other){ other.hidden = false; other.focus && other.focus(); } document.querySelectorAll('#wp-days button').forEach(b => b.classList.toggle('active', b.dataset.v === 'otro')); return; }
+  if (!fromOther && other) other.hidden = true;
+  document.querySelectorAll('#wp-days button').forEach(b => { const on = fromOther ? b.dataset.v === 'otro' : b.dataset.v === v; b.classList.toggle('active', on); b.setAttribute('aria-checked', String(on)); });
+  state.wpDay = v; syncWhen();
+}
+function syncWhen(){
+  const day = state.wpDay || (val('f-date') || '').slice(0, 10); if (!day) return;
+  const hour = val('wp-hour') || '20:00', f = document.getElementById('f-date');
+  if (f){ f.value = `${day}T${hour}`; const fl = f.closest && f.closest('.field'); if (fl && fl.classList) fl.classList.remove('invalid'); }
+  const txt = whenLong(new Date(`${day}T${hour}`));
+  const h = document.getElementById('wp-hint'); if (h) h.textContent = txt;
+  setPickRow('when-row', txt);
+}
+
+/* ---------- ficha limpia: lo secundario, en el menú "···" ---------- */
+function openPlanMenu(id){
+  const p = getPlan(id); if (!p) return;
+  const pr = recoPrefs(), lab = catLabel(p.category), less = pr.lessCats.includes(p.category), hidden = pr.hiddenPlans.includes(p.id);
+  const reco = !(isCancelled(p) || isHost(p));
+  showOverlay('ov-sheet', `<div class="sheet-bg" onclick="closeOverlay()"></div><div class="sheet" role="dialog" aria-label="Opciones del plan">
+    <div class="sheet-h"><span>${escapeHtml(p.title)}</span><button class="sv-x" onclick="closeOverlay()" aria-label="Cerrar">${ico('close')}</button></div>
+    <div class="sheet-list">
+      ${reco ? `<button class="sh-row" onclick="openPlanWhy('${id}')">${ico('spark')}<span>Por qué veo este plan</span>${ico('chevR')}</button>
+      <button class="sh-row" onclick="closeOverlay();notInterestedPlan('${id}')">${ico('eye')}<span>${hidden ? 'Volver a enseñármelo' : 'No me interesa este plan'}</span>${ico('chevR')}</button>
+      <button class="sh-row" onclick="closeOverlay();toggleLessCat('${p.category}','${id}')">${ico('layers')}<span>${less ? 'Ver otra vez planes de ' : 'Ver menos planes de '}${escapeHtml(lab)}</span>${ico('chevR')}</button>` : ''}
+      <button class="sh-row" onclick="closeOverlay();openShare('plan:${id}')">${ico('send')}<span>Compartir</span>${ico('chevR')}</button>
+      ${isHost(p) ? '' : `<button class="sh-row danger" onclick="closeOverlay();reportPlan('${id}')">${ico('alert')}<span>Reportar este plan</span>${ico('chevR')}</button>`}
+    </div></div>`);
+}
+function openPlanWhy(id){
+  const p = getPlan(id); if (!p) return;
+  showOverlay('ov-sheet', `<div class="sheet-bg" onclick="closeOverlay()"></div><div class="sheet" role="dialog" aria-label="Por qué ves este plan">
+    <div class="sheet-h"><span>Por qué ves este plan</span><button class="sv-x" onclick="openPlanMenu('${id}')" aria-label="Volver">${ico('chevL')}</button></div>
+    <div class="sheet-list"><ul class="ad-why">${planScore(p).why.slice(0, 3).map(w => `<li>${ico('check')}<span>${escapeHtml(w)}</span></li>`).join('')}</ul>
+      <button class="ph-btn" onclick="closeOverlay();go('intereses')">Tus intereses</button></div></div>`);
+}
+
+/* ---------- Ajustes por secciones ---------- */
+const SET_SECTIONS = [
+  ['cuenta', 'Cuenta', 'user', 'Perfil, identidad, tus perfiles y tipo de cuenta', ['Cuenta']],
+  ['privacidad', 'Privacidad', 'lock', 'Quién te ve, menciones, mensajes y valoraciones', ['Privacidad', 'Menciones y etiquetas', 'Mensajes', 'Valoraciones de planes']],
+  ['seguridad', 'Seguridad', 'shield', 'Contactos de confianza, bloqueos y reportes', ['Tu seguridad']],
+  ['general', 'General', 'gear', 'Notificaciones, acceso, tus datos, pagos y cobros', ['General']],
+  ['prototipo', 'Prototipo', 'sliders', 'Herramientas de prueba de la demo', ['Prototipo']],
+];
+function settingsBySection(view, html){
+  // Los grupos de siempre, cortados por su título; cada sección enseña los suyos.
+  const raw = html.split('<div class="set-group">').slice(1);
+  const parts = raw.map((g, i) => { const m = g.match(/<div class="set-title">([^<]*)<\/div>/);
+    return [m ? m[1] : '', '<div class="set-group">' + (i === raw.length - 1 ? g.replace(/<\/div>\s*$/, '') : g)]; });   // el último lleva el cierre de la página
+  const sec = SET_SECTIONS.find(x => x[0] === String(location.hash || '').split('/')[2]);
+  if (sec){
+    view.innerHTML = pageHead(sec[1]) + `<div class="page-body set-sec">${parts.filter(([t]) => sec[4].includes(t)).map(([, g]) => g).join('')}</div>`;
+    return;
+  }
+  const logout = parts.find(([t]) => !t);
+  view.innerHTML = pageHead('Ajustes') + `<div class="page-body"><div class="set-group">${SET_SECTIONS.map(([k, t, i, d]) =>
+    `<button class="set-row" onclick="go('ajustes/${k}')"><span class="sr-ic">${ico(i)}</span><span class="sr-l">${t}<span class="or-s">${d}</span></span><span class="pl-arrow">${ico('chevR')}</span></button>`).join('')}</div>
+    ${logout ? logout[1] : ''}</div>`;
+}
+
+/* ---------- mapa con filtros ---------- */
+function mapFiltersHtml(){
+  const n = filteredPlans().length, act = activeFilters().length;
+  return `<div class="map-f"><div class="filter-active fq">${FILTER_QUICK.map(([k, v, l]) => `<button class="f-chip ${state[k] === v ? 'on' : ''}" aria-pressed="${state[k] === v}" onclick="toggleMapFilter('${k}','${v}')">${state[k] === v ? ico('check') : ''}${l}</button>`).join('')}</div>
+    <button class="filter-btn ${act ? 'on' : ''}" onclick="openFilterSheet()" aria-haspopup="dialog">${ico('sliders')}<span>Filtros</span>${act ? `<em>${act}</em>` : ''}</button></div>
+    <h3>${n ? `${n} ${n === 1 ? 'plan' : 'planes'} cerca de ti` : 'Ningún plan con estos filtros'}</h3>
+    <div class="sub">${n ? 'Toca un lugar del mapa para ver solo los suyos.' : 'Quita algún filtro para ver más.'}</div>`;
+}
+function toggleMapFilter(k, v){ state[k] = state[k] === v ? FILTER_DEF[k] : v; renderMap(); }
+// Los lugares sin planes que pasen los filtros se ven apagados en el mapa.
+function mapPlaceDim(pl){ return !filteredPlans().some(p => p.placeId === pl.id); }
+
+/* ---------- registro: fecha de nacimiento con desplegables y contraseñas visibles ---------- */
+function birthPicker(pre){
+  const [y, m, d] = String(pre || '').split('-');
+  const meses = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+  const top = new Date().getFullYear() - 18, years = []; for (let k = top; k >= top - 82; k--) years.push(k);
+  const opt = (v, l, cur) => `<option value="${v}" ${String(cur) === String(v) ? 'selected' : ''}>${l}</option>`;
+  return `<div class="field"><label>Fecha de nacimiento</label><input id="f-birth" type="hidden" value="${escapeHtml(pre || '')}" />
+    <div class="bd-row">
+      <select id="f-bd" aria-label="Día" onchange="syncBirth()"><option value="">Día</option>${Array.from({ length: 31 }, (_, i) => opt(String(i + 1).padStart(2, '0'), i + 1, d)).join('')}</select>
+      <select id="f-bm" aria-label="Mes" onchange="syncBirth()"><option value="">Mes</option>${meses.map((l, i) => opt(String(i + 1).padStart(2, '0'), l, m)).join('')}</select>
+      <select id="f-by" aria-label="Año" onchange="syncBirth()"><option value="">Año</option>${years.map(k => opt(k, k, y)).join('')}</select>
+    </div></div>`;
+}
+function syncBirth(){
+  const d = val('f-bd'), m = val('f-bm'), y = val('f-by'), f = document.getElementById('f-birth');
+  if (f) f.value = d && m && y ? `${y}-${m}-${d}` : '';
+}
+function addShowPassword(root){
+  (root.querySelectorAll ? root.querySelectorAll('input[type="password"]') : []).forEach(inp => {
+    if (!inp.parentNode || inp.dataset.pw) return; inp.dataset.pw = '1';
+    const w = document.createElement('div'); w.className = 'pw-wrap'; inp.parentNode.insertBefore(w, inp); w.appendChild(inp);
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'pw-show'; b.textContent = 'Mostrar';
+    b.onclick = () => { const on = inp.type === 'password'; inp.type = on ? 'text' : 'password'; b.textContent = on ? 'Ocultar' : 'Mostrar'; b.setAttribute('aria-pressed', String(on)); };
+    b.setAttribute('aria-label', 'Mostrar la contraseña'); w.appendChild(b);
+  });
+}
+
+
+/* ---------- Lugar del plan: buscador en vez de desplegable ----------
+   Un desplegable no sirve con miles de sitios ni deja añadir uno nuevo. Se busca por nombre,
+   ciudad o dirección; sin escribir salen los sitios que ya usaste; y si no está, se añade. */
+function placeField(id){
+  return `<input type="hidden" id="f-place" value="${escapeHtml(id || '')}" /><div id="place-pick">${placeChosenHtml(id)}</div>`;
+}
+function placeChosenHtml(id){
+  const pl = id ? getPlace(id) : null;
+  if (!pl) return `<button type="button" class="pp-btn" onclick="openPlacePicker()">${ico('search')}<span>Busca un sitio o una dirección</span></button>`;
+  return `<button type="button" class="pp-chosen" onclick="openPlacePicker()">${ico('pin')}<span class="pp-tx"><b>${escapeHtml(pl.name)}</b><span>${escapeHtml(placeSub(pl))}</span></span><span class="pp-chg">Cambiar</span></button>`;
+}
+function placeSub(pl){
+  return [pl.address, pl.city].filter(Boolean).join(', ') + ' · ' + (pl.createdBy === 'me' ? 'Sitio añadido por ti' : (pl.kind === 'negocio' ? 'Local verificado' : 'Lugar público'));
+}
+const normTxt = t => String(t || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+// Sitios donde ya has organizado o al que te apuntaste: los primeros que salen sin escribir.
+function myRecentPlaces(){
+  const ids = [];
+  PLACES.filter(pl => pl.createdBy === 'me').forEach(pl => ids.push(pl.id));
+  PLANS.filter(p => p.placeId && (p.hostId === 'me' || state.joined.has(p.id))).forEach(p => { if (!ids.includes(p.placeId)) ids.push(p.placeId); });
+  return ids.map(getPlace).filter(pl => pl && !pl.secret).slice(0, 5);
+}
+function searchPlaces(q){
+  const n = normTxt(q).trim(); if (!n) return [];
+  return PLACES.filter(pl => !pl.secret && [pl.name, pl.city, pl.address, pl.hashtag].some(f => normTxt(f).includes(n))).slice(0, 8);
+}
+function openPlacePicker(){
+  showOverlay('ov-sheet', `<div class="sheet-bg" onclick="closeOverlay()"></div><div class="sheet ppsheet" role="dialog" aria-label="Elegir lugar">
+    <div class="sheet-h"><span>¿Dónde es el plan?</span><button class="sv-x" onclick="closeOverlay()" aria-label="Cerrar">${ico('close')}</button></div>
+    <div class="pp-search">${ico('search')}<input id="pp-q" type="search" autocomplete="off" placeholder="Nombre del sitio, calle o ciudad" oninput="renderPlaceResults()" /></div>
+    <div class="sheet-list" id="pp-res">${placeResultsHtml('')}</div></div>`);
+  const q = document.getElementById('pp-q'); if (q && q.focus) q.focus();
+}
+function placeRow(pl){
+  return `<button class="pp-row" onclick="pickPlace('${pl.id}')">${ico('pin')}<span class="pp-tx"><b>${escapeHtml(pl.name)}</b><span>${escapeHtml(placeSub(pl))}</span></span></button>`;
+}
+function placeResultsHtml(q){
+  const t = String(q || '').trim();
+  if (!t){
+    const mine = myRecentPlaces(), rest = PLACES.filter(pl => !pl.secret && !mine.includes(pl)).slice(0, 6);
+    return (mine.length ? `<h3 class="pp-h">Usados por ti</h3>${mine.map(placeRow).join('')}` : '')
+      + `<h3 class="pp-h">Otros sitios</h3>${rest.map(placeRow).join('')}<p class="pp-note">Escribe para buscar entre todos los sitios. Si no está, lo puedes añadir.</p>`;
+  }
+  const found = searchPlaces(t), exact = found.some(pl => normTxt(pl.name) === normTxt(t));
+  return (found.length ? found.map(placeRow).join('') : `<p class="pp-note">No hay ningún sitio que coincida con «${escapeHtml(t)}».</p>`)
+    + (exact ? '' : `<button class="pp-row pp-add" onclick="newPlaceForm()">${ico('plus')}<span class="pp-tx"><b>Añadir «${escapeHtml(t)}»</b><span>Es un sitio nuevo: pon la dirección</span></span></button>`);
+}
+function renderPlaceResults(){
+  const box = document.getElementById('pp-res'); if (box) box.innerHTML = placeResultsHtml(val('pp-q'));
+}
+function pickPlace(id){
+  state.draft.placeId = id;
+  const inp = document.getElementById('f-place'); if (inp) inp.value = id;
+  const box = document.getElementById('place-pick'); if (box) box.innerHTML = placeChosenHtml(id);
+  const f = document.getElementById('place-field'); if (f && f.classList) f.classList.remove('invalid');
+  closeOverlay();
+  if (typeof showCreateStep === 'function' && state.cstep === 4) showCreateStep(4);   // el resumen, al día
+}
+function newPlaceForm(){
+  const name = String(val('pp-q') || '').trim();
+  const box = document.getElementById('pp-res'); if (!box) return;
+  box.innerHTML = `<div class="form pp-new">
+    <div class="field"><label for="np-name">Nombre del sitio</label><input id="np-name" maxlength="60" value="${escapeHtml(name)}" placeholder="Ej. Bar La Esquina" /></div>
+    <div class="field"><label for="np-addr">Dirección</label><input id="np-addr" maxlength="90" placeholder="Calle y número" /></div>
+    <div class="field"><label for="np-city">Ciudad</label><input id="np-city" maxlength="40" value="${escapeHtml(ME.city || 'Madrid')}" /></div>
+    <p class="hint">Se guarda para tus próximos planes. Quien vea el plan ve el nombre y la dirección.</p>
+    <button class="btn-primary" onclick="saveNewPlace()">${ico('check')} Usar este sitio</button>
+    <button class="link-btn pp-back" onclick="renderPlaceResults()">Volver a buscar</button></div>`;
+  const a = document.getElementById(name ? 'np-addr' : 'np-name'); if (a && a.focus) a.focus();
+}
+function saveNewPlace(){
+  const name = String(val('np-name') || '').trim(), address = String(val('np-addr') || '').trim(), city = String(val('np-city') || '').trim();
+  if (name.length < 2) return toast('Escribe el nombre del sitio');
+  if (address.length < 3) return toast('Escribe la dirección, para que la gente llegue');
+  if (!city) return toast('Escribe la ciudad');
+  const pl = { id:'lp' + Date.now(), name, address, city, kind:'publico', verified:false, category:(state.draft && state.draft.cat) || 'social',
+    hashtag:'', x: 20 + Math.round(Math.random() * 60), y: 25 + Math.round(Math.random() * 55), rating:0, createdBy:'me' };
+  PLACES.push(pl); saveState();
+  pickPlace(pl.id); toast('Sitio añadido');
+}
+
+
+/* ---------- Chispas en Descubrir: una sola fila encima de los planes ---------- */
+function feedWithIdeas(plans){
+  return ideasBar(visibleIdeas()) + (plans.length ? planTiles(plans) : '');
+}
+function ideasBar(list){
+  const n = list.length;
+  if (!n) return `<button class="ideas-bar" onclick="go('crear-chispa')"><span class="ib-ic">${ico('spark')}</span>
+    <span class="ib-tx"><b>Lanza una chispa</b><span>"Estoy pensando… ¿alguien se anima?"</span></span>${ico('chevR')}</button>`;
+  return `<button class="ideas-bar" onclick="go('chispas')"><span class="ib-ic">${ico('spark')}</span>
+    <span class="ib-tx"><b>${n === 1 ? '1 chispa' : n + ' chispas'} buscando gente</b><span>${escapeHtml(list.slice(0, 3).map(x => x.title).join(' · '))}</span></span>${ico('chevR')}</button>`;
+}
+
+/* ---------- Crear plan, paso 3: tamaño, precio, cancelación, asistencia y grupo en filas ----------
+   Cada campo es una fila con lo elegido; al tocarla, las opciones con su explicación en una hoja. */
+function choiceDefs(key){
+  const d = state.draft;
+  if (key === 'size') return { label:'Tamaño del grupo', field:'size-field', title:'¿Cuánta gente?', icon:'users', cur:d.size || 'mediano',
+    opts:[['intimo','Íntimo','De 2 a 8 personas','user'],['mediano','Mediano','De 6 a 20 personas','users'],['grande','Grande','De 15 a 60 personas','group']] };
+  if (key === 'price') return { label:'Precio', title:'¿Cuesta algo?', icon:'ticket', cur:d.price || 'gratis',
+    opts:[['gratis','Gratis','No se paga nada por apuntarse','ticket'],['pago','De pago','Se paga al reservar la plaza; te llega el 85 % después del plan','euro']] };
+  if (key === 'policy') return { label:'Cancelación', title:'Si alguien cancela', icon:'shield', cur:d.policy || 'flexible',
+    opts:Object.entries(CANCEL_POLICIES).map(([k, v]) => [k, v.label, v.text[0].toUpperCase() + v.text.slice(1), 'shield']) };
+  if (key === 'access') return { label:'Quién puede ir', field:'access-field', title:'¿Quién puede ir?', icon:'globe', cur:d.access || 'libre',
+    opts:[['libre','Cualquiera','Se apunta sin esperar; al llegar escanea tu QR','globe'],['aprobacion','Con aprobación','Te piden ir y tú decides a quién aceptas','hand']] };
+  if (key === 'group'){
+    const gs = GROUPS.filter(g => g.members.some(m => m.userId === 'me' && m.role === 'admin'));
+    return { label:'Grupo organizador', title:'¿Lo organiza un grupo?', icon:'group', cur:d.group || '',
+      opts:[['', 'Ninguno', 'Lo organizas tú', 'user']].concat(gs.map(g => [g.id, g.name, 'Sus admins aprueban las solicitudes', 'group'])) };
+  }
+}
+function choiceText(key){
+  const c = choiceDefs(key), o = c.opts.find(x => x[0] === c.cur) || c.opts[0];
+  return key === 'size' ? `${o[1]} · ${o[2].replace('De ', 'de ')}` : o[1];
+}
+function choiceRow(key){
+  const c = choiceDefs(key), o = c.opts.find(x => x[0] === c.cur) || c.opts[0];
+  return (key === 'group' ? `<input type="hidden" id="f-group" value="${escapeHtml(c.cur)}" />` : '') + pickRow(key + '-row', o[3] || c.icon, choiceText(key), '', `openChoiceSheet('${key}')`);
+}
+function choiceField(key, d){
+  const c = choiceDefs(key), hide = c.field && d.mode === 'online';
+  return `<div class="field"${c.field ? ` id="${c.field}"` : ''} ${hide ? 'hidden' : ''}><label>${c.label}</label>${choiceRow(key)}</div>`;
+}
+function openChoiceSheet(key){
+  const c = choiceDefs(key);
+  showOverlay('ov-sheet', `<div class="sheet-bg" onclick="closeOverlay()"></div><div class="sheet" role="dialog" aria-label="${c.label}">
+    <div class="sheet-h"><span>${c.title}</span><button class="sv-x" onclick="closeOverlay()" aria-label="Cerrar">${ico('close')}</button></div>
+    <div class="sheet-list" role="radiogroup">${c.opts.map(([v, l, s, i]) => `<button class="pp-row${v === c.cur ? ' on' : ''}" role="radio" aria-checked="${v === c.cur}" onclick="pickChoice('${key}','${v}')">${ico(i || c.icon)}<span class="pp-tx"><b>${escapeHtml(l)}</b><span>${escapeHtml(s)}</span></span>${v === c.cur ? `<span class="pp-ok">${ico('check')}</span>` : ''}</button>`).join('')}</div></div>`);
+}
+function pickChoice(key, v){
+  if (key === 'group'){ state.draft.group = v; const g = document.getElementById('f-group'); if (g) g.value = v; }
+  else setDraft(key, v);
+  const r = document.getElementById(key + '-row');
+  if (r){ setPickRow(key + '-row', choiceText(key)); const c = choiceDefs(key), o = c.opts.find(x => x[0] === v); const i = r.querySelector && r.querySelector('.ico'); if (i && o) i.innerHTML = SVG[o[3] || c.icon] || ''; }
+  closeOverlay();
 }
 
 
@@ -6994,6 +7622,7 @@ function saveState(){
             trustedContacts: ME.trustedContacts, shareTrips: ME.shareTrips, safeCheck: ME.safeCheck, consents: ME.consents, consentLog: ME.consentLog, payouts: ME.payouts, planPresence: ME.planPresence, pinged: ME.pinged, calToken: ME.calToken, seenUpdates: ME.seenUpdates, remindersSent: ME.remindersSent, reminderPrefs: ME.reminderPrefs, adPrefs: ME.adPrefs, reco: ME.reco, recoLog: ME.recoLog, salesAlerts: ME.salesAlerts, salesSent: ME.salesSent },
       modActions: MOD_ACTIONS, adCampaigns: AD_CAMPAIGNS, userMod: USER_MOD, safety: SAFETY_EVENTS, payments: PAYMENTS, paymentMethods: PAYMENT_METHODS, ideas: IDEAS,
       extraProfiles: USERS.filter(u => u.managedBy === 'me'),
+      newPlaces: PLACES.filter(pl => pl.createdBy === 'me'),
       sets: { joined: [...state.joined], attended: [...state.attended], requested: [...state.requested], reconfirmed: [...state.reconfirmed] },
       notifications: NOTIFICATIONS,
     }));
@@ -7030,6 +7659,7 @@ function loadState(){
   if (Array.isArray(snap.adCampaigns)) AD_CAMPAIGNS.splice(0, AD_CAMPAIGNS.length, ...snap.adCampaigns);
   if (snap.userMod){ Object.keys(USER_MOD).forEach(k => delete USER_MOD[k]); Object.assign(USER_MOD, snap.userMod); }
   if (snap.me) Object.assign(ME, snap.me);
+  (snap.newPlaces || []).forEach(x => { if (!PLACES.some(pl => pl.id === x.id)) PLACES.push(x); });
   (snap.extraProfiles || []).forEach(x => { if (!USERS.some(u => u.id === x.id)) USERS.push(x); });
   if (snap.sets) {
     state.joined = new Set(snap.sets.joined || []);
@@ -7073,25 +7703,12 @@ function tileWhen(p){
     : (start - Date.now() < 6 * 864e5 ? dias[d.getDay()] : `${d.getDate()} ${meses[d.getMonth()]}`);
   return `${day} ${fmtHour(d)}`;
 }
-function gridCell(p){
-  return `
-  <button class="cell ${p.gradient}" onclick="go('plan/${p.id}')" aria-label="${escapeHtml(p.title)}">
-    ${coverImg(planCover(p),500)}
-    <span class="cell-scrim"></span>
-    ${callLive(p) ? `<span class="cell-feat live">${ico('live')} En directo</span>` : (p.featured ? '<span class="cell-feat">Destacado</span>' : (isExclusive(p) ? `<span class="cell-feat">${ico('lock')} Solo en la app</span>` : (isOnline(p) ? `<span class="cell-feat">${ico('video')} Online</span>` : '')))}
-    <span class="cell-info">
-      <span class="cell-title">${escapeHtml(p.title)}</span>
-      <span class="cell-when">${tileWhen(p)}</span>
-      <span class="cell-meta">${p.paid ? money(p.price) : 'Gratis'}${p.joined ? ` · ${p.joined} van` : ''}</span>
-    </span>
-  </button>`;
-}
 function renderFeed(){
   renderFilterState();
   const plans = rankPlans(filteredPlans());   // destacados por el equipo primero y luego por intereses (recomendacion.js)
   const cont = document.getElementById('feed-list');
-  cont.innerHTML = ideasStrip() + (plans.length ? `<div class="grid">${plans.map(gridCell).join('')}</div>`
-    : emptyTab('grid','Sin planes con esos filtros','Prueba a ampliar el tamaño de grupo o el tema.'));
+  cont.innerHTML = feedWithIdeas(plans)   // la fila de chispas y las tarjetas en dos columnas (interfaz.js)
+    + (plans.length ? '' : emptyTab('grid','Sin planes con esos filtros','Prueba a ampliar el tamaño de grupo o el tema.'));
 }
 /* ======================= MURO (Vividas), STORIES Y DIRECTOS ======================= */
 function agoLabel(h){ if (h < 1) return 'ahora'; if (h < 24) return `hace ${Math.round(h)} h`; return `hace ${Math.round(h/24)} d`; }
@@ -8211,7 +8828,7 @@ function renderMap(){
     // Si estás en un plan aquí: tu chincheta y cuántos de los que ves están contigo.
     const live = PLANS.find(p => p.placeId === pl.id && amHere(p.id));
     const here = live ? `<span class="pin-here">${pingIcon('sm')}<em>${peopleHere(live.id).length + 1}</em></span>` : '';
-    return `<button class="pin ${placeKindClass(pl)} ${sel} ${live ? 'live' : ''}" style="left:${pl.x}%;top:${pl.y}%" onclick="selectPlace('${pl.id}')" aria-label="${escapeHtml(pl.name)}${live ? ' · estás aquí' : ''}">
+    return `<button class="pin ${placeKindClass(pl)} ${sel} ${live ? 'live' : ''}${mapPlaceDim(pl) ? ' dim' : ''}" style="left:${pl.x}%;top:${pl.y}%" onclick="selectPlace('${pl.id}')" aria-label="${escapeHtml(pl.name)}${live ? ' · estás aquí' : ''}">
       ${here}<span class="pin-dot">${inner}</span><span class="pin-cap">${pl.secret?'·····':escapeHtml(pl.name)}</span></button>`;
   }).join('');
   map.innerHTML = `
@@ -8226,6 +8843,7 @@ function renderMap(){
 }
 function renderMapSheet(){
   const sheet = document.getElementById('map-sheet');
+  if (!state.selectedPlace){ sheet.innerHTML = mapFiltersHtml() + filteredPlans().map(miniPlan).join(''); return; }
   if (!state.selectedPlace){
     sheet.innerHTML = `<h3>Planes cerca de ti</h3><div class="sub">Toca un lugar en el mapa para ver sus planes y su histórico.</div>` +
       PLANS.slice(0,4).map(miniPlan).join('');
@@ -8236,7 +8854,7 @@ function renderMapSheet(){
   const live = plans.find(p => amHere(p.id)), people = live ? peopleHere(live.id) : [];
   sheet.innerHTML = `
     <h3>${pl.secret?'Lugar por desvelar':escapeHtml(pl.name)} ${pl.verified?`<span class="vchk">${ico('check')}</span>`:''}</h3>
-    <div class="sub">${pl.kind==='negocio'?'Negocio verificado':'Lugar público'} · ${pl.city} · ${rating(pl.rating)} · ${pl.hashtag}</div>
+    <div class="sub">${[pl.createdBy==='me' ? 'Sitio añadido por ti' : (pl.kind==='negocio'?'Negocio verificado':'Lugar público'), pl.address, pl.city, pl.rating ? rating(pl.rating) : '', pl.hashtag].filter(Boolean).join(' · ')}</div>
     ${live ? `<div class="here-strip">${pingIcon('sm')}<span class="here-t"><b>Estás en ${escapeHtml(live.title)}</b><span>${people.length ? `Contigo, ${people.length} que puedes ver` : 'Aún no ves a nadie más'}</span></span>
       <span class="here-avs">${people.slice(0, 5).map(e => `<button class="avatar sm" onclick="go('u/${e.u.id}')" aria-label="Perfil de ${escapeHtml(e.u.name)}">${escapeHtml(e.u.initials || initials(e.u.name))}</button>`).join('')}</span>
       <button class="ph-btn sm" onclick="go('plan/${live.id}')">Ver</button></div>` : ''}
@@ -8314,7 +8932,7 @@ function renderDetail(id){
   else if ((libre || joined) && arrivalWindow(p)) cta = `<button class="btn-join" onclick="openCheckin('${p.id}')">${ico('geo')} Registrar mi llegada</button>`;
   // Antes de la hora no se registra la llegada: en un plan libre, se guarda en la agenda.
   else if (joined) cta = `<button class="btn-join done" onclick="go('agenda')">${ico('calendar')} ${libre ? 'En tu agenda' : 'Tienes plaza'} · ${whenLabel(p)}</button>`;
-  else if (libre) cta = `<button class="btn-join" onclick="joinPlan('${p.id}')">${ico('calendar')} Me interesa · a mi agenda</button>`;
+  else if (libre) cta = `<button class="btn-join" onclick="joinPlan('${p.id}')">${ico('calendar')} Guardar en mi agenda</button>`;
   else if (((p.ideaInvites || []).find(v => v.userId === 'me') || {}).status === 'pendiente') cta = `<button class="btn-join" onclick="answerPlanInvite('${p.id}','me',true)">${ico('check')} Sí, voy</button>`;
   else if (toPay) cta = `<button class="btn-join" onclick="openCheckout('${p.id}')">${ico('card')} Pagar ${money(p.price)} y confirmar</button>`;
   else if (waiting) cta = `<button class="btn-join done" disabled>${ico('clock')} Lista de espera · puesto ${waiting}</button>`;
@@ -8387,6 +9005,7 @@ function renderDetail(id){
       <span class="hero-scrim"></span>
       <button class="back-btn" onclick="history.back()" aria-label="Atrás">${ico('chevL')}</button>
       <button class="back-btn share-btn" onclick="openShare('plan:${p.id}')" aria-label="Compartir plan">${ico('send')}</button>
+      <button class="back-btn more-btn" onclick="openPlanMenu('${p.id}')" aria-label="Más opciones del plan">${ico('dots')}</button>
       <div class="hero-content">
         <div class="tags-row">
           ${accessTag(p)}
@@ -8442,8 +9061,7 @@ function renderDetail(id){
           <span class="pl-arrow">${ico('chevR')}</span></button>
       </div>`}
       ${isOnline(p) || !involved ? '' : presence}
-      ${isOnline(p) ? (involved ? '' : `<div class="block slim">${reportLink(p)}</div>`) : safetyBlock(p, safetyMode)}
-      ${recoBlock(p)}
+      ${isOnline(p) ? '' : safetyBlock(p, safetyMode)}
       <div class="block"><h4>Reseñas de ediciones anteriores</h4>
         ${REVIEWS.map(r=>`<div class="review"><div class="top"><span>${r.author}</span><span class="st">${Array(r.stars).fill(ico('star')).join('')}</span></div><p>${r.text}</p></div>`).join('')}
       </div>
@@ -8462,6 +9080,7 @@ function toggleJoin(id){
 /* ---------- solicitudes (aprobación) ---------- */
 function renderRequests(planId){
   const p = getPlan(planId);
+  if (!p){ document.getElementById('view-page').innerHTML = pageHead('Solicitudes') + `<div class="page-body"><div class="empty-tab"><span class="empty-ic">${ico('shield')}</span><p>Abre las solicitudes desde la ficha de tu plan.</p></div></div>`; return; }
   const group = p.groupId ? getGroup(p.groupId) : null;
   const admins = group ? group.members.filter(m=>m.role==='admin').map(m=>getUser(m.userId)) : [];
   const reqs = requestsForPlan(planId);
@@ -8848,8 +9467,11 @@ function saveProfile(){
 /* ---------- ajustes ---------- */
 function renderSettings(){
   const view = document.getElementById('view-page');
+  return settingsBySection(view, settingsHtml());   // por secciones (interfaz.js)
+}
+function settingsHtml(){
   const row = (icon,label,extra='')=>`<button class="set-row" onclick="toast('Pendiente en el prototipo')"><span class="sr-ic">${ico(icon)}</span><span class="sr-l">${label}</span>${extra}<span class="pl-arrow">${ico('chevR')}</span></button>`;
-  view.innerHTML = pageHead('Ajustes') + `
+  return `
     <div class="page-body">
       <div class="set-group"><div class="set-title">Cuenta</div>
         <button class="set-row" onclick="go('editar-perfil')"><span class="sr-ic">${ico('user')}</span><span class="sr-l">Editar perfil</span><span class="pl-arrow">${ico('chevR')}</span></button>
@@ -8970,25 +9592,30 @@ function renderGroupDetail(id){
 function renderCreateGroup(){
   const view = document.getElementById('view-page');
   const others = USERS.filter(u=>u.id!=='me');
-  const memberRows = others.map(u=>{
-    const role = state.draftMembers[u.id];
-    return `<div class="pick-row">
-      <span class="avatar sm">${u.initials}</span><span class="pick-n">${escapeHtml(u.name)} ${typeBadge(u)}</span>
-      <div class="role-seg">
-        <button class="${role===undefined?'active':''}" onclick="setMember('${u.id}',undefined)">No</button>
-        <button class="${role==='miembro'?'active':''}" onclick="setMember('${u.id}','miembro')">Miembro</button>
-        <button class="${role==='admin'?'active':''}" onclick="setMember('${u.id}','admin')">Admin</button>
-      </div></div>`;
-  }).join('');
+  const memberRows = groupPickRows(others);
   view.innerHTML = pageHead('Crear grupo') + `
     <div class="page-body form">
       <div class="field"><label for="f-gname">Nombre del grupo ${counter('f-gname','groupName',state.draftGName)}</label><input ${lim('f-gname','groupName')} placeholder="Ej. Runners Madrid" value="${escapeHtml(state.draftGName||'')}" /></div>
       <div class="field"><label for="f-gabout">Descripción ${counter('f-gabout','groupAbout',state.draftGAbout)}</label><textarea ${lim('f-gabout','groupAbout')} rows="2" placeholder="¿De qué va el grupo?">${escapeHtml(state.draftGAbout||'')}</textarea></div>
       <div class="field"><label>Miembros y roles</label>
-        <p class="hint">Tú eres admin por defecto. Puedes nombrar varios admins.</p>
+        <p class="hint">Toca a quien quieras añadir. Tú eres admin; si quieres, nombra a más.</p>
         ${memberRows}</div>
       <div class="form-actions"><button class="btn-primary" onclick="publishGroup()">${ico('check')} Crear grupo</button></div>
     </div>`;
+}
+/* Selector de miembros amigable: tocar la fila añade o quita; el rol solo aparece en quien está dentro */
+function groupPickRows(others){
+  const n = Object.keys(state.draftMembers).length;
+  return `<p class="gp-count">${n ? (n===1 ? '1 persona añadida' : n+' personas añadidas') : 'Nadie añadido todavía'}</p>` + others.map(u=>{
+    const role = state.draftMembers[u.id];
+    const inside = role !== undefined;
+    return `<div class="gp-row${inside?' on':''}">
+      <button class="gp-main" onclick="setMember('${u.id}',${inside?'undefined':"'miembro'"})" aria-pressed="${inside}">
+        <span class="avatar sm">${u.initials}</span><span class="pick-n">${escapeHtml(u.name)} ${typeBadge(u)}</span>
+        <span class="gp-ck">${inside ? ico('check') : ''}</span></button>
+      ${inside ? `<button class="gp-role${role==='admin'?' on':''}" onclick="setMember('${u.id}','${role==='admin'?'miembro':'admin'}')">${role==='admin' ? ico('shield')+' Admin' : 'Hacer admin'}</button>` : ''}
+    </div>`;
+  }).join('');
 }
 function setMember(uid, role){ state.draftGName=val('f-gname'); state.draftGAbout=val('f-gabout'); if(role===undefined) delete state.draftMembers[uid]; else state.draftMembers[uid]=role; renderCreateGroup(); }
 function publishGroup(){
@@ -9021,53 +9648,47 @@ function renderCreateChooser(){
 function renderCreatePlan(){
   const view = document.getElementById('view-page');
   const d = state.draft;
-  const sizes=[['intimo','Íntimo','user'],['mediano','Mediano','users'],['grande','Grande','group']];
-  const adminGroups = GROUPS.filter(g=>g.members.some(m=>m.userId==='me'&&m.role==='admin'));
   if (state.pendingGroup) d.group = state.pendingGroup;
+  const f = planFormParts(d);
+  // Por pasos: Qué, Cuándo y dónde, Cómo es y Revisa (interfaz.js).
+  state.cstep = 1; state.wpDay = null;
+  view.innerHTML = pageHead('Crear plan') + createPlanSteps(f);
+  showCreateStep(1);
+}
+// Cada campo del formulario de crear plan, por separado (los ids son los mismos en todas las opciones).
+function planFormParts(d){
+  const adminGroups = GROUPS.filter(g=>g.members.some(m=>m.userId==='me'&&m.role==='admin'));
   const pf = d.prefill || {};   // al convertir una chispa en plan
-  view.innerHTML = pageHead('Crear plan') + `
-    <div class="page-body form">
-      <div class="field"><label>Portada</label>
+  // Tema, cuándo, lugar, tamaño, precio, cancelación, asistencia y grupo son filas que dicen lo
+  // elegido y abren las opciones en una hoja desde abajo (interfaz.js).
+  return {
+    cover: `<div class="field"><label>Portada</label>
         <div class="cover-prev" id="photo-prev">${coverPrevHtml(d)}</div>
-        <p class="hint">Haz una foto o elígela de la galería. Mientras no subas ninguna, va esta, la del tema del plan.</p></div>
-      ${d.fromIdea ? `<div class="pl-banner">${ico('spark')}<div><b>Convirtiendo tu chispa en plan</b><p>Al publicarlo entran los que se animaron y su chat del plan.</p></div></div>` : ''}
-      <div class="field"><label for="f-title">Título ${counter('f-title','planTitle',pf.title)}</label><input ${lim('f-title','planTitle')} placeholder="Ej. Atardecer en el mirador" value="${escapeHtml(pf.title || '')}" /></div>
-      <div class="field"><label for="f-desc">Descripción ${counter('f-desc','planDesc',pf.desc)}</label><textarea ${lim('f-desc','planDesc')} rows="3" placeholder="¿En qué consiste el plan?">${escapeHtml(pf.desc || '')}</textarea></div>
-      <div class="field"><label>Dónde</label>
+        <p class="hint">Haz una foto o elígela de la galería. Mientras no subas ninguna, va esta, la del tema del plan.</p></div>`,
+    banner: d.fromIdea ? `<div class="pl-banner">${ico('spark')}<div><b>Convirtiendo tu chispa en plan</b><p>Al publicarlo entran los que se animaron y su chat del plan.</p></div></div>` : '',
+    title: `<div class="field"><label for="f-title">Título ${counter('f-title','planTitle',pf.title)}</label><input ${lim('f-title','planTitle')} placeholder="Ej. Atardecer en el mirador" value="${escapeHtml(pf.title || '')}" /></div>`,
+    desc: `<div class="field"><label for="f-desc">Descripción ${counter('f-desc','planDesc',pf.desc)}</label><textarea ${lim('f-desc','planDesc')} rows="3" placeholder="¿En qué consiste el plan?">${escapeHtml(pf.desc || '')}</textarea></div>`,
+    mode: `<div class="field"><label>Dónde</label>
         <div class="iseg" id="d-mode"><button data-v="presencial" class="${d.mode!=='online'?'active':''}" onclick="setDraft('mode','presencial')">${ico('pin')}<span>En persona</span></button>
-          <button data-v="online" class="${d.mode==='online'?'active':''}" onclick="setDraft('mode','online')">${ico('video')}<span>Videollamada</span></button></div></div>
-      ${onlineFormFields(d)}
-      <div class="field" id="place-field" ${d.mode==='online'?'hidden':''}><label>Lugar</label>
-        <div class="mini-map">${ico('map')} Selecciona en el mapa</div>
-        <select id="f-place"><option value="" ${pf.placeId?'':'selected'} disabled>Elige un lugar</option>${PLACES.map(pl=>`<option value="${pl.id}" ${pf.placeId===pl.id?'selected':''}>${pl.name} · ${pl.city}</option>`).join('')}</select></div>
-      <div class="field"><label>Fecha y hora</label><input id="f-date" type="datetime-local" value="${escapeHtml(pf.date || '')}" /></div>
-      <div class="field" id="size-field" ${d.mode==='online'?'hidden':''}><label>Tamaño de grupo</label>
-        <div class="iseg" id="d-size">${sizes.map(([v,l,n])=>`<button data-v="${v}" class="${d.size===v?'active':''}" onclick="setDraft('size','${v}')">${ico(n)}<span>${l}</span></button>`).join('')}</div></div>
-      <div class="field"><label>Tema</label>
-        <div class="chips" id="d-cat">${activeCategories().map(c=>`<button data-v="${c.id}" class="${d.cat===c.id?'active':''}" onclick="setDraft('cat','${c.id}')">${ico(ICON_FOR_CAT[c.id]||'hash')}<span>${c.label}</span></button>`).join('')}</div></div>
-      <div class="field"><label>Precio</label>
-        <div class="iseg" id="d-price">
-          <button data-v="gratis" class="${d.price==='gratis'?'active':''}" onclick="setDraft('price','gratis')">${ico('ticket')}<span>Gratis</span></button>
-          <button data-v="pago" class="${d.price==='pago'?'active':''}" onclick="setDraft('price','pago')">${ico('euro')}<span>De pago</span></button></div>
+          <button data-v="online" class="${d.mode==='online'?'active':''}" onclick="setDraft('mode','online')">${ico('video')}<span>Videollamada</span></button></div></div>`,
+    online: onlineFormFields(d),
+    place: `<div class="field" id="place-field" ${d.mode==='online'?'hidden':''}><label>Lugar</label>${placeField(pf.placeId || d.placeId)}</div>`,
+    date: whenPicker(pf.date),
+    size: choiceField('size', d),
+    cat: catRow(d),
+    price: `<div class="field"><label>Precio</label>
+        ${choiceRow('price')}
         <div id="paid-opts" ${d.price === 'pago' ? '' : 'hidden'}>
           <input id="f-price" type="number" min="1" max="500" step="0.5" placeholder="Precio por plaza en €" style="margin-top:8px" oninput="updatePriceHint()" value="${escapeHtml(d.priceValue || '')}" />
           <p class="hint" id="price-hint">${priceHint(d.priceValue)}</p>
           <label class="sub-l">Política de cancelación</label>
-          <div class="iseg" id="d-policy">${Object.entries(CANCEL_POLICIES).map(([k, v]) => `<button data-v="${k}" class="${(d.policy || 'flexible') === k ? 'active' : ''}" onclick="setDraft('policy','${k}')"><span>${v.label}</span></button>`).join('')}</div>
-          <p class="hint" id="policy-hint">${escapeHtml(policyHint(d.policy))}</p>
+          ${choiceRow('policy')}
           ${payoutsReady() ? '' : `<button class="vg-inline" onclick="state.draft.priceValue=val('f-price');go('cobros')">${ico('euro')} Para cobrar, configura antes tus cobros (datos fiscales y cuenta bancaria).</button>`}
         </div>
-        ${ticketFormFields(d)}</div>
-      <div class="field" id="access-field" ${d.mode==='online'?'hidden':''}><label>Tipo de asistencia</label>
-        <div class="iseg" id="d-access">
-          <button data-v="libre" class="${d.access==='libre'?'active':''}" onclick="setDraft('access','libre')">${ico('globe')}<span>Libre</span></button>
-          <button data-v="aprobacion" class="${d.access==='aprobacion'?'active':''}" onclick="setDraft('access','aprobacion')">${ico('hand')}<span>Con aprobación</span></button></div>
-        <p class="hint" id="access-hint">${d.access==='aprobacion'?'Recibirás solicitudes de asistencia y decides a quién aceptas.':'Cualquiera puede asistir; al llegar, cada persona escanea tu QR de llegada.'}</p></div>
-      <div class="field"><label>Grupo organizador (opcional)</label>
-        <select id="f-group"><option value="">Ninguno</option>${adminGroups.map(g=>`<option value="${g.id}" ${d.group===g.id?'selected':''}>${g.name}</option>`).join('')}</select>
-        <p class="hint">Si eliges un grupo, sus admins aprueban las solicitudes.</p></div>
-      <div class="form-actions"><button class="btn-primary" onclick="publishPlan()">${ico('check')} Publicar plan</button></div>
-    </div>`;
+        ${ticketFormFields(d)}</div>`,
+    access: choiceField('access', d),
+    group: adminGroups.length ? choiceField('group', d) : '',
+  };
 }
 // Portada al crear: se ve siempre la foto que tendrá el plan (la tuya o la del tema) y se cambia con un toque.
 function coverPrevHtml(d){
@@ -9083,7 +9704,7 @@ function setDraft(key,v){
   const c=id&&document.getElementById(id);
   if(c) c.querySelectorAll('button').forEach(b=>b.classList.toggle('active', b.dataset.v===v));
   if(key==='cat' || key==='mode') refreshCoverPrev();
-  if(key==='price'){ const o=document.getElementById('paid-opts'); if(o) o.hidden = v!=='pago'; }
+  if(key==='price'){ const o=document.getElementById('paid-opts'); if(o) o.hidden = v!=='pago'; const vs=document.getElementById('vip-sub'); if(vs) vs.textContent = vipSub(v); }
   if(key==='mode'){ ['place-field','size-field','access-field'].forEach(f=>{ const e=document.getElementById(f); if(e) e.hidden = v==='online'; }); const o=document.getElementById('online-opts'); if(o) o.hidden = v!=='online'; }
   if(key==='ovis'){ const e=document.getElementById('ocom-field'); if(e) e.hidden = v==='privada'; const h=document.getElementById('ovis-hint'); if(h) h.textContent = v==='privada' ? 'Solo quien está en la llamada. No sale en Descubrir: invita con el enlace.' : 'Cualquiera puede verla en directo, aunque no participe.'; }
   if(key==='policy'){ const h=document.getElementById('policy-hint'); if(h) h.textContent = policyHint(v); }
@@ -9130,6 +9751,7 @@ function markInvalid(id, msg){
   if (f && f.classList) f.classList.add('invalid');
   if (el.setAttribute) el.setAttribute('aria-invalid', 'true');
   if (el.addEventListener) el.addEventListener('input', () => { if (f && f.classList) f.classList.remove('invalid'); el.removeAttribute && el.removeAttribute('aria-invalid'); }, { once:true });
+  if (typeof uxRevealField === 'function') uxRevealField(el);   // en "por pasos", abre el paso del campo
   if (el.scrollIntoView) el.scrollIntoView({ block:'center', behavior:'smooth' });
   if (el.focus) el.focus();
 }
@@ -9303,49 +9925,12 @@ function activeFilters(){
   if ((state.mode || 'todos') !== 'todos') out.push(['mode', 'todos', (FILTER_MODES.find(x => x[0] === state.mode) || [])[1]]);
   return out;
 }
-function buildFilters(){
-  const cont = document.getElementById('feed-filters');
-  const ichip=(v,l,name,act)=>`<button data-v="${v}" class="${act?'active':''}">${ico(name)}<span>${l}</span></button>`;
-  const open = !!state.filtersOpen;
-  cont.innerHTML = `
-    <div class="filter-bar">
-      <button class="search-entry" onclick="go('buscar')">${ico('search')}<span>Busca planes, personas o #temas</span></button>
-      <button class="filter-btn" id="filter-btn" aria-expanded="${open}" aria-controls="filter-panel" onclick="toggleFilters()">${ico('sliders')}<span>Filtros</span><em id="filter-count" hidden></em></button>
-    </div>
-    <div class="filter-active" id="filter-active"></div>
-    <div class="filter-panel" id="filter-panel" ${open ? '' : 'hidden'}>
-      <div class="chips" id="chips-cat">${ichip('todas','Todos','hash',state.category==='todas')}${activeCategories().map(c=>ichip(c.id,c.label,ICON_FOR_CAT[c.id]||'hash',state.category===c.id)).join('')}</div>
-      <div class="seg-row">
-        <div class="iseg" id="seg-size">${FILTER_SIZES.map(([v,l,n])=>ichip(v,l,n,state.size===v)).join('')}</div>
-        <div class="iseg" id="seg-price">${FILTER_PRICES.map(([v,l,n])=>ichip(v,l,n,state.price===v)).join('')}</div></div>
-      <div class="iseg" id="seg-mode">${FILTER_MODES.map(([v,l,n])=>ichip(v,l,n,(state.mode||'todos')===v)).join('')}</div>
-      <div class="iseg when-seg" id="seg-when">${WHEN_OPTS.map(([v,l])=>`<button data-v="${v}" class="${state.when===v?'active':''}">${v==='todo'?ico('clock'):''}<span>${l}</span></button>`).join('')}</div>
-      <div class="filter-foot"><button class="link-btn dim" onclick="clearFilters()">Quitar filtros</button><button class="ph-btn primary" onclick="toggleFilters(false)">Ver planes</button></div>
-    </div>`;
-  cont.querySelector('#seg-when').onclick = e=>{ const b=e.target.closest('button'); if(!b)return; state.when=b.dataset.v; setActive('#seg-when button',b); renderFeed(); };
-  cont.querySelector('#seg-size').onclick = e=>{ const b=e.target.closest('button'); if(!b)return; state.size=b.dataset.v; setActive('#seg-size button',b); renderFeed(); };
-  cont.querySelector('#seg-mode').onclick = e=>{ const b=e.target.closest('button'); if(!b)return; state.mode=b.dataset.v; setActive('#seg-mode button',b); renderFeed(); };
-  cont.querySelector('#seg-price').onclick = e=>{ const b=e.target.closest('button'); if(!b)return; state.price=b.dataset.v; setActive('#seg-price button',b); renderFeed(); };
-  cont.querySelector('#chips-cat').onclick = e=>{ const b=e.target.closest('button'); if(!b)return; state.category=b.dataset.v; setActive('#chips-cat button',b); renderFeed(); };
-  renderFilterState();
-}
-function toggleFilters(open){
-  state.filtersOpen = open === undefined ? !state.filtersOpen : open;
-  const panel = document.getElementById('filter-panel'), btn = document.getElementById('filter-btn');
-  if (panel) panel.hidden = !state.filtersOpen;
-  if (btn){ btn.setAttribute && btn.setAttribute('aria-expanded', String(state.filtersOpen)); btn.classList.toggle('open', state.filtersOpen); }
-  renderFilterState();
-}
-// Contador del botón y chips de los filtros puestos (solo con el panel cerrado).
-function renderFilterState(){
-  const act = activeFilters();
-  const n = document.getElementById('filter-count'), btn = document.getElementById('filter-btn'), box = document.getElementById('filter-active');
-  if (n){ n.textContent = String(act.length); n.hidden = !act.length; }
-  if (btn) btn.classList.toggle('on', act.length > 0);
-  if (box) box.innerHTML = state.filtersOpen ? '' : act.map(([k, def, l]) => `<button class="f-chip" onclick="clearFilter('${k}','${def}')" aria-label="Quitar el filtro ${escapeHtml(l)}">${escapeHtml(l)}${ico('close')}</button>`).join('');
-}
+// Buscador, botón Filtros (abre la hoja) y, debajo, los atajos de un toque (interfaz.js).
+function buildFilters(){ buildFiltersUx(); }
+function toggleFilters(open){ if (open === false) closeOverlay(); else openFilterSheet(); }
+function renderFilterState(){ renderFilterStateUx(); }
 function clearFilter(k, def){ state[k] = def; buildFilters(); renderFeed(); }
-function clearFilters(){ Object.assign(state, { category:'todas', size:'todos', price:'todos', when:'todo', mode:'todos' }); buildFilters(); renderFeed(); }
+function clearFilters(){ Object.assign(state, { category:'todas', size:'todos', price:'todos', when:'todo', mode:'todos' }); buildFilters(); renderFeed(); if (/^#\/mapa/.test(location.hash || '')) renderMap(); }
 
 /* ---------- la cabecera y la barra de abajo se esconden al bajar y vuelven al subir ----------
    Más pantalla para los planes. Al llegar arriba, al cambiar de pantalla o en el chat,
@@ -9367,7 +9952,6 @@ function onViewScroll(e){
   if (v.scrollHeight - v.clientHeight < 240) return;   // poco contenido: no merece la pena
   if (dy > 6) setChromeHidden(true); else if (dy < -6) setChromeHidden(false);
 }
-function setActive(sel,el){ document.querySelectorAll(sel).forEach(x=>x.classList.remove('active')); el.classList.add('active'); }
 
 /* ---------- router ---------- */
 function go(path){ location.hash = '#/'+path; }
