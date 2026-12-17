@@ -1724,7 +1724,7 @@ function renderProfile(uid){
   const nPosts = postsByUser(u.id).length, nAtt = (u.attendedPlanIds||[]).length;
   const head = me ? '' : pageHead(u.handle || u.name);   // como en Instagram: el @usuario arriba, el nombre abajo
   container.innerHTML = `${head}
-    <section class="ph-card">
+    <section class="ph-card">${profileCover(u)}
     <div class="profile-head">
       <span class="avatar lg">${u.initials||initials(u.name)}</span>
       <div class="ph-main">
@@ -1740,13 +1740,13 @@ function renderProfile(uid){
       </div>
     </div>
     ${profileBadges(u, me)}
-    ${about ? `<p class="bio">${about}</p>` : ''}
+    <div class="ph-about">${about ? `<b class="pa-h">Sobre ${me ? 'mí' : escapeHtml(u.name.split(' ')[0])}</b><p class="bio">${about}</p>` : ''}
     ${me ? `<div class="ph-actions"><button class="ph-btn" onclick="go('editar-perfil')">Editar perfil</button><button class="ph-btn" onclick="openShare('u:me')">Compartir perfil</button></div>`
       : (u.managedBy === 'me' ? `<div class="ph-actions"><span class="hint">${ico('briefcase')} Gestionas este perfil desde tu cuenta personal.</span><button class="ph-btn" onclick="openProfileSwitcher()">Tus perfiles</button></div>`
       : (ME.blocked || []).includes(u.id) ? `<div class="ph-actions"><span class="hint">Has bloqueado a ${escapeHtml(u.name)}.</span><button class="ph-btn" onclick="unblockUser('${u.id}')">Desbloquear</button></div>`
         : sanctionNote(u) ? `<div class="ph-actions"><span class="hint">${escapeHtml(sanctionNote(u))}</span><button class="ph-btn ph-more" onclick="openUserMenu('${u.id}')" aria-label="Más opciones">${ico('dots')}</button></div>`
         : `<div class="ph-actions">${followButton(u)}<button class="ph-btn" onclick="openDm('${u.id}')">Mensaje</button><button class="ph-btn ph-more" onclick="openUserMenu('${u.id}')" aria-label="Más opciones">${ico('dots')}</button></div>`)}
-    </section>
+    </div></section>
     ${canSeeProfile(u) ? profileFriends(u) : ''}
     ${me ? `<button class="ph-compose" onclick="newLifePost()"><span class="avatar">${u.initials||initials(u.name)}</span><span class="phc-t">Cuenta un plan que hayas vivido</span><span class="phc-ic">${ico('image')}</span></button>` : ''}
     ${(me && !u.profilePublic)?`<div class="priv-banner">${ico('lock')} Perfil privado: solo tus seguidores aprobados ven tu actividad.</div>`:''}
@@ -1755,6 +1755,12 @@ function renderProfile(uid){
       `<button class="${tab===t?'active':''}" role="tab" aria-selected="${tab===t}" aria-label="${l}" title="${l}" onclick="setProfileTab('${t}','${u.id}')">${ico(i)}<span class="pt-l">${l}</span></button>`).join('')}
     </div>
     <div id="profile-grid">${tab==='posts'?profileGridPosts(me?'me':u.id):(tab==='vividas'?profileGridVividas(u):(tab==='etiquetadas'?postGrid(taggedPosts(me?'me':u.id), me?'Aquí salen las publicaciones en las que te etiquetan y aceptas.':'Nadie le ha etiquetado todavía.'):(tab==='guardados'&&me?`<p class="hint saved-note">${ico('lock')} Solo tú ves lo que guardas.</p>`+postGrid(POSTS.filter(p=>p.savedByMe&&canSeePost(p)), 'Guarda publicaciones con el marcador para verlas aquí.'):profileRatings(u, me))))}</div>`}`;
+}
+/* Portada del perfil: la foto de su publicación más reciente (solo si quien mira puede ver
+   el perfil); si no hay, un degradado. */
+function profileCover(u){
+  const po = canSeeProfile(u) ? postsByUser(u.id).find(x => (x.imgs || []).length) : null;
+  return `<div class="ph-cover ${po ? '' : 'g-dark'}">${po ? coverImg(po.imgs[0], 800) : ''}<span class="ab-scrim"></span></div>`;
 }
 /* Tres insignias pequeñas con los datos del perfil que ya existen (sin inventar ninguno):
    identidad, fiabilidad (solo en el tuyo) o categoría del negocio, y si el perfil es público. */
@@ -2528,6 +2534,10 @@ function showView(name){
   VIEWS.forEach(v=> document.getElementById('view-'+v).classList.toggle('hidden', v!==name));
   document.getElementById('appbar-tabs').style.display = (name==='feed')?'block':'none';
   renderAppbarHero(name==='feed');
+  // Como en la referencia, cada pantalla interior lleva su propia cabecera: la barra de
+  // Plannet solo sale en las cuatro pestañas principales.
+  const ph = document.querySelector && document.querySelector('.phone');
+  if (ph && ph.classList) ph.classList.toggle('sub-view', name==='detail' || name==='page');
   const navFor = { feed:'feed', mapa:'mapa', grupos:'grupos', perfil:'perfil' };
   const active = navFor[name] || state.navTab;
   document.querySelectorAll('.tabbar button').forEach(b=> b.classList.toggle('active', b.dataset.nav===active));

@@ -120,7 +120,7 @@ const ONBOARDING = ['perfil','intereses','ubicacion','seguir'];
 function authHead(title, back, sub){
   const i = ONBOARDING.indexOf(state.auth.step);
   return `<div class="au-top">${back ? `<button class="pb-back" onclick="${back}" aria-label="Atrás">${ico('chevL')}</button>` : '<span></span>'}
-    ${i >= 0 ? `<div class="au-steps" aria-label="Paso ${i+1} de ${ONBOARDING.length}">${ONBOARDING.map((_, k) => `<i class="${k <= i ? 'on' : ''}"></i>`).join('')}</div>` : '<span class="au-brand">planes</span>'}
+    ${i >= 0 ? `<div class="au-steps" aria-label="Paso ${i+1} de ${ONBOARDING.length}">${ONBOARDING.map((_, k) => `<i class="${k <= i ? 'on' : ''}"></i>`).join('')}</div>` : '<span class="au-brand">Plannet</span>'}
     <span style="width:34px"></span></div>
     <h2 class="au-h">${title}</h2>${sub ? `<p class="au-sub">${sub}</p>` : ''}
     ${state.auth.err ? `<p class="au-err" role="alert">${ico('alert')} ${escapeHtml(state.auth.err)}</p>` : ''}`;

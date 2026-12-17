@@ -1527,6 +1527,98 @@ button.ph-badge{cursor:pointer}
 .chips button em,.iseg button em{font-style:normal;color:var(--accent)}
 .search-entry{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.08)}
 
+
+/* =========================================================================
+   Sistema común del diseño de referencia, en todas las pantallas:
+   superficies rellenas sin bordes, títulos de sección normales (no en
+   mayúsculas), hojas como tarjetas grandes y cabecera propia en cada
+   pantalla interior.
+   ========================================================================= */
+:root{
+  --surface:#141416;
+  --surface-2:#1c1c1f;
+  --surface-3:#2a2a2e;
+  --line:rgba(255,255,255,.06);
+}
+.phone.sub-view .appbar{display:none}
+
+/* Títulos de sección: como "Personal details" o "Friends" en la referencia */
+.block h4,.set-title,.adv-title,.strip-h,.sec-h,.sh-sec,.notif-h,.ideas-h,.prof-tab{
+  text-transform:none;letter-spacing:-.1px;font-size:16px;font-weight:700;color:var(--ink)}
+.notif-h .link-btn,.ideas-h .link-btn,.ideas-h button{font-size:13.5px;font-weight:600;color:var(--accent);text-decoration:none}
+.notif-h a,.notif-h button{color:var(--accent);text-decoration:none}
+.field label{text-transform:none;letter-spacing:0;font-size:13.5px;font-weight:600;color:var(--ink-soft)}
+.inject-tag,.ss-badge,.live-badge,.sev,.og-d,.qr-code span,.ag-wd-h span,.ag-ad-h em{text-transform:none;letter-spacing:0}
+.block h4{margin-bottom:10px}
+.set-title,.adv-title{margin:22px 2px 10px}
+
+/* Tarjetas y filas: rellenas, sin borde, esquinas grandes */
+.block,.kpi,.set-row,.opt-row,.mini-plan,.priv-banner,.idea,.idea-card,.group-card,.grp,.pay-card,.ag-entry{border-color:transparent}
+.block,.set-row,.opt-row{background:var(--surface-2);border-radius:20px}
+.set-row,.opt-row{padding:15px 16px;margin-bottom:8px}
+.kpi{background:var(--surface-2);border-radius:18px}
+.post{border-bottom:none;padding-bottom:20px}
+
+/* Cabecera propia de cada pantalla interior */
+.page-bar{padding:16px 16px 12px;background:linear-gradient(to bottom,#000 55%,rgba(0,0,0,.0))}
+.pb-title{font-size:22px;font-weight:400;letter-spacing:-.5px}
+.ov-post .post-top{background:linear-gradient(to bottom,#000 55%,rgba(0,0,0,.0));border-bottom:none;padding:16px}
+.ov-post .post-top span{font-size:22px;font-weight:400;letter-spacing:-.5px}
+
+/* Hojas (menús, compartir, comentarios): una tarjeta grande que sube, con asa */
+.sheet-bg{background:rgba(0,0,0,.55);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.sheet{left:8px;right:8px;bottom:8px;border-radius:30px;border:1px solid var(--glass-line);background:rgba(24,24,27,.96);box-shadow:0 -10px 40px rgba(0,0,0,.5);padding-top:8px}
+.sheet::before{content:"";align-self:center;width:38px;height:5px;border-radius:3px;background:rgba(255,255,255,.22);margin:2px 0 4px;flex:none}
+.sheet-h{border-bottom:none;font-size:18px;font-weight:700;padding:10px 18px}
+.sheet-h .sv-x{width:34px;height:34px;border-radius:50%;background:var(--glass);border:1px solid var(--glass-line);display:grid;place-items:center}
+.sheet-list{padding:8px 14px 16px}
+.sheet-in{border-top:none;padding:10px 14px 14px}
+.sheet-in input{border:none;background:rgba(255,255,255,.08)}
+
+
+/* Ficha del plan: la portada a todo el ancho que se funde con el negro, título fino */
+.detail-hero{height:390px;padding:20px 18px 14px}
+.detail-hero .hero-scrim{background:linear-gradient(to bottom,rgba(0,0,0,.3),rgba(0,0,0,0) 28%,rgba(0,0,0,.45) 62%,#000 100%)}
+.detail-hero h2{font-size:32px;font-weight:400;letter-spacing:-1px;line-height:1.08;margin-top:12px}
+.detail-hero .back-btn{top:16px;width:42px;height:42px;background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.2)}
+.detail-hero .share-btn{background:#f2f2f4;color:#000;border-color:#f2f2f4}
+.tag-line{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.16);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);padding:5px 10px}
+.detail-body{padding-top:8px}
+
+/* Perfil como en la referencia: portada, foto grande centrada, nombre y cifras centrados,
+   insignias, "Sobre mí" con los botones y amigos debajo */
+.ph-card{position:relative;margin:0;padding:0;border:none;border-radius:0;background:none;box-shadow:none}
+.ph-cover{height:190px;position:relative;overflow:hidden}
+.ph-cover .cover-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.85)}
+.ph-card .profile-head{flex-direction:column;text-align:center;gap:10px;padding:0 16px 4px;margin-top:-74px;position:relative;z-index:1}
+.ph-card .avatar.lg{width:112px;height:112px;font-size:34px;border:4px solid #000;box-shadow:0 0 0 2px var(--accent);background:var(--surface-3)}
+.ph-card .ph-main{display:flex;flex-direction:column;align-items:center;width:100%}
+.ph-card .ph-top{justify-content:center}
+.ph-card .ph-name{font-size:24px;font-weight:700;letter-spacing:-.5px}
+.ph-card .ph-priv{position:absolute;top:-104px;right:0;background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.2);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.ph-card .ph-stats{justify-content:center;gap:14px;margin-top:8px}
+.ph-card .ph-stats > *{flex-direction:row;align-items:baseline;gap:4px;font-size:13px}
+.ph-card .ph-stats b{font-size:14px}
+.ph-card .ph-badges{justify-content:center;padding:8px 16px 14px}
+.ph-about{margin:0 12px;padding:16px;border-radius:22px;background:var(--surface-2)}
+.pa-h{display:block;font-size:16px;margin-bottom:6px}
+.ph-about .bio{padding:0 0 14px;color:var(--ink-soft);font-size:14px}
+.ph-about .ph-actions{padding:0}
+.ph-about .ph-btn{padding:11px 8px}
+.ph-about .ph-btn[onclick*="editar-perfil"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.ph-friends .notif-h{padding-top:6px}
+.follows-you{margin-top:4px}
+.group-card,.idea-card{background:var(--surface-2);border-color:transparent;border-radius:20px}
+.group-hero{height:170px;border-radius:24px}
+
+
+/* Bienvenida y registro: títulos finos y grandes, como el resto */
+.au-h{font-weight:400;font-size:28px;letter-spacing:-.8px;line-height:1.12}
+.au-h.big{font-size:36px;letter-spacing:-1.1px;line-height:1.05}
+.au-brand{font-weight:300;font-size:22px;letter-spacing:-.6px}
+.au-opt{background:var(--surface-2);border-color:transparent;border-radius:20px}
+.au-logo{font-weight:300;font-size:26px;letter-spacing:-.8px}
+
 /* Botón de filtros junto al buscador */
 .filter-btn{border-radius:var(--pill);background:var(--glass);border:1px solid var(--glass-line);box-shadow:var(--glass-hi);padding:0 15px}
 .filter-btn.on,.filter-btn.open{border-color:var(--accent);color:#fff;background:rgba(61,111,179,.25)}
@@ -2425,7 +2517,7 @@ const ONBOARDING = ['perfil','intereses','ubicacion','seguir'];
 function authHead(title, back, sub){
   const i = ONBOARDING.indexOf(state.auth.step);
   return `<div class="au-top">${back ? `<button class="pb-back" onclick="${back}" aria-label="Atrás">${ico('chevL')}</button>` : '<span></span>'}
-    ${i >= 0 ? `<div class="au-steps" aria-label="Paso ${i+1} de ${ONBOARDING.length}">${ONBOARDING.map((_, k) => `<i class="${k <= i ? 'on' : ''}"></i>`).join('')}</div>` : '<span class="au-brand">planes</span>'}
+    ${i >= 0 ? `<div class="au-steps" aria-label="Paso ${i+1} de ${ONBOARDING.length}">${ONBOARDING.map((_, k) => `<i class="${k <= i ? 'on' : ''}"></i>`).join('')}</div>` : '<span class="au-brand">Plannet</span>'}
     <span style="width:34px"></span></div>
     <h2 class="au-h">${title}</h2>${sub ? `<p class="au-sub">${sub}</p>` : ''}
     ${state.auth.err ? `<p class="au-err" role="alert">${ico('alert')} ${escapeHtml(state.auth.err)}</p>` : ''}`;
@@ -8289,7 +8381,7 @@ function renderProfile(uid){
   const nPosts = postsByUser(u.id).length, nAtt = (u.attendedPlanIds||[]).length;
   const head = me ? '' : pageHead(u.handle || u.name);   // como en Instagram: el @usuario arriba, el nombre abajo
   container.innerHTML = `${head}
-    <section class="ph-card">
+    <section class="ph-card">${profileCover(u)}
     <div class="profile-head">
       <span class="avatar lg">${u.initials||initials(u.name)}</span>
       <div class="ph-main">
@@ -8305,13 +8397,13 @@ function renderProfile(uid){
       </div>
     </div>
     ${profileBadges(u, me)}
-    ${about ? `<p class="bio">${about}</p>` : ''}
+    <div class="ph-about">${about ? `<b class="pa-h">Sobre ${me ? 'mí' : escapeHtml(u.name.split(' ')[0])}</b><p class="bio">${about}</p>` : ''}
     ${me ? `<div class="ph-actions"><button class="ph-btn" onclick="go('editar-perfil')">Editar perfil</button><button class="ph-btn" onclick="openShare('u:me')">Compartir perfil</button></div>`
       : (u.managedBy === 'me' ? `<div class="ph-actions"><span class="hint">${ico('briefcase')} Gestionas este perfil desde tu cuenta personal.</span><button class="ph-btn" onclick="openProfileSwitcher()">Tus perfiles</button></div>`
       : (ME.blocked || []).includes(u.id) ? `<div class="ph-actions"><span class="hint">Has bloqueado a ${escapeHtml(u.name)}.</span><button class="ph-btn" onclick="unblockUser('${u.id}')">Desbloquear</button></div>`
         : sanctionNote(u) ? `<div class="ph-actions"><span class="hint">${escapeHtml(sanctionNote(u))}</span><button class="ph-btn ph-more" onclick="openUserMenu('${u.id}')" aria-label="Más opciones">${ico('dots')}</button></div>`
         : `<div class="ph-actions">${followButton(u)}<button class="ph-btn" onclick="openDm('${u.id}')">Mensaje</button><button class="ph-btn ph-more" onclick="openUserMenu('${u.id}')" aria-label="Más opciones">${ico('dots')}</button></div>`)}
-    </section>
+    </div></section>
     ${canSeeProfile(u) ? profileFriends(u) : ''}
     ${me ? `<button class="ph-compose" onclick="newLifePost()"><span class="avatar">${u.initials||initials(u.name)}</span><span class="phc-t">Cuenta un plan que hayas vivido</span><span class="phc-ic">${ico('image')}</span></button>` : ''}
     ${(me && !u.profilePublic)?`<div class="priv-banner">${ico('lock')} Perfil privado: solo tus seguidores aprobados ven tu actividad.</div>`:''}
@@ -8320,6 +8412,12 @@ function renderProfile(uid){
       `<button class="${tab===t?'active':''}" role="tab" aria-selected="${tab===t}" aria-label="${l}" title="${l}" onclick="setProfileTab('${t}','${u.id}')">${ico(i)}<span class="pt-l">${l}</span></button>`).join('')}
     </div>
     <div id="profile-grid">${tab==='posts'?profileGridPosts(me?'me':u.id):(tab==='vividas'?profileGridVividas(u):(tab==='etiquetadas'?postGrid(taggedPosts(me?'me':u.id), me?'Aquí salen las publicaciones en las que te etiquetan y aceptas.':'Nadie le ha etiquetado todavía.'):(tab==='guardados'&&me?`<p class="hint saved-note">${ico('lock')} Solo tú ves lo que guardas.</p>`+postGrid(POSTS.filter(p=>p.savedByMe&&canSeePost(p)), 'Guarda publicaciones con el marcador para verlas aquí.'):profileRatings(u, me))))}</div>`}`;
+}
+/* Portada del perfil: la foto de su publicación más reciente (solo si quien mira puede ver
+   el perfil); si no hay, un degradado. */
+function profileCover(u){
+  const po = canSeeProfile(u) ? postsByUser(u.id).find(x => (x.imgs || []).length) : null;
+  return `<div class="ph-cover ${po ? '' : 'g-dark'}">${po ? coverImg(po.imgs[0], 800) : ''}<span class="ab-scrim"></span></div>`;
 }
 /* Tres insignias pequeñas con los datos del perfil que ya existen (sin inventar ninguno):
    identidad, fiabilidad (solo en el tuyo) o categoría del negocio, y si el perfil es público. */
@@ -9093,6 +9191,10 @@ function showView(name){
   VIEWS.forEach(v=> document.getElementById('view-'+v).classList.toggle('hidden', v!==name));
   document.getElementById('appbar-tabs').style.display = (name==='feed')?'block':'none';
   renderAppbarHero(name==='feed');
+  // Como en la referencia, cada pantalla interior lleva su propia cabecera: la barra de
+  // Plannet solo sale en las cuatro pestañas principales.
+  const ph = document.querySelector && document.querySelector('.phone');
+  if (ph && ph.classList) ph.classList.toggle('sub-view', name==='detail' || name==='page');
   const navFor = { feed:'feed', mapa:'mapa', grupos:'grupos', perfil:'perfil' };
   const active = navFor[name] || state.navTab;
   document.querySelectorAll('.tabbar button').forEach(b=> b.classList.toggle('active', b.dataset.nav===active));

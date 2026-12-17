@@ -1600,6 +1600,11 @@ sh.nav('feed'); const abSub = sh.run('document.getElementById("appbar-sub").text
 const abNext = sh.run('(upcomingItems().find(i => i.planId && getPlan(i.planId)) || {}).title');
 check('cabecera de Descubrir: foto y línea con el próximo plan', !!abNext && abSub.includes(abNext) && sh.html('appbar-hero').includes('cover-img'));
 
+// --- Perfil con portada (diseño de referencia) ---
+sh.nav('perfil'); const pfc = sh.html('view-perfil');
+check('perfil: portada con la foto de su última publicación y "Sobre mí" con los botones', pfc.includes('class="ph-cover') && pfc.includes('cover-img') && pfc.includes('Sobre mí') && pfc.indexOf('Sobre mí') < pfc.indexOf("go('editar-perfil')"));
+sh.run('renderProfile("irene")'); check('perfil privado: la portada no enseña sus fotos', sh.html('view-page').includes('ph-cover g-dark') && !sh.html('view-page').includes('ph-cover"><img'));
+
 // --- Web instalable (PWA) ---
 const pdir = path.join(__dirname, '..', 'prototipo');
 let man = null; try { man = JSON.parse(fs.readFileSync(path.join(pdir, 'manifest.webmanifest'), 'utf8')); } catch (err) {}
