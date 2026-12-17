@@ -247,7 +247,18 @@ Estética en modo oscuro tipo Instagram, minimalista, sin emojis (iconos SVG de 
    cuentas: locales verificados primero, después quien comparte planes de tus temas. Seguir de
    un toque o a varios a la vez, y ocultarlo (vuelve desde Ajustes). Prueba con una cuenta
    nueva o con *Ver planes sin cuenta*.
-34. **Diseño de referencia (interfaz de cristal)** — capa de estilo flotante de aire iOS en toda la app: título
+34. **Revisión de experiencia 2** (`interfaz.js`) — lo elegido es fijo: selectores con lo
+   elegido en blanco y textos de 13 px; pestañas solo con la palabra; filtros con atajos de un
+   toque (Hoy, Mañana, Este finde, Gratis, Videollamada) y el resto en una hoja que dice
+   cuántos planes quedan; tarjetas en dos columnas; las chispas en una sola fila; crear plan
+   por pasos (Qué, Cuándo y dónde, Cómo es, Revisa) con tema, cuándo, tamaño, precio,
+   cancelación, quién puede ir y grupo en filas que se abren en una hoja; el lugar se busca y,
+   si no está, se añade con su dirección; ficha con lo secundario en "···"; Ajustes por
+   secciones; mapa con filtros; Notificaciones con texto; registro con la fecha en
+   desplegables y "Mostrar" contraseña; videollamada con botones que dicen qué hacen; y crear
+   grupo tocando a cada persona. Ver
+   [`docs/revision-experiencia-2.md`](../docs/revision-experiencia-2.md).
+35. **Diseño de referencia (interfaz de cristal)** — capa de estilo flotante de aire iOS en toda la app: título
    grande, botones redondos de cristal, buscador y filtros en píldora (el activo, en el acento),
    más aire entre filas, lo no leído (mensajes y avisos) en su propia tarjeta y la barra de
    abajo como un menú flotante con la pestaña activa en píldora. Respeta
@@ -266,7 +277,7 @@ Estética en modo oscuro tipo Instagram, minimalista, sin emojis (iconos SVG de 
    (publicaciones, vividos, etiquetadas y guardadas) usan las mismas tarjetas, con el plan o
    el texto y los me gusta debajo. Está al
    final de `styles.css`.
-35. **Perfil agrupado** — foto, nombre y cifras en una sola tarjeta; los datos personales en
+36. **Perfil agrupado** — foto, nombre y cifras en una sola tarjeta; los datos personales en
    tres insignias (identidad, fiabilidad o cuenta profesional o amistad, y perfil público o
    privado); la presentación junto a *Editar* y *Compartir*; **amigos recientes** (os seguís
    los dos); en el tuyo, una tarjeta para contar un plan vivido; y las pestañas se quedan
@@ -281,7 +292,7 @@ condiciones de las cuentas profesionales están pendientes de decidir.
 
 ## Para desarrollar
 
-Edita **solo las fuentes** (`index.html`, `styles.css`, `data.js`, `cuentas.js`, `planes.js`, `social.js`, `confianza.js`, `pagos.js`, `chispas.js`, `admin.js`, `agenda.js`, `videollamadas.js`, `publicidad.js`, `entradas.js`, `lanzamiento.js`, `recomendacion.js`, `app.js`).
+Edita **solo las fuentes** (`index.html`, `styles.css`, `data.js`, `cuentas.js`, `planes.js`, `social.js`, `confianza.js`, `pagos.js`, `chispas.js`, `admin.js`, `agenda.js`, `videollamadas.js`, `publicidad.js`, `entradas.js`, `lanzamiento.js`, `recomendacion.js`, `interfaz.js`, `app.js`).
 `standalone.html` y `web/` se generan; no los edites a mano. Desde la raíz del repositorio:
 
 ```bash
