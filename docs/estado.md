@@ -6,8 +6,12 @@ bloque.
 ## Dónde está todo
 
 - **Código y documentos**: este repositorio. Nada importante vive fuera.
-- **`main` tiene todo lo hecho hasta el PR #48** (fusionados en orden: #42, #44 a #48; el #43
-  iba dentro del #44). No quedan PR abiertos.
+- **`main` tiene todo lo hecho hasta el PR #52** (fusionados en orden: #42, #44 a #48; el #43
+  iba dentro del #44; después #50, #51 y #52). Las tres filas de diseño sin número de la
+  tabla (cristal, Aqua Splash y perfil agrupado) llegaron con el #52.
+- **PR abierto, esperando a Diego**: #53 (un solo margen; mapa, buscador y Notificaciones
+  rediseñados; pruebas con agentes y arreglo de sus fallos graves y medios). Sale de `main`
+  y se puede fusionar sin conflictos.
   Las ramas nuevas salen de `main`; si hay PR abiertos sin fusionar, de la última rama.
 
 ## Qué está hecho (prototipo y especificación)
@@ -54,6 +58,17 @@ bloque.
 
 - **Revisión de experiencia**: hecha (bloques 1 a 4, PR #44 a #47, y las sugerencias de a
   quién seguir en Publicaciones, PR #50). Lista y estado en [`revision-experiencia.md`](revision-experiencia.md).
+
+- **Fallos de la prueba con cuenta nueva (24 de diciembre)**, siguen en `main` y en el #53:
+  - Alta: tocar al anfitrión de un plan abre siempre `u/azotea` (negocios) o `u/me` (personas,
+    pantalla en negro). El enlace está fijo en `prototipo/app.js` (tarjeta *Anfitrión*).
+  - Media: después de publicar un plan, la flecha atrás vuelve al paso 1 de *Crear plan*
+    vacío.
+  - Baja: al reservar, la ficha dice "16 de 24" pero sigue en "15 van"; el botón "Tienes
+    plaza" se parte en dos líneas; en un plan libre sin aforo, *Tu asistencia* habla de dejar
+    la plaza; el texto de "Yoga al sol en el Retiro" no cuadra con su fecha.
+- **Pruebas con agentes**: quedan los 6 fallos de gravedad baja de `docs/pruebas-agentes.md`
+  (cuando se fusione el #53).
 
 - **Issue #28**: hecha la fase 1 (reglas a mano) y los anuncios en la agenda, Vividas y la
   búsqueda (`docs/recomendacion-y-anuncios.md`). Falta: revisión legal de la base para
