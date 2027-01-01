@@ -1509,6 +1509,17 @@ function accessTag(p){
   if (p.joinType==='libre') return `<span class="tag tag-line">${ico('globe')} Asistencia libre</span>`;
   return `<span class="tag tag-line">${ico('ticket')} Apuntarse</span>`;
 }
+// Tarjeta del anfitrión: abre su perfil si lo tiene en la app (el tuyo, si el plan es tuyo);
+// si no tiene perfil, se muestra sin enlace en vez de llevar a otro.
+function hostCardHtml(p){
+  const hu = isHost(p) ? ME : hostUser(p);
+  const to = isHost(p) ? 'perfil' : (hu ? 'u/' + hu.id : '');
+  const inner = `<span class="avatar">${initials(p.host.name)}</span>
+          <div class="meta"><div class="n">${escapeHtml(p.host.name)} ${p.host.verified?`<span class="vchk">${ico('check')}</span>`:''} ${p.host.business?typeBadge({type:'profesional'}):''}</div>
+            <div class="s">${rating(p.host.rating)} · responde del plan</div></div>`;
+  return to ? `<button class="host-card linkable" onclick="go('${to}')">${inner}<span class="pl-arrow">${ico('chevR')}</span></button>`
+    : `<div class="host-card">${inner}</div>`;
+}
 function renderDetail(id){
   const p = getPlan(id);
   visitUpdates(p);   // novedades sin ver desde tu última visita (planes.js)
@@ -1534,7 +1545,7 @@ function renderDetail(id){
   else if (attended) cta = `<button class="btn-join done" disabled>${ico('check')} Asististe · verificado</button>`;
   else if ((libre || joined) && arrivalWindow(p)) cta = `<button class="btn-join" onclick="openCheckin('${p.id}')">${ico('geo')} Registrar mi llegada</button>`;
   // Antes de la hora no se registra la llegada: en un plan libre, se guarda en la agenda.
-  else if (joined) cta = `<button class="btn-join done" onclick="go('agenda')">${ico('calendar')} ${libre ? 'En tu agenda' : 'Tienes plaza'} · ${whenLabel(p)}</button>`;
+  else if (joined) cta = `<button class="btn-join done" onclick="go('agenda')">${ico('calendar')} ${libre ? 'En tu agenda' : 'Tienes plaza'}</button>`;   // el día y la hora ya están arriba: así cabe en una línea
   else if (libre) cta = `<button class="btn-join" onclick="joinPlan('${p.id}')">${ico('calendar')} Guardar en mi agenda</button>`;
   else if (((p.ideaInvites || []).find(v => v.userId === 'me') || {}).status === 'pendiente') cta = `<button class="btn-join" onclick="answerPlanInvite('${p.id}','me',true)">${ico('check')} Sí, voy</button>`;
   else if (toPay) cta = `<button class="btn-join" onclick="openCheckout('${p.id}')">${ico('card')} Pagar ${money(p.price)} y confirmar</button>`;
@@ -1553,11 +1564,11 @@ function renderDetail(id){
       <div class="pl-banner-b"><button class="ph-btn primary" onclick="reconfirm('${p.id}')">Sí, voy</button><button class="ph-btn" onclick="openCancel('${p.id}')">Ya no puedo</button></div></div></div>` : '';
   // Tu asistencia: estado, cancelar y, en la demo, simular el final del plan.
   const myBlock = (joined && !attended && !isCancelled(p)) ? `<div class="block"><h4>Tu asistencia</h4>
-      <p class="hint">${state.reconfirmed.has(p.id) ? `${ico('check')} Apuntado y reconfirmado.` : 'Apuntado.'} ${p.paid ? escapeHtml(policyLine(p)) : 'Si no puedes ir, cancela con tiempo: deja la plaza a otra persona.'}</p>
+      <p class="hint">${state.reconfirmed.has(p.id) ? `${ico('check')} Apuntado y reconfirmado.` : (libre ? 'En tu agenda.' : 'Apuntado.')} ${p.paid ? escapeHtml(policyLine(p)) : (libre ? 'Es un plan libre, sin plazas: si al final no puedes ir, quítalo de tu agenda.' : 'Si no puedes ir, cancela con tiempo: deja la plaza a otra persona.')}</p>
       ${pay && pay.status !== 'pendiente' ? `<div class="pay-line">${ico('card')}<span>Pagado ${money2(pay.amount)} · ${PAY_STATUS[pay.status].toLowerCase()}</span><button class="link-btn" onclick="openReceipt('${pay.id}')">Recibo</button></div>` : ''}
       ${myTicket(p) ? `<div class="pay-line">${ico('star')}<span>Entrada ${escapeHtml(myTicket(p).name)} · código <b>${escapeHtml(ticketCode(p, myTicket(p)))}</b> · enséñalo al entrar a la zona</span></div>` : ''}
       ${agendaActions(p)}
-      <div class="pl-actions"><button class="link-btn" onclick="openCancel('${p.id}')">Cancelar asistencia</button><button class="link-btn dim" onclick="demoReminder('${p.id}')">Demo: recordatorio de 2 h antes</button><button class="link-btn dim" onclick="demoPlanEnded('${p.id}')">Demo: simular que el plan ha terminado</button></div></div>`
+      <div class="pl-actions"><button class="link-btn" onclick="openCancel('${p.id}')">${libre ? 'Quitar de mi agenda' : 'Cancelar asistencia'}</button><button class="link-btn dim" onclick="demoReminder('${p.id}')">Demo: recordatorio de 2 h antes</button><button class="link-btn dim" onclick="demoPlanEnded('${p.id}')">Demo: simular que el plan ha terminado</button></div></div>`
     : (toPay ? `<div class="block"><h4>Tu plaza</h4><p class="hint">${ico('clock')} Te guardamos la plaza hasta ${fmtWhen(new Date(pay.dueAt))}. Paga para confirmarla; si no, pasa a la siguiente persona.</p></div>`
     : (waiting ? `<div class="block"><h4>Lista de espera</h4><p class="hint">Eres el puesto ${waiting}. Si alguien cancela, la plaza es tuya y te avisamos.</p>
       <div class="pl-actions"><button class="link-btn" onclick="leaveWaitlist('${p.id}')">Salir de la lista</button><button class="link-btn dim" onclick="demoSomeoneCancels('${p.id}')">Demo: alguien cancela</button></div></div>` : ''));
@@ -1626,8 +1637,9 @@ function renderDetail(id){
     <div class="detail-body">
       <div class="kpis">
         <div class="kpi">${whenKpi(p)}</div>
-        <div class="kpi"><div class="v">${libre?'Libre':(full?'Completo':sizeLabel(p))}</div><div class="k">${ico('users')} ${libre?'sin aforo':(full?(p.waitlist.length+' en espera'):(p.joined||0)+' de '+p.groupMax)}</div></div>
-        <div class="kpi"><div class="v">${av.n}</div><div class="k">${ico('user')} ${av.below?'que se ven':'van'}</div></div>
+        <div class="kpi"><div class="v">${libre?'Libre':(full?'Completo':sizeLabel(p))}</div><div class="k">${ico('users')} ${libre?'sin aforo':(full?(p.waitlist.length+' en espera'):'quedan '+Math.max(0, p.groupMax-(p.joined||0)))}</div></div>
+        ${libre ? `<div class="kpi"><div class="v">${av.n}</div><div class="k">${ico('user')} ${av.below?'que se ven':'van'}</div></div>`
+          : `<div class="kpi"><div class="v">${p.joined||0}</div><div class="k">${ico('user')} van</div></div>`}
       </div>
       ${p.secret?`<div class="secret-note"><span class="sn-ic">${ico('lock')}</span><p>La ubicación exacta se revela 2 horas antes del plan. El secreto es parte de la experiencia.</p></div>`:''}
       ${cancelBanner}${reconfirmBanner}${inviteBanner(p)}
@@ -1648,12 +1660,7 @@ function renderDetail(id){
       ${whoBlock}
       ${isOnline(p) || !(arrivalWindow(p) || attended) ? '' : hereNowBlock(p)}
       <div class="block"><h4>Anfitrión</h4>
-        <button class="host-card linkable" onclick="go('u/${p.host.business?'azotea':'me'}')">
-          <span class="avatar">${initials(p.host.name)}</span>
-          <div class="meta"><div class="n">${escapeHtml(p.host.name)} ${p.host.verified?`<span class="vchk">${ico('check')}</span>`:''} ${p.host.business?typeBadge({type:'profesional'}):''}</div>
-            <div class="s">${rating(p.host.rating)} · responde del plan</div></div>
-          <span class="pl-arrow">${ico('chevR')}</span>
-        </button>
+        ${hostCardHtml(p)}
         <div class="trust-row"><span class="trust">${ico('shield')} Identidad verificada</span><span class="trust">${ico('check')} Fiabilidad ${p.host.reliability}%</span></div>
       </div>
       ${isOnline(p) ? '' : `<div class="block"><h4>Lugar</h4>
@@ -2437,7 +2444,7 @@ function commitPlan(title, desc, flag){
   saveState();
   if (plan.approval === 'manual' && !flag) setTimeout(() => simulateIncomingRequest(plan.id), 5000);   // demo: llega una solicitud
   if (!flag) toast('Plan publicado');
-  go('plan/'+plan.id);
+  location.replace('#/plan/'+plan.id);   // sustituye al formulario: "atrás" no vuelve a un formulario vacío
   return { objectType:'plan', planId:plan.id };
 }
 function freshPostDraft(){ return { items:[], origin:'plan', kind:'foto', caption:'', tags:[], place:'', planId:'', alt:'', audience:'publico', comments:true, hideLikes:false, alsoStory:false, trackId:'' }; }
@@ -2660,7 +2667,7 @@ function router(){
     case 'plan':    if (!getPlan(arg)){ renderGone('Este plan ya no está disponible'); break; } recoView(arg); renderDetail(arg); showView('detail'); scrollTop('detail'); break;
     case 'p':       state.navTab='feed'; renderContent(); showView('feed'); openLinkedPost(arg); break;   // enlace a una publicación
     case 'recibido': receiveShared(); break;   // lo que llega desde el menú de compartir del móvil
-    case 'u':       renderProfile(arg); showView('page'); scrollTop('page'); break;
+    case 'u':       if (!arg || arg === 'me'){ location.replace('#/perfil'); return; } renderProfile(arg); showView('page'); scrollTop('page'); break;
     case 'grupo':   renderGroupDetail(arg); showView('page'); scrollTop('page'); break;
     case 'mensajes': renderInbox(arg); showView('page'); scrollTop('page'); break;
     case 'chat':     renderChat(arg); showView('page'); { const v = document.getElementById('view-page'); v.scrollTop = v.scrollHeight || 0; } break;

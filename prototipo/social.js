@@ -300,7 +300,9 @@ function followRequestsHtml(){
 /* ---------- seguidores y seguidos ---------- */
 const followersOf = (uid) => FOLLOWS.filter(([, b]) => b === uid).map(([a]) => a);
 const followingOf = (uid) => FOLLOWS.filter(([a]) => a === uid).map(([, b]) => b);
-function followerCount(u){ const n = followersOf(u.id).length; return u.id === 'me' ? n : Math.max(n, u.followers || 0); }
+// En los perfiles de ejemplo, u.followers es la cifra de partida (sin contarte a ti): si los sigues, suma uno.
+function followerCount(u){ const n = followersOf(u.id).length; if (u.id === 'me') return n;
+  const others = followersOf(u.id).filter(x => x !== 'me').length; return Math.max(others, u.followers || 0) + (follows('me', u.id) ? 1 : 0); }
 function followingCount(u){ const n = followingOf(u.id).length; return u.id === 'me' ? n : Math.max(n, u.following || 0); }
 function renderFollowList(kind, uid){
   const u = uid === 'me' ? ME : getUser(uid), view = document.getElementById('view-page');

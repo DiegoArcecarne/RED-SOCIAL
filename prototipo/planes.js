@@ -125,12 +125,12 @@ const inLabel = (ms) => { const m = Math.max(1, Math.round(ms / 60000)); return 
 function reminderText(p, slot, msLeft){
   const host = isHost(p), hour = fmtHour(new Date(p.when)), left = inLabel(msLeft || new Date(p.when) - Date.now());
   if (slot === 'dia') return host ? `Tu plan es ${dayWord(p).toLowerCase()} a las ${hour}: ${p.title}. Hay ${p.joined || 0} personas apuntadas.`
-    : `${dayWord(p)} a las ${hour}: ${p.title}. ${state.reconfirmed.has(p.id) ? 'Ya has reconfirmado: te esperan.' : 'Reconfirma que vas para no perder tu plaza.'}`;
+    : `${dayWord(p)} a las ${hour}: ${p.title}. ${p.joinType === 'libre' ? 'Es un plan libre: no hace falta reconfirmar.' : (state.reconfirmed.has(p.id) ? 'Ya has reconfirmado: te esperan.' : 'Reconfirma que vas para no perder tu plaza.')}`;
   if (slot === 'horas') return host ? `En ${left} empieza ${p.title}. ${isOnline(p) ? 'Abre la sala unos minutos antes.' : 'Ten a mano el QR de llegada.'}`
     : (isOnline(p) ? `En ${left}: ${p.title}, por videollamada. La sala se abre ${CALL_OPEN_MIN} min antes: entra desde la ficha del plan.`
     : `En ${left}: ${p.title} · ${p.secret ? 'el lugar ya está desvelado en la ficha' : agWhere(p)}. Al llegar, registra tu llegada con el QR del anfitrión.`);
   if (isOnline(p)) return `Empieza en ${left}: ${p.title}. ${host ? 'Abre la sala' : 'Ya puedes entrar a la videollamada'} desde la ficha del plan.`;
-  return host ? `Empieza en ${left}: ${p.title}. Abre el QR de llegada.` : `Empieza en ${left}: ${p.title}. Si al final no puedes ir, cancela y deja tu plaza a otra persona.`;
+  return host ? `Empieza en ${left}: ${p.title}. Abre el QR de llegada.` : `Empieza en ${left}: ${p.title}. ${p.joinType === 'libre' ? 'Al llegar, registra tu llegada.' : 'Si al final no puedes ir, cancela y deja tu plaza a otra persona.'}`;
 }
 function sendReminder(p, slot, msLeft){
   ME.remindersSent = Object.assign({}, ME.remindersSent, { [p.id]: Object.assign({}, (ME.remindersSent || {})[p.id], { [slot]: true }) });
@@ -188,6 +188,7 @@ function refundFor(p){
 }
 function openCancel(id){
   const p = getPlan(id); if (!p) return;
+  if (p.joinType === 'libre') return confirmCancel(id);   // plan libre: no hay plaza que dejar ni cuenta en la fiabilidad
   const late = hoursTo(p) < LATE_CANCEL_HOURS, rf = refundFor(p);
   showOverlay('ov-sheet', `<div class="sheet-bg" onclick="closeOverlay()"></div><div class="sheet" role="dialog" aria-label="Cancelar asistencia">
     <div class="sheet-h"><span>Cancelar asistencia</span><button class="sv-x" onclick="closeOverlay()" aria-label="Cerrar">${ico('close')}</button></div>
@@ -203,7 +204,7 @@ function openCancel(id){
 }
 function confirmCancel(id){
   const p = getPlan(id); if (!p || !state.joined.has(id)) { closeOverlay(); return; }
-  const late = hoursTo(p) < LATE_CANCEL_HOURS, rf = refundFor(p);
+  const libre = p.joinType === 'libre', late = !libre && hoursTo(p) < LATE_CANCEL_HOURS, rf = refundFor(p);
   state.joined.delete(id); state.reconfirmed.delete(id);
   p.joined = Math.max(0, (p.joined || 0) - 1);
   if (late){ ME.stats = ME.stats || {}; ME.stats.lateCancels = (ME.stats.lateCancels || 0) + 1; }
@@ -211,14 +212,14 @@ function confirmCancel(id){
   const paid = rf && refundMyPayment(p, rf);
   releaseSpot(id);
   saveState(); closeOverlay();
-  toast('Asistencia cancelada' + (paid && rf.pct ? ` · te devolvemos ${money(rf.amount)}` : '') + (late ? ' · cancelación tardía' : ''));
+  toast(libre ? 'Quitado de tu agenda' : 'Asistencia cancelada' + (paid && rf.pct ? ` · te devolvemos ${money(rf.amount)}` : '') + (late ? ' · cancelación tardía' : ''));
   renderDetail(id);
 }
 
 /* ---------- reconfirmación del día ---------- */
 function needsReconfirm(p){
   const h = hoursTo(p);
-  return state.joined.has(p.id) && !state.attended.has(p.id) && !state.reconfirmed.has(p.id) && h <= RECONFIRM_HOURS && h > -1 && !isCancelled(p);
+  return p.joinType !== 'libre' && state.joined.has(p.id) && !state.attended.has(p.id) && !state.reconfirmed.has(p.id) && h <= RECONFIRM_HOURS && h > -1 && !isCancelled(p);
 }
 function reconfirm(id){
   state.reconfirmed.add(id); saveState();

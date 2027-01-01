@@ -158,7 +158,8 @@ function auWelcome(){
 }
 function auRegister(d){
   const m = d.method || 'email';
-  return `${authHead('Crea tu cuenta', "showAuth('bienvenida', {})", d.reason ? escapeHtml(d.reason) + '. Te enviaremos un código para confirmar que es tuyo.' : 'Te enviaremos un código para confirmar que es tuyo.')}
+  // Mirando sin cuenta, "atrás" vuelve a lo que miraba (el plan), no a la bienvenida.
+  return `${authHead('Crea tu cuenta', state.guest ? 'keepBrowsing()' : "showAuth('bienvenida', {})", d.reason ? escapeHtml(d.reason) + '. Te enviaremos un código para confirmar que es tuyo.' : 'Te enviaremos un código para confirmar que es tuyo.')}
     <div class="au-form">
       <div class="iseg">${[['email','Email','doc'],['telefono','Teléfono','phone']].map(([v,l,n]) => `<button class="${m===v?'active':''}" onclick="state.auth.data.method='${v}';state.auth.err='';renderAuth()">${ico(n)}<span>${l}</span></button>`).join('')}</div>
       <div class="field"><label for="f-id">${m==='email'?'Email':'Teléfono'}</label>
@@ -181,9 +182,13 @@ function browseAsGuest(){
   hideAuth(); state.contentTab = 'disponibles';
   location.hash = takeDestino() || '#/feed'; router();
 }
-function askAccount(reason){ showAuth('registro', { reason: reason || 'Crea tu cuenta para seguir' }); return false; }
+// Sin cuenta, al pedirla desde un plan, un perfil o una publicación: al crearla o entrar, se vuelve ahí.
+function askAccount(reason){
+  if (state.guest && SHARED_ROUTE.test(location.hash || '')) lsSet(VOLVER_KEY, location.hash);
+  showAuth('registro', { reason: reason || 'Crea tu cuenta para seguir' }); return false;
+}
 function keepBrowsing(){
-  hideAuth();
+  hideAuth(); lsDel(VOLVER_KEY);
   const route = (location.hash.replace(/^#\//, '') || 'feed').split('/')[0];
   if (!GUEST_ROUTES.includes(route)) go('feed');
 }
@@ -358,7 +363,8 @@ function finishLogin(id){
 const DESTINO_KEY = 'planes-destino';
 const SHARED_ROUTE = /^#\/(plan|p|u|tema)\/[\w.%-]+$/;
 function rememberDestino(){ if (SHARED_ROUTE.test(location.hash || '')) lsSet(DESTINO_KEY, location.hash); }
-function takeDestino(){ const d = lsGet(DESTINO_KEY); lsDel(DESTINO_KEY); return d && SHARED_ROUTE.test(d) ? d : null; }
+const VOLVER_KEY = 'planes-volver';   // dónde estaba quien miraba sin cuenta (no cuenta como origen del registro)
+function takeDestino(){ const d = lsGet(DESTINO_KEY) || lsGet(VOLVER_KEY); lsDel(DESTINO_KEY); lsDel(VOLVER_KEY); return d && SHARED_ROUTE.test(d) ? d : null; }
 function destinoLabel(){
   const d = lsGet(DESTINO_KEY); if (!d || !SHARED_ROUTE.test(d)) return '';
   const [, kind, id] = d.match(/^#\/(\w+)\/(.+)$/);

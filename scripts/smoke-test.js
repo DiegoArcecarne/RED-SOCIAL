@@ -56,7 +56,7 @@ function createEnv(store, opts = {}) {
     AudioContext: makeAudio(audio),
     console, setTimeout, clearTimeout, setInterval, clearInterval,
     document: { getElementById: (id) => reg[id] || (reg[id] = makeEl()), querySelectorAll: () => [], addEventListener() {}, readyState: 'complete' },
-    location: { hash: opts.hash || '', reload() {} },
+    location: { hash: opts.hash || '', reload() {}, replace(u) { const i = String(u).indexOf('#'); this.hash = i >= 0 ? String(u).slice(i) : String(u); } },
     history: { back() {} },
     localStorage: {
       getItem: (k) => (k in store ? store[k] : null),
@@ -471,6 +471,29 @@ a.nav('crear-grupo'); h = a.html('view-page');
 check('crear grupo: nombre y descripción con límite', h.includes('id="f-gname" maxlength="50"') && h.includes('id="f-gabout" maxlength="300"'));
 a.nav('crear-plan'); a.run('document.getElementById("f-title").value = "t".repeat(100); setFutureDate(); publishPlan()');
 check('publicar plan: el título se recorta a 60', a.run('PLANS[0].title.length') === 60);
+
+// --- Fallos de las pruebas del 24 y del 31 de diciembre ---
+const fp = createEnv({});
+fp.nav('plan/p8'); h = fp.html('view-detail');
+check('pruebas dic: el anfitrión de una persona abre su perfil', h.includes(`go('u/ana')`) && !h.includes(`go('u/me')`) && h.includes('para empezar el día con calma'));
+fp.nav('plan/p9'); h = fp.html('view-detail');
+check('pruebas dic: un negocio sin perfil no lleva al de otro negocio', !h.includes(`go('u/azotea')`) && h.includes('<div class="host-card">'));
+fp.nav('plan/p3'); check('pruebas dic: un negocio con perfil abre el suyo', fp.html('view-detail').includes(`go('u/azotea')`));
+fp.nav('u/me'); check('pruebas dic: #/u/me lleva a tu perfil', fp.run('location.hash') === '#/perfil');
+fp.run('getPlan("p9").joined = 15'); fp.nav('plan/p9'); h = fp.html('view-detail');
+check('pruebas dic: las plazas y "van" cuentan lo mismo', h.includes('quedan 9') && h.includes('<div class="v">15</div><div class="k">' ) && !h.includes('Tienes plaza ·'));
+fp.run('getPlan("p8").when = new Date(Date.now() + 5 * 3600000); state.joined.add("p8")'); fp.nav('plan/p8'); h = fp.html('view-detail');
+check('pruebas dic: un plan libre no pide reconfirmar ni habla de plazas', !fp.run('needsReconfirm(getPlan("p8"))') && !h.includes('pasa a la lista de espera') && !h.includes('deja la plaza') && h.includes('Quitar de mi agenda'));
+fp.run('openCancel("p8")'); check('pruebas dic: quitar un plan libre de la agenda no es una cancelación tardía', !fp.run('state.joined.has("p8")') && !((fp.run('ME.stats') || {}).lateCancels));
+const saraN = fp.run('followerCount(getUser("sara"))'); fp.run('if (!follows("me","sara")) toggleFollow("sara", true)');
+const saraN2 = fp.run('followerCount(getUser("sara"))'); fp.run('toggleFollow("sara", true)');
+check('pruebas dic: seguir suma un seguidor y dejar de seguir lo resta', saraN2 === saraN + (fp.run('follows("me","sara")') ? 0 : 1) && fp.run('followerCount(getUser("sara"))') === saraN2 - 1);
+fp.nav('crear-plan'); fp.run('document.getElementById("f-title").value = "Paseo de prueba"; setFutureDate(); publishPlan()');
+check('pruebas dic: al publicar, la ficha sustituye al formulario en el historial', /^#\/plan\/np/.test(fp.run('location.hash')) && fs.readFileSync(path.join(__dirname, '..', 'prototipo', 'app.js'), 'utf8').includes("location.replace('#/plan/'+plan.id)"));
+const fpStore = {}; const fpGuest = createEnv(fpStore, { sinSesion: true });
+fpGuest.run('browseAsGuest(); location.hash = "#/plan/p9"; router(); requireVerified("Verifica tu identidad para ir a este plan")');
+check('pruebas dic: sin cuenta, pedirla desde un plan recuerda el plan', fpStore['planes-volver'] === '#/plan/p9' && fpGuest.html('auth').includes('keepBrowsing()'));
+check('pruebas dic: al crear la cuenta o entrar, vuelve al plan', fpGuest.run('takeDestino()') === '#/plan/p9' && !('planes-volver' in fpStore));
 
 // --- Creación + persistencia tras "recargar" ---
 const nPlans = a.run('PLANS.length');
@@ -1334,7 +1357,7 @@ const rm = createEnv(rms);
 check('recordatorios: el del día antes de la cata no se repite al abrir', rm.run('NOTIFICATIONS.filter(n => n.type === "recordatorio" && n.planId === "p9").length') === 1);
 const nR = rm.run('NOTIFICATIONS.length');
 rm.run('getPlan("p1").when = new Date(Date.now() + 5 * 3600000); state.joined.add("p1"); checkReminders()');
-check('apuntarse a un plan de hoy: llega solo el recordatorio más cercano (el del día)', rm.run('NOTIFICATIONS.length') === nR + 1 && /^(Hoy|Mañana) a las/.test(rm.run('NOTIFICATIONS[0].text')) && rm.run('NOTIFICATIONS[0].text').includes('Reconfirma que vas') && rm.run('NOTIFICATIONS[0].planId') === 'p1');
+check('apuntarse a un plan de hoy: llega solo el recordatorio más cercano (el del día)', rm.run('NOTIFICATIONS.length') === nR + 1 && /^(Hoy|Mañana) a las/.test(rm.run('NOTIFICATIONS[0].text')) && rm.run('NOTIFICATIONS[0].text').includes('no hace falta reconfirmar') && rm.run('NOTIFICATIONS[0].planId') === 'p1');
 rm.run('checkReminders()');
 check('cada recordatorio se envía una vez', rm.run('NOTIFICATIONS.length') === nR + 1);
 rm.run('getPlan("p1").when = new Date(Date.now() + 90 * 60000); checkReminders()');
@@ -1693,7 +1716,7 @@ check('planes de ejemplo: cena 21:30, himno 22:00 y ninguno de madrugada', ux.ru
 ux.run('getPlan("p2").when = new Date(Date.now() + 30 * 3600000)'); ux.nav('plan/p2'); h = ux.html('view-detail');
 check('plan libre antes de la hora: "Guardar en mi agenda"', h.includes('Guardar en mi agenda') && !h.includes('btn-join" onclick="openCheckin'));
 ux.run('joinPlan("p2")'); h = ux.html('view-detail');
-check('plan libre guardado: "En tu agenda" con su día y hora', uxToast().includes('En tu agenda') && h.includes('En tu agenda ·') && h.includes('Demo: registrar la llegada ya'));
+check('plan libre guardado: "En tu agenda" (el día y la hora, arriba)', uxToast().includes('En tu agenda') && h.includes('onclick="go(\'agenda\')">') && h.includes('hero-when') && h.includes('Demo: registrar la llegada ya'));
 ux.run('getPlan("p2").when = new Date(Date.now() + 20 * 60000)'); ux.nav('plan/p2');
 check('plan libre a la hora: "Registrar mi llegada"', ux.html('view-detail').includes('Registrar mi llegada'));
 // Marca: sin restos del nombre antiguo.

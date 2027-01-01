@@ -121,7 +121,7 @@ const PLANS = [
     host: { name: 'Ana P.', business: false, verified: true, rating: 4.9, reliability: 98 },
     when: atClock(15, '10:30'), groupMin: 3, groupMax: 18, joined: 10,
     gradient: 'g-forest',
-    summary: 'Sesión de 45 min para empezar el sábado con calma. Trae esterilla.',
+    summary: 'Sesión de 45 min para empezar el día con calma. Trae esterilla.',
     secret: false,
   },
   {
