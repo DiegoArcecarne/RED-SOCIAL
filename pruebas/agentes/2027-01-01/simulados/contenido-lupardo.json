@@ -1,0 +1,103 @@
+{
+  "yo": {
+    "nombre": "Lucía Pardo",
+    "usuario": "@lupardo",
+    "intereses": [
+      "fiesta",
+      "outdoor",
+      "cultura"
+    ],
+    "verificado": false,
+    "bio": "Nueva en Madrid, con ganas de conocer gente"
+  },
+  "publicaciones": [
+    {
+      "id": "npo1798833732705",
+      "texto": "Ruta corta por la sierra y vuelta antes de comer",
+      "plan": null,
+      "me_gusta": 0,
+      "comentarios": 0
+    },
+    {
+      "id": "npo1798833728688",
+      "texto": "Ruta corta por la sierra y vuelta antes de comer",
+      "plan": null,
+      "me_gusta": 0,
+      "comentarios": 0
+    },
+    {
+      "id": "npo1798833715738",
+      "texto": "Probando la carta nueva con amigos",
+      "plan": null,
+      "me_gusta": 0,
+      "comentarios": 0
+    }
+  ],
+  "comentarios": [
+    {
+      "en": "pv2",
+      "texto": "¿A qué hora quedáis?"
+    }
+  ],
+  "me_gusta": [],
+  "guardadas": [],
+  "planes_creados": [],
+  "planes_apuntado": [],
+  "chispas": [
+    {
+      "id": "chmydf5vfqkoi3z",
+      "titulo": "Partido de pádel",
+      "texto": "Busco dos personas para un partido el jueves por la tarde"
+    },
+    {
+      "id": "chmydf5uahevibu",
+      "titulo": "Partido de pádel",
+      "texto": "Busco dos personas para un partido el jueves por la tarde"
+    },
+    {
+      "id": "chmydf5t5b7xkjy",
+      "titulo": "Cine de verano esta semana",
+      "texto": "Hay sesión al aire libre. ¿Vamos?"
+    },
+    {
+      "id": "chmydf5m519hlns",
+      "titulo": "Ruta fácil el domingo",
+      "texto": "Algo de dos o tres horas, sin prisas. ¿Quién se anima?"
+    },
+    {
+      "id": "chmydf5j63c89fz",
+      "titulo": "Ruta fácil el domingo",
+      "texto": "Algo de dos o tres horas, sin prisas. ¿Quién se anima?"
+    },
+    {
+      "id": "chmydf5hzz7wqpe",
+      "titulo": "Cine de verano esta semana",
+      "texto": "Hay sesión al aire libre. ¿Vamos?"
+    },
+    {
+      "id": "chmydf5c4uiamdx",
+      "titulo": "Vermú el sábado en Lavapiés",
+      "texto": "Me apetece un vermú tranquilo antes de comer. ¿Alguien?"
+    },
+    {
+      "id": "chmydf5aa63iox4",
+      "titulo": "Cine de verano esta semana",
+      "texto": "Hay sesión al aire libre. ¿Vamos?"
+    },
+    {
+      "id": "chmydf58gyvtnw7",
+      "titulo": "Ruta fácil el domingo",
+      "texto": "Algo de dos o tres horas, sin prisas. ¿Quién se anima?"
+    },
+    {
+      "id": "chmydf57au5ctf5",
+      "titulo": "Vermú el sábado en Lavapiés",
+      "texto": "Me apetece un vermú tranquilo antes de comer. ¿Alguien?"
+    }
+  ],
+  "sigue": [
+    "marco"
+  ],
+  "mensajes": [],
+  "busquedas": []
+}

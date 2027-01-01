@@ -2043,3 +2043,9 @@ button.ph-badge{cursor:pointer}
 /* Perfil propio, con cinco pestañas: cada una ocupa lo que mide su nombre y la letra baja un poco, para que no se corte. */
 :root .prof-tabs:has(> button:nth-child(5)) button{flex:1 1 auto;font-size:12.5px;padding-left:4px;padding-right:4px}
 .empty-tab.sr-none{padding-bottom:16px}
+/* Más zonas de toque que encontró la segunda prueba con agentes, con la misma capa invisible. */
+.strip-all,.post-name,.post-music,.post-kind,.vg-chip,.ph-badge{position:relative}
+.strip-all::after{content:'';position:absolute;inset:-9px -8px}
+.post-name::after,.post-music::after{content:'';position:absolute;inset:-8px 0}
+.post-kind::after,.pm-mute::after,.ph-badge::after{content:'';position:absolute;inset:-4px}
+.vg-chip::after{content:'';position:absolute;inset:-6px -4px}

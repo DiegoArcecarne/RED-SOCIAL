@@ -1986,6 +1986,7 @@ check('agentes 12: perfil inexistente con cabecera, explicación y salida', h.in
 // --- Fallos leves de las pruebas con agentes (13 a 18) ---
 const lv = createEnv({});
 check('agentes 13: zonas de toque ampliadas con una capa invisible (perfil, Descubrir, "Ver todo")', css.includes(".ph-handle::after,.ph-stat::after,.link-btn::after{content:'';position:absolute;inset:-8px -6px}") && css.includes(".ab-sub::after{content:'';position:absolute;inset:-5px 0}"));
+check('agentes 13: también "Ver todo" de Descubrir, nombre y música de las publicaciones, sus botones y las insignias', css.includes(".strip-all::after{content:'';position:absolute;inset:-9px -8px}") && css.includes('.post-kind::after,.pm-mute::after,.ph-badge::after'));
 check('agentes 14: con cinco pestañas en el perfil, cada una mide lo que su nombre', css.includes(':root .prof-tabs:has(> button:nth-child(5)) button{flex:1 1 auto;font-size:12.5px'));
 check('agentes 16: "senderismo" encuentra las rutas por la sierra y la montaña', lv.run('searchAll("senderismo").plans.length') > 0 && lv.run('searchAll("senderismo").plans.every(p => /sierra|pedriza|trail|monta/i.test(p.title + p.summary + (getPlace(p.placeId) || {}).name))'));
 lv.nav('buscar'); lv.run('renderSearch("zzqqxx")'); h = lv.html('sr-res'); rendered += h;

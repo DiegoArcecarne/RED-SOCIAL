@@ -1,0 +1,841 @@
+{
+  "fecha": "2027-01-01",
+  "agentes": 9,
+  "acciones": 356,
+  "bien": 326,
+  "previstos": 30,
+  "fallidas": 0,
+  "porTipo": {
+    "registrarse": {
+      "total": 9,
+      "bien": 9
+    },
+    "animarse a una chispa": {
+      "total": 20,
+      "bien": 19
+    },
+    "lanzar chispa": {
+      "total": 28,
+      "bien": 28
+    },
+    "publicar": {
+      "total": 24,
+      "bien": 24
+    },
+    "buscar": {
+      "total": 25,
+      "bien": 25
+    },
+    "verificar identidad": {
+      "total": 4,
+      "bien": 4
+    },
+    "comentar": {
+      "total": 17,
+      "bien": 17
+    },
+    "me gusta": {
+      "total": 21,
+      "bien": 21
+    },
+    "editar perfil": {
+      "total": 14,
+      "bien": 14
+    },
+    "mensaje": {
+      "total": 20,
+      "bien": 4
+    },
+    "abrir plan": {
+      "total": 51,
+      "bien": 51
+    },
+    "apuntarse a un plan": {
+      "total": 19,
+      "bien": 6
+    },
+    "mapa": {
+      "total": 10,
+      "bien": 10
+    },
+    "seguir": {
+      "total": 19,
+      "bien": 19
+    },
+    "filtrar": {
+      "total": 14,
+      "bien": 14
+    },
+    "mirar Descubrir": {
+      "total": 7,
+      "bien": 7
+    },
+    "ver pantalla": {
+      "total": 54,
+      "bien": 54
+    }
+  },
+  "porAgente": {
+    "lupardo": {
+      "total": 39,
+      "bien": 35,
+      "origen": "simulado"
+    },
+    "ana_ruiz": {
+      "total": 38,
+      "bien": 35,
+      "origen": "simulado"
+    },
+    "javi_mena": {
+      "total": 39,
+      "bien": 35,
+      "origen": "simulado"
+    },
+    "omarh": {
+      "total": 39,
+      "bien": 39,
+      "origen": "simulado"
+    },
+    "pablosoto": {
+      "total": 41,
+      "bien": 36,
+      "origen": "simulado"
+    },
+    "carmenvidal": {
+      "total": 40,
+      "bien": 39,
+      "origen": "simulado"
+    },
+    "irenegil": {
+      "total": 42,
+      "bien": 41,
+      "origen": "simulado"
+    },
+    "martaleon": {
+      "total": 39,
+      "bien": 33,
+      "origen": "simulado"
+    },
+    "daniortega": {
+      "total": 39,
+      "bien": 33,
+      "origen": "simulado"
+    }
+  },
+  "contenidoTotal": {
+    "publicaciones": 24,
+    "comentarios": 17,
+    "me_gusta": 21,
+    "chispas": 28,
+    "mensajes": 4,
+    "sigue": 15,
+    "planes_apuntado": 4,
+    "planes_creados": 0
+  },
+  "contenido": {
+    "ana_ruiz": {
+      "yo": {
+        "nombre": "Ana Ruiz",
+        "usuario": "@ana_ruiz",
+        "intereses": [
+          "outdoor",
+          "viajeros",
+          "deporte"
+        ],
+        "verificado": true,
+        "bio": ""
+      },
+      "publicaciones": [],
+      "comentarios": [],
+      "me_gusta": [
+        "po10",
+        "pv1"
+      ],
+      "guardadas": [],
+      "planes_creados": [],
+      "planes_apuntado": [],
+      "chispas": [
+        {
+          "id": "chmydf60c46ot33",
+          "titulo": "Partido de pádel",
+          "texto": "Busco dos personas para un partido el jueves por la tarde"
+        },
+        {
+          "id": "chmydf5gj7i7oqw",
+          "titulo": "Partido de pádel",
+          "texto": "Busco dos personas para un partido el jueves por la tarde"
+        }
+      ],
+      "sigue": [
+        "lucia"
+      ],
+      "mensajes": [
+        {
+          "conv": "c1798833729570david",
+          "texto": "¿Conoces algún plan para este finde?"
+        },
+        {
+          "conv": "c1798833722586sara",
+          "texto": "Vi tu publicación, ¡qué sitio tan bonito!"
+        },
+        {
+          "conv": "c1798833721420nora",
+          "texto": "¿Te apetece quedar para la ruta?"
+        }
+      ],
+      "busquedas": [],
+      "origen": "simulado",
+      "tanda": "simulados"
+    },
+    "carmenvidal": {
+      "yo": {
+        "nombre": "Carmen Vidal",
+        "usuario": "@carmenvidal",
+        "intereses": [
+          "viajeros",
+          "fiesta",
+          "cultura"
+        ],
+        "verificado": true,
+        "bio": "Siempre con un plan en la cabeza"
+      },
+      "publicaciones": [
+        {
+          "id": "npo1798833806601",
+          "texto": "Primera vez en este bar y no será la última",
+          "plan": null,
+          "me_gusta": 0,
+          "comentarios": 0
+        },
+        {
+          "id": "npo1798833792967",
+          "texto": "Domingo de mercado y vermú",
+          "plan": null,
+          "me_gusta": 0,
+          "comentarios": 0
+        }
+      ],
+      "comentarios": [
+        {
+          "en": "po7",
+          "texto": "¿A qué hora quedáis?"
+        },
+        {
+          "en": "po8",
+          "texto": "Qué buena pinta, me apunto la próxima"
+        },
+        {
+          "en": "po8",
+          "texto": "¿Es apto para principiantes?"
+        },
+        {
+          "en": "po10",
+          "texto": "Gracias por organizarlo"
+        },
+        {
+          "en": "po11",
+          "texto": "¿A qué hora quedáis?"
+        }
+      ],
+      "me_gusta": [
+        "po9",
+        "po10",
+        "po11",
+        "pv1",
+        "pv3"
+      ],
+      "guardadas": [],
+      "planes_creados": [],
+      "planes_apuntado": [
+        "p9",
+        "p12"
+      ],
+      "chispas": [
+        {
+          "id": "chmydf6qehtngee",
+          "titulo": "Cena de tapas",
+          "texto": "Ruta de tapas por La Latina el viernes"
+        },
+        {
+          "id": "chmydf6ggowah7k",
+          "titulo": "Vermú el sábado en Lavapiés",
+          "texto": "Me apetece un vermú tranquilo antes de comer. ¿Alguien?"
+        }
+      ],
+      "sigue": [
+        "david",
+        "sara"
+      ],
+      "mensajes": [],
+      "busquedas": [],
+      "origen": "simulado",
+      "tanda": "simulados"
+    },
+    "daniortega": {
+      "yo": {
+        "nombre": "Dani Ortega",
+        "usuario": "@daniortega",
+        "intereses": [
+          "deporte",
+          "cultura",
+          "gastro"
+        ],
+        "verificado": false,
+        "bio": "Fotografía, montaña y buen café"
+      },
+      "publicaciones": [
+        {
+          "id": "npo1798833860131",
+          "texto": "Domingo de mercado y vermú",
+          "plan": null,
+          "me_gusta": 0,
+          "comentarios": 0
+        },
+        {
+          "id": "npo1798833828604",
+          "texto": "Café, libro y nadie con prisa",
+          "plan": null,
+          "me_gusta": 0,
+          "comentarios": 0
+        }
+      ],
+      "comentarios": [
+        {
+          "en": "po9",
+          "texto": "Me encanta este sitio"
+        },
+        {
+          "en": "po10",
+          "texto": "¿Hace falta llevar algo?"
+        },
+        {
+          "en": "po11",
+          "texto": "Yo fui la semana pasada y repetiría"
+        },
+        {
+          "en": "pv1",
+          "texto": "¿Hace falta llevar algo?"
+        }
+      ],
+      "me_gusta": [
+        "po7",
+        "po8",
+        "po10",
+        "pv1"
+      ],
+      "guardadas": [],
+      "planes_creados": [],
+      "planes_apuntado": [],
+      "chispas": [
+        {
+          "id": "chmydf8ejqp21e4",
+          "titulo": "Ruta fácil el domingo",
+          "texto": "Algo de dos o tres horas, sin prisas. ¿Quién se anima?"
+        },
+        {
+          "id": "chmydf88tqj3p72",
+          "titulo": "Partido de pádel",
+          "texto": "Busco dos personas para un partido el jueves por la tarde"
+        },
+        {
+          "id": "chmydf7qjdi9tq7",
+          "titulo": "Cine de verano esta semana",
+          "texto": "Hay sesión al aire libre. ¿Vamos?"
+        }
+      ],
+      "sigue": [
+        "david",
+        "lucia",
+        "nora"
+      ],
+      "mensajes": [],
+      "busquedas": [],
+      "origen": "simulado",
+      "tanda": "simulados"
+    },
+    "irenegil": {
+      "yo": {
+        "nombre": "Irene Gil",
+        "usuario": "@irenegil",
+        "intereses": [
+          "fiesta",
+          "outdoor",
+          "deporte"
+        ],
+        "verificado": true,
+        "bio": "Me gusta caminar y probar bares nuevos"
+      },
+      "publicaciones": [
+        {
+          "id": "npo1798833849965",
+          "texto": "Café, libro y nadie con prisa",
+          "plan": null,
+          "me_gusta": 0,
+          "comentarios": 0
+        }
+      ],
+      "comentarios": [
+        {
+          "en": "po7",
+          "texto": "¿Hace falta llevar algo?"
+        },
+        {
+          "en": "po8",
+          "texto": "Me encanta este sitio"
+        }
+      ],
+      "me_gusta": [
+        "po9"
+      ],
+      "guardadas": [],
+      "planes_creados": [],
+      "planes_apuntado": [
+        "p9"
+      ],
+      "chispas": [],
+      "sigue": [
+        "ana"
+      ],
+      "mensajes": [],
+      "busquedas": [],
+      "origen": "simulado",
+      "tanda": "simulados"
+    },
+    "javi_mena": {
+      "yo": {
+        "nombre": "Javier Mena",
+        "usuario": "@javi_mena",
+        "intereses": [
+          "fiesta",
+          "gastro",
+          "bienestar"
+        ],
+        "verificado": false,
+        "bio": "Me gusta caminar y probar bares nuevos"
+      },
+      "publicaciones": [
+        {
+          "id": "npo1798833742785",
+          "texto": "Domingo de mercado y vermú",
+          "plan": null,
+          "me_gusta": 0,
+          "comentarios": 0
+        },
+        {
+          "id": "npo1798833708406",
+          "texto": "Ruta corta por la sierra y vuelta antes de comer",
+          "plan": null,
+          "me_gusta": 0,
+          "comentarios": 0
+        }
+      ],
+      "comentarios": [
+        {
+          "en": "po7",
+          "texto": "Me encanta este sitio"
+        },
+        {
+          "en": "po8",
+          "texto": "Yo fui la semana pasada y repetiría"
+        },
+        {
+          "en": "po10",
+          "texto": "¿Es apto para principiantes?"
+        },
+        {
+          "en": "pv3",
+          "texto": "¿Se puede ir con un amigo?"
+        }
+      ],
+      "me_gusta": [
+        "po8",
+        "po12",
+        "pv1",
+        "pv3"
+      ],
+      "guardadas": [],
+      "planes_creados": [],
+      "planes_apuntado": [],
+      "chispas": [
+        {
+          "id": "chmydf5hr76rl60",
+          "titulo": "Cine de verano esta semana",
+          "texto": "Hay sesión al aire libre. ¿Vamos?"
+        }
+      ],
+      "sigue": [
+        "sara",
+        "lucia"
+      ],
+      "mensajes": [],
+      "busquedas": [],
+      "origen": "simulado",
+      "tanda": "simulados"
+    },
+    "lupardo": {
+      "yo": {
+        "nombre": "Lucía Pardo",
+        "usuario": "@lupardo",
+        "intereses": [
+          "fiesta",
+          "outdoor",
+          "cultura"
+        ],
+        "verificado": false,
+        "bio": "Nueva en Madrid, con ganas de conocer gente"
+      },
+      "publicaciones": [
+        {
+          "id": "npo1798833732705",
+          "texto": "Ruta corta por la sierra y vuelta antes de comer",
+          "plan": null,
+          "me_gusta": 0,
+          "comentarios": 0
+        },
+        {
+          "id": "npo1798833728688",
+          "texto": "Ruta corta por la sierra y vuelta antes de comer",
+          "plan": null,
+          "me_gusta": 0,
+          "comentarios": 0
+        },
+        {
+          "id": "npo1798833715738",
+          "texto": "Probando la carta nueva con amigos",
+          "plan": null,
+          "me_gusta": 0,
+          "comentarios": 0
+        }
+      ],
+      "comentarios": [
+        {
+          "en": "pv2",
+          "texto": "¿A qué hora quedáis?"
+        }
+      ],
+      "me_gusta": [],
+      "guardadas": [],
+      "planes_creados": [],
+      "planes_apuntado": [],
+      "chispas": [
+        {
+          "id": "chmydf5vfqkoi3z",
+          "titulo": "Partido de pádel",
+          "texto": "Busco dos personas para un partido el jueves por la tarde"
+        },
+        {
+          "id": "chmydf5uahevibu",
+          "titulo": "Partido de pádel",
+          "texto": "Busco dos personas para un partido el jueves por la tarde"
+        },
+        {
+          "id": "chmydf5t5b7xkjy",
+          "titulo": "Cine de verano esta semana",
+          "texto": "Hay sesión al aire libre. ¿Vamos?"
+        },
+        {
+          "id": "chmydf5m519hlns",
+          "titulo": "Ruta fácil el domingo",
+          "texto": "Algo de dos o tres horas, sin prisas. ¿Quién se anima?"
+        },
+        {
+          "id": "chmydf5j63c89fz",
+          "titulo": "Ruta fácil el domingo",
+          "texto": "Algo de dos o tres horas, sin prisas. ¿Quién se anima?"
+        },
+        {
+          "id": "chmydf5hzz7wqpe",
+          "titulo": "Cine de verano esta semana",
+          "texto": "Hay sesión al aire libre. ¿Vamos?"
+        },
+        {
+          "id": "chmydf5c4uiamdx",
+          "titulo": "Vermú el sábado en Lavapiés",
+          "texto": "Me apetece un vermú tranquilo antes de comer. ¿Alguien?"
+        },
+        {
+          "id": "chmydf5aa63iox4",
+          "titulo": "Cine de verano esta semana",
+          "texto": "Hay sesión al aire libre. ¿Vamos?"
+        },
+        {
+          "id": "chmydf58gyvtnw7",
+          "titulo": "Ruta fácil el domingo",
+          "texto": "Algo de dos o tres horas, sin prisas. ¿Quién se anima?"
+        },
+        {
+          "id": "chmydf57au5ctf5",
+          "titulo": "Vermú el sábado en Lavapiés",
+          "texto": "Me apetece un vermú tranquilo antes de comer. ¿Alguien?"
+        }
+      ],
+      "sigue": [
+        "marco"
+      ],
+      "mensajes": [],
+      "busquedas": [],
+      "origen": "simulado",
+      "tanda": "simulados"
+    },
+    "martaleon": {
+      "yo": {
+        "nombre": "Marta León",
+        "usuario": "@martaleon",
+        "intereses": [
+          "bienestar",
+          "cultura",
+          "social"
+        ],
+        "verificado": false,
+        "bio": "Siempre con un plan en la cabeza"
+      },
+      "publicaciones": [
+        {
+          "id": "npo1798833844665",
+          "texto": "Domingo de mercado y vermú",
+          "plan": null,
+          "me_gusta": 0,
+          "comentarios": 0
+        },
+        {
+          "id": "npo1798833841233",
+          "texto": "Domingo de mercado y vermú",
+          "plan": null,
+          "me_gusta": 0,
+          "comentarios": 0
+        },
+        {
+          "id": "npo1798833833565",
+          "texto": "Ruta corta por la sierra y vuelta antes de comer",
+          "plan": null,
+          "me_gusta": 0,
+          "comentarios": 0
+        },
+        {
+          "id": "npo1798833828348",
+          "texto": "Probando la carta nueva con amigos",
+          "plan": null,
+          "me_gusta": 0,
+          "comentarios": 0
+        },
+        {
+          "id": "npo1798833824652",
+          "texto": "Ruta corta por la sierra y vuelta antes de comer",
+          "plan": null,
+          "me_gusta": 0,
+          "comentarios": 0
+        },
+        {
+          "id": "npo1798833822750",
+          "texto": "Probando la carta nueva con amigos",
+          "plan": null,
+          "me_gusta": 0,
+          "comentarios": 0
+        }
+      ],
+      "comentarios": [],
+      "me_gusta": [
+        "po8",
+        "po11"
+      ],
+      "guardadas": [],
+      "planes_creados": [],
+      "planes_apuntado": [],
+      "chispas": [
+        {
+          "id": "chmydf8cviwrwid",
+          "titulo": "Cena de tapas",
+          "texto": "Ruta de tapas por La Latina el viernes"
+        },
+        {
+          "id": "chmydf84adj516f",
+          "titulo": "Vermú el sábado en Lavapiés",
+          "texto": "Me apetece un vermú tranquilo antes de comer. ¿Alguien?"
+        },
+        {
+          "id": "chmydf7vpinmipr",
+          "titulo": "Vermú el sábado en Lavapiés",
+          "texto": "Me apetece un vermú tranquilo antes de comer. ¿Alguien?"
+        }
+      ],
+      "sigue": [
+        "marco",
+        "sara",
+        "david"
+      ],
+      "mensajes": [],
+      "busquedas": [],
+      "origen": "simulado",
+      "tanda": "simulados"
+    },
+    "omarh": {
+      "yo": {
+        "nombre": "Omar Haddad",
+        "usuario": "@omarh",
+        "intereses": [
+          "gastro",
+          "cultura",
+          "viajeros"
+        ],
+        "verificado": true,
+        "bio": "Nueva en Madrid, con ganas de conocer gente"
+      },
+      "publicaciones": [
+        {
+          "id": "npo1798833781700",
+          "texto": "Café, libro y nadie con prisa",
+          "plan": null,
+          "me_gusta": 0,
+          "comentarios": 0
+        },
+        {
+          "id": "npo1798833778185",
+          "texto": "Domingo de mercado y vermú",
+          "plan": null,
+          "me_gusta": 0,
+          "comentarios": 0
+        }
+      ],
+      "comentarios": [],
+      "me_gusta": [
+        "po10",
+        "po14",
+        "pv2"
+      ],
+      "guardadas": [],
+      "planes_creados": [],
+      "planes_apuntado": [
+        "p9"
+      ],
+      "chispas": [
+        {
+          "id": "chmydf76um8d5q7",
+          "titulo": "Ruta fácil el domingo",
+          "texto": "Algo de dos o tres horas, sin prisas. ¿Quién se anima?"
+        },
+        {
+          "id": "chmydf70zi0ivlh",
+          "titulo": "Ruta fácil el domingo",
+          "texto": "Algo de dos o tres horas, sin prisas. ¿Quién se anima?"
+        },
+        {
+          "id": "chmydf6izd9fusb",
+          "titulo": "Cena de tapas",
+          "texto": "Ruta de tapas por La Latina el viernes"
+        },
+        {
+          "id": "chmydf6gy8zh48u",
+          "titulo": "Ruta fácil el domingo",
+          "texto": "Algo de dos o tres horas, sin prisas. ¿Quién se anima?"
+        }
+      ],
+      "sigue": [
+        "marco"
+      ],
+      "mensajes": [
+        {
+          "conv": "c1798833766967david",
+          "texto": "Vi tu publicación, ¡qué sitio tan bonito!"
+        }
+      ],
+      "busquedas": [],
+      "origen": "simulado",
+      "tanda": "simulados"
+    },
+    "pablosoto": {
+      "yo": {
+        "nombre": "Pablo Soto",
+        "usuario": "@pablosoto",
+        "intereses": [
+          "outdoor",
+          "fiesta",
+          "viajeros"
+        ],
+        "verificado": false,
+        "bio": "Siempre con un plan en la cabeza"
+      },
+      "publicaciones": [
+        {
+          "id": "npo1798833792418",
+          "texto": "Primera vez en este bar y no será la última",
+          "plan": null,
+          "me_gusta": 0,
+          "comentarios": 0
+        },
+        {
+          "id": "npo1798833788867",
+          "texto": "Domingo de mercado y vermú",
+          "plan": null,
+          "me_gusta": 0,
+          "comentarios": 0
+        },
+        {
+          "id": "npo1798833778338",
+          "texto": "Ruta corta por la sierra y vuelta antes de comer",
+          "plan": null,
+          "me_gusta": 0,
+          "comentarios": 0
+        },
+        {
+          "id": "npo1798833771450",
+          "texto": "Probando la carta nueva con amigos",
+          "plan": null,
+          "me_gusta": 0,
+          "comentarios": 0
+        },
+        {
+          "id": "npo1798833769567",
+          "texto": "Atardecer con gente que conocí ayer",
+          "plan": null,
+          "me_gusta": 0,
+          "comentarios": 0
+        },
+        {
+          "id": "npo1798833761736",
+          "texto": "Primera vez en este bar y no será la última",
+          "plan": null,
+          "me_gusta": 0,
+          "comentarios": 0
+        }
+      ],
+      "comentarios": [
+        {
+          "en": "po8",
+          "texto": "¿Es apto para principiantes?"
+        }
+      ],
+      "me_gusta": [],
+      "guardadas": [],
+      "planes_creados": [],
+      "planes_apuntado": [],
+      "chispas": [
+        {
+          "id": "chmydf75u08hj60",
+          "titulo": "Cine de verano esta semana",
+          "texto": "Hay sesión al aire libre. ¿Vamos?"
+        },
+        {
+          "id": "chmydf6vb73h6y9",
+          "titulo": "Ruta fácil el domingo",
+          "texto": "Algo de dos o tres horas, sin prisas. ¿Quién se anima?"
+        },
+        {
+          "id": "chmydf6b4zdv0e3",
+          "titulo": "Cena de tapas",
+          "texto": "Ruta de tapas por La Latina el viernes"
+        }
+      ],
+      "sigue": [
+        "ana"
+      ],
+      "mensajes": [],
+      "busquedas": [],
+      "origen": "simulado",
+      "tanda": "simulados"
+    }
+  },
+  "fallos": [],
+  "hallazgosAuto": [],
+  "hallazgosIA": [],
+  "erroresJS": 0
+}

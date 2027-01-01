@@ -53,6 +53,7 @@ bloque.
 | Pruebas con agentes: 13 agentes, 420 acciones y 18 fallos priorizados | — | `docs/pruebas-agentes.md` |
 | Arreglados los fallos graves y medios de las pruebas con agentes (1 a 12) | — | `docs/pruebas-agentes.md` |
 | Arreglados los fallos leves de las pruebas con agentes (13 a 18) | — | `docs/pruebas-agentes.md` |
+| Segunda ronda de agentes: 356 acciones, ninguna fallida ni hallazgo automático | — | `docs/pruebas-agentes.md` |
 
 ## Pendiente
 

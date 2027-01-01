@@ -37,7 +37,7 @@ for (const a of acciones){
 }
 // Fallos de acciones: qué no se pudo hacer y por qué (agrupado).
 const fallos = {};
-acciones.filter(a => !a.ok).forEach(a => { const k = a.accion + ' · ' + (a.detalle || 'sin detalle').replace(/\d+/g, 'N'); (fallos[k] = fallos[k] || { n: 0, agentes: new Set(), ruta: a.ruta }).n++; fallos[k].agentes.add(a.agente); });
+acciones.filter(a => !a.ok && !a.previsto).forEach(a => { const k = a.accion + ' · ' + (a.detalle || 'sin detalle').replace(/\d+/g, 'N'); (fallos[k] = fallos[k] || { n: 0, agentes: new Set(), ruta: a.ruta }).n++; fallos[k].agentes.add(a.agente); });
 // Hallazgos automáticos agrupados por tipo y sitio.
 const grupos = {};
 auto.filter(h => h.tipo !== 'accion-fallida').forEach(h => {
@@ -47,6 +47,9 @@ auto.filter(h => h.tipo !== 'accion-fallida').forEach(h => {
   if (grupos[k].ejemplos.length < 3 && !grupos[k].ejemplos.includes(h.que)) grupos[k].ejemplos.push(h.que);
 });
 const autoAgr = Object.values(grupos).sort((a, b) => b.grave - a.grave || b.veces - a.veces);
+const previstos = {};
+acciones.filter(a => a.previsto).forEach(a => { const k = a.accion + ' · ' + a.detalle; (previstos[k] = previstos[k] || { n: 0, agentes: new Set() }).n++; previstos[k].agentes.add(a.agente); });
+const previstosAgr = Object.entries(previstos).map(([k, v]) => ({ que: k, veces: v.n, agentes: [...v.agentes] })).sort((a, b) => b.veces - a.veces);
 const fallosAgr = Object.entries(fallos).map(([k, v]) => ({ que: k, veces: v.n, agentes: [...v.agentes], ruta: v.ruta })).sort((a, b) => b.veces - a.veces);
 
 // Contenido creado entre todos.
@@ -54,7 +57,7 @@ const tot = { publicaciones: 0, comentarios: 0, me_gusta: 0, chispas: 0, mensaje
 Object.values(contenido).forEach(c => Object.keys(tot).forEach(k => tot[k] += (c[k] || []).length));
 
 const resumen = {
-  fecha: path.basename(DIR), agentes: Object.keys(porAgente).length, acciones: acciones.length, bien: acciones.filter(a => a.ok).length,
+  fecha: path.basename(DIR), agentes: Object.keys(porAgente).length, acciones: acciones.length, bien: acciones.filter(a => a.ok).length, previstos: acciones.filter(a => a.previsto).length, fallidas: acciones.filter(a => !a.ok && !a.previsto).length,
   porTipo, porAgente, contenidoTotal: tot, contenido, fallos: fallosAgr, hallazgosAuto: autoAgr, hallazgosIA: ia.sort((a, b) => (b.gravedad || 0) - (a.gravedad || 0)),
   erroresJS: auto.filter(h => h.tipo === 'error-js').length,
 };
@@ -63,9 +66,10 @@ fs.writeFileSync(path.join(DIR, 'resumen.json'), JSON.stringify(resumen, null, 2
 const pct = (b, t) => t ? Math.round(100 * b / t) + ' %' : '-';
 const md = [
   `# Prueba con agentes · ${resumen.fecha}`, '',
-  `${resumen.agentes} agentes · ${resumen.acciones} acciones · ${pct(resumen.bien, resumen.acciones)} salieron bien · ${resumen.erroresJS} errores de JavaScript`, '',
+  `${resumen.agentes} agentes · ${resumen.acciones} acciones · ${pct(resumen.bien, resumen.acciones)} salieron bien · ${resumen.previstos} bloqueos previstos · ${resumen.fallidas} fallidas · ${resumen.erroresJS} errores de JavaScript`, '',
   '## Contenido creado', '', Object.entries(tot).map(([k, v]) => `- ${k.replace(/_/g, ' ')}: ${v}`).join('\n'), '',
   '## Acciones por tipo', '', '| Acción | Veces | Bien |', '|---|---:|---:|', ...Object.entries(porTipo).sort((a, b) => b[1].total - a[1].total).map(([k, v]) => `| ${k} | ${v.total} | ${pct(v.bien, v.total)} |`), '',
+  '## Bloqueos previstos (la app no lo permite a propósito y lo explica)', '', ...(previstosAgr.length ? previstosAgr.map(f => `- **${f.que}** · ${f.veces} veces (${f.agentes.join(', ')})`) : ['- Ninguno']), '',
   '## Lo que no se pudo hacer', '', ...(fallosAgr.length ? fallosAgr.map(f => `- **${f.que}** · ${f.veces} veces (${f.agentes.join(', ')}) · ${f.ruta}`) : ['- Nada']), '',
   '## Hallazgos de los agentes con IA', '', ...(ia.length ? ia.map(h => `- **[${h.gravedad || '?'}] ${h.pantalla} · ${h.tipo}**: ${h.que}${h.sugerencia ? ` *Propuesta:* ${h.sugerencia}` : ''}${h.captura ? ` (\`${h.captura}\`)` : ''}`) : ['- Aún no hay']), '',
   '## Hallazgos automáticos (agrupados)', '', '| Gravedad | Tipo | Pantalla | Dónde | Ejemplo | Veces |', '|---:|---|---|---|---|---:|',
