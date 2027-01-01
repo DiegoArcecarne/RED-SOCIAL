@@ -67,6 +67,8 @@ function renderIdeas(){
 }
 
 /* ---------- ficha de una chispa ---------- */
+// Portada de una chispa: su foto o, si no tiene, la del tema (como los planes).
+function ideaCover(x){ return x && (x.photo || planCover({ category: x.category, online: x.online ? {} : null })); }
 function renderIdea(id){
   const view = document.getElementById('view-page'), x = getIdea(id);
   if (!x || !canSeeIdea(x)){ view.innerHTML = pageHead('Chispa') + '<div class="empty-tab"><p>Esta chispa ya no está disponible.</p></div>'; return; }
@@ -95,6 +97,7 @@ function renderIdea(id){
   }
   view.innerHTML = `<div class="page-bar"><button class="pb-back" onclick="history.back()" aria-label="Atrás">${ico('chevL')}</button><span class="pb-title">Chispa</span>
       ${mine ? '<span style="width:34px"></span>' : `<button class="pb-back" onclick="openIdeaMenu('${x.id}')" aria-label="Más opciones">${ico('dots')}</button>`}</div>
+    ${pageHero(ideaCover(x))}
     <div class="page-body idea-page">
       ${banner}
       <div class="idea-who big"><button class="avatar" onclick="go('${mine ? 'perfil' : 'u/' + x.authorId}')">${escapeHtml(u.initials || initials(u.name))}</button>

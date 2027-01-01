@@ -372,7 +372,7 @@ function renderPayouts(){
 function renderPayoutSetup(){
   const view = document.getElementById('view-page'), d = state.payoutForm || (state.payoutForm = { kind:'particular', legalName: (typeof isVerified === 'function' && isVerified() && ME.name) || '' });
   if (!isVerified()){ view.innerHTML = pageHead('Cobros') + `<div class="empty-tab"><span class="empty-ic">${ico('shield')}</span><h3>Primero, verifica tu identidad</h3><p>Para cobrar planes hace falta tener la identidad verificada.</p>
-    <button class="btn-primary" style="margin-top:14px" onclick="requireVerified('Verifica tu identidad para cobrar', () => renderPayouts())">Verificar ahora</button></div>`; return; }
+    <button class="btn-primary" style="margin-top:16px" onclick="requireVerified('Verifica tu identidad para cobrar', () => renderPayouts())">Verificar ahora</button></div>`; return; }
   view.innerHTML = pageHead('Configura tus cobros') + `<div class="page-body form">
     <div class="pay-note">${ico('euro')}<p>Para cobrar planes de pago. Las personas pagan al reservar; lo retenemos hasta el plan y te llega el <b>85 %</b> a tu cuenta 48 h después de celebrarse. Los pagos los gestiona Stripe.</p></div>
     <div class="field"><label>Cobras como</label><div class="iseg">${[['particular','Particular','user'],['empresa','Autónomo o empresa','briefcase']].map(([v, l, n]) => `<button class="${d.kind === v ? 'active' : ''}" onclick="capturePayout();state.payoutForm.kind='${v}';renderPayoutSetup()">${ico(n)}<span>${l}</span></button>`).join('')}</div>

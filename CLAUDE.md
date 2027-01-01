@@ -16,7 +16,9 @@ antes de empezar.
   tabla de documentos del README principal.
 - **Diseño**: oscuro, sobrio, estilo Instagram; **sin emojis** en ningún sitio; iconos de línea
   fina (SVG en `SVG` de `app.js`); un solo acento, Aqua Splash `#85CED1` (`--accent`, con texto oscuro `--on-accent` encima); botones grandes de cristal; un solo margen lateral de 16 px (`--gutter`), también por dentro de las tarjetas; colores como variables en
-  `:root` de `styles.css`. Pensado para móvil (390 px de ancho); comprobar que no hay scroll
+  `:root` de `styles.css`. Seis reglas de [`docs/sistema-diseno.md`](docs/sistema-diseno.md): una sola
+  acción principal por pantalla, espacios en la cuadrícula de 8 puntos, solo los ocho tamaños de
+  letra (`--t-1` a `--t-8`), imagen a todo el ancho, vidrio en tres capas y luz ambiental. Pensado para móvil (390 px de ancho); comprobar que no hay scroll
   horizontal.
 - **Privacidad y confianza primero**: nada de píxeles ni rastreo de terceros (issue #28);
   verificación para participar en planes; filtros de contenido en todo lo que se publica.

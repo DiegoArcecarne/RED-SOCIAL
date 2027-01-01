@@ -769,7 +769,7 @@ function renderChat(id){
   const c = getConversation(id), view = document.getElementById('view-page');
   if (c && c.type === 'plan' && !isVerified() && !isOnline(getPlan(c.planId))){   // el chat de una videollamada, con cuenta basta
     view.innerHTML = pageHead('Chat del plan') + `<div class="empty-tab"><span class="empty-ic">${ico('shield')}</span><h3>Chat solo para personas verificadas</h3><p>${VERIFY_WHY}</p>
-      <button class="btn-primary" style="margin-top:14px" onclick="requireVerified('Verifica tu identidad para entrar al chat del plan', () => renderChat('${id}'))">Verificar ahora</button></div>`;
+      <button class="btn-primary" style="margin-top:16px" onclick="requireVerified('Verifica tu identidad para entrar al chat del plan', () => renderChat('${id}'))">Verificar ahora</button></div>`;
     return;
   }
   if (!c){ view.innerHTML = pageHead('Mensajes') + '<div class="empty-tab"><p>Conversación no encontrada.</p></div>'; return; }
@@ -1763,7 +1763,7 @@ function profileGridVividas(u){
 function renderProfile(uid){
   const me = (uid==='me' || !uid);
   const u = me ? ME : getUser(uid);
-  if (!u){ document.getElementById(me?'view-perfil':'view-page').innerHTML = pageHead('Perfil') + `<div class="empty-tab"><span class="empty-ic">${ico('user')}</span><h3>Este perfil no existe</h3><p>Puede que el enlace esté mal escrito o que la cuenta se haya borrado.</p><button class="btn-primary" style="margin-top:14px" onclick="go('feed')">Volver a Descubrir</button></div>`; return; }
+  if (!u){ document.getElementById(me?'view-perfil':'view-page').innerHTML = pageHead('Perfil') + `<div class="empty-tab"><span class="empty-ic">${ico('user')}</span><h3>Este perfil no existe</h3><p>Puede que el enlace esté mal escrito o que la cuenta se haya borrado.</p><button class="btn-primary" style="margin-top:16px" onclick="go('feed')">Volver a Descubrir</button></div>`; return; }
   const container = me ? document.getElementById('view-perfil') : document.getElementById('view-page');
   const tab = state.profileTab;
   const fid = me ? 'me' : u.id;
@@ -2212,6 +2212,10 @@ function renderGroups(){
       <button class="pb-action" onclick="go('crear-grupo')">${ico('plus')} Crear</button></div>
     <div class="page-body">${cards || emptyTab('group','Sin grupos','Crea un grupo para organizar planes con varios admins.')}</div>`;
 }
+// Imagen completa: una portada de borde a borde, detrás de la barra de arriba (chispas y grupos; la ficha del plan y el perfil tienen la suya).
+function pageHero(slug){ return slug ? `<div class="page-hero">${coverImg(slug, 800)}<span class="ph-scrim"></span></div>` : ''; }
+// Portada de un grupo: la foto de su primer plan que tenga una.
+function groupCover(g){ const p = (g.planIds || []).map(getPlan).find(x => x && x.photo && !/^(m:)/.test(x.photo)); return p ? p.photo : null; }
 function renderGroupDetail(id){
   const g = getGroup(id);
   const view = document.getElementById('view-page');
@@ -2222,8 +2226,9 @@ function renderGroupDetail(id){
       <span class="mem-n">${escapeHtml(u.name)}${m.userId==='me'?' (tú)':''}</span>${roleBadge(m.role)}</button>`; }).join('');
   const plans = g.planIds.map(getPlan).filter(Boolean).map(miniPlan).join('') || '<p class="hint">Aún no hay planes en el grupo.</p>';
   view.innerHTML = pageHead(g.name) + `
+    ${pageHero(groupCover(g))}
     <div class="page-body">
-      <div class="group-hero ${g.gradient}">${ico('group')}</div>
+      ${groupCover(g) ? '' : `<div class="group-hero ${g.gradient}">${ico('group')}</div>`}
       <p class="bio">${escapeHtml(g.about)}</p>
       <div class="block"><h4>Miembros (${g.members.length})</h4>${members}
         <p class="hint">Las solicitudes de asistencia a los planes del grupo las aprueban los admins: <b>${admins.map(escapeHtml).join(', ')}</b>${/\.$/.test(admins[admins.length - 1] || '') ? '' : '.'}</p></div>
@@ -2698,12 +2703,33 @@ function router(){
     case 'crear-directo': renderCreateLive(); showView('page'); scrollTop('page'); break;
     default:        state.navTab='feed'; renderContent(); showView('feed');
   }
+  setAmbient(ambientFor(route, arg));
+}
+/* Luz ambiental: la foto de lo que estás viendo, muy desenfocada, tiñe el fondo y se
+   transparenta en el vidrio. Sin foto, un brillo suave del acento. Solo decoración: no se lee ni se toca. */
+function ambientFor(route, arg){
+  try {
+    if (route === 'plan') return planCover(getPlan(arg));
+    if (route === 'chispa') return ideaCover(getIdea(arg));
+    if (route === 'grupo') return groupCover(getGroup(arg) || {});
+    if (route === 'perfil' || route === 'u'){ const u = route === 'perfil' ? ME : getUser(arg); const po = u && canSeeProfile(u) ? postsByUser(u.id).find(x => (x.imgs || []).length) : null; return po ? po.imgs[0] : null; }
+    if (route === 'feed' || !route){ const next = upcomingItems().find(i => i.planId && getPlan(i.planId)); const p = next ? getPlan(next.planId) : (PLANS.find(x => x.featured) || PLANS[0]); return planCover(p); }
+  } catch (e) {}
+  return null;
+}
+function setAmbient(slug){
+  const amb = document.getElementById('ambient'); if (!amb) return;
+  const src = slug ? imgSrc(slug, 200) : '';
+  if (amb._src === src) return;
+  amb._src = src;
+  if (amb.style) amb.style.backgroundImage = src ? `url("${src}")` : '';
+  if (amb.classList) amb.classList.toggle('on', !!src);
 }
 
 // Enlaces que ya no llevan a nada (borrado, privado o retirado).
 function renderGone(title){
   document.getElementById('view-page').innerHTML = pageHead('Plannet') + `<div class="empty-tab"><span class="empty-ic">${ico('link')}</span><h3>${escapeHtml(title)}</h3><p>Puede que se haya borrado o que no tengas acceso.</p>
-    <button class="btn-primary" style="margin-top:14px" onclick="go('feed')">Ir a Descubrir</button></div>`;
+    <button class="btn-primary" style="margin-top:16px" onclick="go('feed')">Ir a Descubrir</button></div>`;
   showView('page');
 }
 function openLinkedPost(id){

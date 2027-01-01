@@ -308,6 +308,13 @@ Estética en modo oscuro tipo Instagram, minimalista, sin emojis (iconos SVG de 
    por la sierra) y, si no hay nada, propone temas y planes populares. Con nadie apuntado ya
    no dice "avisamos a 0 personas". Al crear un grupo hay buscador de personas.
 
+40. **Sistema de diseño** — seis reglas en toda la app
+   ([`docs/sistema-diseno.md`](../docs/sistema-diseno.md)). Las letras usan solo ocho tamaños
+   (antes había 33) y los espacios siguen la cuadrícula de 8 puntos. Hay una sola acción
+   principal por pantalla. La chispa y el grupo tienen portada a todo el ancho, como la ficha y
+   el perfil. El vidrio va en tres capas: tarjetas, piezas flotantes y hojas. Detrás, la luz
+   ambiental: la foto de lo que ves, desenfocada, tiñe el fondo y se transparenta en el vidrio.
+
 **Privacidad en planes pequeños:** por debajo de 10 asistentes solo se cuentan los
 visibles, para que nadie pueda deducir quién fue en privado.
 

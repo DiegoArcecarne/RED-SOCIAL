@@ -1987,7 +1987,7 @@ check('agentes 12: perfil inexistente con cabecera, explicación y salida', h.in
 const lv = createEnv({});
 check('agentes 13: zonas de toque ampliadas con una capa invisible (perfil, Descubrir, "Ver todo")', css.includes(".ph-handle::after,.ph-stat::after,.link-btn::after{content:'';position:absolute;inset:-8px -6px}") && css.includes(".ab-sub::after{content:'';position:absolute;inset:-5px 0}"));
 check('agentes 13: también "Ver todo" de Descubrir, nombre y música de las publicaciones, sus botones y las insignias', css.includes(".strip-all::after{content:'';position:absolute;inset:-9px -8px}") && css.includes('.post-kind::after,.pm-mute::after,.ph-badge::after'));
-check('agentes 14: con cinco pestañas en el perfil, cada una mide lo que su nombre', css.includes(':root .prof-tabs:has(> button:nth-child(5)) button{flex:1 1 auto;font-size:12.5px'));
+check('agentes 14: con cinco pestañas en el perfil, cada una mide lo que su nombre', css.includes(':root .prof-tabs:has(> button:nth-child(5)) button{flex:1 1 auto;font-size:var(--t-2)'));
 check('agentes 16: "senderismo" encuentra las rutas por la sierra y la montaña', lv.run('searchAll("senderismo").plans.length') > 0 && lv.run('searchAll("senderismo").plans.every(p => /sierra|pedriza|trail|monta/i.test(p.title + p.summary + (getPlace(p.placeId) || {}).name))'));
 lv.nav('buscar'); lv.run('renderSearch("zzqqxx")'); h = lv.html('sr-res'); rendered += h;
 check('agentes 16: sin resultados, propone temas y planes populares', h.includes('Nada con «zzqqxx»') && h.includes('Outdoor') && h.includes('class="sr-pop"'));
@@ -1998,6 +1998,22 @@ lv.run(`openCancelPlan("${lvp}")`); check('agentes 17: cancelar sin apuntados ta
 lv.run(`getPlan("${lvp}").joined = 1; openCancelPlan("${lvp}")`); check('agentes 17: con una persona, en singular', lv.html('overlay').includes('Avisaremos a la persona apuntada'));
 lv.run('closeOverlay(); state.draftMembers = {}'); lv.nav('crear-grupo'); h = lv.html('view-page'); rendered += h;
 check('agentes 18: crear grupo con buscador de personas', h.includes('id="f-gsearch"') && h.includes('data-n="') && lv.run('typeof filterGroupPick') === 'function');
+
+// --- Sistema de diseño: las seis reglas (jerarquía, 8 puntos, escala, imagen completa, vidrio en capas, luz ambiental) ---
+const ds = createEnv({});
+const sizes = [...new Set((css.match(/font-size:[^;}]+/g) || []).filter(x => !/var\(--t-[1-8]\)/.test(x)))];
+check('diseño · escala tipográfica: ocho tamaños y nada más (salvo la cifra de portada)', css.includes('--t-1:11px') && css.includes('--t-8:48px') && sizes.length === 1 && sizes[0] === 'font-size:84px');
+const offGrid = (css.match(/\b(?:padding|margin|gap|row-gap|column-gap)(?:-[a-z]+)*:[^;}"]*/g) || []).flatMap(d => (d.match(/-?\d+(?:\.\d+)?px/g) || []).map(parseFloat)).filter(n => Math.abs(n) > 2 && Math.abs(n) % 4 !== 0);
+check('diseño · cuadrícula de 8 puntos: todos los espacios son múltiplos de 4 (salvo filos de 1-2 px)', offGrid.length === 0);
+ds.nav('chispa/ch1'); h = ds.html('view-page'); rendered += h;
+check('diseño · imagen completa en la chispa', h.includes('class="page-hero"') && h.includes('cover-img'));
+ds.nav('grupo/' + ds.run('GROUPS.find(g => groupCover(g)).id')); h = ds.html('view-page');
+check('diseño · imagen completa en el grupo (la de su primer plan con foto)', h.includes('class="page-hero"') && !h.includes('class="group-hero'));
+check('diseño · luz ambiental: la foto del plan tiñe el fondo', ds.run('ambientFor("plan","p2")') === ds.run('planCover(getPlan("p2"))') && ds.run('ambientFor("ajustes")') === null && html.includes('id="ambient"') && css.includes('.ambient.on{opacity:.42}'));
+check('diseño · vidrio en capas: tarjetas, flotantes y hojas', css.includes('--g1:') && css.includes('--g2:') && css.includes('--g3:') && css.includes(':root .sheet,:root .toast{background:var(--g3)'));
+ds.nav('plan/p2'); const prim = count(ds.html('view-detail'), /class="btn-(primary|join)[ "]/g);
+ds.nav('crear-plan'); const prim2 = count(ds.html('view-page'), /class="btn-primary[ "]/g);
+check('diseño · jerarquía: una sola acción principal en la ficha y al crear un plan', prim === 1 && prim2 === 1);
 
 const emoji = /[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}]/u;
 check('ninguna vista contiene emojis', !emoji.test(rendered));
