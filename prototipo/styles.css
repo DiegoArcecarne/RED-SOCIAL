@@ -2030,3 +2030,16 @@ button.ph-badge{cursor:pointer}
 .chat-first > .ico{color:var(--accent);flex:none;margin-top:2px}
 .chat-first b,.chat-wait b{display:flex;align-items:center;gap:6px;color:var(--ink);font-size:13.5px;margin-bottom:3px}
 .chat-wait p{line-height:1.45}
+/* Agenda: el anuncio va aparte, debajo de tus días, nunca entre ellos. */
+.ag-ad-sep{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+.ag-ad-sep .notif-h{margin-top:0}
+/* Crear grupo: buscador encima de la lista de personas. */
+.gp-search{margin:4px 0 8px}
+.gp-row[hidden]{display:none}
+/* Zonas de toque de al menos 32 px de alto sin mover el diseño: una capa invisible más grande que el texto. */
+.ph-handle,.ph-stat,.ab-sub,.link-btn{position:relative}
+.ph-handle::after,.ph-stat::after,.link-btn::after{content:'';position:absolute;inset:-8px -6px}
+.ab-sub::after{content:'';position:absolute;inset:-5px 0}
+/* Perfil propio, con cinco pestañas: cada una ocupa lo que mide su nombre y la letra baja un poco, para que no se corte. */
+:root .prof-tabs:has(> button:nth-child(5)) button{flex:1 1 auto;font-size:12.5px;padding-left:4px;padding-right:4px}
+.empty-tab.sr-none{padding-bottom:16px}

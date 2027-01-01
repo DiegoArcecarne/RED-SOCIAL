@@ -301,6 +301,13 @@ Estética en modo oscuro tipo Instagram, minimalista, sin emojis (iconos SVG de 
    "€"; el ajuste se llama *Perfil privado*; un perfil que no existe tiene cabecera y salida.
    Lista completa en [`docs/pruebas-agentes.md`](../docs/pruebas-agentes.md).
 
+39. **Fallos leves de las pruebas con agentes** — las zonas de toque pequeñas (@usuario, cifras
+   del perfil, "Ver todo") crecen con una capa invisible que no mueve el diseño. En tu perfil,
+   las cinco pestañas caben enteras. El anuncio de la agenda va debajo de la semana, aparte y
+   con el día para el que es. La búsqueda entiende sinónimos ("senderismo" encuentra las rutas
+   por la sierra) y, si no hay nada, propone temas y planes populares. Con nadie apuntado ya
+   no dice "avisamos a 0 personas". Al crear un grupo hay buscador de personas.
+
 **Privacidad en planes pequeños:** por debajo de 10 asistentes solo se cuentan los
 visibles, para que nadie pueda deducir quién fue en privado.
 

@@ -2233,7 +2233,9 @@ function renderGroupDetail(id){
 }
 function renderCreateGroup(){
   const view = document.getElementById('view-page');
-  const others = USERS.filter(u=>u.id!=='me');
+  // Primero quien ya está dentro, luego a quien conoces; sin bloqueados.
+  const others = USERS.filter(u=>u.id!=='me' && !(ME.blocked||[]).includes(u.id))
+    .sort((a,b)=> (state.draftMembers[b.id]!==undefined) - (state.draftMembers[a.id]!==undefined) || knows(b.id,'me') - knows(a.id,'me') || a.name.localeCompare(b.name));
   const memberRows = groupPickRows(others);
   view.innerHTML = pageHead('Crear grupo') + `
     <div class="page-body form">
@@ -2241,7 +2243,8 @@ function renderCreateGroup(){
       <div class="field"><label for="f-gabout">Descripción ${counter('f-gabout','groupAbout',state.draftGAbout)}</label><textarea ${lim('f-gabout','groupAbout')} rows="2" placeholder="¿De qué va el grupo?">${escapeHtml(state.draftGAbout||'')}</textarea></div>
       <div class="field"><label>Miembros y roles</label>
         <p class="hint">Toca a quien quieras añadir. Tú eres admin; si quieres, nombra a más.</p>
-        ${memberRows}</div>
+        <div class="mp-search gp-search">${ico('search')}<input id="f-gsearch" type="search" placeholder="Busca por nombre o @usuario" aria-label="Buscar personas para el grupo" value="${escapeHtml(state.gpQ||'')}" oninput="filterGroupPick(this.value)"></div>
+        ${memberRows}<p class="hint gp-none" id="gp-none" hidden>Nadie con ese nombre.</p></div>
       <div class="form-actions"><button class="btn-primary" onclick="publishGroup()">${ico('check')} Crear grupo</button></div>
     </div>`;
 }
@@ -2251,7 +2254,7 @@ function groupPickRows(others){
   return `<p class="gp-count">${n ? (n===1 ? '1 persona añadida' : n+' personas añadidas') : 'Nadie añadido todavía'}</p>` + others.map(u=>{
     const role = state.draftMembers[u.id];
     const inside = role !== undefined;
-    return `<div class="gp-row${inside?' on':''}">
+    return `<div class="gp-row${inside?' on':''}" data-n="${escapeHtml(norm(u.name+' '+(u.handle||'')))}">
       <button class="gp-main" onclick="setMember('${u.id}',${inside?'undefined':"'miembro'"})" aria-pressed="${inside}">
         <span class="avatar sm">${u.initials}</span><span class="pick-n">${escapeHtml(u.name)} ${typeBadge(u)}</span>
         <span class="gp-ck">${inside ? ico('check') : ''}</span></button>
@@ -2259,13 +2262,19 @@ function groupPickRows(others){
     </div>`;
   }).join('');
 }
-function setMember(uid, role){ state.draftGName=val('f-gname'); state.draftGAbout=val('f-gabout'); if(role===undefined) delete state.draftMembers[uid]; else state.draftMembers[uid]=role; renderCreateGroup(); }
+function setMember(uid, role){ state.draftGName=val('f-gname'); state.draftGAbout=val('f-gabout'); if(role===undefined) delete state.draftMembers[uid]; else state.draftMembers[uid]=role; renderCreateGroup(); if (state.gpQ) filterGroupPick(state.gpQ); }
+// Filtra la lista sin volver a pintarla (el campo no pierde el foco).
+function filterGroupPick(q){
+  state.gpQ = q; const n = norm(q).replace(/^@/, '').trim(); let shown = 0;
+  document.querySelectorAll('.gp-row').forEach(r => { const ok = !n || (r.getAttribute('data-n') || '').includes(n); r.hidden = !ok; if (ok) shown++; });
+  const none = document.getElementById('gp-none'); if (none) none.hidden = shown > 0;
+}
 function publishGroup(){
   const name = clip(val('f-gname'), 'groupName') || 'Nuevo grupo';
   const about = clip(val('f-gabout'), 'groupAbout') || 'Grupo creado desde el prototipo.';
   const members = [{userId:'me',role:'admin'}].concat(Object.entries(state.draftMembers).map(([userId,role])=>({userId,role})));
   const g = { id:'g'+Date.now(), name, about, gradient:'g-dark', members, planIds:[] };
-  GROUPS.unshift(g); state.draftMembers={}; state.draftGName=''; state.draftGAbout='';
+  GROUPS.unshift(g); state.draftMembers={}; state.draftGName=''; state.draftGAbout=''; state.gpQ='';
   saveState();
   toast('Grupo creado'); go('grupo/'+g.id);
 }

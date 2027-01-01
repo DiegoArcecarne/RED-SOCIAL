@@ -70,8 +70,8 @@ En total, 13 agentes y 420 acciones:
 
 ### Fallos, de más a menos grave
 
-Los de gravedad alta y media están arreglados (comprobaciones "agentes 1" a "agentes 12" en
-`scripts/smoke-test.js`). Quedan los de gravedad baja.
+Están arreglados los 18 (comprobaciones "agentes 1" a "agentes 18" en `scripts/smoke-test.js`).
+Queda por probar a mano el atajo de filtro (abajo).
 
 | # | Gravedad | Pantalla | Qué pasa | Fuente | Estado |
 |---:|---|---|---|---|---|
@@ -87,12 +87,12 @@ Los de gravedad alta y media están arreglados (comprobaciones "agentes 1" a "ag
 | 10 | Media | Crear plan · precio | El campo de precio no tiene etiqueta ni "€" | Tomás | Arreglado: etiqueta "Precio por plaza" y "€" dentro del campo |
 | 11 | Media | Ajustes · Privacidad | El ajuste se llama "Perfil público" (al revés de lo que se busca) y las consecuencias solo se explican después del cambio. En el selector de mensajes, "Como solicitud" se parte en dos líneas | Rocío | Arreglado: se llama "Perfil privado" y explica qué cambia antes de tocarlo; "Solicitud" cabe en una línea |
 | 12 | Media | Perfil inexistente | Pantalla negra con "Perfil no encontrado", sin cabecera ni botón para volver | Rocío | Arreglado: cabecera con atrás, explicación y botón para volver a Descubrir |
-| 13 | Baja | Perfil, Descubrir | Zonas de toque pequeñas: @usuario (20 px de alto), cifras del perfil (17 px), línea del plan destacado en Descubrir (23 px), "Ver todo" (15 px) | automático | Pendiente |
-| 14 | Baja | Perfil | Las pestañas se cortan ("Publica…", "Guarda…") | Tomás | Pendiente |
-| 15 | Baja | Agenda | Hay un anuncio "Patrocinado" entre los días de la agenda | Tomás | Pendiente |
-| 16 | Baja | Buscar | "senderismo" no encuentra nada, aunque hay planes de montaña, y no propone alternativas | Nerea | Pendiente |
-| 17 | Baja | Aviso de cambio | Dice "avisamos a 0 personas" en un plan sin apuntados | Tomás | Pendiente |
-| 18 | Baja | Crear grupo | Lista de miembros larga y sin buscador | Tomás | Pendiente |
+| 13 | Baja | Perfil, Descubrir | Zonas de toque pequeñas: @usuario (20 px de alto), cifras del perfil (17 px), línea del plan destacado en Descubrir (23 px), "Ver todo" (15 px) | automático | Arreglado: una capa invisible agranda el toque a 32 px o más sin mover el diseño; la revisión automática ya la cuenta |
+| 14 | Baja | Perfil | Las pestañas se cortan ("Publica…", "Guarda…") | Tomás | Arreglado: en tu perfil, con cinco pestañas, cada una ocupa lo que mide su nombre (en el de otros, con cuatro, ya cabían) |
+| 15 | Baja | Agenda | Hay un anuncio "Patrocinado" entre los días de la agenda | Tomás | Arreglado: el anuncio se queda (es parte del producto), pero va debajo de la semana, separado y con el día para el que es |
+| 16 | Baja | Buscar | "senderismo" no encuentra nada, aunque hay planes de montaña, y no propone alternativas | Nerea | Arreglado: la búsqueda entiende sinónimos (senderismo, monte, sierra…) y, si no encuentra nada, propone temas y planes populares |
+| 17 | Baja | Aviso de cambio | Dice "avisamos a 0 personas" en un plan sin apuntados | Tomás | Arreglado: con nadie apuntado lo dice así, con una persona va en singular, y el botón pasa a "Publicar" |
+| 18 | Baja | Crear grupo | Lista de miembros larga y sin buscador | Tomás | Arreglado: buscador por nombre o @usuario; arriba quien ya está dentro y quien conoces; sin bloqueados |
 
 ### Sin confirmar
 

@@ -1433,6 +1433,7 @@ const pick = av.run('(() => { const p = pickAgendaAd(Array.from({ length: 7 }, (
 check('agenda: elige un anuncio por contexto (temas, día libre, ciudad)', !!pick && wkDays.includes(pick.day) && pick.why.includes('Es en Madrid, tu ciudad') && pick.why.some(w => w.startsWith('Tienes libre')));
 av.nav('agenda/semana/' + av.run('dayKey(Date.now())')); h = av.html('view-page'); rendered += h;
 check('agenda ▸ semana: como mucho un anuncio, con "Patrocinado", quién paga y "Por qué lo ves"', count(h, /class="ag-ad"/g) === 1 && h.includes('<em>Patrocinado</em>') && h.includes('Por qué lo ves'));
+check('agentes 15: el anuncio va debajo de la semana, separado, no entre los días', h.includes('class="ag-ad-sep"') && !h.slice(h.indexOf('class="ag-week"'), h.indexOf('class="ag-ad-sep"')).includes('class="ag-ad"') && /<div class="ag-ad-sep"><div class="notif-h"><span>Para el /.test(h));
 const shownId = av.run('Object.keys(state.adWhy)[0]');
 check('el anuncio cuenta como visto (impresión) una vez por vista', (() => { const i0 = av.run(`AD_CAMPAIGNS.find(c => c.id === "${shownId}").impressions`); av.run('drawAgenda()'); return av.run(`AD_CAMPAIGNS.find(c => c.id === "${shownId}").impressions`) === i0; })());
 av.run(`openAdWhy("${shownId}")`); h = av.html('overlay');
@@ -1981,6 +1982,21 @@ allSettings(fx); h = fx.html('view-page');
 check('agentes 11: el ajuste se llama "Perfil privado" y explica qué pasa antes de tocarlo', h.includes('<span class="tg-n">Perfil privado</span>') && /Si lo (activas|desactivas)/.test(h) && h.includes('>Solicitud<'));
 fx.nav('u/no-existe'); h = fx.html('view-page');
 check('agentes 12: perfil inexistente con cabecera, explicación y salida', h.includes('pb-back') && h.includes('Este perfil no existe') && h.includes('Volver a Descubrir'));
+
+// --- Fallos leves de las pruebas con agentes (13 a 18) ---
+const lv = createEnv({});
+check('agentes 13: zonas de toque ampliadas con una capa invisible (perfil, Descubrir, "Ver todo")', css.includes(".ph-handle::after,.ph-stat::after,.link-btn::after{content:'';position:absolute;inset:-8px -6px}") && css.includes(".ab-sub::after{content:'';position:absolute;inset:-5px 0}"));
+check('agentes 14: con cinco pestañas en el perfil, cada una mide lo que su nombre', css.includes(':root .prof-tabs:has(> button:nth-child(5)) button{flex:1 1 auto;font-size:12.5px'));
+check('agentes 16: "senderismo" encuentra las rutas por la sierra y la montaña', lv.run('searchAll("senderismo").plans.length') > 0 && lv.run('searchAll("senderismo").plans.every(p => /sierra|pedriza|trail|monta/i.test(p.title + p.summary + (getPlace(p.placeId) || {}).name))'));
+lv.nav('buscar'); lv.run('renderSearch("zzqqxx")'); h = lv.html('sr-res'); rendered += h;
+check('agentes 16: sin resultados, propone temas y planes populares', h.includes('Nada con «zzqqxx»') && h.includes('Outdoor') && h.includes('class="sr-pop"'));
+const lvp = lv.run('PLANS.find(p => p.joinType !== "libre" && !isCancelled(p)).id');
+lv.run(`getPlan("${lvp}").joined = 0; openPlanUpdate("${lvp}")`); h = lv.html('overlay');
+check('agentes 17: sin apuntados no dice "avisamos a 0 personas"', !/a (las )?0 personas/.test(h) && h.includes('Aún no hay nadie apuntado') && !h.includes('Publicar y avisar'));
+lv.run(`openCancelPlan("${lvp}")`); check('agentes 17: cancelar sin apuntados tampoco', !/0 personas/.test(lv.html('overlay')) && lv.html('overlay').includes('Aún no hay nadie apuntado.'));
+lv.run(`getPlan("${lvp}").joined = 1; openCancelPlan("${lvp}")`); check('agentes 17: con una persona, en singular', lv.html('overlay').includes('Avisaremos a la persona apuntada'));
+lv.run('closeOverlay(); state.draftMembers = {}'); lv.nav('crear-grupo'); h = lv.html('view-page'); rendered += h;
+check('agentes 18: crear grupo con buscador de personas', h.includes('id="f-gsearch"') && h.includes('data-n="') && lv.run('typeof filterGroupPick') === 'function');
 
 const emoji = /[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}]/u;
 check('ninguna vista contiene emojis', !emoji.test(rendered));

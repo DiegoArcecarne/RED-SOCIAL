@@ -45,7 +45,10 @@ const REVISAR = () => {
     let p = el.parentElement, desliza = false; while (p && p !== ph){ const cs = getComputedStyle(p); if (/(auto|scroll)/.test(cs.overflowX)) { desliza = true; break; } p = p.parentElement; }
     if (!desliza && (r.right > R + 1 || r.left < L - 1)) out.push({ tipo:'fuera-de-pantalla', grave:2, que:`"${texto(el)}" se sale de la pantalla`, el:nombre(el) });
     // 3. Zona de toque pequeña (menos de 32 px en algún lado, y es un control con texto o icono)
-    if ((r.width < 32 || r.height < 32) && !el.matches('input[type=checkbox], input[type=radio], .link-btn, .vchk *'))
+    // La zona de toque cuenta la capa invisible ::after cuando la hay (agranda el toque sin mover el diseño).
+    const af = getComputedStyle(el, '::after'), px = (v) => parseFloat(v) || 0;
+    const extra = af.content !== 'none' && af.position === 'absolute' ? { w: -px(af.left) - px(af.right), h: -px(af.top) - px(af.bottom) } : { w:0, h:0 };
+    if ((r.width + Math.max(0, extra.w) < 32 || r.height + Math.max(0, extra.h) < 32) && !el.matches('input[type=checkbox], input[type=radio], .link-btn, .vchk *'))
       out.push({ tipo:'toque-pequeno', grave:1, que:`"${texto(el) || nombre(el)}" mide ${Math.round(r.width)}x${Math.round(r.height)} px`, el:nombre(el) });
   });
   // 4. Texto cortado sin puntos suspensivos

@@ -131,15 +131,16 @@ function agDayView(items){
     return `<button class="ag-ev k-${style}" style="top:${top(i.start)}px;height:${h}px;left:calc(48px + (100% - 48px) * ${i.col} / ${n});width:calc((100% - 48px) / ${n} - 4px)" onclick="go('${i.route}')">
       <b>${escapeHtml(i.title)}</b><span>${hhmm(i.start)}–${hhmm(i.end)} · ${escapeHtml(i.where)}</span><em>${label}</em></button>`; }).join('');
   const now = new Date(), nowLine = isToday(d) && now.getHours() >= from && now.getHours() < to ? `<div class="ag-now" style="top:${top(now)}px" aria-hidden="true"></div>` : '';
-  return `${list.length ? '' : agEmpty('Nada en tu agenda este día.')}${adCard(pickAgendaAd([startOfDay(d)], items))}
-    <div class="ag-day" style="height:${(to - from) * HOUR + 12}px">${hours}${nowLine}${evs}</div>`;
+  const dayAd = adCard(pickAgendaAd([startOfDay(d)], items));
+  return `${list.length ? '' : agEmpty('Nada en tu agenda este día.')}
+    <div class="ag-day" style="height:${(to - from) * HOUR + 12}px">${hours}${nowLine}${evs}</div>${dayAd ? `<div class="ag-ad-sep">${dayAd}</div>` : ''}`;
 }
 /* Semana: los siete días, cada uno con sus planes. */
 function agWeekView(items){
   const a = startOfWeek(state.agDate), days = Array.from({ length: 7 }, (_, k) => addDays(a, k));
   const ad = pickAgendaAd(days, items);   // como mucho un anuncio por semana (publicidad.js)
-  // Los días libres seguidos (sin planes, sin anuncio y que no son hoy) van juntos en una línea.
-  const free = (d) => !itemsOn(items, d).length && !(ad && dayKey(ad.day) === dayKey(d)) && !isToday(d);
+  // Los días libres seguidos (sin planes y que no son hoy) van juntos en una línea.
+  const free = (d) => !itemsOn(items, d).length && !isToday(d);
   const short = (d) => `${DIAS_LARGOS[d.getDay()].slice(0, 3)} ${d.getDate()}`;
   const out = [];
   for (let k = 0; k < days.length; k++){
@@ -149,11 +150,12 @@ function agWeekView(items){
       out.push(`<button class="ag-wd ag-free-run" onclick="agSet('dia','${dayKey(d)}')">${e > k ? `${short(d)} a ${short(days[e])}` : short(d)} · ${e > k ? 'libres' : 'libre'}</button>`);
       k = e; continue;
     }
-    const list = itemsOn(items, d), adHere = ad && dayKey(ad.day) === dayKey(d) ? adCard(ad) : '';
+    const list = itemsOn(items, d);
     out.push(`<div class="ag-wd ${isToday(d) ? 'today' : ''}"><button class="ag-wd-h" onclick="agSet('dia','${dayKey(d)}')" aria-label="Ver el ${escapeHtml(dayTitle(d))}"><b>${d.getDate()}</b><span>${DIAS_LARGOS[d.getDay()].slice(0, 3)}</span></button>
-      <div class="ag-wd-items">${list.map(agRow).join('') || (adHere ? '' : '<span class="ag-free">Libre</span>')}${adHere}</div></div>`);
+      <div class="ag-wd-items">${list.map(agRow).join('') || '<span class="ag-free">Libre</span>'}</div></div>`);
   }
-  return `<div class="ag-week">${out.join('')}</div>`;
+  // El anuncio va debajo de la semana, separado de tus días, y dice para qué día es.
+  return `<div class="ag-week">${out.join('')}</div>${ad ? `<div class="ag-ad-sep"><div class="notif-h"><span>Para el ${escapeHtml(DIAS_LARGOS[ad.day.getDay()])} ${ad.day.getDate()}</span></div>${adCard(ad)}</div>` : ''}`;
 }
 /* Mes: cuadrícula con un punto por plan; al tocar un día, sus planes debajo. */
 function agMonthView(items){

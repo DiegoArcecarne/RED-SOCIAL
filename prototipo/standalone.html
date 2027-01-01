@@ -2047,6 +2047,19 @@ button.ph-badge{cursor:pointer}
 .chat-first > .ico{color:var(--accent);flex:none;margin-top:2px}
 .chat-first b,.chat-wait b{display:flex;align-items:center;gap:6px;color:var(--ink);font-size:13.5px;margin-bottom:3px}
 .chat-wait p{line-height:1.45}
+/* Agenda: el anuncio va aparte, debajo de tus días, nunca entre ellos. */
+.ag-ad-sep{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+.ag-ad-sep .notif-h{margin-top:0}
+/* Crear grupo: buscador encima de la lista de personas. */
+.gp-search{margin:4px 0 8px}
+.gp-row[hidden]{display:none}
+/* Zonas de toque de al menos 32 px de alto sin mover el diseño: una capa invisible más grande que el texto. */
+.ph-handle,.ph-stat,.ab-sub,.link-btn{position:relative}
+.ph-handle::after,.ph-stat::after,.link-btn::after{content:'';position:absolute;inset:-8px -6px}
+.ab-sub::after{content:'';position:absolute;inset:-5px 0}
+/* Perfil propio, con cinco pestañas: cada una ocupa lo que mide su nombre y la letra baja un poco, para que no se corte. */
+:root .prof-tabs:has(> button:nth-child(5)) button{flex:1 1 auto;font-size:12.5px;padding-left:4px;padding-right:4px}
+.empty-tab.sr-none{padding-bottom:16px}
 
   </style>
 </head>
@@ -3780,15 +3793,18 @@ function saveEditPlan(id){
   else if (!changes.length && note) addPlanUpdate(p, 'aviso', note);
   if (changes.length) state.reconfirmed = new Set([...state.reconfirmed].filter(x => x !== id));   // con un cambio importante, se vuelve a reconfirmar
   saveState();
-  toast(changes.length ? `Guardado · avisamos a ${p.joined || 0} personas del cambio` : 'Guardado');
+  toast(changes.length ? 'Guardado · ' + (p.joinType === 'libre' ? 'queda en las Novedades del plan' : (joinedCount(p) ? avisamosA(p) + ' del cambio' : 'aún no hay nadie apuntado a quien avisar')) : 'Guardado');
   go('plan/' + id);
 }
+// Cuántas personas hay que avisar, dicho bien con 0, 1 o varias.
+function joinedCount(p){ return Math.max(0, p.joined || 0); }
+function avisamosA(p){ const n = joinedCount(p); return n === 1 ? 'avisamos a la persona apuntada' : `avisamos a las ${n} personas apuntadas`; }
 function openCancelPlan(id){
   const p = getPlan(id); if (!p) return;
   showOverlay('ov-sheet', `<div class="sheet-bg" onclick="closeOverlay()"></div><div class="sheet" role="dialog" aria-label="Cancelar el plan">
     <div class="sheet-h"><span>Cancelar el plan</span><button class="sv-x" onclick="closeOverlay()" aria-label="Cerrar">${ico('close')}</button></div>
     <div class="sheet-list">
-      <p class="hint">Avisaremos a las ${p.joined || 0} personas apuntadas${p.paid ? ' y les devolveremos el 100 % de lo pagado' : ''}. Cancelar planes a menudo afecta a tu fiabilidad como anfitrión.</p>
+      <p class="hint">${joinedCount(p) ? (joinedCount(p) === 1 ? 'Avisaremos a la persona apuntada' : `Avisaremos a las ${joinedCount(p)} personas apuntadas`) + (p.paid ? ' y les devolveremos el 100 % de lo pagado' : '') + '.' : 'Aún no hay nadie apuntado.'} Cancelar planes a menudo afecta a tu fiabilidad como anfitrión.</p>
       <button class="btn-primary danger-btn" onclick="confirmCancelPlan('${id}')">Cancelar el plan</button>
       <button class="btn-ghost" onclick="closeOverlay()">Volver</button>
     </div></div>`);
@@ -3797,7 +3813,7 @@ function confirmCancelPlan(id){
   const p = getPlan(id); if (!p) return;
   p.status = 'cancelado'; addPlanUpdate(p, 'cancelado', `El anfitrión ha cancelado el plan.${p.paid ? ' Te devolvemos el 100 % de lo pagado.' : ''}`);
   if (p.paid) refundAllForPlan(p, 'El anfitrión canceló el plan: reembolso completo');
-  saveState(); closeOverlay(); toast(`Plan cancelado · avisamos a ${p.joined || 0} personas`); renderDetail(id);
+  saveState(); closeOverlay(); toast('Plan cancelado' + (joinedCount(p) ? ' · ' + avisamosA(p) : '')); renderDetail(id);
 }
 
 /* ---------- novedades del plan ----------
@@ -3857,8 +3873,8 @@ function openPlanUpdate(id){
     <div class="sheet-h"><span>Publicar una novedad</span><button class="sv-x" onclick="closeOverlay()" aria-label="Cerrar">${ico('close')}</button></div>
     <div class="sheet-list form">
       <div class="field"><label for="f-upd">Qué hay de nuevo ${counter('f-upd','planUpdate','')}</label><textarea ${lim('f-upd','planUpdate')} rows="3" placeholder="Ej. Traed linterna: la vuelta es de noche"></textarea></div>
-      <p class="hint">Sale en Novedades y en el chat del plan${p.joinType === 'libre' ? '. Es un plan libre, sin apuntados: lo verá quien abra el plan' : `, y avisamos a las ${p.joined || 0} personas apuntadas`}. Para cambiar la fecha, la hora o el lugar, usa Editar el plan: así queda el antes y el después.</p>
-      <button class="btn-primary" onclick="publishPlanUpdate('${id}')">${ico('send')} ${p.joinType === 'libre' ? 'Publicar' : 'Publicar y avisar'}</button>
+      <p class="hint">Sale en Novedades y en el chat del plan${p.joinType === 'libre' ? '. Es un plan libre, sin apuntados: lo verá quien abra el plan' : `${joinedCount(p) ? ', y ' + avisamosA(p) : '. Aún no hay nadie apuntado: lo verá quien se apunte'}`}. Para cambiar la fecha, la hora o el lugar, usa Editar el plan: así queda el antes y el después.</p>
+      <button class="btn-primary" onclick="publishPlanUpdate('${id}')">${ico('send')} ${p.joinType === 'libre' || !joinedCount(p) ? 'Publicar' : 'Publicar y avisar'}</button>
     </div></div>`);
 }
 function publishPlanUpdate(id){
@@ -3867,7 +3883,7 @@ function publishPlanUpdate(id){
   guardText(text, { kind:'novedad', onEdit: () => openPlanUpdate(id) }, (flag) => {
     if (flag){ closeOverlay(); toast('No se ha publicado: parece ' + flag.label); return null; }
     addPlanUpdate(p, 'aviso', text); saveState(); closeOverlay(); state.updAll = null;
-    toast(p.joinType === 'libre' ? 'Publicado en Novedades' : `Publicado · avisamos a ${p.joined || 0} personas`); renderDetail(id); return null;
+    toast(p.joinType === 'libre' ? 'Publicado en Novedades' : (joinedCount(p) ? 'Publicado · ' + avisamosA(p) : 'Publicado en Novedades')); renderDetail(id); return null;
   });
 }
 // Demo: el anfitrión de un plan al que vas lo retrasa media hora (te llega la notificación).
@@ -4455,11 +4471,34 @@ function allHashtags(){
   PLACES.forEach(pl => { if (pl.hashtag){ const k = pl.hashtag.replace(/^#/, '').toLowerCase(); count[k] = count[k] || 0; } });
   return Object.entries(count).map(([tag, n]) => ({ tag, n })).sort((a, b) => b.n - a.n);
 }
+// Palabras que la gente usa y no salen en el título: "senderismo" encuentra las rutas por la sierra.
+// Cada grupo son palabras que significan lo mismo a la hora de buscar un plan (sin tildes).
+const SEARCH_SYNONYMS = [
+  ['senderismo','montana','monte','sierra','excursion','trekking','hiking','trail','mirador','pedriza','naturaleza'],
+  ['correr','running','carrera','trail','runners'],
+  ['cena','cenar','comer','comida','tapas','vermu','vino','cata','restaurante','gastronomia'],
+  ['musica','concierto','directo','dj','sesion','sessions','jazz'],
+  ['fiesta','baile','bailar','discoteca','copas','rooftop','azotea'],
+  ['yoga','meditacion','bienestar','relax'],
+  ['museo','exposicion','arte','cultura','teatro'],
+  ['atardecer','puesta de sol','sunset'],
+  ['viaje','escapada','viajeros'],
+];
+function searchTerms(n){
+  const out = new Set([n]);
+  if (n.length >= 4) SEARCH_SYNONYMS.forEach(g => { if (g.some(w => w === n || (w.length >= 4 && (w.startsWith(n) || n.startsWith(w))))) g.forEach(w => out.add(w)); });
+  return [...out];
+}
 function searchAll(q){
   const n = norm(q).replace(/^[#@]/, '').trim();
   if (!n) return { people: [], plans: [], tags: [] };
   const people = USERS.filter(u => u.id !== 'me' && !(ME.blocked || []).includes(u.id) && userMod(u.id).status !== 'expulsada' && [u.name, u.handle, u.bio, u.business && u.business.category].some(f => norm(f).includes(n)));
-  const plans = PLANS.filter(p => !isCancelled(p) && canSeeOnline(p) && [p.title, p.summary, (getPlace(p.placeId) || {}).name, (getCategory(p.category) || {}).label, (p.host || {}).name].some(f => norm(f).includes(n)));
+  const terms = searchTerms(n);
+  const fields = (p) => [p.title, p.summary, (getPlace(p.placeId) || {}).name, (getCategory(p.category) || {}).label, (p.host || {}).name].map(norm);
+  // Primero lo que lleva la palabra en el título; después, en el resto; al final, lo que sale por un sinónimo.
+  const rank = (p) => { const f = fields(p); return f[0].includes(n) ? 2 : (f.some(x => x.includes(n)) ? 1 : 0); };
+  const plans = PLANS.filter(p => !isCancelled(p) && canSeeOnline(p) && fields(p).some(f => terms.some(t => f.includes(t))))
+    .sort((a, b) => rank(b) - rank(a));
   const tags = allHashtags().filter(t => norm(t.tag).includes(n));
   return { people, plans, tags };
 }
@@ -4505,7 +4544,10 @@ function renderSearchResults(){
     + (ad ? `${t === 'todo' && !plans.length ? '<div class="notif-h"><span>Planes</span></div>' : ''}${ad.html}` : '')
     + (t === 'todo' || t === 'planes' ? sec('Planes', plans, plan, 'planes') : '')
     + (t === 'todo' || t === 'temas' ? sec('Temas', r.tags, tag, 'temas') : '');
-  box.innerHTML = html || `<div class="empty-tab"><span class="empty-ic">${ico('search')}</span><p>Sin resultados para «${escapeHtml(q)}».</p></div>`;
+  box.innerHTML = html || `<div class="empty-tab sr-none"><span class="empty-ic">${ico('search')}</span><h3>Nada con «${escapeHtml(q)}»</h3><p>Prueba con otra palabra o elige un tema.</p></div>
+    <div class="tag-chips">${CATEGORIES.map(c => `<button class="tag-chip" onclick="state.search.q=${escapeHtml(JSON.stringify(c.label))};renderSearch()">${escapeHtml(c.label)}</button>`).join('')}</div>
+    <div class="notif-h"><span>Planes populares</span></div>
+    <div class="sr-pop">${popularPlans().map(planCard).join('')}</div>`;
 }
 // Con el buscador vacío: los planes que más gente tiene apuntada (los que se pueden ver).
 function popularPlans(){ return PLANS.filter(p => !isCancelled(p) && !p.removed && !p.held && canSeeOnline(p) && new Date(p.when).getTime() + (p.durationMin || 180) * 60000 > Date.now()).sort((a, b) => (b.joined || 0) - (a.joined || 0)).slice(0, 6); }
@@ -6468,15 +6510,16 @@ function agDayView(items){
     return `<button class="ag-ev k-${style}" style="top:${top(i.start)}px;height:${h}px;left:calc(48px + (100% - 48px) * ${i.col} / ${n});width:calc((100% - 48px) / ${n} - 4px)" onclick="go('${i.route}')">
       <b>${escapeHtml(i.title)}</b><span>${hhmm(i.start)}–${hhmm(i.end)} · ${escapeHtml(i.where)}</span><em>${label}</em></button>`; }).join('');
   const now = new Date(), nowLine = isToday(d) && now.getHours() >= from && now.getHours() < to ? `<div class="ag-now" style="top:${top(now)}px" aria-hidden="true"></div>` : '';
-  return `${list.length ? '' : agEmpty('Nada en tu agenda este día.')}${adCard(pickAgendaAd([startOfDay(d)], items))}
-    <div class="ag-day" style="height:${(to - from) * HOUR + 12}px">${hours}${nowLine}${evs}</div>`;
+  const dayAd = adCard(pickAgendaAd([startOfDay(d)], items));
+  return `${list.length ? '' : agEmpty('Nada en tu agenda este día.')}
+    <div class="ag-day" style="height:${(to - from) * HOUR + 12}px">${hours}${nowLine}${evs}</div>${dayAd ? `<div class="ag-ad-sep">${dayAd}</div>` : ''}`;
 }
 /* Semana: los siete días, cada uno con sus planes. */
 function agWeekView(items){
   const a = startOfWeek(state.agDate), days = Array.from({ length: 7 }, (_, k) => addDays(a, k));
   const ad = pickAgendaAd(days, items);   // como mucho un anuncio por semana (publicidad.js)
-  // Los días libres seguidos (sin planes, sin anuncio y que no son hoy) van juntos en una línea.
-  const free = (d) => !itemsOn(items, d).length && !(ad && dayKey(ad.day) === dayKey(d)) && !isToday(d);
+  // Los días libres seguidos (sin planes y que no son hoy) van juntos en una línea.
+  const free = (d) => !itemsOn(items, d).length && !isToday(d);
   const short = (d) => `${DIAS_LARGOS[d.getDay()].slice(0, 3)} ${d.getDate()}`;
   const out = [];
   for (let k = 0; k < days.length; k++){
@@ -6486,11 +6529,12 @@ function agWeekView(items){
       out.push(`<button class="ag-wd ag-free-run" onclick="agSet('dia','${dayKey(d)}')">${e > k ? `${short(d)} a ${short(days[e])}` : short(d)} · ${e > k ? 'libres' : 'libre'}</button>`);
       k = e; continue;
     }
-    const list = itemsOn(items, d), adHere = ad && dayKey(ad.day) === dayKey(d) ? adCard(ad) : '';
+    const list = itemsOn(items, d);
     out.push(`<div class="ag-wd ${isToday(d) ? 'today' : ''}"><button class="ag-wd-h" onclick="agSet('dia','${dayKey(d)}')" aria-label="Ver el ${escapeHtml(dayTitle(d))}"><b>${d.getDate()}</b><span>${DIAS_LARGOS[d.getDay()].slice(0, 3)}</span></button>
-      <div class="ag-wd-items">${list.map(agRow).join('') || (adHere ? '' : '<span class="ag-free">Libre</span>')}${adHere}</div></div>`);
+      <div class="ag-wd-items">${list.map(agRow).join('') || '<span class="ag-free">Libre</span>'}</div></div>`);
   }
-  return `<div class="ag-week">${out.join('')}</div>`;
+  // El anuncio va debajo de la semana, separado de tus días, y dice para qué día es.
+  return `<div class="ag-week">${out.join('')}</div>${ad ? `<div class="ag-ad-sep"><div class="notif-h"><span>Para el ${escapeHtml(DIAS_LARGOS[ad.day.getDay()])} ${ad.day.getDate()}</span></div>${adCard(ad)}</div>` : ''}`;
 }
 /* Mes: cuadrícula con un punto por plan; al tocar un día, sus planes debajo. */
 function agMonthView(items){
@@ -10101,7 +10145,9 @@ function renderGroupDetail(id){
 }
 function renderCreateGroup(){
   const view = document.getElementById('view-page');
-  const others = USERS.filter(u=>u.id!=='me');
+  // Primero quien ya está dentro, luego a quien conoces; sin bloqueados.
+  const others = USERS.filter(u=>u.id!=='me' && !(ME.blocked||[]).includes(u.id))
+    .sort((a,b)=> (state.draftMembers[b.id]!==undefined) - (state.draftMembers[a.id]!==undefined) || knows(b.id,'me') - knows(a.id,'me') || a.name.localeCompare(b.name));
   const memberRows = groupPickRows(others);
   view.innerHTML = pageHead('Crear grupo') + `
     <div class="page-body form">
@@ -10109,7 +10155,8 @@ function renderCreateGroup(){
       <div class="field"><label for="f-gabout">Descripción ${counter('f-gabout','groupAbout',state.draftGAbout)}</label><textarea ${lim('f-gabout','groupAbout')} rows="2" placeholder="¿De qué va el grupo?">${escapeHtml(state.draftGAbout||'')}</textarea></div>
       <div class="field"><label>Miembros y roles</label>
         <p class="hint">Toca a quien quieras añadir. Tú eres admin; si quieres, nombra a más.</p>
-        ${memberRows}</div>
+        <div class="mp-search gp-search">${ico('search')}<input id="f-gsearch" type="search" placeholder="Busca por nombre o @usuario" aria-label="Buscar personas para el grupo" value="${escapeHtml(state.gpQ||'')}" oninput="filterGroupPick(this.value)"></div>
+        ${memberRows}<p class="hint gp-none" id="gp-none" hidden>Nadie con ese nombre.</p></div>
       <div class="form-actions"><button class="btn-primary" onclick="publishGroup()">${ico('check')} Crear grupo</button></div>
     </div>`;
 }
@@ -10119,7 +10166,7 @@ function groupPickRows(others){
   return `<p class="gp-count">${n ? (n===1 ? '1 persona añadida' : n+' personas añadidas') : 'Nadie añadido todavía'}</p>` + others.map(u=>{
     const role = state.draftMembers[u.id];
     const inside = role !== undefined;
-    return `<div class="gp-row${inside?' on':''}">
+    return `<div class="gp-row${inside?' on':''}" data-n="${escapeHtml(norm(u.name+' '+(u.handle||'')))}">
       <button class="gp-main" onclick="setMember('${u.id}',${inside?'undefined':"'miembro'"})" aria-pressed="${inside}">
         <span class="avatar sm">${u.initials}</span><span class="pick-n">${escapeHtml(u.name)} ${typeBadge(u)}</span>
         <span class="gp-ck">${inside ? ico('check') : ''}</span></button>
@@ -10127,13 +10174,19 @@ function groupPickRows(others){
     </div>`;
   }).join('');
 }
-function setMember(uid, role){ state.draftGName=val('f-gname'); state.draftGAbout=val('f-gabout'); if(role===undefined) delete state.draftMembers[uid]; else state.draftMembers[uid]=role; renderCreateGroup(); }
+function setMember(uid, role){ state.draftGName=val('f-gname'); state.draftGAbout=val('f-gabout'); if(role===undefined) delete state.draftMembers[uid]; else state.draftMembers[uid]=role; renderCreateGroup(); if (state.gpQ) filterGroupPick(state.gpQ); }
+// Filtra la lista sin volver a pintarla (el campo no pierde el foco).
+function filterGroupPick(q){
+  state.gpQ = q; const n = norm(q).replace(/^@/, '').trim(); let shown = 0;
+  document.querySelectorAll('.gp-row').forEach(r => { const ok = !n || (r.getAttribute('data-n') || '').includes(n); r.hidden = !ok; if (ok) shown++; });
+  const none = document.getElementById('gp-none'); if (none) none.hidden = shown > 0;
+}
 function publishGroup(){
   const name = clip(val('f-gname'), 'groupName') || 'Nuevo grupo';
   const about = clip(val('f-gabout'), 'groupAbout') || 'Grupo creado desde el prototipo.';
   const members = [{userId:'me',role:'admin'}].concat(Object.entries(state.draftMembers).map(([userId,role])=>({userId,role})));
   const g = { id:'g'+Date.now(), name, about, gradient:'g-dark', members, planIds:[] };
-  GROUPS.unshift(g); state.draftMembers={}; state.draftGName=''; state.draftGAbout='';
+  GROUPS.unshift(g); state.draftMembers={}; state.draftGName=''; state.draftGAbout=''; state.gpQ='';
   saveState();
   toast('Grupo creado'); go('grupo/'+g.id);
 }
