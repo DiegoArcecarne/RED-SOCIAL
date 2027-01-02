@@ -222,7 +222,9 @@ function loadState(){
   if (!snap) return;
   // Los planes base conservan su fecha relativa a hoy; los creados en la demo, la suya.
   const baseWhen = new Map(PLANS.map(p => [p.id, p.when]));
-  const saved = (snap.plans || []).map(p => ({ ...p, when: baseWhen.get(p.id) || new Date(p.when) }));
+  // Un guardado de antes puede no traer el anfitrión (hostId): se toma del plan base.
+  const baseHost = new Map(PLANS.map(p => [p.id, p.hostId]));
+  const saved = (snap.plans || []).map(p => ({ ...p, hostId: p.hostId || baseHost.get(p.id), when: baseWhen.get(p.id) || new Date(p.when) }));
   const savedIds = new Set(saved.map(p => p.id));
   const merged = saved.concat(PLANS.filter(p => !savedIds.has(p.id))); // planes base nuevos tras una actualización
   if (merged.length) PLANS.splice(0, PLANS.length, ...merged);
@@ -1509,16 +1511,15 @@ function accessTag(p){
   if (p.joinType==='libre') return `<span class="tag tag-line">${ico('globe')} Asistencia libre</span>`;
   return `<span class="tag tag-line">${ico('ticket')} Apuntarse</span>`;
 }
-// Tarjeta del anfitrión: abre su perfil si lo tiene en la app (el tuyo, si el plan es tuyo);
-// si no tiene perfil, se muestra sin enlace en vez de llevar a otro.
+// Tarjeta del anfitrión: siempre abre el perfil de quien organiza (persona, negocio o club;
+// el tuyo, si el plan es tuyo). Todo plan guarda hostId, también los que se crean en la app.
 function hostCardHtml(p){
   const hu = isHost(p) ? ME : hostUser(p);
-  const to = isHost(p) ? 'perfil' : (hu ? 'u/' + hu.id : '');
-  const inner = `<span class="avatar">${initials(p.host.name)}</span>
+  const to = isHost(p) ? 'perfil' : 'u/' + (hu ? hu.id : p.hostId);
+  const inner = `<span class="avatar">${escapeHtml((hu && hu.initials) || initials(p.host.name))}</span>
           <div class="meta"><div class="n">${escapeHtml(p.host.name)} ${p.host.verified?`<span class="vchk">${ico('check')}</span>`:''} ${p.host.business?typeBadge({type:'profesional'}):''}</div>
             <div class="s">${rating(p.host.rating)} · responde del plan</div></div>`;
-  return to ? `<button class="host-card linkable" onclick="go('${to}')">${inner}<span class="pl-arrow">${ico('chevR')}</span></button>`
-    : `<div class="host-card">${inner}</div>`;
+  return `<button class="host-card linkable" onclick="go('${to}')">${inner}<span class="pl-arrow">${ico('chevR')}</span></button>`;
 }
 function renderDetail(id){
   const p = getPlan(id);

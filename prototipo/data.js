@@ -49,7 +49,7 @@ const PLANS = [
   {
     id: 'p1', title: 'El himno de la Victoria', placeId: 'victoria', category: 'gastro',
     level: 1, paid: false, price: 0, recurring: true,
-    host: { name: 'Vermutería Victoria', business: true, verified: true, rating: 4.8, reliability: 99 },
+    hostId: 'victoria', host: { name: 'Vermutería Victoria', business: true, verified: true, rating: 4.8, reliability: 99 },
     when: atClock(5, '22:00'), groupMin: 10, groupMax: 60, joined: 41,
     gradient: 'g-wine',
     summary: 'Cada noche a las 22:00, todo el bar canta. El ritual de Burgos que ya tiene gente: solo súmate.',
@@ -58,7 +58,7 @@ const PLANS = [
   {
     id: 'p2', title: 'Atardecer en el Templo de Debod', placeId: 'debod', category: 'outdoor',
     level: 2, paid: false, price: 0, recurring: false,
-    host: { name: 'Lucía R.', business: false, verified: true, rating: 4.9, reliability: 96 },
+    hostId: 'lucia', host: { name: 'Lucía R.', business: false, verified: true, rating: 4.9, reliability: 96 },
     when: atClock(28, SUNSET), groupMin: 4, groupMax: 15, joined: 9,
     gradient: 'g-sunset',
     summary: 'Quedada para ver el mejor atardecer de Madrid. Traed manta y algo para picar.',
@@ -70,7 +70,7 @@ const PLANS = [
   {
     id: 'p3', title: 'Rooftop Sunset Sessions', placeId: 'azotea', category: 'fiesta',
     level: 3, paid: true, price: 18, recurring: false,
-    host: { name: 'Azotea Círculo', business: true, verified: true, rating: 4.6, reliability: 98 },
+    hostId: 'azotea', host: { name: 'Azotea Círculo', business: true, verified: true, rating: 4.6, reliability: 98 },
     when: atClock(52, SUNSET), groupMin: 20, groupMax: 80, joined: 63,
     gradient: 'g-grape',
     summary: 'DJ set al atardecer en una de las mejores azoteas del centro. Primera consumición incluida.',
@@ -82,7 +82,7 @@ const PLANS = [
   {
     id: 'p4', title: 'Cena secreta · lugar por desvelar', placeId: 'secreto', category: 'gastro',
     level: 3, paid: true, price: 35, recurring: false,
-    host: { name: 'Mesa 0 · Originals', business: true, verified: true, rating: 4.9, reliability: 100 },
+    hostId: 'mesa0', host: { name: 'Mesa 0 · Originals', business: true, verified: true, rating: 4.9, reliability: 100 },
     when: atClock(74, '21:30'), groupMin: 6, groupMax: 8, joined: 6,
     gradient: 'g-dark',
     summary: 'Ocho desconocidos, un menú de autor y una ubicación que se revela 2 horas antes. El secreto es parte del plan.',
@@ -91,7 +91,7 @@ const PLANS = [
   {
     id: 'p5', title: 'Trail al amanecer en la Sierra', placeId: 'sierra', category: 'deporte',
     level: 1, paid: false, price: 0, recurring: true,
-    host: { name: 'Club Amanecer Trail', business: false, verified: true, rating: 4.8, reliability: 97 },
+    hostId: 'amanecer', host: { name: 'Club Amanecer Trail', business: true, verified: true, rating: 4.8, reliability: 97 },
     when: atClock(20, '08:00'), groupMin: 5, groupMax: 20, joined: 12,
     gradient: 'g-forest',
     summary: 'Ruta suave de 8 km para ver salir el sol. Ritmo de grupo, nadie se queda atrás.',
@@ -100,7 +100,7 @@ const PLANS = [
   {
     id: 'p6', title: 'Ruta de tapas para viajeros', placeId: 'lavapies', category: 'viajeros',
     level: 2, paid: false, price: 0, recurring: false,
-    host: { name: 'Marco T.', business: false, verified: true, rating: 4.7, reliability: 92 },
+    hostId: 'marco', host: { name: 'Marco T.', business: false, verified: true, rating: 4.7, reliability: 92 },
     when: atClock(31, '20:30'), groupMin: 4, groupMax: 12, joined: 7,
     gradient: 'g-sunset',
     summary: '¿Recién llegado a Madrid? Tapeo por Lavapiés con gente que también está de paso.',
@@ -109,7 +109,7 @@ const PLANS = [
   {
     id: 'p7', title: 'Jazz íntimo en Clamores', placeId: 'clamores', category: 'cultura',
     level: 3, paid: true, price: 14, recurring: false,
-    host: { name: 'Sala Clamores', business: true, verified: true, rating: 4.5, reliability: 96 },
+    hostId: 'clamores', host: { name: 'Sala Clamores', business: true, verified: true, rating: 4.5, reliability: 96 },
     when: atClock(46, '21:00'), groupMin: 10, groupMax: 40, joined: 40,
     gradient: 'g-grape',
     summary: 'Directo de jazz en formato reducido. Vente solo o con quien quieras: la sala hace el resto.',
@@ -118,7 +118,7 @@ const PLANS = [
   {
     id: 'p8', title: 'Yoga al sol en el Retiro', placeId: 'retiro', category: 'bienestar',
     level: 2, paid: false, price: 0, recurring: true,
-    host: { name: 'Ana P.', business: false, verified: true, rating: 4.9, reliability: 98 },
+    hostId: 'ana', host: { name: 'Ana P.', business: false, verified: true, rating: 4.9, reliability: 98 },
     when: atClock(15, '10:30'), groupMin: 3, groupMax: 18, joined: 10,
     gradient: 'g-forest',
     summary: 'Sesión de 45 min para empezar el día con calma. Trae esterilla.',
@@ -127,7 +127,7 @@ const PLANS = [
   {
     id: 'p9', title: 'Cata de vinos naturales', placeId: 'clamores', category: 'gastro',
     level: 3, paid: true, price: 22, recurring: false,
-    host: { name: 'Vinos Vivos', business: true, verified: true, rating: 4.7, reliability: 97 },
+    hostId: 'vinosvivos', host: { name: 'Vinos Vivos', business: true, verified: true, rating: 4.7, reliability: 97 },
     // Siempre entre 2,5 y 20 h: es el plan con la reconfirmación del día.
     when: atClock(0, ['13:00', '19:30'], 150), groupMin: 8, groupMax: 24, joined: 15,
     gradient: 'g-wine',
@@ -143,7 +143,7 @@ const PLANS = [
   {
     id: 'p10', title: 'Running club al anochecer', placeId: 'retiro', category: 'deporte',
     level: 1, paid: false, price: 0, recurring: true,
-    host: { name: 'Madrid Night Runners', business: false, verified: true, rating: 4.8, reliability: 95 },
+    hostId: 'nightrunners', host: { name: 'Madrid Night Runners', business: true, verified: true, rating: 4.8, reliability: 95 },
     when: atClock(9, '19:00'), groupMin: 6, groupMax: 30, joined: 18,
     gradient: 'g-dark',
     summary: '5 km a ritmo suave por el Retiro. Grupos por nivel, nadie corre solo.',
@@ -152,7 +152,7 @@ const PLANS = [
   {
     id: 'p11', title: 'Mercado de diseño independiente', placeId: 'lavapies', category: 'cultura',
     level: 2, paid: false, price: 0, recurring: false,
-    host: { name: 'Carla D.', business: false, verified: true, rating: 4.6, reliability: 90 },
+    hostId: 'carla', host: { name: 'Carla D.', business: false, verified: true, rating: 4.6, reliability: 90 },
     when: atClock(34, '11:00'), groupMin: 4, groupMax: 25, joined: 11,
     gradient: 'g-grape',
     summary: 'Vuelta por los puestos de creadores locales y caña final con el grupo.',
@@ -161,7 +161,7 @@ const PLANS = [
   {
     id: 'p12', title: 'Cine de verano en azotea', placeId: 'azotea', category: 'cultura',
     level: 3, paid: true, price: 12, recurring: false,
-    host: { name: 'Azotea Círculo', business: true, verified: true, rating: 4.6, reliability: 98 },
+    hostId: 'azotea', host: { name: 'Azotea Círculo', business: true, verified: true, rating: 4.6, reliability: 98 },
     when: atClock(60, '22:00'), groupMin: 15, groupMax: 50, joined: 29,
     gradient: 'g-sunset',
     summary: 'Proyección bajo las estrellas con manta y palomitas incluidas.',
@@ -326,6 +326,26 @@ const USERS = [
     bio:'Azotea y eventos en el centro de Madrid.', followers:5400, following:12,
     business:{ category:'Ocio nocturno', web:'azoteacirculo.es', address:'Centro, Madrid' },
     attendedPlanIds:['p3'] },
+  // Todo anfitrión tiene perfil: negocios, clubes y personas que organizan los planes de ejemplo.
+  { id:'victoria', name:'Vermutería Victoria', handle:'@vermuteriavictoria', initials:'VV', type:'profesional', verified:true,
+    bio:'Vermutería de barrio en Burgos. Cada tarde, el himno a la hora del vermú.', followers:2100, following:40,
+    business:{ category:'Bar', address:'Burgos' }, attendedPlanIds:['p1'] },
+  { id:'mesa0', name:'Mesa 0 · Originals', handle:'@mesa0originals', initials:'M0', type:'profesional', verified:true,
+    bio:'Cenas en lugares que no se anuncian. El sitio se desvela antes de cada cena.', followers:1300, following:25,
+    business:{ category:'Restauración', address:'Madrid' }, attendedPlanIds:['p4'] },
+  { id:'clamores', name:'Sala Clamores', handle:'@salaclamores', initials:'SC', type:'profesional', verified:true,
+    bio:'Sala de conciertos de jazz en Chamberí.', followers:3800, following:60,
+    business:{ category:'Sala de conciertos', address:'Chamberí, Madrid' }, attendedPlanIds:['p7'] },
+  { id:'vinosvivos', name:'Vinos Vivos', handle:'@vinosvivos', initials:'VV', type:'profesional', verified:true,
+    bio:'Catas de vino natural con sumiller, en salas y bares de Madrid.', followers:860, following:70,
+    business:{ category:'Catas de vino', address:'Madrid' }, attendedPlanIds:['p9'] },
+  { id:'amanecer', name:'Club Amanecer Trail', handle:'@amanecertrail', initials:'CA', type:'profesional', verified:true,
+    bio:'Club de trail: salidas al amanecer por la sierra de Madrid.', followers:640, following:90,
+    business:{ category:'Club deportivo', address:'Sierra de Madrid' }, attendedPlanIds:['p5'] },
+  { id:'nightrunners', name:'Madrid Night Runners', handle:'@madridnightrunners', initials:'NR', type:'profesional', verified:true,
+    bio:'Club de running. Salimos al anochecer desde el Retiro.', followers:1200, following:110,
+    business:{ category:'Club deportivo', address:'Retiro, Madrid' }, attendedPlanIds:['p10'] },
+  { id:'carla', name:'Carla D.', handle:'@carlad', initials:'CD', type:'usuario', verified:true, followers:120, following:150, ratings:{ default:'publica', publica:'todos', privada:'amigos' }, attendedPlanIds:[] },
   { id:'lucia', name:'Lucía R.', handle:'@lucia', initials:'LR', type:'usuario', verified:true, followers:90, following:120, ratings:{ default:'publica', publica:'todos', privada:'amigos' }, attendedPlanIds:[] },
   { id:'marco', name:'Marco T.', handle:'@marcot', initials:'MT', type:'usuario', verified:true, followers:60, following:200, ratings:{ default:'publica', publica:'todos', privada:'amigos' }, attendedPlanIds:[] },
   { id:'ana',   name:'Ana P.',  handle:'@anap',   initials:'AP', type:'usuario', verified:true, followers:140, following:80, ratings:{ default:'publica', publica:'seguidores', privada:'solo_yo' }, attendedPlanIds:[] },

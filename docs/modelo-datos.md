@@ -204,7 +204,7 @@ erDiagram
         string modo_aprobacion "automatica|manual"
         uuid grupo_id FK "grupo organizador, nullable"
         int nivel "1|2|3"
-        uuid anfitrion_id FK
+        uuid anfitrion_id FK "obligatorio: perfil de quien organiza (persona, negocio o club)"
         uuid lugar_id FK
         bool ubicacion_oculta
         datetime fecha_hora
