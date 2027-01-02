@@ -1,0 +1,5 @@
+{"t":"2026-12-17T21:43:36.075Z","agente":"nerea","tipo":"toque-pequeno","grave":1,"que":"\"Destacado: El himno de la Victoria\" mide 356x23 px","el":"#appbar-sub.ab-sub","ruta":"#/feed","contexto":"registrarse","captura":"nerea-001.png"}
+{"t":"2026-12-17T21:43:41.444Z","agente":"nerea","tipo":"accion-fallida","grave":2,"que":"No se pudo: apuntarse a un plan (pulsado \"Verifícate para ir\" pero no queda apuntado)","ruta":"#/plan/p3","contexto":"apuntarse a un plan"}
+{"t":"2026-12-17T21:43:48.513Z","agente":"nerea","tipo":"accion-fallida","grave":2,"que":"No se pudo: apuntarse a un plan (pulsado \"Reservar · 18 €\" pero no queda apuntado)","ruta":"#/plan/p3","contexto":"apuntarse a un plan"}
+{"t":"2026-12-17T21:44:06.255Z","agente":"nerea","tipo":"toque-pequeno","grave":1,"que":"\"@nerea_cm\" mide 104x20 px","el":".ph-handle.ph-switch","ruta":"#/perfil","contexto":"publicar","captura":"nerea-002.png"}
+{"t":"2026-12-17T21:44:06.255Z","agente":"nerea","tipo":"toque-pequeno","grave":1,"que":"\"0 seguidores\" mide 82x17 px","el":".ph-stat","ruta":"#/perfil","contexto":"publicar","captura":"nerea-002.png"}

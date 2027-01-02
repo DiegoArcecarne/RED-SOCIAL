@@ -73,7 +73,7 @@ comentario o un plan. Más adelante, también el comportamiento en un evento.
 
 **Al enviar**:
 
-- Bloquear viene marcado al reportar a una persona o una conversación, y desmarcado al reportar un contenido suelto.
+- Bloquear nunca viene marcado al reportar: quien reporta lo elige. Bloquear y desbloquear piden confirmación y explican qué pasa (la otra persona no recibe aviso).
 - Una solicitud de mensaje reportada sale de la bandeja.
 - Si el motivo es "amenazas o peligro", se muestran el 112 y cómo denunciar ante la policía.
 

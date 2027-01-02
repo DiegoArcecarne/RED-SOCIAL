@@ -1,0 +1,89 @@
+{
+  "yo": {
+    "nombre": "Marta León",
+    "usuario": "@martaleon",
+    "intereses": [
+      "bienestar",
+      "cultura",
+      "social"
+    ],
+    "verificado": false,
+    "bio": "Siempre con un plan en la cabeza"
+  },
+  "publicaciones": [
+    {
+      "id": "npo1798833844665",
+      "texto": "Domingo de mercado y vermú",
+      "plan": null,
+      "me_gusta": 0,
+      "comentarios": 0
+    },
+    {
+      "id": "npo1798833841233",
+      "texto": "Domingo de mercado y vermú",
+      "plan": null,
+      "me_gusta": 0,
+      "comentarios": 0
+    },
+    {
+      "id": "npo1798833833565",
+      "texto": "Ruta corta por la sierra y vuelta antes de comer",
+      "plan": null,
+      "me_gusta": 0,
+      "comentarios": 0
+    },
+    {
+      "id": "npo1798833828348",
+      "texto": "Probando la carta nueva con amigos",
+      "plan": null,
+      "me_gusta": 0,
+      "comentarios": 0
+    },
+    {
+      "id": "npo1798833824652",
+      "texto": "Ruta corta por la sierra y vuelta antes de comer",
+      "plan": null,
+      "me_gusta": 0,
+      "comentarios": 0
+    },
+    {
+      "id": "npo1798833822750",
+      "texto": "Probando la carta nueva con amigos",
+      "plan": null,
+      "me_gusta": 0,
+      "comentarios": 0
+    }
+  ],
+  "comentarios": [],
+  "me_gusta": [
+    "po8",
+    "po11"
+  ],
+  "guardadas": [],
+  "planes_creados": [],
+  "planes_apuntado": [],
+  "chispas": [
+    {
+      "id": "chmydf8cviwrwid",
+      "titulo": "Cena de tapas",
+      "texto": "Ruta de tapas por La Latina el viernes"
+    },
+    {
+      "id": "chmydf84adj516f",
+      "titulo": "Vermú el sábado en Lavapiés",
+      "texto": "Me apetece un vermú tranquilo antes de comer. ¿Alguien?"
+    },
+    {
+      "id": "chmydf7vpinmipr",
+      "titulo": "Vermú el sábado en Lavapiés",
+      "texto": "Me apetece un vermú tranquilo antes de comer. ¿Alguien?"
+    }
+  ],
+  "sigue": [
+    "marco",
+    "sara",
+    "david"
+  ],
+  "mensajes": [],
+  "busquedas": []
+}

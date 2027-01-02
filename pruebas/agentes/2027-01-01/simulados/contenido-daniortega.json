@@ -1,0 +1,80 @@
+{
+  "yo": {
+    "nombre": "Dani Ortega",
+    "usuario": "@daniortega",
+    "intereses": [
+      "deporte",
+      "cultura",
+      "gastro"
+    ],
+    "verificado": false,
+    "bio": "Fotografía, montaña y buen café"
+  },
+  "publicaciones": [
+    {
+      "id": "npo1798833860131",
+      "texto": "Domingo de mercado y vermú",
+      "plan": null,
+      "me_gusta": 0,
+      "comentarios": 0
+    },
+    {
+      "id": "npo1798833828604",
+      "texto": "Café, libro y nadie con prisa",
+      "plan": null,
+      "me_gusta": 0,
+      "comentarios": 0
+    }
+  ],
+  "comentarios": [
+    {
+      "en": "po9",
+      "texto": "Me encanta este sitio"
+    },
+    {
+      "en": "po10",
+      "texto": "¿Hace falta llevar algo?"
+    },
+    {
+      "en": "po11",
+      "texto": "Yo fui la semana pasada y repetiría"
+    },
+    {
+      "en": "pv1",
+      "texto": "¿Hace falta llevar algo?"
+    }
+  ],
+  "me_gusta": [
+    "po7",
+    "po8",
+    "po10",
+    "pv1"
+  ],
+  "guardadas": [],
+  "planes_creados": [],
+  "planes_apuntado": [],
+  "chispas": [
+    {
+      "id": "chmydf8ejqp21e4",
+      "titulo": "Ruta fácil el domingo",
+      "texto": "Algo de dos o tres horas, sin prisas. ¿Quién se anima?"
+    },
+    {
+      "id": "chmydf88tqj3p72",
+      "titulo": "Partido de pádel",
+      "texto": "Busco dos personas para un partido el jueves por la tarde"
+    },
+    {
+      "id": "chmydf7qjdi9tq7",
+      "titulo": "Cine de verano esta semana",
+      "texto": "Hay sesión al aire libre. ¿Vamos?"
+    }
+  ],
+  "sigue": [
+    "david",
+    "lucia",
+    "nora"
+  ],
+  "mensajes": [],
+  "busquedas": []
+}

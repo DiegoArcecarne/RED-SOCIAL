@@ -1,0 +1,37 @@
+{
+  "yo": {
+    "nombre": "Tomás Arribas",
+    "usuario": "@tomas_rutas",
+    "intereses": [
+      "outdoor",
+      "deporte",
+      "viajeros"
+    ],
+    "verificado": true,
+    "bio": ""
+  },
+  "publicaciones": [
+    {
+      "id": "npo1797543914885",
+      "texto": "Jornada estupenda en Peñalara: 14 personas, buen tiempo y laguna casi para nosotros. Gracias a todos.",
+      "plan": "np1797543908769",
+      "me_gusta": 0,
+      "comentarios": 0
+    }
+  ],
+  "comentarios": [],
+  "me_gusta": [],
+  "guardadas": [],
+  "planes_creados": [
+    {
+      "id": "np1797543908769",
+      "titulo": "Ruta a la Laguna de Peñalara",
+      "cuando": "2026-12-20T20:00:00.000Z"
+    }
+  ],
+  "planes_apuntado": [],
+  "chispas": [],
+  "sigue": [],
+  "mensajes": [],
+  "busquedas": []
+}

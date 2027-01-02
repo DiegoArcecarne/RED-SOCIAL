@@ -300,7 +300,9 @@ function followRequestsHtml(){
 /* ---------- seguidores y seguidos ---------- */
 const followersOf = (uid) => FOLLOWS.filter(([, b]) => b === uid).map(([a]) => a);
 const followingOf = (uid) => FOLLOWS.filter(([a]) => a === uid).map(([, b]) => b);
-function followerCount(u){ const n = followersOf(u.id).length; return u.id === 'me' ? n : Math.max(n, u.followers || 0); }
+// En los perfiles de ejemplo, u.followers es la cifra de partida (sin contarte a ti): si los sigues, suma uno.
+function followerCount(u){ const n = followersOf(u.id).length; if (u.id === 'me') return n;
+  const others = followersOf(u.id).filter(x => x !== 'me').length; return Math.max(others, u.followers || 0) + (follows('me', u.id) ? 1 : 0); }
 function followingCount(u){ const n = followingOf(u.id).length; return u.id === 'me' ? n : Math.max(n, u.following || 0); }
 function renderFollowList(kind, uid){
   const u = uid === 'me' ? ME : getUser(uid), view = document.getElementById('view-page');
@@ -338,11 +340,34 @@ function allHashtags(){
   PLACES.forEach(pl => { if (pl.hashtag){ const k = pl.hashtag.replace(/^#/, '').toLowerCase(); count[k] = count[k] || 0; } });
   return Object.entries(count).map(([tag, n]) => ({ tag, n })).sort((a, b) => b.n - a.n);
 }
+// Palabras que la gente usa y no salen en el título: "senderismo" encuentra las rutas por la sierra.
+// Cada grupo son palabras que significan lo mismo a la hora de buscar un plan (sin tildes).
+const SEARCH_SYNONYMS = [
+  ['senderismo','montana','monte','sierra','excursion','trekking','hiking','trail','mirador','pedriza','naturaleza'],
+  ['correr','running','carrera','trail','runners'],
+  ['cena','cenar','comer','comida','tapas','vermu','vino','cata','restaurante','gastronomia'],
+  ['musica','concierto','directo','dj','sesion','sessions','jazz'],
+  ['fiesta','baile','bailar','discoteca','copas','rooftop','azotea'],
+  ['yoga','meditacion','bienestar','relax'],
+  ['museo','exposicion','arte','cultura','teatro'],
+  ['atardecer','puesta de sol','sunset'],
+  ['viaje','escapada','viajeros'],
+];
+function searchTerms(n){
+  const out = new Set([n]);
+  if (n.length >= 4) SEARCH_SYNONYMS.forEach(g => { if (g.some(w => w === n || (w.length >= 4 && (w.startsWith(n) || n.startsWith(w))))) g.forEach(w => out.add(w)); });
+  return [...out];
+}
 function searchAll(q){
   const n = norm(q).replace(/^[#@]/, '').trim();
   if (!n) return { people: [], plans: [], tags: [] };
   const people = USERS.filter(u => u.id !== 'me' && !(ME.blocked || []).includes(u.id) && userMod(u.id).status !== 'expulsada' && [u.name, u.handle, u.bio, u.business && u.business.category].some(f => norm(f).includes(n)));
-  const plans = PLANS.filter(p => !isCancelled(p) && canSeeOnline(p) && [p.title, p.summary, (getPlace(p.placeId) || {}).name, (getCategory(p.category) || {}).label, (p.host || {}).name].some(f => norm(f).includes(n)));
+  const terms = searchTerms(n);
+  const fields = (p) => [p.title, p.summary, (getPlace(p.placeId) || {}).name, (getCategory(p.category) || {}).label, (p.host || {}).name].map(norm);
+  // Primero lo que lleva la palabra en el título; después, en el resto; al final, lo que sale por un sinónimo.
+  const rank = (p) => { const f = fields(p); return f[0].includes(n) ? 2 : (f.some(x => x.includes(n)) ? 1 : 0); };
+  const plans = PLANS.filter(p => !isCancelled(p) && canSeeOnline(p) && fields(p).some(f => terms.some(t => f.includes(t))))
+    .sort((a, b) => rank(b) - rank(a));
   const tags = allHashtags().filter(t => norm(t.tag).includes(n));
   return { people, plans, tags };
 }
@@ -367,6 +392,8 @@ function renderSearchResults(){
     const recent = ME.recentSearches || [];
     box.innerHTML = `${recent.length ? `<div class="notif-h"><span>Recientes</span><button class="link-btn" onclick="clearRecentSearches()">Borrar</button></div>
         <div class="tag-chips">${recent.map(s => `<button class="tag-chip" onclick="state.search.q=${escapeHtml(JSON.stringify(s))};renderSearch()">${ico('clock')} ${escapeHtml(s)}</button>`).join('')}</div>` : ''}
+      <div class="notif-h"><span>Planes populares</span></div>
+      <div class="sr-pop">${popularPlans().map(planCard).join('')}</div>
       <div class="notif-h"><span>Temas populares</span></div>
       <div class="tag-chips">${allHashtags().slice(0, 8).map(x => `<button class="tag-chip" onclick="go('tema/${encodeURIComponent(x.tag)}')">#${escapeHtml(x.tag)}</button>`).join('')}</div>`;
     return;
@@ -386,8 +413,13 @@ function renderSearchResults(){
     + (ad ? `${t === 'todo' && !plans.length ? '<div class="notif-h"><span>Planes</span></div>' : ''}${ad.html}` : '')
     + (t === 'todo' || t === 'planes' ? sec('Planes', plans, plan, 'planes') : '')
     + (t === 'todo' || t === 'temas' ? sec('Temas', r.tags, tag, 'temas') : '');
-  box.innerHTML = html || `<div class="empty-tab"><span class="empty-ic">${ico('search')}</span><p>Sin resultados para «${escapeHtml(q)}».</p></div>`;
+  box.innerHTML = html || `<div class="empty-tab sr-none"><span class="empty-ic">${ico('search')}</span><h3>Nada con «${escapeHtml(q)}»</h3><p>Prueba con otra palabra o elige un tema.</p></div>
+    <div class="tag-chips">${CATEGORIES.map(c => `<button class="tag-chip" onclick="state.search.q=${escapeHtml(JSON.stringify(c.label))};renderSearch()">${escapeHtml(c.label)}</button>`).join('')}</div>
+    <div class="notif-h"><span>Planes populares</span></div>
+    <div class="sr-pop">${popularPlans().map(planCard).join('')}</div>`;
 }
+// Con el buscador vacío: los planes que más gente tiene apuntada (los que se pueden ver).
+function popularPlans(){ return PLANS.filter(p => !isCancelled(p) && !p.removed && !p.held && canSeeOnline(p) && new Date(p.when).getTime() + (p.durationMin || 180) * 60000 > Date.now()).sort((a, b) => (b.joined || 0) - (a.joined || 0)).slice(0, 6); }
 function saveRecentSearch(q){ q = String(q || '').trim(); if (!q) return; ME.recentSearches = [q].concat((ME.recentSearches || []).filter(x => x !== q)).slice(0, 8); saveState(); }
 function clearRecentSearches(){ ME.recentSearches = []; saveState(); renderSearchResults(); }
 // Página de un tema: publicaciones con ese hashtag y planes en su lugar.

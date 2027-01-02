@@ -1,0 +1,49 @@
+{"t":"2026-12-17T21:49:03.510Z","agente":"ana_ruiz","tipo":"toque-pequeno","grave":1,"que":"\"Destacado: El himno de la Victoria\" mide 356x23 px","el":"#appbar-sub.ab-sub","ruta":"#/feed","contexto":"registrarse","captura":"ana_ruiz-001.png"}
+{"t":"2026-12-17T21:49:10.258Z","agente":"ana_ruiz","tipo":"accion-fallida","grave":2,"que":"No se pudo: filtrar","ruta":"#/feed","contexto":"filtrar"}
+{"t":"2026-12-17T21:49:10.281Z","agente":"ana_ruiz","tipo":"toque-pequeno","grave":1,"que":"\"Ver todo\" mide 52x15 px","el":".strip-all","ruta":"#/feed","contexto":"filtrar","captura":"ana_ruiz-002.png"}
+{"t":"2026-12-17T21:49:14.165Z","agente":"lupardo","tipo":"accion-fallida","grave":2,"que":"No se pudo: apuntarse a un plan (pulsado \"Verifícate para ir\" pero no queda apuntado)","ruta":"#/plan/p1","contexto":"apuntarse a un plan"}
+{"t":"2026-12-17T21:49:21.014Z","agente":"lupardo","tipo":"accion-fallida","grave":2,"que":"No se pudo: apuntarse a un plan (pulsado \"Verifícate para ir\" pero no queda apuntado)","ruta":"#/plan/p1","contexto":"apuntarse a un plan"}
+{"t":"2026-12-17T21:49:21.632Z","agente":"ana_ruiz","tipo":"accion-fallida","grave":2,"que":"No se pudo: apuntarse a un plan (pulsado \"Verifícate para ir\" pero no queda apuntado)","ruta":"#/plan/p8","contexto":"apuntarse a un plan"}
+{"t":"2026-12-17T21:49:21.879Z","agente":"javi_mena","tipo":"accion-fallida","grave":2,"que":"No se pudo: filtrar","ruta":"#/feed","contexto":"filtrar"}
+{"t":"2026-12-17T21:49:22.682Z","agente":"lupardo","tipo":"accion-fallida","grave":2,"que":"No se pudo: mensaje (no se abre el chat ())","ruta":"#/u/lucia","contexto":"mensaje"}
+{"t":"2026-12-17T21:49:23.516Z","agente":"lupardo","tipo":"accion-fallida","grave":2,"que":"No se pudo: mensaje (no se abre el chat ())","ruta":"#/u/lucia","contexto":"mensaje"}
+{"t":"2026-12-17T21:49:26.225Z","agente":"lupardo","tipo":"toque-pequeno","grave":1,"que":"\"@lupardo\" mide 88x20 px","el":".ph-handle.ph-switch","ruta":"#/perfil","contexto":"publicar","captura":"lupardo-001.png"}
+{"t":"2026-12-17T21:49:26.225Z","agente":"lupardo","tipo":"toque-pequeno","grave":1,"que":"\"Sin verificar\" mide 101x22 px","el":".vg-chip","ruta":"#/perfil","contexto":"publicar","captura":"lupardo-001.png"}
+{"t":"2026-12-17T21:49:26.225Z","agente":"lupardo","tipo":"toque-pequeno","grave":1,"que":"\"0 seguidores\" mide 82x17 px","el":".ph-stat","ruta":"#/perfil","contexto":"publicar","captura":"lupardo-001.png"}
+{"t":"2026-12-17T21:49:26.225Z","agente":"lupardo","tipo":"toque-pequeno","grave":1,"que":"\"Sin verificar\" mide 106x26 px","el":".ph-badge.warn","ruta":"#/perfil","contexto":"publicar","captura":"lupardo-001.png"}
+{"t":"2026-12-17T21:49:26.884Z","agente":"ana_ruiz","tipo":"accion-fallida","grave":2,"que":"No se pudo: mensaje (no se abre el chat ())","ruta":"#/u/david","contexto":"mensaje"}
+{"t":"2026-12-17T21:49:27.047Z","agente":"lupardo","tipo":"accion-fallida","grave":2,"que":"No se pudo: mensaje (no se abre el chat (Publicación creada))","ruta":"#/u/marco","contexto":"mensaje"}
+{"t":"2026-12-17T21:49:30.185Z","agente":"ana_ruiz","tipo":"accion-fallida","grave":2,"que":"No se pudo: mensaje (no se abre el chat ())","ruta":"#/u/sara","contexto":"mensaje"}
+{"t":"2026-12-17T21:49:33.303Z","agente":"ana_ruiz","tipo":"accion-fallida","grave":2,"que":"No se pudo: apuntarse a un plan (pulsado \"Verifícate para ir\" pero no queda apuntado)","ruta":"#/plan/p9","contexto":"apuntarse a un plan"}
+{"t":"2026-12-17T21:49:35.133Z","agente":"lupardo","tipo":"accion-fallida","grave":2,"que":"No se pudo: mensaje (no se abre el chat (Publicación creada))","ruta":"#/u/marco","contexto":"mensaje"}
+{"t":"2026-12-17T21:49:37.649Z","agente":"javi_mena","tipo":"accion-fallida","grave":2,"que":"No se pudo: mensaje (no se abre el chat (Confirmado: ¡te esperamos!))","ruta":"#/chat/c1797544157709ana","contexto":"mensaje"}
+{"t":"2026-12-17T21:49:39.051Z","agente":"ana_ruiz","tipo":"accion-fallida","grave":2,"que":"No se pudo: apuntarse a un plan (pulsado \"Ver en directo\" pero no queda apuntado)","ruta":"#/sala/p13","contexto":"apuntarse a un plan"}
+{"t":"2026-12-17T21:49:40.189Z","agente":"javi_mena","tipo":"accion-fallida","grave":2,"que":"No se pudo: filtrar","ruta":"#/feed","contexto":"filtrar"}
+{"t":"2026-12-17T21:49:41.013Z","agente":"javi_mena","tipo":"accion-fallida","grave":2,"que":"No se pudo: mensaje (no se abre el chat ())","ruta":"#/chat/c1797544148259lucia","contexto":"mensaje"}
+{"t":"2026-12-17T21:49:42.163Z","agente":"ana_ruiz","tipo":"accion-fallida","grave":2,"que":"No se pudo: apuntarse a un plan (pulsado \"Verifícate para ir\" pero no queda apuntado)","ruta":"#/plan/p12","contexto":"apuntarse a un plan"}
+{"t":"2026-12-17T21:49:42.338Z","agente":"javi_mena","tipo":"accion-fallida","grave":2,"que":"No se pudo: animarse a una chispa (no hay chispas)","ruta":"#/chispas","contexto":"animarse a una chispa"}
+{"t":"2026-12-17T21:49:42.794Z","agente":"javi_mena","tipo":"accion-fallida","grave":2,"que":"No se pudo: animarse a una chispa (no hay chispas)","ruta":"#/chispas","contexto":"animarse a una chispa"}
+{"t":"2026-12-17T21:49:45.113Z","agente":"javi_mena","tipo":"accion-fallida","grave":2,"que":"No se pudo: animarse a una chispa (no hay chispas)","ruta":"#/chispas","contexto":"animarse a una chispa"}
+{"t":"2026-12-17T21:50:02.484Z","agente":"omarh","tipo":"accion-fallida","grave":2,"que":"No se pudo: mensaje (no se abre el chat ())","ruta":"#/u/david","contexto":"mensaje"}
+{"t":"2026-12-17T21:50:06.730Z","agente":"omarh","tipo":"accion-fallida","grave":2,"que":"No se pudo: apuntarse a un plan (pulsado \"Verifícate para ir\" pero no queda apuntado)","ruta":"#/plan/p1","contexto":"apuntarse a un plan"}
+{"t":"2026-12-17T21:50:07.406Z","agente":"pablosoto","tipo":"accion-fallida","grave":2,"que":"No se pudo: filtrar","ruta":"#/feed","contexto":"filtrar"}
+{"t":"2026-12-17T21:50:12.861Z","agente":"omarh","tipo":"accion-fallida","grave":2,"que":"No se pudo: apuntarse a un plan (pulsado \"Verifícate para ir\" pero no queda apuntado)","ruta":"#/plan/p6","contexto":"apuntarse a un plan"}
+{"t":"2026-12-17T21:50:12.906Z","agente":"pablosoto","tipo":"accion-fallida","grave":2,"que":"No se pudo: filtrar","ruta":"#/feed","contexto":"filtrar"}
+{"t":"2026-12-17T21:50:17.470Z","agente":"carmenvidal","tipo":"accion-fallida","grave":2,"que":"No se pudo: filtrar","ruta":"#/feed","contexto":"filtrar"}
+{"t":"2026-12-17T21:50:24.603Z","agente":"omarh","tipo":"accion-fallida","grave":2,"que":"No se pudo: filtrar","ruta":"#/feed","contexto":"filtrar"}
+{"t":"2026-12-17T21:50:28.271Z","agente":"pablosoto","tipo":"accion-fallida","grave":2,"que":"No se pudo: filtrar","ruta":"#/feed","contexto":"filtrar"}
+{"t":"2026-12-17T21:50:54.638Z","agente":"irenegil","tipo":"accion-fallida","grave":2,"que":"No se pudo: filtrar","ruta":"#/feed","contexto":"filtrar"}
+{"t":"2026-12-17T21:50:55.027Z","agente":"martaleon","tipo":"accion-fallida","grave":2,"que":"No se pudo: apuntarse a un plan (pulsado \"Verifícate para ir\" pero no queda apuntado)","ruta":"#/plan/p1","contexto":"apuntarse a un plan"}
+{"t":"2026-12-17T21:50:57.263Z","agente":"daniortega","tipo":"accion-fallida","grave":2,"que":"No se pudo: mensaje (no se abre el chat ())","ruta":"#/u/ana","contexto":"mensaje"}
+{"t":"2026-12-17T21:50:58.104Z","agente":"daniortega","tipo":"accion-fallida","grave":2,"que":"No se pudo: filtrar","ruta":"#/feed","contexto":"filtrar"}
+{"t":"2026-12-17T21:51:08.212Z","agente":"daniortega","tipo":"accion-fallida","grave":2,"que":"No se pudo: mensaje (no se abre el chat (Siguiendo a Marco T.))","ruta":"#/u/nora","contexto":"mensaje"}
+{"t":"2026-12-17T21:51:09.043Z","agente":"daniortega","tipo":"accion-fallida","grave":2,"que":"No se pudo: mensaje (no se abre el chat (Siguiendo a Marco T.))","ruta":"#/u/sara","contexto":"mensaje"}
+{"t":"2026-12-17T21:51:14.073Z","agente":"irenegil","tipo":"accion-fallida","grave":2,"que":"No se pudo: filtrar","ruta":"#/feed","contexto":"filtrar"}
+{"t":"2026-12-17T21:51:16.492Z","agente":"martaleon","tipo":"accion-fallida","grave":2,"que":"No se pudo: apuntarse a un plan (pulsado \"Verifícate para ir\" pero no queda apuntado)","ruta":"#/plan/p5","contexto":"apuntarse a un plan"}
+{"t":"2026-12-17T21:51:18.711Z","agente":"martaleon","tipo":"accion-fallida","grave":2,"que":"No se pudo: mensaje (no se abre el chat ())","ruta":"#/u/david","contexto":"mensaje"}
+{"t":"2026-12-17T21:51:19.551Z","agente":"martaleon","tipo":"accion-fallida","grave":2,"que":"No se pudo: filtrar","ruta":"#/feed","contexto":"filtrar"}
+{"t":"2026-12-17T21:51:20.210Z","agente":"daniortega","tipo":"accion-fallida","grave":2,"que":"No se pudo: apuntarse a un plan (pulsado \"Verifícate para ir\" pero no queda apuntado)","ruta":"#/plan/p11","contexto":"apuntarse a un plan"}
+{"t":"2026-12-17T21:51:22.229Z","agente":"martaleon","tipo":"accion-fallida","grave":2,"que":"No se pudo: mensaje (no se abre el chat (Publicación creada))","ruta":"#/u/sara","contexto":"mensaje"}
+{"t":"2026-12-17T21:51:23.065Z","agente":"martaleon","tipo":"accion-fallida","grave":2,"que":"No se pudo: mensaje (no se abre el chat ())","ruta":"#/u/ana","contexto":"mensaje"}
+{"t":"2026-12-17T21:51:27.169Z","agente":"daniortega","tipo":"accion-fallida","grave":2,"que":"No se pudo: filtrar","ruta":"#/feed","contexto":"filtrar"}
+{"t":"2026-12-17T21:51:30.129Z","agente":"irenegil","tipo":"accion-fallida","grave":2,"que":"No se pudo: apuntarse a un plan (pulsado \"Avísame cuando abra\" pero no queda apuntado)","ruta":"#/plan/p16","contexto":"apuntarse a un plan"}

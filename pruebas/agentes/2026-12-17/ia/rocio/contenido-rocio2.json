@@ -1,0 +1,23 @@
+{
+  "yo": {
+    "nombre": "Rocío Belmonte",
+    "usuario": "@rociobel",
+    "intereses": [
+      "gastro",
+      "bienestar",
+      "social"
+    ],
+    "verificado": false,
+    "bio": ""
+  },
+  "publicaciones": [],
+  "comentarios": [],
+  "me_gusta": [],
+  "guardadas": [],
+  "planes_creados": [],
+  "planes_apuntado": [],
+  "chispas": [],
+  "sigue": [],
+  "mensajes": [],
+  "busquedas": []
+}

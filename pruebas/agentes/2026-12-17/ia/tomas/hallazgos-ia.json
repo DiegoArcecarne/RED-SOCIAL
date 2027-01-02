@@ -1,0 +1,92 @@
+[
+ {
+  "pantalla": "Toasts (global)",
+  "tipo": "diseño",
+  "gravedad": 2,
+  "que": "El aviso emergente se superpone a la cabecera y corta el título ('Crea', 'Planne', 'Notificaciones'); en Cobros tapó el botón atrás con un texto cortado.",
+  "por_que_importa": "Tomás encadena pasos y el aviso tapa dónde está y el botón de volver.",
+  "sugerencia": "Mostrar el toast bajo la cabecera o abajo sobre la barra, o con ancho máximo y sin tapar el título.",
+  "captura": "tomas-paso2.png"
+ },
+ {
+  "pantalla": "Crear plan · paso 4 Revisa",
+  "tipo": "usabilidad",
+  "gravedad": 2,
+  "que": "El resumen no incluye Cancelación ni el Grupo organizador elegido; y la fila 'Grupo' muestra el tamaño (Mediano), no el grupo.",
+  "por_que_importa": "Un organizador metódico no puede comprobar lo que más le importa (cancelación, grupo) antes de publicar; 'Grupo' es ambiguo.",
+  "sugerencia": "Añadir filas Cancelación y Organiza, y renombrar la fila de tamaño a 'Tamaño'.",
+  "captura": "tomas-revisa.png"
+ },
+ {
+  "pantalla": "Crear plan · paso 3, precio",
+  "tipo": "usabilidad",
+  "gravedad": 2,
+  "que": "Al elegir 'De pago' aparece un campo numérico sin etiqueta visible (solo '8', placeholder desaparece) ni símbolo €.",
+  "por_que_importa": "Se pierde el significado del número al escribirlo; el texto explicativo va debajo, lejos.",
+  "sugerencia": "Etiqueta 'Precio por plaza' fija y sufijo € dentro del campo.",
+  "captura": "tomas-paso3.png"
+ },
+ {
+  "pantalla": "Crear plan → Cobros",
+  "tipo": "usabilidad",
+  "gravedad": 3,
+  "que": "Para publicar un plan de pago hay que salir a Cobros (formulario de 4 datos: nombre, DNI, dirección, IBAN) a mitad de la creación; no se avisa antes en el paso de precio, solo al publicar en el paso 4. Pide de nuevo nombre y DNI aunque la identidad ya está verificada.",
+  "por_que_importa": "Rellenar lo mismo dos veces y descubrir el requisito al final; riesgo de abandonar.",
+  "sugerencia": "Avisar en el paso de precio con enlace a Cobros, precargar nombre y datos de la verificación, y volver al borrador del plan al terminar.",
+  "captura": "tomas-cobros-ok.png"
+ },
+ {
+  "pantalla": "Ficha del plan propio",
+  "tipo": "diseño",
+  "gravedad": 2,
+  "que": "La barra inferior fija (8 € + 'Mostrar QR de llegada') tapa la sección 'QR de llegada'/'Marcar llegadas' del contenido, y el anfitrión ve un precio como si fuera a comprar.",
+  "por_que_importa": "Se solapan textos y acciones del anfitrión quedan ocultas al hacer scroll.",
+  "sugerencia": "Añadir padding inferior igual a la barra; para el anfitrión mostrar solo las acciones de gestión.",
+  "captura": "tomas-ficha.png"
+ },
+ {
+  "pantalla": "Perfil · pestañas",
+  "tipo": "diseño",
+  "gravedad": 1,
+  "que": "Las pestañas se cortan: 'Publica…' y 'Guarda…' (texto truncado) y el segundo filtro duplica el nivel de chips.",
+  "por_que_importa": "Dos filas de pestañas y chips seguidas con texto cortado dan sensación de ruido.",
+  "sugerencia": "Acortar etiquetas (Posts, Guardado) o hacer la fila deslizable con indicador.",
+  "captura": "tomas-publicar.png"
+ },
+ {
+  "pantalla": "Aviso de cambio",
+  "tipo": "usabilidad",
+  "gravedad": 1,
+  "que": "Dice 'Publicar y avisar' y 'avisamos a las 0 personas apuntadas' en un plan recién creado; toast 'avisamos a 0 personas'. Cambiar fecha/lugar obliga a ir a Editar plan, no desde el aviso.",
+  "por_que_importa": "Mensaje confuso cuando no hay apuntados; el flujo de cambio de hora está partido en dos.",
+  "sugerencia": "Si hay 0 apuntados, botón 'Publicar' y texto 'Lo verá quien abra el plan'; enlace directo 'Cambiar fecha o lugar'.",
+  "captura": "tomas-aviso.png"
+ },
+ {
+  "pantalla": "Crear plan · lugar nuevo",
+  "tipo": "usabilidad",
+  "gravedad": 1,
+  "que": "Al añadir un sitio nuevo el buscador de arriba y el campo 'Nombre del sitio' repiten el mismo texto; dirección vacía permite 'Usar este sitio' sin validar.",
+  "por_que_importa": "Duplica la entrada y permite lugares sin dirección, importante para quedar con desconocidos.",
+  "sugerencia": "Ocultar el buscador en el formulario y exigir dirección.",
+  "captura": "tomas-lugar-nuevo.png"
+ },
+ {
+  "pantalla": "Agenda",
+  "tipo": "diseño",
+  "gravedad": 1,
+  "que": "La agenda del anfitrión muestra una tarjeta 'Patrocinado' (bicis de alquiler) entre los días y planes.",
+  "por_que_importa": "Mezcla publicidad con la agenda personal y desordena una vista que debería ser limpia.",
+  "sugerencia": "Quitar publicidad de la agenda o separarla claramente al final.",
+  "captura": "tomas-agenda.png"
+ },
+ {
+  "pantalla": "Crear grupo",
+  "tipo": "usabilidad",
+  "gravedad": 1,
+  "que": "La lista de miembros es larga (10+ filas con 'Hacer admin') sin buscador; el título 'Crear grupo' queda cortado por el toast.",
+  "por_que_importa": "Con muchos contactos es difícil encontrar a la gente de la sierra.",
+  "sugerencia": "Añadir buscador y ordenar por seguidos/recientes.",
+  "captura": "tomas-grupo.png"
+ }
+]

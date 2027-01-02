@@ -53,6 +53,12 @@ bloque.
 | Interfaz de cristal: cabecera, filtros y barra inferior flotantes | — | `prototipo/README.md` |
 | Color Aqua Splash (Pantone 14-4812) y botones grandes de cristal | — | `prototipo/README.md` |
 | Perfil agrupado: insignias, amigos recientes, tarjeta para publicar y pestañas fijas | — | `prototipo/README.md` |
+| Un solo margen (16 px) en toda la app; mapa, buscador y Notificaciones rediseñados | — | `prototipo/README.md` |
+| Pruebas con agentes: 13 agentes, 420 acciones y 18 fallos priorizados | — | `docs/pruebas-agentes.md` |
+| Arreglados los fallos graves y medios de las pruebas con agentes (1 a 12) | — | `docs/pruebas-agentes.md` |
+| Arreglados los fallos leves de las pruebas con agentes (13 a 18) | — | `docs/pruebas-agentes.md` |
+| Segunda ronda de agentes: 356 acciones, ninguna fallida ni hallazgo automático | — | `docs/pruebas-agentes.md` |
+| Sistema de diseño: jerarquía, 8 puntos, escala tipográfica, imagen completa, vidrio en capas y luz ambiental | — | `docs/sistema-diseno.md` |
 
 ## Pendiente
 

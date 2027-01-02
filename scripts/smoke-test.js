@@ -56,7 +56,7 @@ function createEnv(store, opts = {}) {
     AudioContext: makeAudio(audio),
     console, setTimeout, clearTimeout, setInterval, clearInterval,
     document: { getElementById: (id) => reg[id] || (reg[id] = makeEl()), querySelectorAll: () => [], addEventListener() {}, readyState: 'complete' },
-    location: { hash: opts.hash || '', reload() {} },
+    location: { hash: opts.hash || '', reload() {}, replace(u) { const i = String(u).indexOf('#'); this.hash = i >= 0 ? String(u).slice(i) : String(u); } },
     history: { back() {} },
     localStorage: {
       getItem: (k) => (k in store ? store[k] : null),
@@ -337,7 +337,7 @@ check('chat: enviar un mensaje', a.run('lastOf(getConversation("c1")).text') ===
 a.nav('chat/c2'); h = a.html('view-page');
 check('chat de plan: nombres, punto de encuentro y confirmación del día', h.includes('msg-who') && h.includes('Punto de encuentro') && h.includes('Confirmo que voy'));
 a.nav('chat/c6'); h = a.html('view-page'); rendered += h;
-check('solicitud: aceptar / eliminar / bloquear, sin marcar como leída', h.includes('quiere enviarte un mensaje') && h.includes('acceptRequest') && h.includes('blockUser') && a.run('getConversation("c6").unread') === 1);
+check('solicitud: aceptar / eliminar / bloquear, sin marcar como leída', h.includes('quiere enviarte un mensaje') && h.includes('acceptRequest') && h.includes('askBlock') && a.run('getConversation("c6").unread') === 1);
 check('solicitud: la foto de una desconocida llega difuminada', h.includes('msg-img blur') && h.includes('revealImg'));
 a.run('revealImg("c6", 1)');
 check('ver la foto difuminada si quieres', !a.html('view-page').includes('msg-img blur'));
@@ -352,11 +352,11 @@ check('modo abierto: no hay solicitudes', a.run('CONVERSATIONS.filter(c => convS
 a.run('CONVERSATIONS.push({ id:"cx", type:"dm", with:"azotea", status:"solicitud", unread:1, messages:[{ from:"sara", text:"Hola", min:3 }] }); setDmMode("cerrado")');
 check('modo cerrado: los mensajes de desconocidos no llegan', a.run('convStatus(getConversation("cx"))') === 'oculta');
 a.run('setDmMode("solicitud")'); allSettings(a); h = a.html('view-page');
-check('ajustes: mensajes de quien no conoces (no recibir / como solicitud / directamente)', h.includes('Mensajes de quien no conoces') && h.includes('No recibir') && h.includes('Como solicitud') && h.includes("setDmMode('cerrado')") && h.includes('Recomendado'));
+check('ajustes: mensajes de quien no conoces (no recibir / como solicitud / directamente)', h.includes('Mensajes de quien no conoces') && h.includes('No recibir') && h.includes('Solicitud') && h.includes("setDmMode('cerrado')") && h.includes('Recomendado'));
 a.run('blockUser("azotea")');
 check('bloquear: borra el chat, deja de seguir y no deja escribir', !a.run('CONVERSATIONS.some(c => c.with === "azotea")') && !a.run('follows("me","azotea")') && a.run('ME.blocked.includes("azotea")'));
 a.nav('u/azotea'); h = a.html('view-page');
-check('perfil bloqueado: aviso y desbloquear', h.includes('Has bloqueado a') && h.includes('unblockUser'));
+check('perfil bloqueado: aviso y desbloquear (con confirmación)', h.includes('Has bloqueado a') && h.includes('askUnblock'));
 a.run('unblockUser("azotea")');
 a.nav('u/lucia'); h = a.html('view-page');
 check('perfil ajeno: botón "Mensaje"', h.includes("openDm('lucia')"));
@@ -383,6 +383,8 @@ check('reportar: motivos, bloquear también y enviar desactivado hasta elegir', 
 a.run('setReportField("reason","peligro")'); h = a.html('overlay');
 check('reportar "me siento en peligro": 112 y cómo denunciar', h.includes('llama al 112') && h.includes('href="tel:112"') && h.includes('denunciarlo ante la Policía'));
 const nRep = a.run('REPORTS.length');
+check('reportar: "Bloquear también" viene desactivado', a.run('state.report.block') === false && !/Bloquear también.*?switch on/.test(h));
+a.run('setReportField("block", true)');
 a.run('submitReport()');
 check('enviar reporte: llega a moderación con los mensajes, bloquea y quita la solicitud', a.run('REPORTS.length') === nRep + 1 && a.run('REPORTS[REPORTS.length-1].objectType') === 'conversacion'
   && a.run('REPORTS[REPORTS.length-1].evidence').length > 0 && a.run('REPORTS[REPORTS.length-1].reporterId') === 'me' && a.run('severityOf(REPORTS[REPORTS.length-1])') === 'critica'
@@ -470,6 +472,32 @@ check('crear grupo: nombre y descripción con límite', h.includes('id="f-gname"
 a.nav('crear-plan'); a.run('document.getElementById("f-title").value = "t".repeat(100); setFutureDate(); publishPlan()');
 check('publicar plan: el título se recorta a 60', a.run('PLANS[0].title.length') === 60);
 
+// --- Fallos de las pruebas del 24 y del 31 de diciembre ---
+const fp = createEnv({});
+fp.nav('plan/p8'); h = fp.html('view-detail');
+check('pruebas dic: el anfitrión de una persona abre su perfil', h.includes(`go('u/ana')`) && !h.includes(`go('u/me')`) && h.includes('para empezar el día con calma'));
+fp.nav('plan/p9'); h = fp.html('view-detail');
+check('pruebas dic: la cata abre el perfil de Vinos Vivos, no el de otro negocio', h.includes(`go('u/vinosvivos')`) && !h.includes(`go('u/azotea')`) && !h.includes('<div class="host-card">'));
+check('todo anfitrión tiene perfil: cada plan guarda hostId y su perfil existe', fp.run('PLANS.every(p => p.hostId && (p.hostId === "me" || !!getUser(p.hostId)) && (p.hostId === "me" || getUser(p.hostId).name === p.host.name))'));
+check('todo anfitrión tiene perfil: la tarjeta de cada plan abre el suyo', fp.run('PLANS.every(p => hostCardHtml(p).includes(isHost(p) ? "go(\'perfil\')" : "go(\'u/" + p.hostId + "\')"))'));
+fp.nav('u/vinosvivos'); check('todo anfitrión tiene perfil: el de un negocio anfitrión se abre', fp.html('view-page').includes('Vinos Vivos') && !fp.html('view-page').includes('Este perfil no existe'));
+fp.nav('plan/p3'); check('pruebas dic: un negocio con perfil abre el suyo', fp.html('view-detail').includes(`go('u/azotea')`));
+fp.nav('u/me'); check('pruebas dic: #/u/me lleva a tu perfil', fp.run('location.hash') === '#/perfil');
+fp.run('getPlan("p9").joined = 15'); fp.nav('plan/p9'); h = fp.html('view-detail');
+check('pruebas dic: las plazas y "van" cuentan lo mismo', h.includes('quedan 9') && h.includes('<div class="v">15</div><div class="k">' ) && !h.includes('Tienes plaza ·'));
+fp.run('getPlan("p8").when = new Date(Date.now() + 5 * 3600000); state.joined.add("p8")'); fp.nav('plan/p8'); h = fp.html('view-detail');
+check('pruebas dic: un plan libre no pide reconfirmar ni habla de plazas', !fp.run('needsReconfirm(getPlan("p8"))') && !h.includes('pasa a la lista de espera') && !h.includes('deja la plaza') && h.includes('Quitar de mi agenda'));
+fp.run('openCancel("p8")'); check('pruebas dic: quitar un plan libre de la agenda no es una cancelación tardía', !fp.run('state.joined.has("p8")') && !((fp.run('ME.stats') || {}).lateCancels));
+const saraN = fp.run('followerCount(getUser("sara"))'); fp.run('if (!follows("me","sara")) toggleFollow("sara", true)');
+const saraN2 = fp.run('followerCount(getUser("sara"))'); fp.run('toggleFollow("sara", true)');
+check('pruebas dic: seguir suma un seguidor y dejar de seguir lo resta', saraN2 === saraN + (fp.run('follows("me","sara")') ? 0 : 1) && fp.run('followerCount(getUser("sara"))') === saraN2 - 1);
+fp.nav('crear-plan'); fp.run('document.getElementById("f-title").value = "Paseo de prueba"; setFutureDate(); publishPlan()');
+check('pruebas dic: al publicar, la ficha sustituye al formulario en el historial', /^#\/plan\/np/.test(fp.run('location.hash')) && fs.readFileSync(path.join(__dirname, '..', 'prototipo', 'app.js'), 'utf8').includes("location.replace('#/plan/'+plan.id)"));
+const fpStore = {}; const fpGuest = createEnv(fpStore, { sinSesion: true });
+fpGuest.run('browseAsGuest(); location.hash = "#/plan/p9"; router(); requireVerified("Verifica tu identidad para ir a este plan")');
+check('pruebas dic: sin cuenta, pedirla desde un plan recuerda el plan', fpStore['planes-volver'] === '#/plan/p9' && fpGuest.html('auth').includes('keepBrowsing()'));
+check('pruebas dic: al crear la cuenta o entrar, vuelve al plan', fpGuest.run('takeDestino()') === '#/plan/p9' && !('planes-volver' in fpStore));
+
 // --- Creación + persistencia tras "recargar" ---
 const nPlans = a.run('PLANS.length');
 a.run('setFutureDate(); publishPlan()');
@@ -550,7 +578,7 @@ pl.run('state.draft.photo = "data:image/jpeg;base64,QUJD"; state.draft.access = 
 const npId = pl.run('PLANS[0].id');
 check('plan publicado con su foto, como anfitrión y con chat', pl.run('PLANS[0].photo').startsWith('data:image') && pl.run('PLANS[0].hostId') === 'me' && !!pl.run(`planChat("${npId}")`));
 pl.nav('plan/' + npId); h = pl.html('view-detail'); rendered += h;
-check('ficha del anfitrión: QR, llegadas, editar, cancelar y solicitudes', h.includes('Mostrar QR de llegada') && h.includes('Marcar llegadas a mano') && h.includes('Editar fecha') && h.includes('Cancelar el plan') && h.includes('Gestionar solicitudes') && h.includes('data:image/jpeg'));
+check('ficha del anfitrión: QR, llegadas, editar, cancelar y solicitudes', h.includes('QR de llegada') && h.includes('Marcar llegadas a mano') && h.includes('Editar fecha') && h.includes('Cancelar el plan') && h.includes('Gestionar solicitudes') && h.includes('data:image/jpeg'));
 pl.run(`simulateIncomingRequest("${npId}")`);
 check('llega una solicitud a tu plan: notificación', pl.run(`REQUESTS.some(r => r.planId === "${npId}" && r.userId === "nora")`) && pl.run('NOTIFICATIONS[0].route') === 'solicitudes/' + npId);
 pl.run(`openHostQr("${npId}")`); h = pl.html('overlay'); rendered += h;
@@ -1140,6 +1168,7 @@ check('automática: al llegar al mínimo se hace plan sola y avisa', ch.run('PLA
 ch.nav('chispa/ch2'); ch.run('answerIdea("ch2", "si")');
 check('al apuntarte y llegar al mínimo, quien la lanzó lo confirmará', ch.run('getIdea("ch2").simConfirm') === true);
 ch.run('simulateAuthorConfirms("ch2")'); const plo = ch.run('getIdea("ch2").planId');
+check('todo anfitrión tiene perfil: el plan que sale de una chispa ajena lleva al perfil de quien la propuso', ch.run(`getPlan("${plo}").hostId`) === 'lucia');
 check('la chispa ya es plan: te pide confirmar que vas', ch.run('NOTIFICATIONS[0].text').includes('¿Vas? Confírmalo en 24 h') && !ch.run(`state.joined.has("${plo}")`));
 ch.nav('plan/' + plo); h = ch.html('view-detail'); rendered += h;
 check('ficha: "¿vas?" con "Sí, voy" y "No puedo"', h.includes('Ya es plan: ¿vas?') && h.includes('Sí, voy') && h.includes('No puedo'));
@@ -1332,7 +1361,7 @@ const rm = createEnv(rms);
 check('recordatorios: el del día antes de la cata no se repite al abrir', rm.run('NOTIFICATIONS.filter(n => n.type === "recordatorio" && n.planId === "p9").length') === 1);
 const nR = rm.run('NOTIFICATIONS.length');
 rm.run('getPlan("p1").when = new Date(Date.now() + 5 * 3600000); state.joined.add("p1"); checkReminders()');
-check('apuntarse a un plan de hoy: llega solo el recordatorio más cercano (el del día)', rm.run('NOTIFICATIONS.length') === nR + 1 && /^(Hoy|Mañana) a las/.test(rm.run('NOTIFICATIONS[0].text')) && rm.run('NOTIFICATIONS[0].text').includes('Reconfirma que vas') && rm.run('NOTIFICATIONS[0].planId') === 'p1');
+check('apuntarse a un plan de hoy: llega solo el recordatorio más cercano (el del día)', rm.run('NOTIFICATIONS.length') === nR + 1 && /^(Hoy|Mañana) a las/.test(rm.run('NOTIFICATIONS[0].text')) && rm.run('NOTIFICATIONS[0].text').includes('no hace falta reconfirmar') && rm.run('NOTIFICATIONS[0].planId') === 'p1');
 rm.run('checkReminders()');
 check('cada recordatorio se envía una vez', rm.run('NOTIFICATIONS.length') === nR + 1);
 rm.run('getPlan("p1").when = new Date(Date.now() + 90 * 60000); checkReminders()');
@@ -1431,6 +1460,7 @@ const pick = av.run('(() => { const p = pickAgendaAd(Array.from({ length: 7 }, (
 check('agenda: elige un anuncio por contexto (temas, día libre, ciudad)', !!pick && wkDays.includes(pick.day) && pick.why.includes('Es en Madrid, tu ciudad') && pick.why.some(w => w.startsWith('Tienes libre')));
 av.nav('agenda/semana/' + av.run('dayKey(Date.now())')); h = av.html('view-page'); rendered += h;
 check('agenda ▸ semana: como mucho un anuncio, con "Patrocinado", quién paga y "Por qué lo ves"', count(h, /class="ag-ad"/g) === 1 && h.includes('<em>Patrocinado</em>') && h.includes('Por qué lo ves'));
+check('agentes 15: el anuncio va debajo de la semana, separado, no entre los días', h.includes('class="ag-ad-sep"') && !h.slice(h.indexOf('class="ag-week"'), h.indexOf('class="ag-ad-sep"')).includes('class="ag-ad"') && /<div class="ag-ad-sep"><div class="notif-h"><span>Para el /.test(h));
 const shownId = av.run('Object.keys(state.adWhy)[0]');
 check('el anuncio cuenta como visto (impresión) una vez por vista', (() => { const i0 = av.run(`AD_CAMPAIGNS.find(c => c.id === "${shownId}").impressions`); av.run('drawAgenda()'); return av.run(`AD_CAMPAIGNS.find(c => c.id === "${shownId}").impressions`) === i0; })());
 av.run(`openAdWhy("${shownId}")`); h = av.html('overlay');
@@ -1690,7 +1720,7 @@ check('planes de ejemplo: cena 21:30, himno 22:00 y ninguno de madrugada', ux.ru
 ux.run('getPlan("p2").when = new Date(Date.now() + 30 * 3600000)'); ux.nav('plan/p2'); h = ux.html('view-detail');
 check('plan libre antes de la hora: "Guardar en mi agenda"', h.includes('Guardar en mi agenda') && !h.includes('btn-join" onclick="openCheckin'));
 ux.run('joinPlan("p2")'); h = ux.html('view-detail');
-check('plan libre guardado: "En tu agenda" con su día y hora', uxToast().includes('En tu agenda') && h.includes('En tu agenda ·') && h.includes('Demo: registrar la llegada ya'));
+check('plan libre guardado: "En tu agenda" (el día y la hora, arriba)', uxToast().includes('En tu agenda') && h.includes('onclick="go(\'agenda\')">') && h.includes('hero-when') && h.includes('Demo: registrar la llegada ya'));
 ux.run('getPlan("p2").when = new Date(Date.now() + 20 * 60000)'); ux.nav('plan/p2');
 check('plan libre a la hora: "Registrar mi llegada"', ux.html('view-detail').includes('Registrar mi llegada'));
 // Marca: sin restos del nombre antiguo.
@@ -1938,6 +1968,80 @@ check('PWA: manifest válido, pantalla completa y con iconos que existen', !!man
 check('PWA: el HTML enlaza el manifest y el icono de iPhone', html.includes('rel="manifest"') && html.includes('apple-touch-icon') && fs.existsSync(path.join(pdir, 'sw.js')));
 
 // --- Sin emojis en la interfaz ---
+// --- Márgenes y pantallas que faltaban (mapa, buscador, notificaciones) ---
+const mg = createEnv({});
+check('márgenes: un solo margen lateral (--gutter) en Descubrir, perfil, ficha y chat', css.includes(':root{--gutter:16px}') && ['.ideas-bar{width:calc(100% - 2 * var(--gutter))', '.pgrid{padding-left:var(--gutter)', '.ph-about{margin:0 var(--gutter)}', '.detail-hero{padding-left:var(--gutter)', '.chat-body{padding-left:var(--gutter)'].every(x => css.includes(x)));
+mg.nav('buscar'); h = mg.html('sr-res'); rendered += h;
+check('buscador vacío: planes populares (los más apuntados) y temas', h.includes('Planes populares') && h.includes('class="sr-pop"') && count(h, /class="pcard"/g) === mg.run('popularPlans().length') && mg.run('popularPlans().every((p, i, a) => !i || (a[i - 1].joined || 0) >= (p.joined || 0))') && h.includes('Temas populares'));
+mg.nav('mapa'); h = mg.html('map');
+check('mapa: chinchetas y leyenda sobre el mapa en tarjeta', count(h, /class="pin /g) === mg.run('PLACES.length') && h.includes('map-legend') && css.includes('.map{height:420px;min-height:0;border-radius:28px'));
+mg.nav('notificaciones'); h = mg.html('view-page'); rendered += h;
+check('notificaciones: Agenda y Avisos en su propia línea (no se sale de la pantalla)', h.includes('pb-txt') && css.includes('.pb-btns:has(.pb-txt){order:3;flex:1 0 100%'));
+
+// --- Arreglos de las pruebas con agentes (docs/pruebas-agentes.md, fallos 1 a 12) ---
+const fx = createEnv({});
+fx.run('openReport("sara", null, { objectType:"plan", planId:"p1" })');
+check('agentes 1: reportar no trae "Bloquear también" activado', fx.run('state.report.block') === false && fx.html('overlay').includes('Enviar reporte'));
+fx.run('askBlock("sara")'); h = fx.html('overlay'); rendered += h;
+check('agentes 2: bloquear pide confirmación y explica qué pasa', h.includes('¿Bloquear a') && h.includes('No le avisamos') && !fx.run('(ME.blocked || []).includes("sara")'));
+fx.run('blockUser("sara", true); openUserMenu("sara")'); h = fx.html('overlay');
+check('agentes 2: con alguien bloqueado, el menú ofrece Desbloquear con confirmación', h.includes('askUnblock') && !h.includes('>Bloquear<'));
+fx.run('askUnblock("sara")'); check('agentes 2: desbloquear también se confirma', fx.html('overlay').includes('¿Desbloquear a') && fx.run('ME.blocked.includes("sara")'));
+fx.run('unblockUser("sara"); closeOverlay()');
+fx.run('ME.payouts = null'); check('agentes 3: al elegir "De pago" se avisa de que hará falta el IBAN', fx.run('choiceDefs("price").opts[1][2]').includes('IBAN'));
+fx.run('toast("Hola"); document.getElementById("toast")._at = Date.now() - 5000'); fx.nav('buscar');
+check('agentes 4: el aviso se quita al cambiar de pantalla', !fx.run('document.getElementById("toast").classList.contains("show")') && css.includes('.toast{top:calc(62px'));
+const fxPlan = fx.run('PLANS.find(p => !p.online && p.hostId !== "me" && !isCancelled(p)).id');
+fx.run(`ME.verified = false; state.joined.delete("${fxPlan}"); renderDetail("${fxPlan}")`); h = fx.html('view-detail');
+check('agentes 6: "Verifícate para ir" explica por qué', h.includes('Verifícate para ir') && h.includes('aquí todos van con la identidad verificada'));
+fx.run(`ME.verified = true; getPlan("${fxPlan}").hostId = "me"; renderDetail("${fxPlan}")`); h = fx.html('view-detail');
+check('agentes 5: el anfitrión ve "Tu plan" y sus apuntados, no un precio de compra', h.includes('<div class="v">Tu plan</div>') && /apuntad/.test(h) && css.includes('.action-bar{background:rgba(10,10,12,.92)'));
+fx.run('startVerifyFlow(); verifyNext()'); h = fx.html('overlay');
+check('agentes 7: verificación con barra de pasos y opción de subir foto', h.includes('class="vf-steps"') && h.includes('Subir una foto') && h.includes('2 de 5'));
+fx.run('state.vflow = null; closeOverlay(); CONVERSATIONS.push({ id:"cx1", type:"dm", with:"nora", status:"enviada", messages:[] })'); fx.nav('chat/cx1'); h = fx.html('view-page');
+check('agentes 8: antes del primer mensaje se explica que llega como solicitud', h.includes('Tu primer mensaje llega como solicitud') && h.includes('id="msg-input"'));
+fx.run('getConversation("cx1").messages.push({ from:"me", text:"Hola", min:1 })'); fx.nav('chat/cx1'); h = fx.html('view-page');
+check('agentes 8: después, qué pasa y cuándo vuelve el campo', h.includes('Solicitud enviada') && h.includes('volverá a salir el campo') && !h.includes('id="msg-input"'));
+fx.run('state.draft = { cat:"deporte", price:"pago", policy:"flexible", size:"intimo", access:"libre" }'); h = fx.run('planReview()');
+check('agentes 9: Revisa enseña cancelación, tamaño y quién organiza', h.includes('Cancelación') && h.includes('Tamaño') && h.includes('Íntimo, de 2 a 8') && h.includes('Organiza') && !h.includes('>Grupo<'));
+check('agentes 10: el precio tiene etiqueta y "€"', fs.readFileSync(path.join(pdir, 'app.js'), 'utf8').includes('<label class="sub-l" for="f-price">Precio por plaza</label>') && css.includes('.price-eur{'));
+allSettings(fx); h = fx.html('view-page');
+check('agentes 11: el ajuste se llama "Perfil privado" y explica qué pasa antes de tocarlo', h.includes('<span class="tg-n">Perfil privado</span>') && /Si lo (activas|desactivas)/.test(h) && h.includes('>Solicitud<'));
+fx.nav('u/no-existe'); h = fx.html('view-page');
+check('agentes 12: perfil inexistente con cabecera, explicación y salida', h.includes('pb-back') && h.includes('Este perfil no existe') && h.includes('Volver a Descubrir'));
+
+// --- Fallos leves de las pruebas con agentes (13 a 18) ---
+const lv = createEnv({});
+check('agentes 13: zonas de toque ampliadas con una capa invisible (perfil, Descubrir, "Ver todo")', css.includes(".ph-handle::after,.ph-stat::after,.link-btn::after{content:'';position:absolute;inset:-8px -6px}") && css.includes(".ab-sub::after{content:'';position:absolute;inset:-5px 0}"));
+check('agentes 13: también "Ver todo" de Descubrir, nombre y música de las publicaciones, sus botones y las insignias', css.includes(".strip-all::after{content:'';position:absolute;inset:-9px -8px}") && css.includes('.post-kind::after,.pm-mute::after,.ph-badge::after'));
+check('agentes 14: con cinco pestañas en el perfil, cada una mide lo que su nombre', css.includes(':root .prof-tabs:has(> button:nth-child(5)) button{flex:1 1 auto;font-size:var(--t-2)'));
+check('agentes 16: "senderismo" encuentra las rutas por la sierra y la montaña', lv.run('searchAll("senderismo").plans.length') > 0 && lv.run('searchAll("senderismo").plans.every(p => /sierra|pedriza|trail|monta/i.test(p.title + p.summary + (getPlace(p.placeId) || {}).name))'));
+lv.nav('buscar'); lv.run('renderSearch("zzqqxx")'); h = lv.html('sr-res'); rendered += h;
+check('agentes 16: sin resultados, propone temas y planes populares', h.includes('Nada con «zzqqxx»') && h.includes('Outdoor') && h.includes('class="sr-pop"'));
+const lvp = lv.run('PLANS.find(p => p.joinType !== "libre" && !isCancelled(p)).id');
+lv.run(`getPlan("${lvp}").joined = 0; openPlanUpdate("${lvp}")`); h = lv.html('overlay');
+check('agentes 17: sin apuntados no dice "avisamos a 0 personas"', !/a (las )?0 personas/.test(h) && h.includes('Aún no hay nadie apuntado') && !h.includes('Publicar y avisar'));
+lv.run(`openCancelPlan("${lvp}")`); check('agentes 17: cancelar sin apuntados tampoco', !/0 personas/.test(lv.html('overlay')) && lv.html('overlay').includes('Aún no hay nadie apuntado.'));
+lv.run(`getPlan("${lvp}").joined = 1; openCancelPlan("${lvp}")`); check('agentes 17: con una persona, en singular', lv.html('overlay').includes('Avisaremos a la persona apuntada'));
+lv.run('closeOverlay(); state.draftMembers = {}'); lv.nav('crear-grupo'); h = lv.html('view-page'); rendered += h;
+check('agentes 18: crear grupo con buscador de personas', h.includes('id="f-gsearch"') && h.includes('data-n="') && lv.run('typeof filterGroupPick') === 'function');
+
+// --- Sistema de diseño: las seis reglas (jerarquía, 8 puntos, escala, imagen completa, vidrio en capas, luz ambiental) ---
+const ds = createEnv({});
+const sizes = [...new Set((css.match(/font-size:[^;}]+/g) || []).filter(x => !/var\(--t-[1-8]\)/.test(x)))];
+check('diseño · escala tipográfica: ocho tamaños y nada más (salvo la cifra de portada)', css.includes('--t-1:11px') && css.includes('--t-8:48px') && sizes.length === 1 && sizes[0] === 'font-size:84px');
+const offGrid = (css.match(/\b(?:padding|margin|gap|row-gap|column-gap)(?:-[a-z]+)*:[^;}"]*/g) || []).flatMap(d => (d.match(/-?\d+(?:\.\d+)?px/g) || []).map(parseFloat)).filter(n => Math.abs(n) > 2 && Math.abs(n) % 4 !== 0);
+check('diseño · cuadrícula de 8 puntos: todos los espacios son múltiplos de 4 (salvo filos de 1-2 px)', offGrid.length === 0);
+ds.nav('chispa/ch1'); h = ds.html('view-page'); rendered += h;
+check('diseño · imagen completa en la chispa', h.includes('class="page-hero"') && h.includes('cover-img'));
+ds.nav('grupo/' + ds.run('GROUPS.find(g => groupCover(g)).id')); h = ds.html('view-page');
+check('diseño · imagen completa en el grupo (la de su primer plan con foto)', h.includes('class="page-hero"') && !h.includes('class="group-hero'));
+check('diseño · luz ambiental: la foto del plan tiñe el fondo', ds.run('ambientFor("plan","p2")') === ds.run('planCover(getPlan("p2"))') && ds.run('ambientFor("ajustes")') === null && html.includes('id="ambient"') && css.includes('.ambient.on{opacity:.42}'));
+check('diseño · vidrio en capas: tarjetas, flotantes y hojas', css.includes('--g1:') && css.includes('--g2:') && css.includes('--g3:') && css.includes(':root .sheet,:root .toast{background:var(--g3)'));
+ds.nav('plan/p2'); const prim = count(ds.html('view-detail'), /class="btn-(primary|join)[ "]/g);
+ds.nav('crear-plan'); const prim2 = count(ds.html('view-page'), /class="btn-primary[ "]/g);
+check('diseño · jerarquía: una sola acción principal en la ficha y al crear un plan', prim === 1 && prim2 === 1);
+
 const emoji = /[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}]/u;
 check('ninguna vista contiene emojis', !emoji.test(rendered));
 

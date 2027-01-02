@@ -99,7 +99,7 @@ function renderAdminSummary(){
     ${weeklyChart()}
     <details class="adm-table"><summary>Ver como tabla</summary><table><tr><th>Semana</th><th>Registros</th><th>Activos</th><th>Planes</th><th>Apuntados</th><th>Asistencias</th></tr>
       ${PILOT_WEEKS.map(w => `<tr><td>${w.w}</td><td>${w.registros}</td><td>${w.activos}</td><td>${w.planes}</td><td>${w.apuntados}</td><td>${w.asistencias}</td></tr>`).join('')}</table></details>
-    <div class="set-title" style="margin-top:14px">Hipótesis del piloto</div>
+    <div class="set-title" style="margin-top:16px">Hipótesis del piloto</div>
     ${pilotHypotheses().map(h => { const [l, icon, cls] = STATUS_INFO[h.status];
       return `<div class="adm-hyp"><span class="adm-st ${cls}">${ico(icon)}<span>${l}</span></span><div><b>${h.id} · ${escapeHtml(h.name)}</b><p>${escapeHtml(h.value)} · objetivo ${escapeHtml(h.target)}</p></div></div>`; }).join('')}
     <p class="hint">Criterios de docs/plan-validacion-madrid.md. Verde: seguir; ámbar: ajustar; rojo: parar o pivotar.</p></div>
