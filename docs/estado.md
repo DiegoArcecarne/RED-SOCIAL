@@ -6,8 +6,10 @@ bloque.
 ## Dónde está todo
 
 - **Código y documentos**: este repositorio. Nada importante vive fuera.
-- **`main` tiene todo lo hecho hasta el PR #48** (fusionados en orden: #42, #44 a #48; el #43
-  iba dentro del #44). No quedan PR abiertos.
+- **`main` tiene todo lo hecho hasta el PR #55** (fusionados en orden: #42, #44 a #48; el #43
+  iba dentro del #44; después #50 a #53 y #55). Las tres filas de diseño sin número de la
+  tabla (cristal, Aqua Splash y perfil agrupado) llegaron con el #52; las de margen, pruebas
+  con agentes y sistema de diseño, con el #53. No quedan PR abiertos.
   Las ramas nuevas salen de `main`; si hay PR abiertos sin fusionar, de la última rama.
 
 ## Qué está hecho (prototipo y especificación)
@@ -49,12 +51,13 @@ bloque.
 | Interfaz de cristal: cabecera, filtros y barra inferior flotantes | — | `prototipo/README.md` |
 | Color Aqua Splash (Pantone 14-4812) y botones grandes de cristal | — | `prototipo/README.md` |
 | Perfil agrupado: insignias, amigos recientes, tarjeta para publicar y pestañas fijas | — | `prototipo/README.md` |
-| Un solo margen (16 px) en toda la app; mapa, buscador y Notificaciones rediseñados | — | `prototipo/README.md` |
-| Pruebas con agentes: 13 agentes, 420 acciones y 18 fallos priorizados | — | `docs/pruebas-agentes.md` |
-| Arreglados los fallos graves y medios de las pruebas con agentes (1 a 12) | — | `docs/pruebas-agentes.md` |
-| Arreglados los fallos leves de las pruebas con agentes (13 a 18) | — | `docs/pruebas-agentes.md` |
-| Segunda ronda de agentes: 356 acciones, ninguna fallida ni hallazgo automático | — | `docs/pruebas-agentes.md` |
-| Sistema de diseño: jerarquía, 8 puntos, escala tipográfica, imagen completa, vidrio en capas y luz ambiental | — | `docs/sistema-diseno.md` |
+| Un solo margen (16 px) en toda la app; mapa, buscador y Notificaciones rediseñados | #53 | `prototipo/README.md` |
+| Pruebas con agentes: 13 agentes, 420 acciones y 18 fallos priorizados | #53 | `docs/pruebas-agentes.md` |
+| Arreglados los fallos graves y medios de las pruebas con agentes (1 a 12) | #53 | `docs/pruebas-agentes.md` |
+| Arreglados los fallos leves de las pruebas con agentes (13 a 18) | #53 | `docs/pruebas-agentes.md` |
+| Segunda ronda de agentes: 356 acciones, ninguna fallida ni hallazgo automático | #53 | `docs/pruebas-agentes.md` |
+| Sistema de diseño: jerarquía, 8 puntos, escala tipográfica, imagen completa, vidrio en capas y luz ambiental | #53 | `docs/sistema-diseno.md` |
+| Fallos de las pruebas del 24 y del 31 de diciembre: todo anfitrión tiene perfil y su tarjeta lo abre; volver al plan tras crear la cuenta; atrás tras publicar; plan libre sin reconfirmar; plazas y "van"; seguidores | #55 | `docs/modelo-datos.md` (`anfitrion_id` obligatorio) |
 
 ## Pendiente
 
