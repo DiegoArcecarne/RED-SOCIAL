@@ -41,7 +41,9 @@ function build() {
   if (!scripts.test(html)) throw new Error('index.html: no se encuentran los <script> de data.js, cuentas.js, planes.js, social.js, confianza.js, pagos.js, chispas.js, admin.js, agenda.js, videollamadas.js, publicidad.js, entradas.js, lanzamiento.js, recomendacion.js, interfaz.js y app.js');
 
   // Funciones de reemplazo: evitan que "$&", "$1"… del CSS/JS se interpreten como patrones.
-  html = html.replace(link, () => '<style>\n' + css + '\n  </style>');
+  // Las letras (prototipo/fuentes/) van incrustadas: standalone.html es un solo archivo.
+  const cssFonts = css.replace(/url\("fuentes\/([\w-]+\.woff2)"\)/g, (m, f) => `url("data:font/woff2;base64,${fs.readFileSync(path.join(dir, 'fuentes', f)).toString('base64')}")`);
+  html = html.replace(link, () => '<style>\n' + cssFonts + '\n  </style>');
   html = html.replace(scripts, () => '  <script>\n' + data + '\n\n' + cuentas + '\n\n' + planes + '\n\n' + social + '\n\n' + confianza + '\n\n' + pagos + '\n\n' + chispas + '\n\n' + admin + '\n\n' + agenda + '\n\n' + videollamadas + '\n\n' + publicidad + '\n\n' + entradas + '\n\n' + lanzamiento + '\n\n' + recomendacion + '\n\n' + interfaz + '\n\n' + app + '\n  </script>');
   html = html.replace('<title>Prototipo · Plannet</title>', '<title>Prototipo (standalone) · Plannet</title>');
   return html;

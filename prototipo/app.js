@@ -203,7 +203,7 @@ function saveState(){
       posts: POSTS, groups: GROUPS, requests: REQUESTS, stories: STORIES, ratings: RATINGS, follows: FOLLOWS, conversations: CONVERSATIONS, reports: REPORTS, followRequests: FOLLOW_REQUESTS,
       me: { profilePublic: ME.profilePublic, presencePublic: ME.presencePublic, attendedPlanIds: ME.attendedPlanIds,
             name: ME.name, handle: ME.handle, initials: ME.initials, bio: ME.bio, business: ME.business, ratings: ME.ratings, dmMode: ME.dmMode, blocked: ME.blocked, verified: ME.verified, profiles: ME.profiles,
-            city: ME.city, languages: ME.languages, stats: ME.stats, notifPrefs: ME.notifPrefs, mentions: ME.mentions, mentionPolicy: ME.mentionPolicy, recentSearches: ME.recentSearches, interests: ME.interests, radiusKm: ME.radiusKm, locationAllowed: ME.locationAllowed, rejectedFrom: ME.rejectedFrom, suggestHidden: ME.suggestHidden,
+            city: ME.city, languages: ME.languages, stats: ME.stats, notifPrefs: ME.notifPrefs, mentions: ME.mentions, mentionPolicy: ME.mentionPolicy, recentSearches: ME.recentSearches, interests: ME.interests, radiusKm: ME.radiusKm, locationAllowed: ME.locationAllowed, rejectedFrom: ME.rejectedFrom, suggestHidden: ME.suggestHidden, suggestSkip: ME.suggestSkip,
             trustedContacts: ME.trustedContacts, shareTrips: ME.shareTrips, safeCheck: ME.safeCheck, consents: ME.consents, consentLog: ME.consentLog, payouts: ME.payouts, planPresence: ME.planPresence, pinged: ME.pinged, calToken: ME.calToken, seenUpdates: ME.seenUpdates, remindersSent: ME.remindersSent, reminderPrefs: ME.reminderPrefs, adPrefs: ME.adPrefs, reco: ME.reco, recoLog: ME.recoLog, salesAlerts: ME.salesAlerts, salesSent: ME.salesSent },
       modActions: MOD_ACTIONS, adCampaigns: AD_CAMPAIGNS, userMod: USER_MOD, safety: SAFETY_EVENTS, payments: PAYMENTS, paymentMethods: PAYMENT_METHODS, ideas: IDEAS,
       extraProfiles: USERS.filter(u => u.managedBy === 'me'),
@@ -2779,9 +2779,32 @@ function init(){
   document.querySelectorAll('.view').forEach(v => v.addEventListener('scroll', onViewScroll, { passive:true }));
   updateDmBadge();
   router();
+  watchViudas();
   loadAllMedia().then(n => { if (n) router(); });   // fotos y vídeos subidos (IndexedDB)
   if (!acc) showAuth('bienvenida', {});
   else if (!acc.onboarded) showAuth(acc.step || 'perfil', {});
+}
+/* Sin viudas: en títulos y textos, las dos últimas palabras van unidas por un espacio duro, así
+   nunca queda una sola en la última línea. Solo toca el texto que se ve (no campos ni datos). */
+const VIUDAS_SEL = 'h1,h2,h3,h4,p,.pb-title,.hint,.sub,.cell-title,.au-vals span,.sg-why,.sheet-h,.pa-h';
+function noViudas(text){ return String(text).replace(/(\S) (\S{1,14})(\s*)$/, '$1\u00a0$2$3'); }
+function fixViudas(root){
+  if (!root || !root.querySelectorAll) return;
+  root.querySelectorAll(VIUDAS_SEL).forEach(el => {
+    if (el.isContentEditable) return;
+    const t = [...el.childNodes].reverse().find(n => n.nodeType === 3 && n.textContent.trim());
+    if (!t) return;
+    const words = t.textContent.trim().split(/\s+/).length;
+    if (words < 3) return;   // con dos palabras no hay viuda posible que evitar
+    const v = noViudas(t.textContent); if (v !== t.textContent) t.textContent = v;
+  });
+}
+function watchViudas(){
+  if (typeof MutationObserver === 'undefined' || !document.body) return;
+  fixViudas(document.body);
+  let raf = 0;
+  new MutationObserver(() => { if (raf) return; raf = requestAnimationFrame(() => { raf = 0; fixViudas(document.body); }); })
+    .observe(document.body, { childList:true, subtree:true });
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
 else init();

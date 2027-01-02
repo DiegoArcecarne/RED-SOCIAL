@@ -38,6 +38,20 @@ Ocho tamaños y ningún otro:
 
 La única excepción es la cifra gigante de la portada de bienvenida (84 px).
 
+### La letra y los pesos
+
+La letra es Inter y va dentro de la app (`prototipo/fuentes/`, licencia OFL; en `standalone.html`
+va incrustada), así se ve igual en todos los móviles y no se pide a ningún servicio de fuera.
+Los títulos van en 800 y un poco apretados (-0,025 em), la marca en 900, las cabeceras de
+bloque en 800 y los nombres de personas, planes y sitios en 700. El texto corrido, en 400.
+
+### Sin viudas ni huérfanas
+
+Ningún título ni párrafo deja una palabra sola en la última línea. Los títulos reparten las
+palabras en líneas parecidas (`text-wrap: balance`), los párrafos lo evitan con
+`text-wrap: pretty` y, además, `noViudas()` en `app.js` une las dos últimas palabras con un
+espacio duro en todo lo que se pinta.
+
 ## 4. Imagen completa
 
 Lo que tiene foto la enseña de borde a borde, detrás de la barra de arriba y con un degradado

@@ -532,11 +532,11 @@ function applyShared(meta, blobs){
    pocas cuentas (menos de SUGGEST_UNTIL), y se puede ocultar. Orden: locales y anfitriones
    verificados, gente que comparte planes de tus temas y perfiles con más seguidores. Solo con
    lo que pasa en la app; nada de agenda del móvil ni de otras redes. */
-const SUGGEST_UNTIL = 5, SUGGEST_SHOWN = 4;
+const SUGGEST_UNTIL = 5, SUGGEST_SHOWN = 4, SUGGEST_CAROUSEL = 10;
 function myFollowCount(){ return FOLLOWS.filter(f => f[0] === 'me').length; }
 function followSuggestions(){
   const cats = new Set(ME.interests || []);
-  return USERS.filter(u => u.id !== 'me' && !u.managedBy && !follows('me', u.id) && !(ME.blocked || []).includes(u.id)).map(u => {
+  return USERS.filter(u => u.id !== 'me' && !u.managedBy && !follows('me', u.id) && !(ME.blocked || []).includes(u.id) && !(ME.suggestSkip || []).includes(u.id)).map(u => {
     const hosted = PLANS.filter(p => p.host && p.host.name === u.name);
     const posts = POSTS.filter(p => p.authorId === u.id && p.planId && cats.has((getPlan(p.planId) || {}).category));
     const why = u.type === 'profesional' ? `Local verificado${hosted.length ? ' · ' + hosted.length + (hosted.length === 1 ? ' plan' : ' planes') : ''}`
@@ -547,17 +547,43 @@ function followSuggestions(){
 }
 function suggestBlock(empty){
   if (ME.suggestHidden || (!state.guest && myFollowCount() >= SUGGEST_UNTIL)) return '';
-  const list = followSuggestions().slice(0, empty ? 8 : SUGGEST_SHOWN); if (!list.length) return '';
+  const list = followSuggestions().slice(0, SUGGEST_CAROUSEL); if (!list.length) return '';
   return `<section class="suggest" aria-label="A quién seguir">
-    <div class="suggest-h"><b>A quién seguir</b><span>Así tus Publicaciones se llenan de planes que te gustan.</span>
+    <div class="suggest-h"><b>A quién seguir</b>
+      ${list.length > 1 ? `<button class="link-btn" onclick="followAllSuggested()">Seguir a ${Math.min(list.length, SUGGEST_SHOWN)}</button>` : ''}
       <button class="pb-back sm" onclick="hideSuggestions()" aria-label="Ocultar sugerencias">${ico('close')}</button></div>
-    ${list.map(({ u, why }) => `<div class="au-person"><button class="avatar conv-av" onclick="go('u/${u.id}')" aria-label="Ver el perfil de ${escapeHtml(u.name)}">${escapeHtml(u.initials || initials(u.name))}</button>
-      <span class="conv-main"><b>${escapeHtml(u.name)} ${u.verified ? `<span class="vchk">${ico('check')}</span>` : ''}${typeBadge(u)}</b><span>${escapeHtml(why)}</span></span>
-      <button class="ph-btn primary au-fbtn" onclick="followSuggested('${u.id}')">${isPrivate(u) ? 'Solicitar' : 'Seguir'}</button></div>`).join('')}
-    ${list.length > 1 ? `<button class="link-btn suggest-all" onclick="followAllSuggested()">Seguir a estos ${list.length}</button>` : ''}
+    <div class="sg-row">${list.map(({ u, why }) => suggestCard(u, why)).join('')}</div>
   </section>`;
 }
-function followSuggested(uid){ toggleFollow(uid, true); if (!state.guest) renderContent(); }
+/* Tarjeta de sugerencia: manda el perfil (foto de lo que publica, avatar grande, nombre y por qué)
+   y el botón queda pequeño y de cristal. Se desliza en horizontal, como en Instagram. */
+function suggestCard(u, why){
+  const po = canSeeProfile(u) ? postsByUser(u.id).find(x => (x.imgs || []).length) : null;
+  const n = u.followers || FOLLOWS.filter(f => f[1] === u.id).length;
+  return `<article class="sg-card" data-uid="${u.id}">
+    <button class="sg-open" onclick="go('u/${u.id}')" aria-label="Ver el perfil de ${escapeHtml(u.name)}">
+      <span class="sg-cover ${po ? '' : 'g-dark'}">${po ? coverImg(po.imgs[0], 400) : ''}</span>
+      <span class="avatar sg-av">${escapeHtml(u.initials || initials(u.name))}</span>
+      <b class="sg-name"><span>${escapeHtml(u.name)}</span>${u.verified ? `<span class="vchk">${ico('check')}</span>` : ''}</b>
+      <span class="sg-why">${escapeHtml(why).replace(/(\d+) /g, '$1\u00a0')}</span>
+      ${n ? `<span class="sg-n">${n}\u00a0${n === 1 ? 'seguidor' : 'seguidores'}</span>` : ''}
+    </button>
+    <button class="sg-x" onclick="dismissSuggestion('${u.id}')" aria-label="No sugerir a ${escapeHtml(u.name)}">${ico('close')}</button>
+    <button class="sg-follow" onclick="followSuggested('${u.id}')">${isPrivate(u) ? 'Solicitar' : 'Seguir'}</button>
+  </article>`;
+}
+// Seguir desde la tarjeta: se queda en su sitio con "Siguiendo" (el carrusel no salta).
+function followSuggested(uid){
+  toggleFollow(uid, true); if (state.guest) return;
+  const card = document.querySelector && document.querySelector(`.sg-card[data-uid="${uid}"] .sg-follow`);
+  if (card){ const u = getUser(uid); card.textContent = isPrivate(u) && !follows('me', uid) ? 'Solicitado' : 'Siguiendo'; card.classList.add('on'); card.onclick = () => go('u/' + uid); }
+  else renderContent();
+}
+function dismissSuggestion(uid){
+  ME.suggestSkip = [...new Set([...(ME.suggestSkip || []), uid])]; saveState();
+  const card = document.querySelector && document.querySelector(`.sg-card[data-uid="${uid}"]`);
+  if (card && card.remove && card.parentNode && card.parentNode.children.length > 1) card.remove(); else renderContent();
+}
 function followAllSuggested(){
   if (state.guest) return askAccount('Crea tu cuenta para seguir a gente y sitios');
   const ids = followSuggestions().slice(0, SUGGEST_SHOWN).map(x => x.u.id);
@@ -565,4 +591,4 @@ function followAllSuggested(){
   toast(`Sigues a ${ids.length} más`); renderContent();
 }
 function hideSuggestions(){ ME.suggestHidden = true; saveState(); renderContent(); toast('Sugerencias ocultas: puedes volver a verlas en Ajustes'); }
-function toggleSuggestions(){ ME.suggestHidden = !ME.suggestHidden; saveState(); renderSettings(); }
+function toggleSuggestions(){ ME.suggestHidden = !ME.suggestHidden; if (!ME.suggestHidden) ME.suggestSkip = []; saveState(); renderSettings(); }
