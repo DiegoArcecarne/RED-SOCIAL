@@ -1,0 +1,61 @@
+{
+  "yo": {
+    "nombre": "Rocío Belmonte",
+    "usuario": "@rociobel",
+    "intereses": [
+      "gastro",
+      "bienestar",
+      "social"
+    ],
+    "verificado": true,
+    "bio": ""
+  },
+  "publicaciones": [
+    {
+      "id": "npo1797543829571",
+      "texto": "Probando el mercado de San Fernando con el grupo del taller de ceramica. Muy recomendable.",
+      "plan": null,
+      "me_gusta": 0,
+      "comentarios": 0
+    },
+    {
+      "id": "npo1797543827694",
+      "texto": "Cafe de las ocho en el metro y ya con ganas de plan para el sabado. Quien se apunta a un vermut por Malasana?",
+      "plan": null,
+      "me_gusta": 0,
+      "comentarios": 0
+    }
+  ],
+  "comentarios": [
+    {
+      "en": "po7",
+      "texto": "Alguien sabe a que hora abren?"
+    },
+    {
+      "en": "po10",
+      "texto": "Que pintaza, me apunto a la proxima!"
+    },
+    {
+      "en": "po10",
+      "texto": "Jaja totalmente de acuerdo, gracias por compartir"
+    }
+  ],
+  "me_gusta": [
+    "po7",
+    "po10"
+  ],
+  "guardadas": [],
+  "planes_creados": [],
+  "planes_apuntado": [],
+  "chispas": [],
+  "sigue": [
+    "lucia"
+  ],
+  "mensajes": [
+    {
+      "conv": "c1797543843871lucia",
+      "texto": "Hola Lucia! Vi tu plan de yoga, voy contigo?"
+    }
+  ],
+  "busquedas": []
+}

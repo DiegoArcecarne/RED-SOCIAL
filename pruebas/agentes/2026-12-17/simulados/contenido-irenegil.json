@@ -1,0 +1,62 @@
+{
+  "yo": {
+    "nombre": "Irene Gil",
+    "usuario": "@irenegil",
+    "intereses": [
+      "fiesta",
+      "outdoor",
+      "deporte"
+    ],
+    "verificado": true,
+    "bio": "Me gusta caminar y probar bares nuevos"
+  },
+  "publicaciones": [
+    {
+      "id": "npo1797544277204",
+      "texto": "Café, libro y nadie con prisa",
+      "plan": null,
+      "me_gusta": 0,
+      "comentarios": 0
+    },
+    {
+      "id": "npo1797544275338",
+      "texto": "Café, libro y nadie con prisa",
+      "plan": null,
+      "me_gusta": 0,
+      "comentarios": 0
+    }
+  ],
+  "comentarios": [
+    {
+      "en": "po7",
+      "texto": "¿Hace falta llevar algo?"
+    },
+    {
+      "en": "po9",
+      "texto": "Me encanta este sitio"
+    }
+  ],
+  "me_gusta": [
+    "po11",
+    "pv1"
+  ],
+  "guardadas": [],
+  "planes_creados": [],
+  "planes_apuntado": [
+    "p5",
+    "p9"
+  ],
+  "chispas": [],
+  "sigue": [],
+  "mensajes": [
+    {
+      "conv": "c1797544279454nora",
+      "texto": "¿Conoces algún plan para este finde?"
+    },
+    {
+      "conv": "c1797544278287david",
+      "texto": "¿Conoces algún plan para este finde?"
+    }
+  ],
+  "busquedas": []
+}

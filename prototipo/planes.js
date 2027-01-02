@@ -381,15 +381,18 @@ function saveEditPlan(id){
   else if (!changes.length && note) addPlanUpdate(p, 'aviso', note);
   if (changes.length) state.reconfirmed = new Set([...state.reconfirmed].filter(x => x !== id));   // con un cambio importante, se vuelve a reconfirmar
   saveState();
-  toast(changes.length ? `Guardado · avisamos a ${p.joined || 0} personas del cambio` : 'Guardado');
+  toast(changes.length ? 'Guardado · ' + (p.joinType === 'libre' ? 'queda en las Novedades del plan' : (joinedCount(p) ? avisamosA(p) + ' del cambio' : 'aún no hay nadie apuntado a quien avisar')) : 'Guardado');
   go('plan/' + id);
 }
+// Cuántas personas hay que avisar, dicho bien con 0, 1 o varias.
+function joinedCount(p){ return Math.max(0, p.joined || 0); }
+function avisamosA(p){ const n = joinedCount(p); return n === 1 ? 'avisamos a la persona apuntada' : `avisamos a las ${n} personas apuntadas`; }
 function openCancelPlan(id){
   const p = getPlan(id); if (!p) return;
   showOverlay('ov-sheet', `<div class="sheet-bg" onclick="closeOverlay()"></div><div class="sheet" role="dialog" aria-label="Cancelar el plan">
     <div class="sheet-h"><span>Cancelar el plan</span><button class="sv-x" onclick="closeOverlay()" aria-label="Cerrar">${ico('close')}</button></div>
     <div class="sheet-list">
-      <p class="hint">Avisaremos a las ${p.joined || 0} personas apuntadas${p.paid ? ' y les devolveremos el 100 % de lo pagado' : ''}. Cancelar planes a menudo afecta a tu fiabilidad como anfitrión.</p>
+      <p class="hint">${joinedCount(p) ? (joinedCount(p) === 1 ? 'Avisaremos a la persona apuntada' : `Avisaremos a las ${joinedCount(p)} personas apuntadas`) + (p.paid ? ' y les devolveremos el 100 % de lo pagado' : '') + '.' : 'Aún no hay nadie apuntado.'} Cancelar planes a menudo afecta a tu fiabilidad como anfitrión.</p>
       <button class="btn-primary danger-btn" onclick="confirmCancelPlan('${id}')">Cancelar el plan</button>
       <button class="btn-ghost" onclick="closeOverlay()">Volver</button>
     </div></div>`);
@@ -398,7 +401,7 @@ function confirmCancelPlan(id){
   const p = getPlan(id); if (!p) return;
   p.status = 'cancelado'; addPlanUpdate(p, 'cancelado', `El anfitrión ha cancelado el plan.${p.paid ? ' Te devolvemos el 100 % de lo pagado.' : ''}`);
   if (p.paid) refundAllForPlan(p, 'El anfitrión canceló el plan: reembolso completo');
-  saveState(); closeOverlay(); toast(`Plan cancelado · avisamos a ${p.joined || 0} personas`); renderDetail(id);
+  saveState(); closeOverlay(); toast('Plan cancelado' + (joinedCount(p) ? ' · ' + avisamosA(p) : '')); renderDetail(id);
 }
 
 /* ---------- novedades del plan ----------
@@ -458,8 +461,8 @@ function openPlanUpdate(id){
     <div class="sheet-h"><span>Publicar una novedad</span><button class="sv-x" onclick="closeOverlay()" aria-label="Cerrar">${ico('close')}</button></div>
     <div class="sheet-list form">
       <div class="field"><label for="f-upd">Qué hay de nuevo ${counter('f-upd','planUpdate','')}</label><textarea ${lim('f-upd','planUpdate')} rows="3" placeholder="Ej. Traed linterna: la vuelta es de noche"></textarea></div>
-      <p class="hint">Sale en Novedades y en el chat del plan${p.joinType === 'libre' ? '. Es un plan libre, sin apuntados: lo verá quien abra el plan' : `, y avisamos a las ${p.joined || 0} personas apuntadas`}. Para cambiar la fecha, la hora o el lugar, usa Editar el plan: así queda el antes y el después.</p>
-      <button class="btn-primary" onclick="publishPlanUpdate('${id}')">${ico('send')} ${p.joinType === 'libre' ? 'Publicar' : 'Publicar y avisar'}</button>
+      <p class="hint">Sale en Novedades y en el chat del plan${p.joinType === 'libre' ? '. Es un plan libre, sin apuntados: lo verá quien abra el plan' : `${joinedCount(p) ? ', y ' + avisamosA(p) : '. Aún no hay nadie apuntado: lo verá quien se apunte'}`}. Para cambiar la fecha, la hora o el lugar, usa Editar el plan: así queda el antes y el después.</p>
+      <button class="btn-primary" onclick="publishPlanUpdate('${id}')">${ico('send')} ${p.joinType === 'libre' || !joinedCount(p) ? 'Publicar' : 'Publicar y avisar'}</button>
     </div></div>`);
 }
 function publishPlanUpdate(id){
@@ -468,7 +471,7 @@ function publishPlanUpdate(id){
   guardText(text, { kind:'novedad', onEdit: () => openPlanUpdate(id) }, (flag) => {
     if (flag){ closeOverlay(); toast('No se ha publicado: parece ' + flag.label); return null; }
     addPlanUpdate(p, 'aviso', text); saveState(); closeOverlay(); state.updAll = null;
-    toast(p.joinType === 'libre' ? 'Publicado en Novedades' : `Publicado · avisamos a ${p.joined || 0} personas`); renderDetail(id); return null;
+    toast(p.joinType === 'libre' ? 'Publicado en Novedades' : (joinedCount(p) ? 'Publicado · ' + avisamosA(p) : 'Publicado en Novedades')); renderDetail(id); return null;
   });
 }
 // Demo: el anfitrión de un plan al que vas lo retrasa media hora (te llega la notificación).

@@ -17,7 +17,7 @@ recomendación y los anuncios de Vividas y de la búsqueda, en
 
 | Superficie | Cuánto | Estado |
 |---|---|---|
-| **Agenda** | Como mucho **un anuncio por vista** (el día, la semana o el día elegido en el mes). El de un plan sale en el día del plan; el de marca, en tu primer día libre | En el prototipo |
+| **Agenda** | Como mucho **un anuncio por vista** (el día, la semana o el día elegido en el mes). Se elige para un día (el del plan o, si es de marca, tu primer día libre), pero se enseña aparte, debajo de tus días y con el título "Para el viernes 1": nunca entre ellos, para que no se confunda con tus planes. En la vista de día, debajo de las horas | En el prototipo |
 | Vividas | Como mucho uno de cada dos huecos de plan inyectado: un anuncio cada 10 publicaciones | En el prototipo |
 | Búsqueda | Como mucho uno, encima de los planes, y solo si tiene que ver con lo buscado | En el prototipo |
 | Disponibles | Sin anuncios por ahora | Por decidir |

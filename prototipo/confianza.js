@@ -167,8 +167,8 @@ function openUserMenu(uid){
     <div class="sheet-list">
       <button class="sh-row" onclick="openShare('u:${u.id}')">${ico('send')}<span>Compartir el perfil</span>${ico('chevR')}</button>
       <button class="sh-row" onclick="openReport('${u.id}', null, { objectType:'usuario' })">${ico('alert')}<span>Reportar</span>${ico('chevR')}</button>
-      ${(ME.blocked || []).includes(u.id) ? `<button class="sh-row" onclick="closeOverlay();unblockUser('${u.id}')">${ico('lock')}<span>Desbloquear</span>${ico('chevR')}</button>`
-        : `<button class="sh-row danger" onclick="blockUser('${u.id}')">${ico('lock')}<span>Bloquear</span>${ico('chevR')}</button>`}
+      ${(ME.blocked || []).includes(u.id) ? `<button class="sh-row" onclick="askUnblock('${u.id}')">${ico('lock')}<span>Desbloquear</span>${ico('chevR')}</button>`
+        : `<button class="sh-row danger" onclick="askBlock('${u.id}')">${ico('lock')}<span>Bloquear</span>${ico('chevR')}</button>`}
     </div></div>`);
 }
 const REPORT_STATUS = { en_cola:'En revisión', resuelto:'Resuelto', desestimado:'Sin infracción' };

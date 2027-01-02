@@ -134,8 +134,10 @@ function planReview(){
       ${row('Cuándo', when ? escapeHtml(whenLong(when)) : 'Sin elegir', 2)}
       ${row('Dónde', d.mode === 'online' ? 'Por videollamada' : escapeHtml(pl ? pl.name : 'Sin elegir'), 2)}
       ${row('Precio', d.price === 'pago' ? escapeHtml(money(parseFloat(String(val('f-price') || 0).replace(',', '.')) || 0)) + ' por plaza' : 'Gratis', 3)}
-      ${d.mode === 'online' ? '' : row('Grupo', escapeHtml({ intimo:'Íntimo', mediano:'Mediano', grande:'Grande' }[d.size] || ''), 3)}
+      ${d.price === 'pago' ? row('Cancelación', escapeHtml((CANCEL_POLICIES[d.policy || 'flexible'] || {}).label || ''), 3) : ''}
+      ${d.mode === 'online' ? '' : row('Tamaño', escapeHtml({ intimo:'Íntimo, de 2 a 8', mediano:'Mediano, de 6 a 20', grande:'Grande, de 15 a 60' }[d.size || 'mediano'] || ''), 3)}
       ${d.mode === 'online' ? '' : row('Asistencia', d.access === 'aprobacion' ? 'Con aprobación' : 'Libre', 3)}
+      ${row('Organiza', d.group && getGroup(d.group) ? escapeHtml(getGroup(d.group).name) : 'Tú', 3)}
     </div>
     <p class="hint">Al publicarlo sale en Descubrir. Después puedes cambiarlo desde su ficha.</p>`;
 }
@@ -406,7 +408,7 @@ function choiceDefs(key){
   if (key === 'size') return { label:'Tamaño del grupo', field:'size-field', title:'¿Cuánta gente?', icon:'users', cur:d.size || 'mediano',
     opts:[['intimo','Íntimo','De 2 a 8 personas','user'],['mediano','Mediano','De 6 a 20 personas','users'],['grande','Grande','De 15 a 60 personas','group']] };
   if (key === 'price') return { label:'Precio', title:'¿Cuesta algo?', icon:'ticket', cur:d.price || 'gratis',
-    opts:[['gratis','Gratis','No se paga nada por apuntarse','ticket'],['pago','De pago','Se paga al reservar la plaza; te llega el 85 % después del plan','euro']] };
+    opts:[['gratis','Gratis','No se paga nada por apuntarse','ticket'],['pago','De pago','Se paga al reservar la plaza; te llega el 85 % después del plan' + (typeof payoutsReady === 'function' && !payoutsReady() ? '. Antes de publicarlo te pediremos tu IBAN y tus datos fiscales para cobrar' : ''),'euro']] };
   if (key === 'policy') return { label:'Cancelación', title:'Si alguien cancela', icon:'shield', cur:d.policy || 'flexible',
     opts:Object.entries(CANCEL_POLICIES).map(([k, v]) => [k, v.label, v.text[0].toUpperCase() + v.text.slice(1), 'shield']) };
   if (key === 'access') return { label:'Quién puede ir', field:'access-field', title:'¿Quién puede ir?', icon:'globe', cur:d.access || 'libre',

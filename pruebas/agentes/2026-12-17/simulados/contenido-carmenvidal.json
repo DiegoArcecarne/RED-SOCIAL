@@ -1,0 +1,89 @@
+{
+  "yo": {
+    "nombre": "Carmen Vidal",
+    "usuario": "@carmenvidal",
+    "intereses": [
+      "viajeros",
+      "fiesta",
+      "cultura"
+    ],
+    "verificado": true,
+    "bio": "Siempre con un plan en la cabeza"
+  },
+  "publicaciones": [
+    {
+      "id": "npo1797544235838",
+      "texto": "Primera vez en este bar y no será la última",
+      "plan": null,
+      "me_gusta": 0,
+      "comentarios": 0
+    },
+    {
+      "id": "npo1797544225255",
+      "texto": "Domingo de mercado y vermú",
+      "plan": null,
+      "me_gusta": 0,
+      "comentarios": 0
+    },
+    {
+      "id": "npo1797544210323",
+      "texto": "Café, libro y nadie con prisa",
+      "plan": null,
+      "me_gusta": 0,
+      "comentarios": 0
+    }
+  ],
+  "comentarios": [
+    {
+      "en": "po7",
+      "texto": "Gracias por organizarlo"
+    },
+    {
+      "en": "po8",
+      "texto": "Qué buena pinta, me apunto la próxima"
+    }
+  ],
+  "me_gusta": [
+    "po7"
+  ],
+  "guardadas": [],
+  "planes_creados": [],
+  "planes_apuntado": [
+    "p3",
+    "p5",
+    "p1"
+  ],
+  "chispas": [
+    {
+      "id": "chmxs3fb3q43blv",
+      "titulo": "Cena de tapas",
+      "texto": "Ruta de tapas por La Latina el viernes"
+    },
+    {
+      "id": "chmxs3f9bd5eqea",
+      "titulo": "Ruta fácil el domingo",
+      "texto": "Algo de dos o tres horas, sin prisas. ¿Quién se anima?"
+    },
+    {
+      "id": "chmxs3exx7buv4a",
+      "titulo": "Cine de verano esta semana",
+      "texto": "Hay sesión al aire libre. ¿Vamos?"
+    },
+    {
+      "id": "chmxs3emclnyvfz",
+      "titulo": "Vermú el sábado en Lavapiés",
+      "texto": "Me apetece un vermú tranquilo antes de comer. ¿Alguien?"
+    }
+  ],
+  "sigue": [
+    "marco",
+    "sara"
+  ],
+  "mensajes": [
+    {
+      "conv": "c1797544229281lucia",
+      "texto": "Vi tu publicación, ¡qué sitio tan bonito!"
+    }
+  ],
+  "busquedas": []
+}

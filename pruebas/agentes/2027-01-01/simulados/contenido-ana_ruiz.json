@@ -1,0 +1,52 @@
+{
+  "yo": {
+    "nombre": "Ana Ruiz",
+    "usuario": "@ana_ruiz",
+    "intereses": [
+      "outdoor",
+      "viajeros",
+      "deporte"
+    ],
+    "verificado": true,
+    "bio": ""
+  },
+  "publicaciones": [],
+  "comentarios": [],
+  "me_gusta": [
+    "po10",
+    "pv1"
+  ],
+  "guardadas": [],
+  "planes_creados": [],
+  "planes_apuntado": [],
+  "chispas": [
+    {
+      "id": "chmydf60c46ot33",
+      "titulo": "Partido de pádel",
+      "texto": "Busco dos personas para un partido el jueves por la tarde"
+    },
+    {
+      "id": "chmydf5gj7i7oqw",
+      "titulo": "Partido de pádel",
+      "texto": "Busco dos personas para un partido el jueves por la tarde"
+    }
+  ],
+  "sigue": [
+    "lucia"
+  ],
+  "mensajes": [
+    {
+      "conv": "c1798833729570david",
+      "texto": "¿Conoces algún plan para este finde?"
+    },
+    {
+      "conv": "c1798833722586sara",
+      "texto": "Vi tu publicación, ¡qué sitio tan bonito!"
+    },
+    {
+      "conv": "c1798833721420nora",
+      "texto": "¿Te apetece quedar para la ruta?"
+    }
+  ],
+  "busquedas": []
+}

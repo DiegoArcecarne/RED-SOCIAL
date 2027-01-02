@@ -1,0 +1,29 @@
+{"t":"2026-12-17T21:43:42.067Z","agente":"rocio","accion":"registrarse","datos":{"email":"rocio@ejemplo.com"},"ok":true,"detalle":"","toast":"Te damos la bienvenida, Rocío","ruta":"#/feed","errores":[]}
+{"t":"2026-12-17T21:43:46.441Z","agente":"rocio","accion":"verificar identidad","datos":{},"ok":true,"detalle":"","toast":"Identidad verificada","ruta":"#/ajustes/seguridad","errores":[]}
+{"t":"2026-12-17T21:43:48.302Z","agente":"rocio","accion":"publicar","datos":{"texto":"Cafe de las ocho en el metro y ya con ganas de plan para el sabado. Quien se apunta a un vermut por Malasana?","origen":"vida"},"ok":true,"detalle":"","toast":"Publicación creada","ruta":"#/perfil","errores":[]}
+{"t":"2026-12-17T21:43:50.180Z","agente":"rocio","accion":"publicar","datos":{"texto":"Probando el mercado de San Fernando con el grupo del taller de ceramica. Muy recomendable.","origen":"plan"},"ok":true,"detalle":"","toast":"Publicación creada","ruta":"#/perfil","errores":[]}
+{"t":"2026-12-17T21:43:51.076Z","agente":"rocio","accion":"me gusta","datos":{"i":0},"ok":true,"detalle":"","toast":"Publicación creada","ruta":"#/feed","errores":[]}
+{"t":"2026-12-17T21:43:54.061Z","agente":"rocio","accion":"me gusta","datos":{"i":1},"ok":true,"detalle":"","toast":"","ruta":"#/feed","errores":[]}
+{"t":"2026-12-17T21:43:57.870Z","agente":"rocio","accion":"comentar","datos":{"texto":"Que pintaza, me apunto a la proxima!","i":0},"ok":true,"detalle":"","toast":"","ruta":"#/feed","errores":[]}
+{"t":"2026-12-17T21:43:59.548Z","agente":"rocio","accion":"comentar","datos":{"texto":"Jaja totalmente de acuerdo, gracias por compartir","i":1},"ok":true,"detalle":"","toast":"","ruta":"#/feed","errores":[]}
+{"t":"2026-12-17T21:44:03.346Z","agente":"rocio","accion":"comentar","datos":{"texto":"Alguien sabe a que hora abren?","i":2},"ok":true,"detalle":"","toast":"","ruta":"#/feed","errores":[]}
+{"t":"2026-12-17T21:44:04.546Z","agente":"rocio","accion":"mensaje","datos":{"uid":"lucia","texto":"Hola Lucia! Vi tu plan de yoga, voy contigo?"},"ok":true,"detalle":"","toast":"","ruta":"#/chat/c1797543843871lucia","errores":[]}
+{"t":"2026-12-17T21:44:05.009Z","agente":"rocio","accion":"mensaje","datos":{"uid":"marina","texto":"Hola Marina, te escribo por el vermut del sabado"},"ok":false,"detalle":"no hay botón Mensaje","toast":"","ruta":"#/u/marina","errores":[]}
+{"t":"2026-12-17T21:44:05.862Z","agente":"rocio","accion":"seguir","datos":{"uid":"lucia"},"ok":true,"detalle":"","toast":"Siguiendo a Lucía R.","ruta":"#/u/lucia","errores":[]}
+{"t":"2026-12-17T21:44:06.320Z","agente":"rocio","accion":"ver perfil ajeno","datos":{},"ok":true,"detalle":"","toast":"Siguiendo a Lucía R.","ruta":"#/u/lucia","errores":[]}
+{"t":"2026-12-17T21:44:06.805Z","agente":"rocio","accion":"ver notificaciones","datos":{},"ok":true,"detalle":"","toast":"Siguiendo a Lucía R.","ruta":"#/notificaciones","errores":[]}
+{"t":"2026-12-17T21:44:07.676Z","agente":"rocio","accion":"abrir ajustes privacidad","datos":{},"ok":true,"detalle":"","toast":"","ruta":"#/ajustes/privacidad","errores":[]}
+{"t":"2026-12-17T21:44:08.104Z","agente":"rocio","accion":"perfil privado","datos":{},"ok":false,"detalle":"no encuentro Perfil privado; switches=3","toast":"","ruta":"#/ajustes/privacidad","errores":[]}
+{"t":"2026-12-17T21:44:08.910Z","agente":"rocio","accion":"quien me menciona","datos":{},"ok":true,"detalle":"","toast":"","ruta":"#/ajustes/privacidad","errores":[]}
+{"t":"2026-12-17T21:44:09.412Z","agente":"rocio","accion":"reportar perfil","datos":{},"ok":false,"detalle":"no hay Reportar","toast":"","ruta":"#/u/marina","errores":[]}
+{"t":"2026-12-17T21:44:09.456Z","agente":"rocio","accion":"enviar reporte","datos":{},"ok":false,"detalle":"no hay Enviar","toast":"","ruta":"#/u/marina","errores":[]}
+{"t":"2026-12-17T21:44:09.943Z","agente":"rocio","accion":"bloquear","datos":{},"ok":false,"detalle":"no hay Bloquear","toast":"","ruta":"#/u/marina","errores":[]}
+{"t":"2026-12-17T21:44:09.949Z","agente":"rocio","accion":"confirmar bloqueo","datos":{},"ok":false,"detalle":"sin confirmación","toast":"","ruta":"#/u/marina","errores":[]}
+{"t":"2026-12-17T21:44:10.820Z","agente":"rocio","accion":"stories","datos":{},"ok":true,"detalle":"","toast":"","ruta":"#/feed","errores":[]}
+{"t":"2026-12-17T21:44:25.666Z","agente":"rocio2","accion":"registrarse","datos":{"email":"rocio2@ejemplo.com"},"ok":true,"detalle":"","toast":"Te damos la bienvenida, Rocío","ruta":"#/feed","errores":[]}
+{"t":"2026-12-17T21:44:26.935Z","agente":"rocio2","accion":"perfil privado","datos":{},"ok":true,"detalle":"","toast":"Perfil privado: quien quiera seguirte tendrá que pedirlo","ruta":"#/ajustes/privacidad","errores":[]}
+{"t":"2026-12-17T21:44:27.344Z","agente":"rocio2","accion":"menciones solo quien sigo","datos":{},"ok":true,"detalle":"","toast":"Perfil privado: quien quiera seguirte tendrá que pedirlo","ruta":"#/ajustes/privacidad","errores":[]}
+{"t":"2026-12-17T21:44:32.184Z","agente":"rocio2","accion":"abrir menu perfil","datos":{},"ok":true,"detalle":"","toast":"","ruta":"#/u/lucia","errores":[]}
+{"t":"2026-12-17T21:44:32.593Z","agente":"rocio2","accion":"reportar","datos":{},"ok":true,"detalle":"","toast":"","ruta":"#/u/lucia","errores":[]}
+{"t":"2026-12-17T21:44:33.398Z","agente":"rocio2","accion":"motivo reporte","datos":{},"ok":true,"detalle":"","toast":"Gracias. Moderación revisará el reporte y has bloqueado a Lucía","ruta":"#/u/lucia","errores":[]}
+{"t":"2026-12-17T21:44:38.584Z","agente":"rocio2","accion":"bloquear","datos":{},"ok":true,"detalle":"","toast":"Desbloqueado","ruta":"#/u/lucia","errores":[]}

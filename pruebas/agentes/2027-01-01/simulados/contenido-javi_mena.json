@@ -1,0 +1,69 @@
+{
+  "yo": {
+    "nombre": "Javier Mena",
+    "usuario": "@javi_mena",
+    "intereses": [
+      "fiesta",
+      "gastro",
+      "bienestar"
+    ],
+    "verificado": false,
+    "bio": "Me gusta caminar y probar bares nuevos"
+  },
+  "publicaciones": [
+    {
+      "id": "npo1798833742785",
+      "texto": "Domingo de mercado y vermú",
+      "plan": null,
+      "me_gusta": 0,
+      "comentarios": 0
+    },
+    {
+      "id": "npo1798833708406",
+      "texto": "Ruta corta por la sierra y vuelta antes de comer",
+      "plan": null,
+      "me_gusta": 0,
+      "comentarios": 0
+    }
+  ],
+  "comentarios": [
+    {
+      "en": "po7",
+      "texto": "Me encanta este sitio"
+    },
+    {
+      "en": "po8",
+      "texto": "Yo fui la semana pasada y repetiría"
+    },
+    {
+      "en": "po10",
+      "texto": "¿Es apto para principiantes?"
+    },
+    {
+      "en": "pv3",
+      "texto": "¿Se puede ir con un amigo?"
+    }
+  ],
+  "me_gusta": [
+    "po8",
+    "po12",
+    "pv1",
+    "pv3"
+  ],
+  "guardadas": [],
+  "planes_creados": [],
+  "planes_apuntado": [],
+  "chispas": [
+    {
+      "id": "chmydf5hr76rl60",
+      "titulo": "Cine de verano esta semana",
+      "texto": "Hay sesión al aire libre. ¿Vamos?"
+    }
+  ],
+  "sigue": [
+    "sara",
+    "lucia"
+  ],
+  "mensajes": [],
+  "busquedas": []
+}

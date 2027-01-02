@@ -524,19 +524,21 @@ function renderVerifyFlow(){
   const f = state.vflow, docs = [['dni','DNI'],['nie','NIE'],['pasaporte','Pasaporte']];
   const steps = ['doc','frente','dorso','selfie','check'].filter(s => !(f.doc === 'pasaporte' && s === 'dorso'));
   const n = steps.indexOf(f.step);
+  const upload = `<button class="btn-ghost" onclick="verifyNext()">${ico('download')} Subir una foto que ya tengas</button>`;
+  const bar = `<div class="vf-steps" aria-hidden="true">${steps.map((s, i) => `<span class="${i < n ? 'done' : (i === n ? 'cur' : '')}"></span>`).join('')}</div>`;
   const frame = (round, txt) => `<div class="vf-frame ${round ? 'round' : ''}"><span>${txt}</span></div>`;
   const body = {
     doc: `<h3>¿Con qué documento?</h3><div class="iseg">${docs.map(([v,l]) => `<button class="${f.doc===v?'active':''}" onclick="state.vflow.doc='${v}';renderVerifyFlow()"><span>${l}</span></button>`).join('')}</div>
       <p class="hint">Original y en vigor. Lo comprueba nuestro proveedor de verificación; no se guarda en tu perfil ni lo ve nadie.</p>
       <button class="btn-primary" onclick="verifyNext()">Continuar</button>`,
-    frente: `<h3>Parte delantera</h3>${frame(false, 'Coloca el documento dentro del marco, sin reflejos')}<button class="btn-primary" onclick="verifyNext()">${ico('image')} Hacer foto</button>`,
-    dorso: `<h3>Parte de atrás</h3>${frame(false, 'Ahora dale la vuelta')}<button class="btn-primary" onclick="verifyNext()">${ico('image')} Hacer foto</button>`,
+    frente: `<h3>Parte delantera</h3>${frame(false, 'Coloca el documento dentro del marco, sin reflejos')}<button class="btn-primary" onclick="verifyNext()">${ico('image')} Hacer foto</button>${upload}`,
+    dorso: `<h3>Parte de atrás</h3>${frame(false, 'Ahora dale la vuelta')}<button class="btn-primary" onclick="verifyNext()">${ico('image')} Hacer foto</button>${upload}`,
     selfie: `<h3>Un selfie</h3>${frame(true, 'Mira a la cámara y gira despacio la cabeza')}<p class="hint">Comprobamos que eres la persona del documento y que estás presente.</p><button class="btn-primary" onclick="verifyNext()">${ico('user')} Hacer selfie</button>`,
-    check: `<h3>Comprobando…</h3><div class="vf-spin" role="status" aria-label="Comprobando"></div><p class="hint">Suele tardar unos segundos. Si hace falta una revisión manual, te avisaremos (normalmente en menos de 24 h).</p>`,
+    check: `<h3>Comprobando tu identidad…</h3><div class="vf-spin" role="status" aria-label="Comprobando"></div><p class="hint">Ya está todo enviado; no cierres esta pantalla. Suele tardar unos segundos. Si hace falta una revisión manual, te avisaremos (normalmente en menos de 24 h).</p>`,
   }[f.step];
   showOverlay('ov-sheet', `<div class="sheet-bg"></div><div class="sheet" role="dialog" aria-label="Verificación de identidad">
     <div class="sheet-h"><span>Verificación · ${n + 1} de ${steps.length}</span><button class="sv-x" onclick="closeOverlay()" aria-label="Cerrar">${ico('close')}</button></div>
-    <div class="sheet-list vg vf">${body}</div></div>`);
+    <div class="sheet-list vg vf">${bar}${body}</div></div>`);
   if (f.step === 'check'){ clearTimeout(state.vflowT); state.vflowT = setTimeout(() => { if (state.vflow && state.vflow.step === 'check'){ state.vflow = null; doVerify(); } }, 1600); }
 }
 function verifyNext(){

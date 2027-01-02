@@ -1,0 +1,97 @@
+{
+  "yo": {
+    "nombre": "Pablo Soto",
+    "usuario": "@pablosoto",
+    "intereses": [
+      "outdoor",
+      "fiesta",
+      "viajeros"
+    ],
+    "verificado": true,
+    "bio": "Siempre con un plan en la cabeza"
+  },
+  "publicaciones": [
+    {
+      "id": "npo1797544226822",
+      "texto": "Ruta corta por la sierra y vuelta antes de comer",
+      "plan": null,
+      "me_gusta": 0,
+      "comentarios": 0
+    },
+    {
+      "id": "npo1797544204790",
+      "texto": "Atardecer con gente que conocí ayer",
+      "plan": null,
+      "me_gusta": 0,
+      "comentarios": 0
+    },
+    {
+      "id": "npo1797544200407",
+      "texto": "Café, libro y nadie con prisa",
+      "plan": null,
+      "me_gusta": 0,
+      "comentarios": 0
+    }
+  ],
+  "comentarios": [
+    {
+      "en": "po8",
+      "texto": "¿Es apto para principiantes?"
+    },
+    {
+      "en": "po8",
+      "texto": "Yo fui la semana pasada y repetiría"
+    },
+    {
+      "en": "po11",
+      "texto": "Gracias por organizarlo"
+    }
+  ],
+  "me_gusta": [
+    "po8",
+    "po13"
+  ],
+  "guardadas": [],
+  "planes_creados": [],
+  "planes_apuntado": [
+    "p3",
+    "p2"
+  ],
+  "chispas": [
+    {
+      "id": "chmxs3ff1uimfma",
+      "titulo": "Cine de verano esta semana",
+      "texto": "Hay sesión al aire libre. ¿Vamos?"
+    },
+    {
+      "id": "chmxs3fdxkl6b58",
+      "titulo": "Vermú el sábado en Lavapiés",
+      "texto": "Me apetece un vermú tranquilo antes de comer. ¿Alguien?"
+    },
+    {
+      "id": "chmxs3exvcl13or",
+      "titulo": "Cena de tapas",
+      "texto": "Ruta de tapas por La Latina el viernes"
+    }
+  ],
+  "sigue": [
+    "david",
+    "ana",
+    "nora"
+  ],
+  "mensajes": [
+    {
+      "conv": "c1797544224889marco",
+      "texto": "¿Te apetece quedar para la ruta?"
+    },
+    {
+      "conv": "c1797544205873nora",
+      "texto": "Hola, ¿vas al plan del sábado?"
+    },
+    {
+      "conv": "c1797544198478david",
+      "texto": "¿Conoces algún plan para este finde?"
+    }
+  ],
+  "busquedas": []
+}

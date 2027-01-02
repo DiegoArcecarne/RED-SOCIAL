@@ -110,3 +110,10 @@ GET  /temas/:tag
 GET  /menciones  ·  POST /menciones/:id { aceptar: bool }
 PUT  /ajustes/menciones             { politica: todos|seguidos|nadie }
 ```
+
+**Búsqueda de planes.** Compara sin tildes ni mayúsculas con el título, la descripción, el
+lugar, el tema y quien organiza. Amplía la búsqueda con grupos de sinónimos por tema
+(*senderismo, monte, sierra, excursión…*), para que la palabra que usa la gente encuentre el
+plan aunque no esté en el título. Ordena primero lo que lleva la palabra en el título, luego
+en el resto y al final lo que sale por un sinónimo. Si no hay nada, devuelve los temas y los
+planes más apuntados para proponerlos. En el prototipo, `SEARCH_SYNONYMS` en `social.js`.
