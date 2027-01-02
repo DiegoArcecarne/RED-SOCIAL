@@ -34,6 +34,11 @@ pantalla y apunta, con su captura, lo que se puede medir:
 - pantallas vacías;
 - errores de JavaScript.
 
+Cada acción acaba de una de tres formas: **bien**; **bloqueo previsto**, cuando la app no la
+permite a propósito y lo explica en pantalla (por ejemplo, escribir a un desconocido sin estar
+verificado), o **fallida**. Solo las fallidas cuentan como problema. La zona de toque cuenta la
+capa invisible (`::after`) que algunos controles usan para agrandarla sin mover el diseño.
+
 ## Cómo lanzarlo
 
 ```bash
@@ -71,7 +76,7 @@ En total, 13 agentes y 420 acciones:
 ### Fallos, de más a menos grave
 
 Están arreglados los 18 (comprobaciones "agentes 1" a "agentes 18" en `scripts/smoke-test.js`).
-Queda por probar a mano el atajo de filtro (abajo).
+La segunda ronda lo confirma (abajo).
 
 | # | Gravedad | Pantalla | Qué pasa | Fuente | Estado |
 |---:|---|---|---|---|---|
@@ -94,8 +99,28 @@ Queda por probar a mano el atajo de filtro (abajo).
 | 17 | Baja | Aviso de cambio | Dice "avisamos a 0 personas" en un plan sin apuntados | Tomás | Arreglado: con nadie apuntado lo dice así, con una persona va en singular, y el botón pasa a "Publicar" |
 | 18 | Baja | Crear grupo | Lista de miembros larga y sin buscador | Tomás | Arreglado: buscador por nombre o @usuario; arriba quien ya está dentro y quien conoces; sin bloqueados |
 
-### Sin confirmar
+## Segunda ronda (1 de enero de 2027)
 
-En el 59 % de las veces, el atajo de filtro (sobre todo "Mañana" y "Videollamada") no se pudo
-pulsar. Puede ser un fallo del script o que el atajo quede debajo de otra cosa al volver a
-Descubrir. Hay que probarlo a mano.
+Después de arreglar los 18 fallos, se lanzaron otra vez los 9 usuarios simulados con la misma
+semilla y 30 acciones cada uno (`node scripts/agentes/simular.js 9 30`). No hubo agentes con
+IA, así que no se gastaron tokens.
+
+- **356 acciones:** 326 bien, 30 bloqueos previstos, **ninguna fallida** y **ningún error de
+  JavaScript**.
+- **Hallazgos automáticos: ninguno.** La primera pasada de esta ronda encontró más zonas de
+  toque pequeñas: "Ver todo" de la tira de Descubrir, el nombre y la música de las
+  publicaciones, sus botones de opciones y música, y la insignia "Sin verificar". Se
+  agrandaron con la misma capa invisible.
+- **Contenido creado:** 24 publicaciones, 17 comentarios, 21 me gusta, 28 chispas, 4 mensajes,
+  15 personas seguidas y 4 planes con plaza. Resultados en `pruebas/agentes/2027-01-01/`.
+
+El atajo de filtro que quedó sin confirmar en la primera ronda era un **fallo del script**. Las
+pestañas Planes / Publicaciones están en la cabecera y el robot las buscaba dentro de
+Descubrir. Cuando venía de Publicaciones no volvía a Planes, y los atajos no estaban en
+pantalla. Corregido en `lib.js`: de 15 fallos de filtro se pasó a ninguno.
+
+**Para pensar:** los 30 bloqueos previstos son casi todos la verificación: 24 veces alguien
+sin verificar intentó escribir a un desconocido o ir a un plan. En esta ronda, 5 de los 9
+usuarios simulados no se verificaron. La app lo explica bien, pero es el paso que más frena a
+quien acaba de llegar. Conviene medirlo con personas reales: cuántos empiezan la
+verificación, cuántos la terminan y en qué paso lo dejan.

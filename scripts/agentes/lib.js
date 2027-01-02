@@ -16,6 +16,8 @@ const APP = 'file://' + path.join(RAIZ, 'prototipo', 'index.html');
 const GUTTER = 16;
 // Una acción devuelve true o un texto si sale bien, y F('motivo') si no se puede hacer.
 const F = motivo => ({ fallo: motivo });
+// Bloqueo previsto: la app no deja hacerlo a propósito y lo explica en pantalla (no es un fallo).
+const B = motivo => ({ previsto: motivo });
 
 let navegador = null;
 async function navegadorCompartido(){ if (!navegador) navegador = await chromium.launch(); return navegador; }
@@ -95,8 +97,8 @@ async function abrir(persona, dir, opts = {}){
     async toca(texto, { exacto = false, dentro = null } = {}){
       const base = dentro ? page.locator(dentro) : page;
       const loc = base.getByText(texto, { exact: exacto }).filter({ visible: true }).first();
-      if (!(await loc.count())) return false;
-      try { await loc.click({ timeout: 2500 }); await u.esperar(); return true; } catch (e) { return false; }
+      if (!(await loc.count())) { u.ultimoError = 'no está en pantalla'; return false; }
+      try { await loc.click({ timeout: 2500 }); await u.esperar(); u.ultimoError = ''; return true; } catch (e) { u.ultimoError = (e.message.match(/<[^>]+> (?:from <[^>]+> subtree )?intercepts pointer events/) || e.message.match(/element is (not [a-z ]+)/) || [e.message.split('\n')[0]])[0].slice(0, 140); return false; }
     },
     async tocaSel(sel){ const l = page.locator(sel).filter({ visible: true }).first(); if (!(await l.count())) return false; try { await l.click({ timeout: 2500 }); await u.esperar(); return true; } catch (e) { return false; } },
     async escribe(sel, txt){ const l = page.locator(sel).filter({ visible: true }).first(); if (!(await l.count())) return false; await l.fill(''); await l.type(txt, { delay: 2 }); return true; },
@@ -120,14 +122,14 @@ async function abrir(persona, dir, opts = {}){
     },
     // Ejecuta una acción con nombre, la registra con su resultado y revisa la pantalla.
     async accion(nombre, datos, fn){
-      const antes = errores.length; let ok = false, detalle = '';
-      try { const r = await fn(); ok = r !== false && !(r && r.fallo); detalle = r && r.fallo ? r.fallo : (typeof r === 'string' ? r : ''); } catch (e) { detalle = 'excepción: ' + e.message.split('\n')[0].slice(0, 160); }
+      const antes = errores.length; let ok = false, detalle = '', previsto = false;
+      try { const r = await fn(); previsto = !!(r && r.previsto); ok = r !== false && !(r && r.fallo) && !previsto; detalle = r && (r.fallo || r.previsto) ? (r.fallo || r.previsto) : (typeof r === 'string' ? r : ''); } catch (e) { detalle = 'excepción: ' + e.message.split('\n')[0].slice(0, 160); }
       const toast = await u.toast().catch(() => '');
       const errs = errores.slice(antes);
       const ruta = await u.ruta().catch(() => '');
-      log({ accion: nombre, datos, ok, detalle, toast, ruta, errores: errs });
+      log({ accion: nombre, datos, ok, previsto, detalle, toast, ruta, errores: errs });
       if (errs.length) errs.forEach(e => hallazgo({ tipo:'error-js', grave:3, que:e, ruta, contexto:nombre }));
-      if (!ok) hallazgo({ tipo:'accion-fallida', grave:2, que:`No se pudo: ${nombre}${detalle ? ' (' + detalle + ')' : ''}`, ruta, contexto:nombre });
+      if (!ok && !previsto) hallazgo({ tipo:'accion-fallida', grave:2, que:`No se pudo: ${nombre}${detalle ? ' (' + detalle + ')' : ''}`, ruta, contexto:nombre });
       await u.revisar(nombre).catch(() => {});
       return ok;
     },
@@ -200,20 +202,25 @@ const A = {
     });
   },
   async mirarDescubrir(u){ return u.accion('mirar Descubrir', {}, async () => { await u.ir('feed'); await u.page.mouse.wheel(0, 900); await u.esperar(300); await u.page.mouse.wheel(0, -900); return true; }); },
-  async filtrar(u, atajo){ return u.accion('filtrar', { atajo }, async () => { await u.ir('feed'); await u.toca('Planes', { exacto: true, dentro: '#view-feed' }); const ok = await u.toca(atajo, { exacto: true, dentro: '#view-feed' }); const n = await u.page.locator('.pcard').count(); return ok ? `${n} planes` : false; }); },
+  // La pestaña Planes está en la cabecera; si está escondida por el desplazamiento, se sube arriba antes de tocarla.
+  async aPlanes(u){ await u.js(() => { const v = document.getElementById('view-feed'); if (v) v.scrollTop = 0; if (window.setChromeHidden) setChromeHidden(false); }); await u.esperar(250); return u.tocaSel('.content-tabs [data-tab="disponibles"]'); },
+  async filtrar(u, atajo){ return u.accion('filtrar', { atajo }, async () => { await u.ir('feed'); await A.aPlanes(u); const ok = await u.toca(atajo, { exacto: true, dentro: '#view-feed' }); const n = await u.page.locator('.pcard').count(); return ok ? `${n} planes` : F(`no se pudo tocar "${atajo}": ${u.ultimoError}`); }); },
   async abrirPlan(u, i = 0){
-    return u.accion('abrir plan', { i }, async () => { await u.ir('feed'); await u.toca('Planes', { exacto: true, dentro: '#view-feed' }); await u.js(() => window.clearFilters && clearFilters()); const c = u.page.locator('.pcard'); const n = await c.count(); if (!n) return F('no hay planes'); await c.nth(i % n).click(); await u.esperar(500); return (await u.ruta()).startsWith('#/plan/') || F('no abre la ficha'); });
+    return u.accion('abrir plan', { i }, async () => { await u.ir('feed'); await A.aPlanes(u); await u.js(() => window.clearFilters && clearFilters()); const c = u.page.locator('.pcard'); const n = await c.count(); if (!n) return F('no hay planes'); await c.nth(i % n).click(); await u.esperar(500); return (await u.ruta()).startsWith('#/plan/') || F('no abre la ficha'); });
   },
   async apuntarse(u, i = 0){
     return u.accion('apuntarse a un plan', { i }, async () => {
       await A.abrirPlan(u, i); const ruta = await u.ruta();
       const b = u.page.locator('.btn-join').filter({ visible: true }).first(); if (!(await b.count())) return F('no hay botón para apuntarse');
-      const antes = (await b.innerText()).trim(); await b.click(); await u.esperar(600);
+      const antes = (await b.innerText()).trim();
+      if (/^Verifícate/.test(antes)) return B('hace falta verificarse para ir a un plan (la ficha lo explica)');
+      if (/Avísame|Ver en directo/.test(antes)) return B(`el plan no admite apuntarse ahora ("${antes}")`);
+      await b.click(); await u.esperar(600);
       // hojas de confirmación o pago: tocar el botón principal de la hoja si aparece
       // hoja de pago: con la cartera del móvil (Apple Pay o Google Pay simulados); otras hojas: su botón principal
       if (await u.page.locator('#overlay:not([hidden]) [onclick="payWithWallet()"]').count()){ await u.tocaSel('#overlay:not([hidden]) [onclick="payWithWallet()"]'); await u.esperar(900); }
       for (let k = 0; k < 3; k++){ if (await u.page.locator('#overlay:not([hidden]) .btn-primary').count()) await u.tocaSel('#overlay:not([hidden]) .btn-primary'); }
-      const id = ruta.split('/')[2]; const dentro = await u.js(id => state.joined && state.joined.has ? state.joined.has(id) || (state.requested && state.requested.has(id)) : false, id);
+      const id = ruta.split('/')[2]; const dentro = await u.js(id => state.joined && state.joined.has ? state.joined.has(id) || (state.requested && state.requested.has(id)) || ((getPlan(id) || {}).waitlist || []).includes('me') : false, id);
       return dentro ? `${antes}: apuntado` : F(`pulsado "${antes}" pero no queda apuntado`);
     });
   },
@@ -261,12 +268,18 @@ const A = {
     });
   },
   async animarseChispa(u, i = 0){
-    return u.accion('animarse a una chispa', { i }, async () => { await u.ir('chispas'); const c = u.page.locator('.idea-card').filter({ hasNotText: 'Tú' }).filter({ hasNotText: u.persona.nombre || '~' }); const n = await c.count(); if (!n) return F('no hay chispas'); await c.nth(i % n).click(); await u.esperar(400); return (await u.toca('Quiero ir', { exacto: true })) || (await u.toca('Me apunto')) || F('no hay "Quiero ir"'); });
+    return u.accion('animarse a una chispa', { i }, async () => { await u.ir('chispas'); const c = u.page.locator('.idea-card').filter({ hasNotText: 'Tú' }).filter({ hasNotText: u.persona.nombre || '~' }); const n = await c.count(); if (!n) return F('no hay chispas'); await c.nth(i % n).click(); await u.esperar(400); if (await u.page.locator('.idea-btns .btn-join.done').filter({ visible: true }).count()) return B('ya te apuntaste a esta chispa');
+    const lleno = await u.page.locator('.idea-btns .btn-join[disabled]').filter({ visible: true }).count(); if (lleno) return B('la chispa está completa');
+    return (await u.toca('Quiero ir', { exacto: true })) || (await u.toca('Me apunto')) || F('no hay "Quiero ir"'); });
   },
   async mensaje(u, uid, texto){
     return u.accion('mensaje', { uid, texto }, async () => {
       await u.ir('u/' + uid); if (!(await u.toca('Mensaje', { exacto: true }))) return F('no hay botón Mensaje');
-      const inp = u.page.locator('#msg-input, .chat-in input, .chat-in textarea').filter({ visible: true }).first(); if (!(await inp.count())) return F(`no se abre el chat (${await u.toast()})`);
+      const inp = u.page.locator('#msg-input, .chat-in input, .chat-in textarea').filter({ visible: true }).first(); if (!(await inp.count())){
+        if (await u.page.locator('#overlay:not([hidden]) .vg').count()) return B('hace falta verificarse para escribir a quien no te conoce (se explica)');
+        if (await u.page.locator('.chat-wait').filter({ visible: true }).count()) return B('solicitud enviada: hay que esperar a que la acepte (se explica)');
+        return F(`no se abre el chat (${await u.toast()})`);
+      }
       await inp.fill(texto); await inp.press('Enter'); await u.esperar(300); return true;
     });
   },
