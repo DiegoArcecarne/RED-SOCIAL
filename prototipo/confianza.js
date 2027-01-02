@@ -158,7 +158,7 @@ function reportComment(postId, commentId){
 }
 function reportPlan(planId){
   const p = getPlan(planId); if (!p) return;
-  openReport(p.hostId || (p.host.business ? 'azotea' : null), null, { objectType:'plan', planId });
+  openReport((hostUser(p) || {}).id || null, null, { objectType:'plan', planId });
 }
 function openUserMenu(uid){
   const u = getUser(uid); if (!u) return;

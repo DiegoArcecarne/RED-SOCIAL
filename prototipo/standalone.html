@@ -2253,7 +2253,7 @@ const PLANS = [
   {
     id: 'p1', title: 'El himno de la Victoria', placeId: 'victoria', category: 'gastro',
     level: 1, paid: false, price: 0, recurring: true,
-    host: { name: 'Vermutería Victoria', business: true, verified: true, rating: 4.8, reliability: 99 },
+    hostId: 'victoria', host: { name: 'Vermutería Victoria', business: true, verified: true, rating: 4.8, reliability: 99 },
     when: atClock(5, '22:00'), groupMin: 10, groupMax: 60, joined: 41,
     gradient: 'g-wine',
     summary: 'Cada noche a las 22:00, todo el bar canta. El ritual de Burgos que ya tiene gente: solo súmate.',
@@ -2262,7 +2262,7 @@ const PLANS = [
   {
     id: 'p2', title: 'Atardecer en el Templo de Debod', placeId: 'debod', category: 'outdoor',
     level: 2, paid: false, price: 0, recurring: false,
-    host: { name: 'Lucía R.', business: false, verified: true, rating: 4.9, reliability: 96 },
+    hostId: 'lucia', host: { name: 'Lucía R.', business: false, verified: true, rating: 4.9, reliability: 96 },
     when: atClock(28, SUNSET), groupMin: 4, groupMax: 15, joined: 9,
     gradient: 'g-sunset',
     summary: 'Quedada para ver el mejor atardecer de Madrid. Traed manta y algo para picar.',
@@ -2274,7 +2274,7 @@ const PLANS = [
   {
     id: 'p3', title: 'Rooftop Sunset Sessions', placeId: 'azotea', category: 'fiesta',
     level: 3, paid: true, price: 18, recurring: false,
-    host: { name: 'Azotea Círculo', business: true, verified: true, rating: 4.6, reliability: 98 },
+    hostId: 'azotea', host: { name: 'Azotea Círculo', business: true, verified: true, rating: 4.6, reliability: 98 },
     when: atClock(52, SUNSET), groupMin: 20, groupMax: 80, joined: 63,
     gradient: 'g-grape',
     summary: 'DJ set al atardecer en una de las mejores azoteas del centro. Primera consumición incluida.',
@@ -2286,7 +2286,7 @@ const PLANS = [
   {
     id: 'p4', title: 'Cena secreta · lugar por desvelar', placeId: 'secreto', category: 'gastro',
     level: 3, paid: true, price: 35, recurring: false,
-    host: { name: 'Mesa 0 · Originals', business: true, verified: true, rating: 4.9, reliability: 100 },
+    hostId: 'mesa0', host: { name: 'Mesa 0 · Originals', business: true, verified: true, rating: 4.9, reliability: 100 },
     when: atClock(74, '21:30'), groupMin: 6, groupMax: 8, joined: 6,
     gradient: 'g-dark',
     summary: 'Ocho desconocidos, un menú de autor y una ubicación que se revela 2 horas antes. El secreto es parte del plan.',
@@ -2295,7 +2295,7 @@ const PLANS = [
   {
     id: 'p5', title: 'Trail al amanecer en la Sierra', placeId: 'sierra', category: 'deporte',
     level: 1, paid: false, price: 0, recurring: true,
-    host: { name: 'Club Amanecer Trail', business: false, verified: true, rating: 4.8, reliability: 97 },
+    hostId: 'amanecer', host: { name: 'Club Amanecer Trail', business: true, verified: true, rating: 4.8, reliability: 97 },
     when: atClock(20, '08:00'), groupMin: 5, groupMax: 20, joined: 12,
     gradient: 'g-forest',
     summary: 'Ruta suave de 8 km para ver salir el sol. Ritmo de grupo, nadie se queda atrás.',
@@ -2304,7 +2304,7 @@ const PLANS = [
   {
     id: 'p6', title: 'Ruta de tapas para viajeros', placeId: 'lavapies', category: 'viajeros',
     level: 2, paid: false, price: 0, recurring: false,
-    host: { name: 'Marco T.', business: false, verified: true, rating: 4.7, reliability: 92 },
+    hostId: 'marco', host: { name: 'Marco T.', business: false, verified: true, rating: 4.7, reliability: 92 },
     when: atClock(31, '20:30'), groupMin: 4, groupMax: 12, joined: 7,
     gradient: 'g-sunset',
     summary: '¿Recién llegado a Madrid? Tapeo por Lavapiés con gente que también está de paso.',
@@ -2313,7 +2313,7 @@ const PLANS = [
   {
     id: 'p7', title: 'Jazz íntimo en Clamores', placeId: 'clamores', category: 'cultura',
     level: 3, paid: true, price: 14, recurring: false,
-    host: { name: 'Sala Clamores', business: true, verified: true, rating: 4.5, reliability: 96 },
+    hostId: 'clamores', host: { name: 'Sala Clamores', business: true, verified: true, rating: 4.5, reliability: 96 },
     when: atClock(46, '21:00'), groupMin: 10, groupMax: 40, joined: 40,
     gradient: 'g-grape',
     summary: 'Directo de jazz en formato reducido. Vente solo o con quien quieras: la sala hace el resto.',
@@ -2322,16 +2322,16 @@ const PLANS = [
   {
     id: 'p8', title: 'Yoga al sol en el Retiro', placeId: 'retiro', category: 'bienestar',
     level: 2, paid: false, price: 0, recurring: true,
-    host: { name: 'Ana P.', business: false, verified: true, rating: 4.9, reliability: 98 },
+    hostId: 'ana', host: { name: 'Ana P.', business: false, verified: true, rating: 4.9, reliability: 98 },
     when: atClock(15, '10:30'), groupMin: 3, groupMax: 18, joined: 10,
     gradient: 'g-forest',
-    summary: 'Sesión de 45 min para empezar el sábado con calma. Trae esterilla.',
+    summary: 'Sesión de 45 min para empezar el día con calma. Trae esterilla.',
     secret: false,
   },
   {
     id: 'p9', title: 'Cata de vinos naturales', placeId: 'clamores', category: 'gastro',
     level: 3, paid: true, price: 22, recurring: false,
-    host: { name: 'Vinos Vivos', business: true, verified: true, rating: 4.7, reliability: 97 },
+    hostId: 'vinosvivos', host: { name: 'Vinos Vivos', business: true, verified: true, rating: 4.7, reliability: 97 },
     // Siempre entre 2,5 y 20 h: es el plan con la reconfirmación del día.
     when: atClock(0, ['13:00', '19:30'], 150), groupMin: 8, groupMax: 24, joined: 15,
     gradient: 'g-wine',
@@ -2347,7 +2347,7 @@ const PLANS = [
   {
     id: 'p10', title: 'Running club al anochecer', placeId: 'retiro', category: 'deporte',
     level: 1, paid: false, price: 0, recurring: true,
-    host: { name: 'Madrid Night Runners', business: false, verified: true, rating: 4.8, reliability: 95 },
+    hostId: 'nightrunners', host: { name: 'Madrid Night Runners', business: true, verified: true, rating: 4.8, reliability: 95 },
     when: atClock(9, '19:00'), groupMin: 6, groupMax: 30, joined: 18,
     gradient: 'g-dark',
     summary: '5 km a ritmo suave por el Retiro. Grupos por nivel, nadie corre solo.',
@@ -2356,7 +2356,7 @@ const PLANS = [
   {
     id: 'p11', title: 'Mercado de diseño independiente', placeId: 'lavapies', category: 'cultura',
     level: 2, paid: false, price: 0, recurring: false,
-    host: { name: 'Carla D.', business: false, verified: true, rating: 4.6, reliability: 90 },
+    hostId: 'carla', host: { name: 'Carla D.', business: false, verified: true, rating: 4.6, reliability: 90 },
     when: atClock(34, '11:00'), groupMin: 4, groupMax: 25, joined: 11,
     gradient: 'g-grape',
     summary: 'Vuelta por los puestos de creadores locales y caña final con el grupo.',
@@ -2365,7 +2365,7 @@ const PLANS = [
   {
     id: 'p12', title: 'Cine de verano en azotea', placeId: 'azotea', category: 'cultura',
     level: 3, paid: true, price: 12, recurring: false,
-    host: { name: 'Azotea Círculo', business: true, verified: true, rating: 4.6, reliability: 98 },
+    hostId: 'azotea', host: { name: 'Azotea Círculo', business: true, verified: true, rating: 4.6, reliability: 98 },
     when: atClock(60, '22:00'), groupMin: 15, groupMax: 50, joined: 29,
     gradient: 'g-sunset',
     summary: 'Proyección bajo las estrellas con manta y palomitas incluidas.',
@@ -2530,6 +2530,26 @@ const USERS = [
     bio:'Azotea y eventos en el centro de Madrid.', followers:5400, following:12,
     business:{ category:'Ocio nocturno', web:'azoteacirculo.es', address:'Centro, Madrid' },
     attendedPlanIds:['p3'] },
+  // Todo anfitrión tiene perfil: negocios, clubes y personas que organizan los planes de ejemplo.
+  { id:'victoria', name:'Vermutería Victoria', handle:'@vermuteriavictoria', initials:'VV', type:'profesional', verified:true,
+    bio:'Vermutería de barrio en Burgos. Cada tarde, el himno a la hora del vermú.', followers:2100, following:40,
+    business:{ category:'Bar', address:'Burgos' }, attendedPlanIds:['p1'] },
+  { id:'mesa0', name:'Mesa 0 · Originals', handle:'@mesa0originals', initials:'M0', type:'profesional', verified:true,
+    bio:'Cenas en lugares que no se anuncian. El sitio se desvela antes de cada cena.', followers:1300, following:25,
+    business:{ category:'Restauración', address:'Madrid' }, attendedPlanIds:['p4'] },
+  { id:'clamores', name:'Sala Clamores', handle:'@salaclamores', initials:'SC', type:'profesional', verified:true,
+    bio:'Sala de conciertos de jazz en Chamberí.', followers:3800, following:60,
+    business:{ category:'Sala de conciertos', address:'Chamberí, Madrid' }, attendedPlanIds:['p7'] },
+  { id:'vinosvivos', name:'Vinos Vivos', handle:'@vinosvivos', initials:'VV', type:'profesional', verified:true,
+    bio:'Catas de vino natural con sumiller, en salas y bares de Madrid.', followers:860, following:70,
+    business:{ category:'Catas de vino', address:'Madrid' }, attendedPlanIds:['p9'] },
+  { id:'amanecer', name:'Club Amanecer Trail', handle:'@amanecertrail', initials:'CA', type:'profesional', verified:true,
+    bio:'Club de trail: salidas al amanecer por la sierra de Madrid.', followers:640, following:90,
+    business:{ category:'Club deportivo', address:'Sierra de Madrid' }, attendedPlanIds:['p5'] },
+  { id:'nightrunners', name:'Madrid Night Runners', handle:'@madridnightrunners', initials:'NR', type:'profesional', verified:true,
+    bio:'Club de running. Salimos al anochecer desde el Retiro.', followers:1200, following:110,
+    business:{ category:'Club deportivo', address:'Retiro, Madrid' }, attendedPlanIds:['p10'] },
+  { id:'carla', name:'Carla D.', handle:'@carlad', initials:'CD', type:'usuario', verified:true, followers:120, following:150, ratings:{ default:'publica', publica:'todos', privada:'amigos' }, attendedPlanIds:[] },
   { id:'lucia', name:'Lucía R.', handle:'@lucia', initials:'LR', type:'usuario', verified:true, followers:90, following:120, ratings:{ default:'publica', publica:'todos', privada:'amigos' }, attendedPlanIds:[] },
   { id:'marco', name:'Marco T.', handle:'@marcot', initials:'MT', type:'usuario', verified:true, followers:60, following:200, ratings:{ default:'publica', publica:'todos', privada:'amigos' }, attendedPlanIds:[] },
   { id:'ana',   name:'Ana P.',  handle:'@anap',   initials:'AP', type:'usuario', verified:true, followers:140, following:80, ratings:{ default:'publica', publica:'seguidores', privada:'solo_yo' }, attendedPlanIds:[] },
@@ -3063,7 +3083,8 @@ function auWelcome(){
 }
 function auRegister(d){
   const m = d.method || 'email';
-  return `${authHead('Crea tu cuenta', "showAuth('bienvenida', {})", d.reason ? escapeHtml(d.reason) + '. Te enviaremos un código para confirmar que es tuyo.' : 'Te enviaremos un código para confirmar que es tuyo.')}
+  // Mirando sin cuenta, "atrás" vuelve a lo que miraba (el plan), no a la bienvenida.
+  return `${authHead('Crea tu cuenta', state.guest ? 'keepBrowsing()' : "showAuth('bienvenida', {})", d.reason ? escapeHtml(d.reason) + '. Te enviaremos un código para confirmar que es tuyo.' : 'Te enviaremos un código para confirmar que es tuyo.')}
     <div class="au-form">
       <div class="iseg">${[['email','Email','doc'],['telefono','Teléfono','phone']].map(([v,l,n]) => `<button class="${m===v?'active':''}" onclick="state.auth.data.method='${v}';state.auth.err='';renderAuth()">${ico(n)}<span>${l}</span></button>`).join('')}</div>
       <div class="field"><label for="f-id">${m==='email'?'Email':'Teléfono'}</label>
@@ -3086,9 +3107,13 @@ function browseAsGuest(){
   hideAuth(); state.contentTab = 'disponibles';
   location.hash = takeDestino() || '#/feed'; router();
 }
-function askAccount(reason){ showAuth('registro', { reason: reason || 'Crea tu cuenta para seguir' }); return false; }
+// Sin cuenta, al pedirla desde un plan, un perfil o una publicación: al crearla o entrar, se vuelve ahí.
+function askAccount(reason){
+  if (state.guest && SHARED_ROUTE.test(location.hash || '')) lsSet(VOLVER_KEY, location.hash);
+  showAuth('registro', { reason: reason || 'Crea tu cuenta para seguir' }); return false;
+}
 function keepBrowsing(){
-  hideAuth();
+  hideAuth(); lsDel(VOLVER_KEY);
   const route = (location.hash.replace(/^#\//, '') || 'feed').split('/')[0];
   if (!GUEST_ROUTES.includes(route)) go('feed');
 }
@@ -3263,7 +3288,8 @@ function finishLogin(id){
 const DESTINO_KEY = 'planes-destino';
 const SHARED_ROUTE = /^#\/(plan|p|u|tema)\/[\w.%-]+$/;
 function rememberDestino(){ if (SHARED_ROUTE.test(location.hash || '')) lsSet(DESTINO_KEY, location.hash); }
-function takeDestino(){ const d = lsGet(DESTINO_KEY); lsDel(DESTINO_KEY); return d && SHARED_ROUTE.test(d) ? d : null; }
+const VOLVER_KEY = 'planes-volver';   // dónde estaba quien miraba sin cuenta (no cuenta como origen del registro)
+function takeDestino(){ const d = lsGet(DESTINO_KEY) || lsGet(VOLVER_KEY); lsDel(DESTINO_KEY); lsDel(VOLVER_KEY); return d && SHARED_ROUTE.test(d) ? d : null; }
 function destinoLabel(){
   const d = lsGet(DESTINO_KEY); if (!d || !SHARED_ROUTE.test(d)) return '';
   const [, kind, id] = d.match(/^#\/(\w+)\/(.+)$/);
@@ -3601,12 +3627,12 @@ const inLabel = (ms) => { const m = Math.max(1, Math.round(ms / 60000)); return 
 function reminderText(p, slot, msLeft){
   const host = isHost(p), hour = fmtHour(new Date(p.when)), left = inLabel(msLeft || new Date(p.when) - Date.now());
   if (slot === 'dia') return host ? `Tu plan es ${dayWord(p).toLowerCase()} a las ${hour}: ${p.title}. Hay ${p.joined || 0} personas apuntadas.`
-    : `${dayWord(p)} a las ${hour}: ${p.title}. ${state.reconfirmed.has(p.id) ? 'Ya has reconfirmado: te esperan.' : 'Reconfirma que vas para no perder tu plaza.'}`;
+    : `${dayWord(p)} a las ${hour}: ${p.title}. ${p.joinType === 'libre' ? 'Es un plan libre: no hace falta reconfirmar.' : (state.reconfirmed.has(p.id) ? 'Ya has reconfirmado: te esperan.' : 'Reconfirma que vas para no perder tu plaza.')}`;
   if (slot === 'horas') return host ? `En ${left} empieza ${p.title}. ${isOnline(p) ? 'Abre la sala unos minutos antes.' : 'Ten a mano el QR de llegada.'}`
     : (isOnline(p) ? `En ${left}: ${p.title}, por videollamada. La sala se abre ${CALL_OPEN_MIN} min antes: entra desde la ficha del plan.`
     : `En ${left}: ${p.title} · ${p.secret ? 'el lugar ya está desvelado en la ficha' : agWhere(p)}. Al llegar, registra tu llegada con el QR del anfitrión.`);
   if (isOnline(p)) return `Empieza en ${left}: ${p.title}. ${host ? 'Abre la sala' : 'Ya puedes entrar a la videollamada'} desde la ficha del plan.`;
-  return host ? `Empieza en ${left}: ${p.title}. Abre el QR de llegada.` : `Empieza en ${left}: ${p.title}. Si al final no puedes ir, cancela y deja tu plaza a otra persona.`;
+  return host ? `Empieza en ${left}: ${p.title}. Abre el QR de llegada.` : `Empieza en ${left}: ${p.title}. ${p.joinType === 'libre' ? 'Al llegar, registra tu llegada.' : 'Si al final no puedes ir, cancela y deja tu plaza a otra persona.'}`;
 }
 function sendReminder(p, slot, msLeft){
   ME.remindersSent = Object.assign({}, ME.remindersSent, { [p.id]: Object.assign({}, (ME.remindersSent || {})[p.id], { [slot]: true }) });
@@ -3664,6 +3690,7 @@ function refundFor(p){
 }
 function openCancel(id){
   const p = getPlan(id); if (!p) return;
+  if (p.joinType === 'libre') return confirmCancel(id);   // plan libre: no hay plaza que dejar ni cuenta en la fiabilidad
   const late = hoursTo(p) < LATE_CANCEL_HOURS, rf = refundFor(p);
   showOverlay('ov-sheet', `<div class="sheet-bg" onclick="closeOverlay()"></div><div class="sheet" role="dialog" aria-label="Cancelar asistencia">
     <div class="sheet-h"><span>Cancelar asistencia</span><button class="sv-x" onclick="closeOverlay()" aria-label="Cerrar">${ico('close')}</button></div>
@@ -3679,7 +3706,7 @@ function openCancel(id){
 }
 function confirmCancel(id){
   const p = getPlan(id); if (!p || !state.joined.has(id)) { closeOverlay(); return; }
-  const late = hoursTo(p) < LATE_CANCEL_HOURS, rf = refundFor(p);
+  const libre = p.joinType === 'libre', late = !libre && hoursTo(p) < LATE_CANCEL_HOURS, rf = refundFor(p);
   state.joined.delete(id); state.reconfirmed.delete(id);
   p.joined = Math.max(0, (p.joined || 0) - 1);
   if (late){ ME.stats = ME.stats || {}; ME.stats.lateCancels = (ME.stats.lateCancels || 0) + 1; }
@@ -3687,14 +3714,14 @@ function confirmCancel(id){
   const paid = rf && refundMyPayment(p, rf);
   releaseSpot(id);
   saveState(); closeOverlay();
-  toast('Asistencia cancelada' + (paid && rf.pct ? ` · te devolvemos ${money(rf.amount)}` : '') + (late ? ' · cancelación tardía' : ''));
+  toast(libre ? 'Quitado de tu agenda' : 'Asistencia cancelada' + (paid && rf.pct ? ` · te devolvemos ${money(rf.amount)}` : '') + (late ? ' · cancelación tardía' : ''));
   renderDetail(id);
 }
 
 /* ---------- reconfirmación del día ---------- */
 function needsReconfirm(p){
   const h = hoursTo(p);
-  return state.joined.has(p.id) && !state.attended.has(p.id) && !state.reconfirmed.has(p.id) && h <= RECONFIRM_HOURS && h > -1 && !isCancelled(p);
+  return p.joinType !== 'libre' && state.joined.has(p.id) && !state.attended.has(p.id) && !state.reconfirmed.has(p.id) && h <= RECONFIRM_HOURS && h > -1 && !isCancelled(p);
 }
 function reconfirm(id){
   state.reconfirmed.add(id); saveState();
@@ -4497,7 +4524,9 @@ function followRequestsHtml(){
 /* ---------- seguidores y seguidos ---------- */
 const followersOf = (uid) => FOLLOWS.filter(([, b]) => b === uid).map(([a]) => a);
 const followingOf = (uid) => FOLLOWS.filter(([a]) => a === uid).map(([, b]) => b);
-function followerCount(u){ const n = followersOf(u.id).length; return u.id === 'me' ? n : Math.max(n, u.followers || 0); }
+// En los perfiles de ejemplo, u.followers es la cifra de partida (sin contarte a ti): si los sigues, suma uno.
+function followerCount(u){ const n = followersOf(u.id).length; if (u.id === 'me') return n;
+  const others = followersOf(u.id).filter(x => x !== 'me').length; return Math.max(others, u.followers || 0) + (follows('me', u.id) ? 1 : 0); }
 function followingCount(u){ const n = followingOf(u.id).length; return u.id === 'me' ? n : Math.max(n, u.following || 0); }
 function renderFollowList(kind, uid){
   const u = uid === 'me' ? ME : getUser(uid), view = document.getElementById('view-page');
@@ -4923,7 +4952,7 @@ function reportComment(postId, commentId){
 }
 function reportPlan(planId){
   const p = getPlan(planId); if (!p) return;
-  openReport(p.hostId || (p.host.business ? 'azotea' : null), null, { objectType:'plan', planId });
+  openReport((hostUser(p) || {}).id || null, null, { objectType:'plan', planId });
 }
 function openUserMenu(uid){
   const u = getUser(uid); if (!u) return;
@@ -6100,7 +6129,7 @@ function simulateAuthorConfirms(id){
   const plan = {
     id: 'np' + Date.now(), title: x.title, summary: x.text, placeId: x.placeId || null, meetPoint: x.zone || '', category: x.category, gradient: 'g-dark',
     level: 2, paid: false, price: 0, recurring: false, secret: false,
-    host: { name: host.name, business: false, verified: true, rating: 4.8, reliability: 96 }, photo: null, status: 'activo', waitlist: [], cancelPolicy: 'flexible',
+    hostId: x.authorId, host: { name: host.name, business: false, verified: true, rating: 4.8, reliability: 96 }, photo: null, status: 'activo', waitlist: [], cancelPolicy: 'flexible',
     when: suggestedWhen(x), groupMin: x.min, groupMax: x.limit ? x.max : 60, joined: 0, attended: 0, publicAttendees: [], attendedPrivate: 0,
     joinType: 'apuntado', approval: 'automatica', groupId: null, fromIdea: x.id,
   };
@@ -8201,7 +8230,9 @@ function loadState(){
   if (!snap) return;
   // Los planes base conservan su fecha relativa a hoy; los creados en la demo, la suya.
   const baseWhen = new Map(PLANS.map(p => [p.id, p.when]));
-  const saved = (snap.plans || []).map(p => ({ ...p, when: baseWhen.get(p.id) || new Date(p.when) }));
+  // Un guardado de antes puede no traer el anfitrión (hostId): se toma del plan base.
+  const baseHost = new Map(PLANS.map(p => [p.id, p.hostId]));
+  const saved = (snap.plans || []).map(p => ({ ...p, hostId: p.hostId || baseHost.get(p.id), when: baseWhen.get(p.id) || new Date(p.when) }));
   const savedIds = new Set(saved.map(p => p.id));
   const merged = saved.concat(PLANS.filter(p => !savedIds.has(p.id))); // planes base nuevos tras una actualización
   if (merged.length) PLANS.splice(0, PLANS.length, ...merged);
@@ -9488,6 +9519,16 @@ function accessTag(p){
   if (p.joinType==='libre') return `<span class="tag tag-line">${ico('globe')} Asistencia libre</span>`;
   return `<span class="tag tag-line">${ico('ticket')} Apuntarse</span>`;
 }
+// Tarjeta del anfitrión: siempre abre el perfil de quien organiza (persona, negocio o club;
+// el tuyo, si el plan es tuyo). Todo plan guarda hostId, también los que se crean en la app.
+function hostCardHtml(p){
+  const hu = isHost(p) ? ME : hostUser(p);
+  const to = isHost(p) ? 'perfil' : 'u/' + (hu ? hu.id : p.hostId);
+  const inner = `<span class="avatar">${escapeHtml((hu && hu.initials) || initials(p.host.name))}</span>
+          <div class="meta"><div class="n">${escapeHtml(p.host.name)} ${p.host.verified?`<span class="vchk">${ico('check')}</span>`:''} ${p.host.business?typeBadge({type:'profesional'}):''}</div>
+            <div class="s">${rating(p.host.rating)} · responde del plan</div></div>`;
+  return `<button class="host-card linkable" onclick="go('${to}')">${inner}<span class="pl-arrow">${ico('chevR')}</span></button>`;
+}
 function renderDetail(id){
   const p = getPlan(id);
   visitUpdates(p);   // novedades sin ver desde tu última visita (planes.js)
@@ -9513,7 +9554,7 @@ function renderDetail(id){
   else if (attended) cta = `<button class="btn-join done" disabled>${ico('check')} Asististe · verificado</button>`;
   else if ((libre || joined) && arrivalWindow(p)) cta = `<button class="btn-join" onclick="openCheckin('${p.id}')">${ico('geo')} Registrar mi llegada</button>`;
   // Antes de la hora no se registra la llegada: en un plan libre, se guarda en la agenda.
-  else if (joined) cta = `<button class="btn-join done" onclick="go('agenda')">${ico('calendar')} ${libre ? 'En tu agenda' : 'Tienes plaza'} · ${whenLabel(p)}</button>`;
+  else if (joined) cta = `<button class="btn-join done" onclick="go('agenda')">${ico('calendar')} ${libre ? 'En tu agenda' : 'Tienes plaza'}</button>`;   // el día y la hora ya están arriba: así cabe en una línea
   else if (libre) cta = `<button class="btn-join" onclick="joinPlan('${p.id}')">${ico('calendar')} Guardar en mi agenda</button>`;
   else if (((p.ideaInvites || []).find(v => v.userId === 'me') || {}).status === 'pendiente') cta = `<button class="btn-join" onclick="answerPlanInvite('${p.id}','me',true)">${ico('check')} Sí, voy</button>`;
   else if (toPay) cta = `<button class="btn-join" onclick="openCheckout('${p.id}')">${ico('card')} Pagar ${money(p.price)} y confirmar</button>`;
@@ -9532,11 +9573,11 @@ function renderDetail(id){
       <div class="pl-banner-b"><button class="ph-btn primary" onclick="reconfirm('${p.id}')">Sí, voy</button><button class="ph-btn" onclick="openCancel('${p.id}')">Ya no puedo</button></div></div></div>` : '';
   // Tu asistencia: estado, cancelar y, en la demo, simular el final del plan.
   const myBlock = (joined && !attended && !isCancelled(p)) ? `<div class="block"><h4>Tu asistencia</h4>
-      <p class="hint">${state.reconfirmed.has(p.id) ? `${ico('check')} Apuntado y reconfirmado.` : 'Apuntado.'} ${p.paid ? escapeHtml(policyLine(p)) : 'Si no puedes ir, cancela con tiempo: deja la plaza a otra persona.'}</p>
+      <p class="hint">${state.reconfirmed.has(p.id) ? `${ico('check')} Apuntado y reconfirmado.` : (libre ? 'En tu agenda.' : 'Apuntado.')} ${p.paid ? escapeHtml(policyLine(p)) : (libre ? 'Es un plan libre, sin plazas: si al final no puedes ir, quítalo de tu agenda.' : 'Si no puedes ir, cancela con tiempo: deja la plaza a otra persona.')}</p>
       ${pay && pay.status !== 'pendiente' ? `<div class="pay-line">${ico('card')}<span>Pagado ${money2(pay.amount)} · ${PAY_STATUS[pay.status].toLowerCase()}</span><button class="link-btn" onclick="openReceipt('${pay.id}')">Recibo</button></div>` : ''}
       ${myTicket(p) ? `<div class="pay-line">${ico('star')}<span>Entrada ${escapeHtml(myTicket(p).name)} · código <b>${escapeHtml(ticketCode(p, myTicket(p)))}</b> · enséñalo al entrar a la zona</span></div>` : ''}
       ${agendaActions(p)}
-      <div class="pl-actions"><button class="link-btn" onclick="openCancel('${p.id}')">Cancelar asistencia</button><button class="link-btn dim" onclick="demoReminder('${p.id}')">Demo: recordatorio de 2 h antes</button><button class="link-btn dim" onclick="demoPlanEnded('${p.id}')">Demo: simular que el plan ha terminado</button></div></div>`
+      <div class="pl-actions"><button class="link-btn" onclick="openCancel('${p.id}')">${libre ? 'Quitar de mi agenda' : 'Cancelar asistencia'}</button><button class="link-btn dim" onclick="demoReminder('${p.id}')">Demo: recordatorio de 2 h antes</button><button class="link-btn dim" onclick="demoPlanEnded('${p.id}')">Demo: simular que el plan ha terminado</button></div></div>`
     : (toPay ? `<div class="block"><h4>Tu plaza</h4><p class="hint">${ico('clock')} Te guardamos la plaza hasta ${fmtWhen(new Date(pay.dueAt))}. Paga para confirmarla; si no, pasa a la siguiente persona.</p></div>`
     : (waiting ? `<div class="block"><h4>Lista de espera</h4><p class="hint">Eres el puesto ${waiting}. Si alguien cancela, la plaza es tuya y te avisamos.</p>
       <div class="pl-actions"><button class="link-btn" onclick="leaveWaitlist('${p.id}')">Salir de la lista</button><button class="link-btn dim" onclick="demoSomeoneCancels('${p.id}')">Demo: alguien cancela</button></div></div>` : ''));
@@ -9605,8 +9646,9 @@ function renderDetail(id){
     <div class="detail-body">
       <div class="kpis">
         <div class="kpi">${whenKpi(p)}</div>
-        <div class="kpi"><div class="v">${libre?'Libre':(full?'Completo':sizeLabel(p))}</div><div class="k">${ico('users')} ${libre?'sin aforo':(full?(p.waitlist.length+' en espera'):(p.joined||0)+' de '+p.groupMax)}</div></div>
-        <div class="kpi"><div class="v">${av.n}</div><div class="k">${ico('user')} ${av.below?'que se ven':'van'}</div></div>
+        <div class="kpi"><div class="v">${libre?'Libre':(full?'Completo':sizeLabel(p))}</div><div class="k">${ico('users')} ${libre?'sin aforo':(full?(p.waitlist.length+' en espera'):'quedan '+Math.max(0, p.groupMax-(p.joined||0)))}</div></div>
+        ${libre ? `<div class="kpi"><div class="v">${av.n}</div><div class="k">${ico('user')} ${av.below?'que se ven':'van'}</div></div>`
+          : `<div class="kpi"><div class="v">${p.joined||0}</div><div class="k">${ico('user')} van</div></div>`}
       </div>
       ${p.secret?`<div class="secret-note"><span class="sn-ic">${ico('lock')}</span><p>La ubicación exacta se revela 2 horas antes del plan. El secreto es parte de la experiencia.</p></div>`:''}
       ${cancelBanner}${reconfirmBanner}${inviteBanner(p)}
@@ -9627,12 +9669,7 @@ function renderDetail(id){
       ${whoBlock}
       ${isOnline(p) || !(arrivalWindow(p) || attended) ? '' : hereNowBlock(p)}
       <div class="block"><h4>Anfitrión</h4>
-        <button class="host-card linkable" onclick="go('u/${p.host.business?'azotea':'me'}')">
-          <span class="avatar">${initials(p.host.name)}</span>
-          <div class="meta"><div class="n">${escapeHtml(p.host.name)} ${p.host.verified?`<span class="vchk">${ico('check')}</span>`:''} ${p.host.business?typeBadge({type:'profesional'}):''}</div>
-            <div class="s">${rating(p.host.rating)} · responde del plan</div></div>
-          <span class="pl-arrow">${ico('chevR')}</span>
-        </button>
+        ${hostCardHtml(p)}
         <div class="trust-row"><span class="trust">${ico('shield')} Identidad verificada</span><span class="trust">${ico('check')} Fiabilidad ${p.host.reliability}%</span></div>
       </div>
       ${isOnline(p) ? '' : `<div class="block"><h4>Lugar</h4>
@@ -10421,7 +10458,7 @@ function commitPlan(title, desc, flag){
   saveState();
   if (plan.approval === 'manual' && !flag) setTimeout(() => simulateIncomingRequest(plan.id), 5000);   // demo: llega una solicitud
   if (!flag) toast('Plan publicado');
-  go('plan/'+plan.id);
+  location.replace('#/plan/'+plan.id);   // sustituye al formulario: "atrás" no vuelve a un formulario vacío
   return { objectType:'plan', planId:plan.id };
 }
 function freshPostDraft(){ return { items:[], origin:'plan', kind:'foto', caption:'', tags:[], place:'', planId:'', alt:'', audience:'publico', comments:true, hideLikes:false, alsoStory:false, trackId:'' }; }
@@ -10644,7 +10681,7 @@ function router(){
     case 'plan':    if (!getPlan(arg)){ renderGone('Este plan ya no está disponible'); break; } recoView(arg); renderDetail(arg); showView('detail'); scrollTop('detail'); break;
     case 'p':       state.navTab='feed'; renderContent(); showView('feed'); openLinkedPost(arg); break;   // enlace a una publicación
     case 'recibido': receiveShared(); break;   // lo que llega desde el menú de compartir del móvil
-    case 'u':       renderProfile(arg); showView('page'); scrollTop('page'); break;
+    case 'u':       if (!arg || arg === 'me'){ location.replace('#/perfil'); return; } renderProfile(arg); showView('page'); scrollTop('page'); break;
     case 'grupo':   renderGroupDetail(arg); showView('page'); scrollTop('page'); break;
     case 'mensajes': renderInbox(arg); showView('page'); scrollTop('page'); break;
     case 'chat':     renderChat(arg); showView('page'); { const v = document.getElementById('view-page'); v.scrollTop = v.scrollHeight || 0; } break;

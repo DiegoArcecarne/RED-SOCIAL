@@ -364,7 +364,7 @@ function simulateAuthorConfirms(id){
   const plan = {
     id: 'np' + Date.now(), title: x.title, summary: x.text, placeId: x.placeId || null, meetPoint: x.zone || '', category: x.category, gradient: 'g-dark',
     level: 2, paid: false, price: 0, recurring: false, secret: false,
-    host: { name: host.name, business: false, verified: true, rating: 4.8, reliability: 96 }, photo: null, status: 'activo', waitlist: [], cancelPolicy: 'flexible',
+    hostId: x.authorId, host: { name: host.name, business: false, verified: true, rating: 4.8, reliability: 96 }, photo: null, status: 'activo', waitlist: [], cancelPolicy: 'flexible',
     when: suggestedWhen(x), groupMin: x.min, groupMax: x.limit ? x.max : 60, joined: 0, attended: 0, publicAttendees: [], attendedPrivate: 0,
     joinType: 'apuntado', approval: 'automatica', groupId: null, fromIdea: x.id,
   };
