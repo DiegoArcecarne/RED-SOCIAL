@@ -2046,6 +2046,12 @@ ds.nav('plan/p2'); const prim = count(ds.html('view-detail'), /class="btn-(prima
 ds.nav('crear-plan'); const prim2 = count(ds.html('view-page'), /class="btn-primary[ "]/g);
 check('diseño · jerarquía: una sola acción principal en la ficha y al crear un plan', prim === 1 && prim2 === 1);
 
+// --- Tipografía: Inter dentro de la app, títulos con peso y sin viudas ---
+const sa = fs.readFileSync(path.join(__dirname, '..', 'prototipo', 'standalone.html'), 'utf8');
+check('tipografía: Inter va dentro de la app (seis pesos, sin pedirla fuera) e incrustada en standalone', count(css, /@font-face\{font-family:"Inter";src:url\("fuentes\/inter-\d00\.woff2"\)/g) === 6 && count(sa, /data:font\/woff2;base64,/g) === 6 && !/fonts\.(googleapis|gstatic)/.test(sa));
+check('tipografía: títulos, marca y cabeceras con peso (nada en 300 ni 400)', css.includes('.pb-title{font-size:var(--t-6);font-weight:800') && css.includes('.detail-hero h2{font-size:var(--t-7);font-weight:800') && css.includes('.au-h{font-weight:800') && css.includes('.brand h1{font-weight:900') && !/\.(brand h1|pb-title|au-h|au-logo|au-brand)\{[^}]*font-weight:[34]00/.test(css));
+const vx = createEnv({});
+check('sin viudas: las dos últimas palabras van juntas', vx.run('noViudas("Planes y gente con quien vivirlos")') === 'Planes y gente con quien\u00a0vivirlos' && vx.run('noViudas("Hola")') === 'Hola' && css.includes('text-wrap:balance') && css.includes('text-wrap:pretty'));
 const emoji = /[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}]/u;
 check('ninguna vista contiene emojis', !emoji.test(rendered));
 
