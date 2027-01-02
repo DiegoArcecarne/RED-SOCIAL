@@ -6,12 +6,10 @@ bloque.
 ## Dónde está todo
 
 - **Código y documentos**: este repositorio. Nada importante vive fuera.
-- **`main` tiene todo lo hecho hasta el PR #52** (fusionados en orden: #42, #44 a #48; el #43
-  iba dentro del #44; después #50, #51 y #52). Las tres filas de diseño sin número de la
-  tabla (cristal, Aqua Splash y perfil agrupado) llegaron con el #52.
-- **PR abierto, esperando a Diego**: #53 (un solo margen; mapa, buscador y Notificaciones
-  rediseñados; pruebas con agentes y arreglo de sus fallos graves y medios). Sale de `main`
-  y se puede fusionar sin conflictos.
+- **`main` tiene todo lo hecho hasta el PR #55** (fusionados en orden: #42, #44 a #48; el #43
+  iba dentro del #44; después #50 a #53 y #55). Las tres filas de diseño sin número de la
+  tabla (cristal, Aqua Splash y perfil agrupado) llegaron con el #52; las de margen, pruebas
+  con agentes y sistema de diseño, con el #53. No quedan PR abiertos.
   Las ramas nuevas salen de `main`; si hay PR abiertos sin fusionar, de la última rama.
 
 ## Qué está hecho (prototipo y especificación)
@@ -53,28 +51,18 @@ bloque.
 | Interfaz de cristal: cabecera, filtros y barra inferior flotantes | — | `prototipo/README.md` |
 | Color Aqua Splash (Pantone 14-4812) y botones grandes de cristal | — | `prototipo/README.md` |
 | Perfil agrupado: insignias, amigos recientes, tarjeta para publicar y pestañas fijas | — | `prototipo/README.md` |
-| Un solo margen (16 px) en toda la app; mapa, buscador y Notificaciones rediseñados | — | `prototipo/README.md` |
-| Pruebas con agentes: 13 agentes, 420 acciones y 18 fallos priorizados | — | `docs/pruebas-agentes.md` |
-| Arreglados los fallos graves y medios de las pruebas con agentes (1 a 12) | — | `docs/pruebas-agentes.md` |
-| Arreglados los fallos leves de las pruebas con agentes (13 a 18) | — | `docs/pruebas-agentes.md` |
-| Segunda ronda de agentes: 356 acciones, ninguna fallida ni hallazgo automático | — | `docs/pruebas-agentes.md` |
-| Sistema de diseño: jerarquía, 8 puntos, escala tipográfica, imagen completa, vidrio en capas y luz ambiental | — | `docs/sistema-diseno.md` |
+| Un solo margen (16 px) en toda la app; mapa, buscador y Notificaciones rediseñados | #53 | `prototipo/README.md` |
+| Pruebas con agentes: 13 agentes, 420 acciones y 18 fallos priorizados | #53 | `docs/pruebas-agentes.md` |
+| Arreglados los fallos graves y medios de las pruebas con agentes (1 a 12) | #53 | `docs/pruebas-agentes.md` |
+| Arreglados los fallos leves de las pruebas con agentes (13 a 18) | #53 | `docs/pruebas-agentes.md` |
+| Segunda ronda de agentes: 356 acciones, ninguna fallida ni hallazgo automático | #53 | `docs/pruebas-agentes.md` |
+| Sistema de diseño: jerarquía, 8 puntos, escala tipográfica, imagen completa, vidrio en capas y luz ambiental | #53 | `docs/sistema-diseno.md` |
+| Fallos de las pruebas del 24 y del 31 de diciembre: todo anfitrión tiene perfil y su tarjeta lo abre; volver al plan tras crear la cuenta; atrás tras publicar; plan libre sin reconfirmar; plazas y "van"; seguidores | #55 | `docs/modelo-datos.md` (`anfitrion_id` obligatorio) |
 
 ## Pendiente
 
 - **Revisión de experiencia**: hecha (bloques 1 a 4, PR #44 a #47, y las sugerencias de a
   quién seguir en Publicaciones, PR #50). Lista y estado en [`revision-experiencia.md`](revision-experiencia.md).
-
-- **Fallos de la prueba con cuenta nueva (24 de diciembre)**, siguen en `main` y en el #53:
-  - Alta: tocar al anfitrión de un plan abre siempre `u/azotea` (negocios) o `u/me` (personas,
-    pantalla en negro). El enlace está fijo en `prototipo/app.js` (tarjeta *Anfitrión*).
-  - Media: después de publicar un plan, la flecha atrás vuelve al paso 1 de *Crear plan*
-    vacío.
-  - Baja: al reservar, la ficha dice "16 de 24" pero sigue en "15 van"; el botón "Tienes
-    plaza" se parte en dos líneas; en un plan libre sin aforo, *Tu asistencia* habla de dejar
-    la plaza; el texto de "Yoga al sol en el Retiro" no cuadra con su fecha.
-- **Pruebas con agentes**: quedan los 6 fallos de gravedad baja de `docs/pruebas-agentes.md`
-  (cuando se fusione el #53).
 
 - **Issue #28**: hecha la fase 1 (reglas a mano) y los anuncios en la agenda, Vividas y la
   búsqueda (`docs/recomendacion-y-anuncios.md`). Falta: revisión legal de la base para
