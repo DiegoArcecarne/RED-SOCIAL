@@ -67,10 +67,18 @@ Valoraciones de planes, Compartir), [`bucle-de-planes.md`](bucle-de-planes.md)
 - Orden: locales y anfitriones verificados; gente que comparte planes de tus temas; quien ya
   te sigue; el resto por seguidores. Nunca quien ya sigues, quien has bloqueado ni tus perfiles.
 - Solo con lo que pasa en la app: nada de la agenda del móvil ni de otras redes.
-- Seguir de uno en uno o "Seguir a estos N". Un perfil privado se pide ("Solicitar").
+- Se ve como un carrusel de tarjetas que se desliza en horizontal, como en Instagram (hasta 10).
+  Lo importante es el perfil: arriba la foto de su última publicación, el avatar grande, el
+  nombre en negrita, por qué se sugiere y cuántos le siguen. El botón Seguir es pequeño y de
+  cristal. Al seguir, la tarjeta se queda en su sitio con "Siguiendo" y el carrusel no salta.
+- Seguir de uno en uno o a los primeros 4 de golpe ("Seguir a 4"). Un perfil privado se pide
+  ("Solicitar").
+- Cada tarjeta tiene su × para no volver a sugerir a esa persona. Se recuerda, y se olvida al
+  volver a activar las sugerencias en Ajustes.
 - Se puede ocultar (×) y volver a activar en Ajustes ▸ Sugerencias de a quién seguir.
 - Servidor: `GET /sugerencias/seguir?limite=4` con el mismo orden; `PUT /me/preferencias {
-  sugerenciasOcultas }`.
+  sugerenciasOcultas }`; `POST /sugerencias/seguir/descartadas { usuarioId }` para la × de
+  una tarjeta (y `DELETE /sugerencias/seguir/descartadas` al volver a activarlas).
 
 ## Menciones y etiquetas
 

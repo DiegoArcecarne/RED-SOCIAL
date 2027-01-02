@@ -1827,8 +1827,12 @@ sg.run('freshWorld(); ME.interests = ["fiesta","cultura","gastro"]'); sg.nav('fe
 check('a quién seguir: sale arriba de Publicaciones si sigues a pocas cuentas', h.includes('A quién seguir') && h.indexOf('class="suggest"') < h.indexOf('class="wall-filter"'));
 const sgList = sg.run('followSuggestions().map(x => x.u.id)');
 check('a quién seguir: primero los locales verificados', sg.run(`getUser("${sgList[0]}").type`) === 'profesional' && sgList.length > 3);
+h = sg.html('feed-list');
 sg.run(`followSuggested("${sgList[0]}")`);
 check('seguir desde la sugerencia: deja de sugerirse', sg.run(`follows("me","${sgList[0]}")`) && !sg.run('followSuggestions().map(x => x.u.id)').includes(sgList[0]));
+check('a quién seguir: carrusel de tarjetas en horizontal, con el perfil delante y el botón pequeño', h.includes('class="sg-row"') && count(h, /class="sg-card"/g) > 4 && h.includes('class="avatar sg-av"') && h.includes('class="sg-follow"') && !h.includes('au-fbtn') && css.includes('.sg-row{display:flex;gap:12px;overflow-x:auto'));
+const sgX = sg.run('followSuggestions()[0].u.id'); sg.run(`dismissSuggestion("${sgX}")`);
+check('descartar una sugerencia: deja de salir y se recuerda', !sg.run('followSuggestions().map(x => x.u.id)').includes(sgX) && sg.run('ME.suggestSkip').includes(sgX));
 sg.run('followAllSuggested()'); h = sg.html('feed-list');
 check('seguir a varios de golpe; con 5 o más, la sugerencia se va', sg.run('myFollowCount()') >= 5 && !h.includes('A quién seguir'));
 const sg2s = {}; const sg2 = createEnv(sg2s);

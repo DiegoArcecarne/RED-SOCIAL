@@ -58,6 +58,7 @@ bloque.
 | Segunda ronda de agentes: 356 acciones, ninguna fallida ni hallazgo automático | #53 | `docs/pruebas-agentes.md` |
 | Sistema de diseño: jerarquía, 8 puntos, escala tipográfica, imagen completa, vidrio en capas y luz ambiental | #53 | `docs/sistema-diseno.md` |
 | Fallos de las pruebas del 24 y del 31 de diciembre: todo anfitrión tiene perfil y su tarjeta lo abre; volver al plan tras crear la cuenta; atrás tras publicar; plan libre sin reconfirmar; plazas y "van"; seguidores | #55 | `docs/modelo-datos.md` (`anfitrion_id` obligatorio) |
+| A quién seguir en carrusel horizontal de tarjetas, con el perfil delante y descarte por tarjeta | — | `docs/social.md` |
 
 ## Pendiente
 

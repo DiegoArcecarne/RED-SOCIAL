@@ -245,7 +245,9 @@ Estética en modo oscuro tipo Instagram, minimalista, sin emojis (iconos SVG de 
    el plan de ajedrez.
 33. **A quién seguir** — Arriba de Descubrir ▸ Publicaciones, mientras sigues a menos de cinco
    cuentas: locales verificados primero, después quien comparte planes de tus temas. Seguir de
-   un toque o a varios a la vez, y ocultarlo (vuelve desde Ajustes). Prueba con una cuenta
+   un toque o a varios a la vez, y ocultarlo (vuelve desde Ajustes). Es un carrusel horizontal
+   de tarjetas, como en Instagram: manda el perfil (foto, avatar grande, nombre, motivo) y el
+   botón Seguir es pequeño; cada tarjeta se puede descartar. Prueba con una cuenta
    nueva o con *Ver planes sin cuenta*.
 34. **Revisión de experiencia 2** (`interfaz.js`) — lo elegido es fijo: selectores con lo
    elegido en blanco y textos de 13 px; pestañas solo con la palabra; filtros con atajos de un
